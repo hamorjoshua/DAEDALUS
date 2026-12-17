@@ -45,7 +45,7 @@ test('the first two deliveries are fixed, then both towns diverge',()=>{
 });
 test('growth, storage and automatic terminal settlement',()=>{
   const p=g.references[0],s=play(p),r=play(p.map(m=>['E','F'].includes(m)?'-':m));
-  assert.deepEqual([s.served,s.cash,s.gross],[[24,25],11,15]);
+  assert.deepEqual([s.served,s.cash,s.gross],[[24,23],11,15]);
   assert.deepEqual([r.served,r.cash],[[21,17],17]);
   assert.deepEqual([s.upper,s.middle],[[],[]]);
 });
@@ -69,8 +69,9 @@ test('paired prototypes embed the same six opening cases as the game',async()=>{
     assert.deepEqual(trial.earlier,[[1,1],[2,2]]);
     for (const [i,side] of trial.sides.entries()) {
       assert.equal(side.grades.length,3);
+      assert.equal(side.head,g.availableHead(side.grades));
       assert.equal(side.goods,trial.sides[1-i].sent);
-      assert.equal(side.served,side.goods>=1 && side.grades.filter(Boolean).length>=2);
+      assert.equal(side.served,side.goods>=1 && side.head>=3);
     }
   }
   assert.deepEqual(embedded['22'].sides.map(s=>s.grades),[[0,0,2],[0,0,2]]);
@@ -91,4 +92,34 @@ test('a supply has 16 demand pairs crossed with 16 peak schedules',()=>{
   assert.equal(new Set(configs.map(z=>z.phase+' '+z.phaseF)).size,16);
   assert.equal(new Set(configs.map(z=>z.supply.join(''))).size,16);
   assert(configs.every(z=>z.supply.reduce((x,y)=>x+y,0)===146));
+});
+
+test('head, service and funding survive both middle draw orders',()=>{
+  for(let seed=0;seed<60;seed++){
+    const board=g.scenario(seed);
+    for(const plan of [g.references[0],g.previousPlan,Array(24).fill('-')]){
+      assert.deepEqual(replay(plan,board),replay(plan,{...board,fresh:true}));
+    }
+  }
+  for(let n=1;n<=5;n++)for(let made=0;made<=Math.min(2,n);made++)for(let input=0;input<=2;input++){
+    const s=g.initial();
+    s.upper[0]=[Array(n).fill(2).fill(1,0,made),made];
+    s.upper[1][1]=input;
+    for(const fresh of [false,true]){
+      const [grades,count]=g.period(s,'-',2,{...z,fresh}).middle[0];
+      assert.equal(count,Math.min(n,input));
+      assert.equal(g.availableHead(grades),2*n-made-count);
+    }
+  }
+});
+test('no full-input split supplies enough head on any generated schedule',()=>{
+  const ceiling=[5,6,7].reduce((sum,n,i)=>sum+[6,10,8][i]*Math.max(...[2,3,4].map(a=>{
+    const s=g.initial();
+    s.split=a;
+    const one=g.period(s,'-',1,{...z,supply:[n]});
+    const two=g.period(one,'-',2,z);
+    return two.middle.reduce((v,[packet])=>v+g.availableHead(packet),0);
+  })),0);
+  assert.equal(ceiling,118);
+  assert(ceiling<2*(g.targets.standard[0]-2)*z.base);
 });

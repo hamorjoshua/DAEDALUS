@@ -1,4 +1,4 @@
-export const rulesVersion=2, catalogSize=1281280;
+export const rulesVersion=3, catalogSize=1281280;
 export const targets=Object.freeze({"lesson":[22,8],"standard":[23,10],"distinction":[24,11]});
 export const game='DAEDALUS', horizon=24, checkpoint=6;
 export const references=['f21 - - - - F f12 - f21 E s4 f12 s3 f21 - f20 f21 - - f02 f21 s2 f12 s3'.split(' ')];
@@ -8,7 +8,7 @@ const original=Array.from({length:24},(_,i)=>[4,8,10,12,14,16,18,22].includes(i+
 // Select 6 of the 15 non-peak dates after day one by combination rank.
 // Historical control. Hold peak dates fixed and shift both towns together.
 export function commonClock(seed) {
-  return {supply:supplyAt(seed%5005),phase:(Math.floor(seed/5005)+seed%5005)%4};
+  return {measure:'head',base:3,supply:supplyAt(seed%5005),phase:(Math.floor(seed/5005)+seed%5005)%4};
 }
 export function scenario(seed) {
   const i=seed%5005;
@@ -23,7 +23,7 @@ export function scenario(seed) {
       [supply[t-1],supply[t]]=[supply[t],supply[t-1]];
     }
   }
-  return {supply,phase:variant%4,phaseF:(variant>>2)%4};
+  return {measure:'head',base:3,supply,phase:variant%4,phaseF:(variant>>2)%4};
 }
 function supplyAt(seed) {
   if (!seed) return original.slice();
@@ -43,6 +43,15 @@ function supplyAt(seed) {
   return supply;
 }
 
+// For head trials the storage number is measured in units of head.
+// Both arriving packets and storage use the same settlement unit.
+export function trial(seed,measure='head',base=3,fresh=false){
+  if(!['count','head'].includes(measure)||![2,3].includes(base))throw RangeError('Unknown terminal treatment');
+  return {...scenario(seed),measure,base,fresh};
+}
+export function availableHead(delivery){
+  return delivery.reduce((total,grade)=>total+grade,0);
+}
 export function initial() {
   return {split:3,feed:'22',cash:2,gross:0,capacity:[0,0],stored:[0,0],served:[0,0],
     miss:[0,0],raw:[0,0],upper:[[[1,2,2],1],[[1,2,2],1]],middle:[[[0,1,2],1],[[0,1,2],1]],lost:false};
@@ -79,14 +88,14 @@ export function period(prev,m,t,z) {
       const grades=prev.upper[i][0].slice();
       const count=Math.min(grades.length,2,prev.upper[1-i][1]);
       // Upper packets are already sorted with all positive grades.
-      for (let j=0;j<count;j++) grades[j]--;
+      for (let j=0;j<count;j++) grades[z.fresh?grades.length-1-j:j]--;
       s.middle.push([grades,count]);
     }
     const [delivery,items]=prev.middle[i];
-    const usable=delivery.filter(Boolean).length+s.stored[i];
+    const usable=(z.measure==='head'?availableHead(delivery):delivery.filter(Boolean).length)+s.stored[i];
     const offset=i===1?(z.phaseF??z.phase??0):(z.phase??0);
     const need=1+ +(s.served[i]>=6 && t%4===([2,0][i]+offset)%4);
-    const water=2+ +(s.served[i]>=12 && t%4===([1,3][i]+offset)%4);
+    const water=(z.base??2)+ +(s.served[i]>=12 && t%4===([1,3][i]+offset)%4);
     s.stored[i]=Math.max(0,Math.min(s.capacity[i],usable-water));
     if (items>=need && usable>=water) {
       s.served[i]++;

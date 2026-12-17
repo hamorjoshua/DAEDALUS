@@ -169,7 +169,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;fo
 <section id="trace" class="explain" aria-live="polite"></section>
 <footer><span>Opening study · Scenario 0</span><span>Responses stay on this page</span></footer>
 </main>
-<script type="application/json" id="runs">{"11":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,2,2],"sent":1,"grades":[0,2,2],"goods":1,"served":true,"exports":0},{"upper":[1,2,2],"sent":1,"grades":[0,2,2],"goods":1,"served":true,"exports":0}]},"12":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,2,2],"sent":1,"grades":[0,1,2],"goods":2,"served":true,"exports":1},{"upper":[1,1,2],"sent":2,"grades":[0,1,2],"goods":1,"served":true,"exports":0}]},"20":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"grades":[1,1,2],"goods":0,"served":false,"exports":0},{"upper":[2,2,2],"sent":0,"grades":[1,1,2],"goods":2,"served":true,"exports":1}]},"21":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"grades":[0,1,2],"goods":1,"served":true,"exports":0},{"upper":[1,2,2],"sent":1,"grades":[0,1,2],"goods":2,"served":true,"exports":1}]},"22":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"grades":[0,0,2],"goods":2,"served":false,"exports":1},{"upper":[1,1,2],"sent":2,"grades":[0,0,2],"goods":2,"served":false,"exports":1}]},"02":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[2,2,2],"sent":0,"grades":[1,1,2],"goods":2,"served":true,"exports":1},{"upper":[1,1,2],"sent":2,"grades":[1,1,2],"goods":0,"served":false,"exports":0}]}}</script>
+<script type="application/json" id="runs">{"11":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,2,2],"sent":1,"head":4,"grades":[0,2,2],"goods":1,"served":true,"exports":0},{"upper":[1,2,2],"sent":1,"head":4,"grades":[0,2,2],"goods":1,"served":true,"exports":0}]},"12":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,2,2],"sent":1,"head":3,"grades":[0,1,2],"goods":2,"served":true,"exports":1},{"upper":[1,1,2],"sent":2,"head":3,"grades":[0,1,2],"goods":1,"served":true,"exports":0}]},"20":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"head":4,"grades":[1,1,2],"goods":0,"served":false,"exports":0},{"upper":[2,2,2],"sent":0,"head":4,"grades":[1,1,2],"goods":2,"served":true,"exports":1}]},"21":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"head":3,"grades":[0,1,2],"goods":1,"served":true,"exports":0},{"upper":[1,2,2],"sent":1,"head":3,"grades":[0,1,2],"goods":2,"served":true,"exports":1}]},"22":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"head":2,"grades":[0,0,2],"goods":2,"served":false,"exports":1},{"upper":[1,1,2],"sent":2,"head":2,"grades":[0,0,2],"goods":2,"served":false,"exports":1}]},"02":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[2,2,2],"sent":0,"head":4,"grades":[1,1,2],"goods":2,"served":true,"exports":1},{"upper":[1,1,2],"sent":2,"head":4,"grades":[1,1,2],"goods":0,"served":false,"exports":0}]}}</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -178,14 +178,14 @@ const feeds=['22','21','12','11','20','02'];
 const sides=['West','East'];
 let feed='22', active='mills', blind=false, trial='', result=null, focusSide=0;
 const settings={
-  mills:{name:'The Two Falls',policy:'Water compact',rule:'“Spent water is worked before fresh head is drawn.”',
-    note:'Each batch starts with two drops. Each wheel uses one. Work the one-drop batches before the fresh ones. At zero drops the water still flows, but cannot turn a wheel.',
+  mills:{name:'The Two Falls',policy:'Pumping house',rule:'Add every drop that reaches the town.',
+    note:'Each batch starts with two drops. Each wheel uses one. A full batch brings two drops to the town. At zero drops the water still flows, but cannot turn a wheel.',
     raw:'bales',unit:'batches',power:'drops',stock:'Yarn',goods:'cloth',up:'Spinning mills',low:'Looms',end:'Pumping houses',town:'pump',
-    need:'1 roll of cloth and 2 batches with a drop left',link:'Water',move:'crosses',design:'mills'},
-  battery:{name:'The Accumulator Line',policy:'Railway lease',rule:'“Draw on a partly charged battery before a full one.”',
-    note:'Each battery starts with two charges. Each machine uses one. Use the one-charge batteries before the full ones. A flat battery with zero charge can do no more work.',
+    need:'1 roll of cloth and 3 drops in total',link:'Water',move:'crosses',design:'mills'},
+  battery:{name:'The Accumulator Line',policy:'Terminal lift',rule:'Add every charge that reaches the lift.',
+    note:'Each battery starts with two charges. Each machine uses one. The lift can draw both charges from a full battery. A flat battery with zero charge can do no more work.',
     raw:'kits',unit:'batteries',power:'charges',stock:'Parts',goods:'loads',up:'Machine shops',low:'Assembly works',end:'Terminal lifts',town:'lift',
-    need:'1 load and 2 batteries with charge left',link:'Batteries',move:'cross',design:'rail'}
+    need:'1 load and 3 charges in total',link:'Batteries',move:'cross',design:'rail'}
 };
 function count(n,word) {
  const singular={bales:'bale',kits:'kit',Parts:'part',loads:'load',exports:'export'};
@@ -243,13 +243,13 @@ function plate(type) {
  const lower=`<div class="step">Day 2 · ${t.low}</div>`+both(i=>{
    const a=run[i];
    return `<div class="branch"><h3>${sides[i]} · ${count(a.goods,t.goods)}</h3>
-   ${tokens(a.grades,t)}<div class="drop">${a.grades.filter(Boolean).length} usable ↓</div></div>`;
+   ${tokens(a.grades,t)}<div class="drop">${a.head} ${t.power} ↓</div></div>`;
  });
  const final=`<div class="step">Day 3 · ${t.end}</div><p class="goal">Each ${t.town} needs ${t.need}.</p>`+both(i=>{
    const a=run[i];
    return `<div class="town ${a.served?'ok':'miss'}"><small>${sides[i]} ${t.town}</small>
    <h3>${a.served?'Running':(a.goods?'Too little '+(type==='mills'?'head':'charge'):(type==='mills'?'No cloth':'No load'))}</h3>
-   <p>${a.grades.length} arrive · ${a.grades.filter(Boolean).length} usable</p>
+   <p>${a.grades.length} arrive · ${a.head} ${t.power}</p>
    <p>${count(a.goods,t.goods)} · ${count(a.exports,'exports')}</p></div>`;
  });
  const locked=`<div class="step">${t.low} · next stop</div>
@@ -260,11 +260,11 @@ function trace() {
  const a=runs[feed].sides, i=focusSide, b=a[i], other=sides[1-i], west=i===0;
  const title=sides[i]+' · '+(b.served?'service met':b.goods?'too little power':'no finished delivery');
  let why;
- if(!b.goods) why=other+' sent nothing across. All three have power left, but the town needs finished goods too.';
- else if(!b.served) why=other+' sent two inputs across. Both of the half-used carriers did a second job. All three arrived, but only one could work. The extra finished unit still earned an export.';
- else if(b.goods===1 && b.upper[0]===1) why=other+' sent one input across. The lower works used one partly spent carrier. Two carriers can still work. The town gets its one finished unit with none left to export.';
+ if(!b.goods) why=other+' sent nothing across. The town has enough power but needs finished goods too.';
+ else if(!b.served) why=other+' sent two inputs across. Four jobs used four of six units of power. Two remain. The town needs three. The extra finished unit still earned an export.';
+ else if(b.goods===1 && b.upper[0]===1) why=other+' sent one input across. Three jobs used three of six units of power. Three remain. The town gets its one finished unit with none left to export.';
  else if(b.goods===2) why=other+' still sent two inputs. Fewer jobs upstream left enough fresh capacity to finish both. The town runs and sells the surplus.';
- else why='Less work upstream kept fresh capacity available. The town received one finished unit and enough usable carriers to run.';
+ else why='Less work upstream kept fresh capacity available. The town received one finished unit and enough power to run.';
  const next=west?'21':'12';
  const offer=feed===next?'22':next;
  const action=offer==='22'?'Restore 2 / 2':'Try '+offer[0]+' / '+offer[1];
@@ -294,14 +294,14 @@ function draw() {
  $('#answers').hidden=!result;
  if(blind) {
    $('#question').textContent='Follow today’s release all the way to the west '+settings[trial].town+'.';
-   const fields=[['day','Which day does it arrive?',[1,2,3,4]],['total','How many '+settings[trial].unit+' arrive?',[0,1,2,3]],['usable','How many can still work?',[0,1,2,3]]];
+   const fields=[['day','Which day does it arrive?',[1,2,3,4]],['total','How many '+settings[trial].unit+' arrive?',[0,1,2,3]],['usable','How many '+settings[trial].power+' reach it in total?',[0,1,2,3,4,5,6]]];
    $('#fields').innerHTML=fields.map(([name,label,options])=>`<label>${label}<select name="${name}" required><option selected value="">Pick</option>${options.map(n=>'<option>'+n+'</option>').join('')}</select></label>`).join('');
  } else {
    if(result) {
      const [day,n,u]=result, grades=runs['22'].sides[0].grades;
-     const expected=[3,grades.length,grades.filter(Boolean).length];
+     const expected=[3,grades.length,runs['22'].sides[0].head];
      const score=expected.filter((n,i)=>n===result[i]).length;
-     $('#answers').innerHTML=`<b>${settings[trial].name} · ${score} of 3 correct on 2 / 2</b>You predicted day ${day}, ${n} arriving and ${u} usable. On day 3, ${grades.length} arrived and ${expected[2]} could work. Now try to save the west by changing the eastern release. You can switch settings and keep the same order.`;
+     $('#answers').innerHTML=`<b>${settings[trial].name} · ${score} of 3 correct on 2 / 2</b>You predicted day ${day}, ${n} arriving and ${u} ${settings[trial].power}. On day 3, ${grades.length} arrived with ${expected[2]} ${settings[trial].power}. Now try to save the west by changing the eastern release. You can switch settings and keep the same order.`;
    }
    trace();
  }

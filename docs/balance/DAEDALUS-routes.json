@@ -1,6 +1,6 @@
 {
   "game": "DAEDALUS",
-  "rules": 2,
+  "rules": 3,
   "targets": {
     "lesson": [
       22,
@@ -21,27 +21,27 @@
       "seed": 0,
       "routes": [
         {
-          "plan": "f21 - - - - F - f12 f21 E s4 f12 s3 f21 - f12 - f02 f21 f20 f21 - f20 f12",
+          "plan": "f21 - - s4 s3 E f12 F - f22 f12 s4 s3 f22 f11 f22 f21 - f11 f20 f11 f21 - f02",
           "score": {
             "win": true,
             "served": [
-              24,
+              25,
               25
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 11,
+            "gross": 15
           }
         },
         {
-          "plan": "- f21 - - - F - f12 f21 E s4 f12 s3 f21 - f12 - f21 f02 f20 f21 - f12 s2",
+          "plan": "f20 f21 - F - - - f12 - f21 - f12 - f21 f11 f12 - f21 f11 f12 f11 f21 - f12",
           "score": {
             "win": true,
             "served": [
               24,
               24
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 11
           }
         }
       ]
@@ -50,27 +50,27 @@
       "seed": 1,
       "routes": [
         {
-          "plan": "f21 s2 s4 s3 E - s4 s3 f12 F f21 - f12 - f21 - f12 - f02 f21 f12 - f20 f21",
+          "plan": "f21 s2 s4 s3 E - f22 F f12 - f21 f11 f12 f11 f21 s4 f12 s3 - f02 f12 f11 f21 f11",
+          "score": {
+            "win": true,
+            "served": [
+              25,
+              24
+            ],
+            "cash": 10,
+            "gross": 14
+          }
+        },
+        {
+          "plan": "f20 f21 - F - - - - f12 - f21 s4 s2 s3 - f11 f12 E f21 f02 f12 - - f11",
           "score": {
             "win": true,
             "served": [
               24,
-              25
-            ],
-            "cash": 12,
-            "gross": 16
-          }
-        },
-        {
-          "plan": "f11 f21 - - f12 - f21 - f12 F f21 s4 s2 s3 - s4 s2 s3 E f02 f12 - - s2",
-          "score": {
-            "win": true,
-            "served": [
-              23,
               23
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 11,
+            "gross": 15
           }
         }
       ]
@@ -79,24 +79,24 @@
       "seed": 2,
       "routes": [
         {
-          "plan": "f21 - - - F f20 f21 E - f12 f21 s4 s3 f12 - f02 f21 f12 f20 f21 - f12 - f21",
+          "plan": "f21 - - F f11 f12 f11 f21 E f22 f21 s4 s3 f12 f11 f21 f22 f12 f11 f21 - f12 f22 f02",
           "score": {
             "win": true,
             "served": [
-              24,
-              25
+              25,
+              24
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 14
           }
         },
         {
-          "plan": "f12 s2 s3 F - - f21 s4 s3 f12 - f21 s4 s2 s3 - s4 f12 E - s2 s3 - f20",
+          "plan": "- f21 - F f11 f12 f11 f21 E f22 f21 s4 s3 f12 f11 f21 f22 f12 f11 f21 - f12 f20 f22",
           "score": {
             "win": true,
             "served": [
               24,
-              23
+              24
             ],
             "cash": 10,
             "gross": 14
@@ -108,27 +108,27 @@
       "seed": 3,
       "routes": [
         {
-          "plan": "f21 - - F - - f12 - f21 f12 E s4 f21 s3 f20 f21 - - f12 f02 f21 - f12 -",
+          "plan": "f21 - - F - f12 E f21 s4 s3 f22 f21 s4 s3 f12 - f22 f11 s2 s3 f22 f11 f12 f11",
           "score": {
             "win": true,
             "served": [
               25,
-              24
+              25
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 14
           }
         },
         {
-          "plan": "- f21 - F - - f12 - f21 f12 E s4 f21 s3 f12 - f21 - f12 f02 f21 - f12 -",
+          "plan": "f02 - f21 F - - f12 - f21 - f12 - f21 s4 s2 s3 E f11 f20 f02 f21 f11 - -",
           "score": {
             "win": true,
             "served": [
-              25,
+              23,
               23
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 14
           }
         }
       ]
@@ -137,7 +137,7 @@
       "seed": 4,
       "routes": [
         {
-          "plan": "f12 s2 s3 F - - f21 f12 - f21 E f12 s4 s3 f21 f12 s4 s3 f21 f12 - - f20 f02",
+          "plan": "f21 - - F f11 - f21 f12 f21 E s4 f12 s3 - f22 f12 - f11 f21 f12 - - s2 f20",
           "score": {
             "win": true,
             "served": [
@@ -149,15 +149,15 @@
           }
         },
         {
-          "plan": "f21 - - F - - - f12 - f21 s4 f12 s3 - f22 f12 E f20 f21 f12 - - - f02",
+          "plan": "- f21 - F - - - f12 - - f21 f12 - - f22 f12 E f11 f21 f12 - f11 - -",
           "score": {
             "win": true,
             "served": [
               23,
               23
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 14
           }
         }
       ]
@@ -166,27 +166,27 @@
       "seed": 5,
       "routes": [
         {
-          "plan": "f21 - - - f12 F - f21 f12 f21 E s4 f12 s2 s3 f02 f12 s4 s2 f20 s3 f21 - -",
+          "plan": "f21 - - F f12 - f21 E f12 s4 s3 f22 f12 - f11 f21 f12 s4 s2 s4 s2 s4 s3 f20",
           "score": {
             "win": true,
             "served": [
-              24,
-              25
+              26,
+              24
             ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 14
           }
         },
         {
-          "plan": "f12 s2 s3 F - - - f21 f12 - - f02 f12 - E f02 f12 s4 s2 f20 s3 f21 - -",
+          "plan": "- f21 - F - - - E f12 s4 s3 f22 f12 - f11 f21 f12 s4 s2 s4 s2 s4 s3 f20",
           "score": {
             "win": true,
             "served": [
-              23,
-              24
+              25,
+              23
             ],
-            "cash": 14,
-            "gross": 18
+            "cash": 12,
+            "gross": 16
           }
         }
       ]
@@ -195,27 +195,27 @@
       "seed": 6,
       "routes": [
         {
-          "plan": "f21 f12 s4 s3 E s2 s4 s3 f22 f12 F f20 f21 f12 - - f02 f12 - - f20 f12 - -",
+          "plan": "f21 f12 s4 s3 E s2 s4 s3 f22 F f21 f11 f21 f12 s4 s3 f20 f22 f11 - f21 f22 f11 -",
+          "score": {
+            "win": true,
+            "served": [
+              25,
+              25
+            ],
+            "cash": 10,
+            "gross": 14
+          }
+        },
+        {
+          "plan": "f12 s2 s3 F f21 f12 - - f21 f12 - f11 f02 f12 - - f02 f12 f11 E f22 f12 - s2",
           "score": {
             "win": true,
             "served": [
               24,
               24
             ],
-            "cash": 13,
-            "gross": 17
-          }
-        },
-        {
-          "plan": "f12 s2 s4 s3 E s2 s4 s3 f22 f12 s4 s3 f21 f12 - F f20 f12 - - f20 f12 - -",
-          "score": {
-            "win": true,
-            "served": [
-              23,
-              24
-            ],
-            "cash": 12,
-            "gross": 16
+            "cash": 10,
+            "gross": 14
           }
         }
       ]
@@ -224,27 +224,27 @@
       "seed": 7,
       "routes": [
         {
-          "plan": "f21 - - - F f02 f12 E - f21 f12 - f21 s4 f12 s2 s3 f21 f20 f21 s2 s4 s2 s3",
+          "plan": "f21 - - F - f02 f12 E - f22 f12 s4 s3 f22 f12 - f11 f21 f20 f11 - f21 f12 f11",
           "score": {
             "win": true,
             "served": [
-              24,
+              25,
               25
             ],
-            "cash": 13,
-            "gross": 17
+            "cash": 10,
+            "gross": 14
           }
         },
         {
-          "plan": "f12 s2 s3 F - f21 f12 - - f21 f12 - - f02 f12 - E f02 f12 - f20 f21 - -",
+          "plan": "- f21 - F - f12 - - - f21 f12 - - f21 f12 f11 E f22 f12 f02 f11 f22 - f11",
           "score": {
             "win": true,
             "served": [
               23,
-              24
+              23
             ],
-            "cash": 13,
-            "gross": 17
+            "cash": 11,
+            "gross": 15
           }
         }
       ]
@@ -253,27 +253,27 @@
       "seed": 8,
       "routes": [
         {
-          "plan": "f21 - s2 s3 - F E f20 f22 f21 - f02 f21 s4 s3 f22 f21 s4 s3 f20 f21 - - f02",
+          "plan": "f21 s2 s3 F - f11 E f22 - f21 f11 f22 f21 s4 s3 f22 f21 f11 - f22 f21 - f11 f02",
           "score": {
             "win": true,
             "served": [
-              23,
-              23
+              25,
+              24
             ],
-            "cash": 16,
-            "gross": 20
+            "cash": 10,
+            "gross": 14
           }
         },
         {
-          "plan": "f12 - s2 s3 - F E f20 f22 f21 - f02 f21 s4 s3 f22 f21 s4 s3 f20 f21 - - f02",
+          "plan": "- f21 s2 s3 F f11 E f22 - f21 f11 f22 f21 s4 s3 f22 f21 f11 - f22 f21 f11 - f02",
           "score": {
             "win": true,
             "served": [
-              23,
+              24,
               23
             ],
-            "cash": 16,
-            "gross": 20
+            "cash": 10,
+            "gross": 14
           }
         }
       ]
@@ -282,27 +282,27 @@
       "seed": 9,
       "routes": [
         {
-          "plan": "f21 - - F f20 f21 E - f02 f21 - - f22 f21 s4 s3 f20 f21 - - f02 f21 - -",
+          "plan": "f21 - - F f02 f21 E f11 f22 - f11 - f22 f21 s4 s3 f22 f21 f11 - f22 f21 f20 f11",
+          "score": {
+            "win": true,
+            "served": [
+              25,
+              25
+            ],
+            "cash": 10,
+            "gross": 14
+          }
+        },
+        {
+          "plan": "f11 f21 s4 s2 E s3 s4 s2 F s4 s2 s4 f22 - s3 f21 f02 f11 - - f22 f11 - -",
           "score": {
             "win": true,
             "served": [
               24,
               24
             ],
-            "cash": 15,
-            "gross": 19
-          }
-        },
-        {
-          "plan": "s2 f21 s3 F - - - - f02 f21 E - f22 f21 s4 s3 f02 f21 - - f20 f21 - -",
-          "score": {
-            "win": true,
-            "served": [
-              23,
-              24
-            ],
-            "cash": 16,
-            "gross": 20
+            "cash": 10,
+            "gross": 14
           }
         }
       ]
@@ -311,27 +311,27 @@
       "seed": 10,
       "routes": [
         {
-          "plan": "f21 - - - F f02 f21 - - s2 s4 s3 E f20 f21 s4 s3 f22 f21 - f02 f20 f21 -",
+          "plan": "f21 - s4 s3 E f12 F s2 s3 f20 f21 s4 s3 f22 f21 f11 - f22 f21 f11 - f22 f11 f21",
           "score": {
             "win": true,
             "served": [
-              23,
-              24
+              25,
+              25
             ],
-            "cash": 15,
-            "gross": 19
+            "cash": 10,
+            "gross": 14
           }
         },
         {
-          "plan": "f12 - - - F f20 f21 - - f02 f21 s4 E f20 f21 s2 s3 f02 f21 - - f20 f21 -",
+          "plan": "- f21 s4 s3 E f12 F s2 s3 f20 f21 s4 s3 f22 f21 f11 - f22 f21 f11 - f22 f11 -",
           "score": {
             "win": true,
             "served": [
-              23,
+              24,
               24
             ],
-            "cash": 15,
-            "gross": 19
+            "cash": 10,
+            "gross": 14
           }
         }
       ]
@@ -340,27 +340,27 @@
       "seed": 11,
       "routes": [
         {
-          "plan": "f21 - - - F - f20 f21 E - f22 f21 s4 s3 f20 f21 - - f02 f21 - - f20 f21",
+          "plan": "f21 s2 s3 F - f12 s4 s3 E - f22 s4 s3 f11 f22 f21 f11 - f22 f11 - - f20 f11",
+          "score": {
+            "win": true,
+            "served": [
+              24,
+              25
+            ],
+            "cash": 10,
+            "gross": 14
+          }
+        },
+        {
+          "plan": "- f21 - F - E s2 s4 s3 - f22 s4 s3 f11 f22 f11 - - f22 f11 - - f20 f11",
           "score": {
             "win": true,
             "served": [
               23,
               24
             ],
-            "cash": 15,
-            "gross": 19
-          }
-        },
-        {
-          "plan": "s2 f21 s3 - F - f02 f21 E - f22 f21 s4 s3 f02 f21 - - f20 f21 - - f02 f21",
-          "score": {
-            "win": true,
-            "served": [
-              23,
-              23
-            ],
-            "cash": 16,
-            "gross": 20
+            "cash": 10,
+            "gross": 14
           }
         }
       ]

@@ -10,6 +10,8 @@
     "test": "node --test tools/balance/*.test.mjs",
     "balance": "node tools/balance/balance.mjs",
     "report": "node tools/balance/report.mjs",
+    "deal": "node tools/balance/audit.mjs",
+    "audit": "node tools/balance/audit.mjs --audit",
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
     "phase": "node tools/balance/phase.mjs",
@@ -19,6 +21,8 @@
     "catalog": "node tools/balance/catalog.mjs",
     "validation": "node tools/balance/validation.mjs",
     "openings": "node tools/balance/openings.mjs",
-    "decisions": "node tools/balance/decisions.mjs"
+    "decisions": "node tools/balance/decisions.mjs",
+    "head": "node tools/balance/head.mjs",
+    "cover": "node tools/balance/cover.mjs"
   }
 }

@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-import {initial,scenario,period,orders} from './game.mjs';
+import {initial,scenario,period,orders,availableHead} from './game.mjs';
 import {pathToFileURL} from 'node:url';
 
 export function cases() {
@@ -15,7 +15,7 @@ export function cases() {
       earlier:[one.served,two.served],
       sides:[0,1].map(i=>({
         upper:one.upper[i][0], sent:one.upper[i][1],
-        grades:two.middle[i][0], goods:two.middle[i][1],
+        head:availableHead(two.middle[i][0]), grades:two.middle[i][0], goods:two.middle[i][1],
         served:three.served[i]>two.served[i],
         exports:Math.max(0,two.middle[i][1]-1)
       }))
