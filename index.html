@@ -8,9 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DAEDALUS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="wheel.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>The Two Falls · Release orders</title>
 <link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="tips.css">
 </head>
 <body>
 <main>
@@ -53,7 +56,7 @@
         </div>
         <p id="finish" role="status"></p>
         <button id="reopen" hidden>Undo last release</button>
-        <details><summary>Supply and demand calendar</summary>
+        <details><summary id="demand-tab">Supply and demand calendar</summary>
           <div id="supply"></div><p id="demand"></p>
         </details>
         <details><summary>How releases travel</summary>
