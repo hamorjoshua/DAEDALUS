@@ -10,11 +10,8 @@
 <body>
 <main>
   <header>
-    <div class="edition">
-      <span>DAEDALUS</span>
-      <button id="settings" aria-haspopup="dialog">Campaign</button>
-    </div>
-    <h1>The Two<br>Falls</h1>
+    <button id="cover" aria-label="Title screen"><img alt="" src="wheel.svg">The Two Falls</button>
+    <button id="settings" aria-haspopup="dialog">Campaign</button>
   </header>
   <dialog id="setup" aria-label="Campaign">
     <div class="line"><h2>Release orders</h2><button id="close">Close</button></div>
@@ -28,23 +25,25 @@
   <section id="desk" hidden>
     <div class="play">
       <div class="board">
-        <div class="line"><b id="day"></b><span id="cash"></span></div>
-        <div id="towns"></div>
+        <div class="line" id="clock"><b id="day"></b><b id="cash"></b></div>
         <div id="draft">
           <div id="valley"></div>
-          <div id="calendar"></div>
+          <div id="filed"></div>
         </div>
+        <div id="towns"></div>
       </div>
       <div class="desk">
         <div id="release">
-          <p class="counter" id="hold"></p>
-          <div class="rail">
-            <div id="filed"></div>
-            <div id="order" role="group" aria-label="Draft one change or hold"></div>
-            <div id="forecast" class="stats" aria-live="polite"></div>
-            <div class="actions"><button id="undo">Undo</button><button id="holdOrder" data-order="-">Hold</button><button id="sign" class="primary">Sign release</button></div>
+          <div class="actions">
+            <button id="undo">Undo</button>
+            <button id="holdOrder" data-order="-">Hold</button>
+            <button id="sign" class="primary">Sign release</button>
           </div>
-          <details><summary>Delivery ledger · available / needed</summary><div id="deliveries"></div></details>
+          <div id="calendar"></div>
+          <div id="forecast" aria-live="polite"></div>
+          <details data-wide><summary>Delivery ledger · available / needed</summary>
+            <p id="hold"></p><div id="deliveries"></div>
+          </details>
         </div>
         <p id="finish" role="status"></p>
         <button id="reopen" hidden>Undo last release</button>
@@ -52,14 +51,21 @@
           <div id="supply"></div><p id="demand"></p>
         </details>
         <details><summary>How releases travel</summary>
-          <p>Change just one setting per release. W means wool from the west, F means flax from the east. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
+          <p>Change just one setting per release. Tap wool and flax to adjust the feed together. Zero on one side requires two on the other. The handle sets the split. Changing a different setting replaces the draft. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
           <p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
-          <p>Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
+          <p>The tank shows today. A dashed line shows the incoming release in two days, with a white notch for holding. Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
+<dialog id="intro" aria-labelledby="bookTitle">
+  <div class="painting"><span>DAEDALUS</span><h1 id="bookTitle">The Two Falls</h1></div>
+  <p>Follow three releases down the valley. Serve both towns 22 times and save 11 funds. Four straight misses at either town end the season.</p>
+  <p class="tip">Set wool and flax, move the split or buy storage. The top release arrives two days later.</p>
+  <button class="primary" autofocus>Open the sluice</button>
+</dialog>
+<button id="skip" hidden>Skip animation</button>
 <script type="module" src="campaign.mjs"></script>
 </body>
 </html>
