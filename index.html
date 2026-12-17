@@ -39,9 +39,10 @@
             <button id="holdOrder" data-order="-">Hold</button>
             <button id="sign" class="primary">Sign release</button>
           </div>
-          <div id="calendar"></div>
-          <div id="forecast" aria-live="polite"></div>
-          <details data-wide><summary>Delivery ledger · available / needed</summary>
+          <p id="warning" role="alert"></p>
+          <details data-wide><summary>Service and delivery ledger</summary>
+            <div id="calendar"></div>
+            <div id="forecast"></div>
             <p id="hold"></p><div id="deliveries"></div>
           </details>
         </div>

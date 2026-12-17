@@ -26,18 +26,24 @@ function valley(s,days,hold){
     }).join('');
     return `<div class="bin"><b>${name}</b><div>${buttons}</div></div>`;
   }
-  function flow(amount,max){
-    return `<span class="stream" style="--flow:${100*amount/max}%"></span>`;
+  // Both banks share a scale. A five-carrier eastern release can start at ten.
+  function pool(kind,goods,head,initial,unit){
+    return `<div class="${kind} plaque">
+      <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span>
+        <i style="bottom:${initial*10}%"></i></div>
+      <b>${goods} ${unit}${unit==='bale'&&goods!==1?'s':''}</b>
+      <small>${initial} → ${head} head</small></div>`;
   }
   function mill(i){
     const u=next.upper[i];
-    return `<div class="mill plaque">${flow(u.head,2*u.carriers)}
-      <b>${u.carriers} carriers</b>${u.bales} bale${u.bales===1?'':'s'} · ${u.head} head</div>`;
+    return pool('mill',u.bales,u.head,2*u.carriers,'bale');
   }
   function loom(i){
     const l=next.middle[i];
-    return `<div class="loom plaque">${flow(l.head,2*s.upper[i].carriers)}
-      <b>${i?'East':'West'} loom</b>${l.cloth} cloth · ${l.head} head</div>`;
+    return pool('loom',l.cloth,l.head,s.upper[i].head,'cloth');
+  }
+  function crossing(i){
+    return `<span>${'<i class="bundle"></i>'.repeat(s.upper[i].bales)}</span>`;
   }
   function cistern(i){
     const t=towns[i],future=days[2]?.towns[i],unchanged=hold[2]?.towns[i];
@@ -46,13 +52,13 @@ function valley(s,days,hold){
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · ${s.served[i]}/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
-      <div class="readout">
-        <div class="tank" aria-hidden="true">
+      <i class="arrivalGate"></i><div class="readout">
+        <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
           ${future?`<i class="future" style="bottom:${height(future.head)}"></i>`:''}
           ${unchanged?`<i class="ghost" style="bottom:${height(unchanged.head)}"></i>`:''}
-        </div>
+        </div></div>
         <div><strong>${t.served?'Served':'Miss'}${t.exports?' +'+t.exports:''}</strong>
         <span>${t.head}/${t.headNeeded} head</span><span class="rack">${t.goods}/${t.goodsNeeded} cloth${'<i></i>'.repeat(t.goods)}</span></div>
       </div>
@@ -70,14 +76,15 @@ function valley(s,days,hold){
       <i style="--depth:${next.middle[i].head}"></i>
       <i style="--depth:${s.middle[i].head}"></i></div>`)}</div>
     <div class="banks bins">${banks(hopper)}</div>
-    <div class="stage">${caption('Sheds →',day+2)}<div class="banks">${banks(mill)}</div></div>
-    <div class="stage weaving">${caption('Looms →',day+1)}<div class="banks">${banks(loom)}</div></div>
+    <div class="stage">${caption('Sheds',day+2)}<div class="banks">${banks(mill)}</div></div>
+    <div class="bridge" role="img" aria-label="${s.upper[0].bales} bales east, ${s.upper[1].bales} west">${banks(crossing)}</div>
+    <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
     <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
 }
 function preview(){
   const day=history.length, state=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
-  el('warning')?.remove();
+  el('warning').textContent='';
   valley(state,draft,hold);
   el('calendar').innerHTML=`<table><thead><tr><th>Service</th>${draft.map(d=>
     `<th class="${d.day===day+2?'due':''}">Day ${d.day}</th>`).join('')}</tr></thead>
@@ -105,7 +112,10 @@ function preview(){
     ${draft.flatMap(d=>d.towns.map((t,i)=>`<tr><th>${d.day} · ${names[i]}</th>
       <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
       <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`)).join('')}</tbody></table>`;
-  if(draft.at(-1).lost)el('forecast').insertAdjacentHTML('afterend','<p id="warning">If held, this ends the campaign on day '+draft.at(-1).day+'.</p>');
+  if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
+  const {split,feed}=draft[0].state;
+  const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':(move==='E'?'West':'East')+' tank · 3 funds';
+  el('filed').textContent=`${choice} · ${split} west · ${feed[0]} wool · ${feed[1]} flax`;
   el('sign').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
 
@@ -128,7 +138,7 @@ function render(){
   el('sign').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':verdict(state).win?'Standard won.':'Standard missed.'):'';
   if(done)return;
-  el('filed').textContent=`Filed · ${state.split} west · ${state.feed[0]} wool · ${state.feed[1]} flax · raw ${pair(state.raw)}`;
+  el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
   move='-';
 
   preview();
@@ -180,14 +190,31 @@ el('valley').onclick=e=>{
 };
 drag('.gate button','.gate button',()=> 'Split west',(_,to)=>choose(to.dataset.order));
 el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
-el('sign').onclick=()=>play((fly,animate)=>{
+el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
+  const prev=history.at(-1),[today]=production(prev,move,history.length,board);
   for(const bank of [0,1]){
     const edge=selector=>document.querySelectorAll(selector)[bank];
-    fly(edge('.mill'),document.querySelectorAll('.loom')[1-bank],'<i class="bundle"></i>',130,550);
-    fly(edge('.loom'),edge('.tank'),'<i class="bolt"></i>',0,510);
-    animate(edge('.tank .level'),[{transform:'scaleY(1)'},{transform:'scaleY(.12)'}],400,300);
-    fly(document.querySelector('.gate button[aria-pressed=true]'),
-      edge('.mill'),'<i class="droplet"></i>',330,560);
+    const town=today.towns[bank],upper=prev.upper[bank];
+    const tank=edge('.tank'),mill=edge('.mill'),loom=edge('.loom');
+    const crossing=edge('.bridge span');
+    const drop=(start,end,art,time,count=1)=>{
+      for(let i=0;i<count;i++)fly(start,end,'<i class="'+art+'"></i>',time+58*i,270);
+    };
+    // Today's delivery was woven before today's bales cross.
+    if(prev.middle[bank].head)drop(edge('.arrivalGate'),tank,'droplet',0);
+    animate(edge('.level'),[{height:prev.stored[bank]*10+'%'},{height:Math.min(98,town.head*10)+'%'}],300,0);
+    at(260,()=>edge('.lamps').querySelectorAll('i').forEach((lamp,i)=>
+      lamp.classList.toggle('on',i<today.state.miss[bank])));
+    drop(loom,edge('.arrivalGate'),'bolt',155,prev.middle[bank].cloth);
+    drop(crossing,document.querySelectorAll('.loom')[1-bank],'bundle',353,upper.bales);
+    animate(crossing,[{opacity:1},{opacity:0}],95,353);
+    animate(edge('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],255);
+    if(!prev.middle[bank].head)edge('.arrivalGate').hidden=true;
+    drop(document.querySelector('.gate button[aria-pressed=true]'),mill,'droplet',614);
+    for(const [node,amount,to,start] of [[loom,upper.head,today.state.middle[bank].head,505],
+      [mill,2*today.state.upper[bank].carriers,today.state.upper[bank].head,765]]){
+      animate(node.querySelector('.stream'),[{height:amount*10+'%'},{height:to*10+'%'}],210,start);
+    }
   }
   document.querySelectorAll('.race i').forEach(n=>animate(n,[
     {backgroundPosition:'0 0',opacity:.4},{opacity:1},{backgroundPosition:'0 100px',opacity:.4}
