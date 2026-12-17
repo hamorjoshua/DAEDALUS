@@ -204,3 +204,7 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `daedalus` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
 Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a period with different shipments on the two crossing paths, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.
+
+## Daily releases trial
+
+In the optional `daily-1` campaign, each raw input restriction applies to one production day. Default inputs are 22. Holding, installing a store or changing the split admits the full input that day. Unused raw stock, the split and storage survive overnight. The regular rules 3 campaign keeps its standing input order. The [matched trial](campaign.html) supplies separate witnesses on the same 48 schedules. Use the [single-order checks](docs/Balance-Findings.md#when-an-input-order-lasts-one-day) when comparing the two campaigns.

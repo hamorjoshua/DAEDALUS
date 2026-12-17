@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Falls · Release orders</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f3e8;color:#1a2926;font:1rem/1.45 system-ui,sans-serif;margin:0}
+main{max-width:42rem;margin:auto;padding:12px 14px 36px}
+h1,h2{font:normal 2rem/1.1 Georgia,serif;margin:6px 0}
+h2{font-size:1.45rem}
+p{margin:8px 0}
+header,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid #254f48}
+a,summary,small{color:#225551}
+button,select{font:inherit;min-height:44px;padding:6px 9px;background:#fffdf8;color:inherit;border:1px solid #73837b;border-radius:4px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ac542c;outline-offset:2px}
+form{margin-top:10px}
+label{font-weight:600}
+select{display:block;width:100%;font-weight:400;margin-top:4px}
+#order{flex:1}
+#sign{background:#254f48;color:white;flex:1}
+#forecast{background:#fffdf8;border-block:1px solid #c6c2ae;margin:12px 0;padding:8px 10px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:5px 2px;border-bottom:1px solid #d5d1bf}
+caption{text-align:left;font-weight:650;color:#225551}
+.miss,#error{color:#943916;font-weight:650}
+summary{cursor:pointer;padding:12px 0}
+#supply{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#supply span{padding:3px;text-align:center;background:#fffdf8}
+#supply [aria-current]{background:#254f48;color:white}
+#supply small{display:block;color:inherit}
+#finish{font-weight:650}
+</style>
+</head>
+<body><main>
+<header><h1>The Two Falls</h1><a href="dispatch.html">Dispatch desk</a></header>
+<p>Serve each town on 23 of 26 days and finish with 10 funds. Four misses in a row at either town end the campaign.</p>
+<form class="row" id="deal">
+<label>Input orders<select id="mode"><option value="daily">Daily</option><option value="standing">Standing</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<button id="start" disabled>New campaign</button>
+</form>
+<p id="error" role="alert">Checking campaigns…</p>
+<section id="desk" hidden>
+<div class="row"><h2 id="day"></h2><b id="cash"></b></div>
+<table aria-label="Service and stores">
+<thead><tr><th>Town</th><th>Served</th><th>Miss streak</th><th>Stored head</th></tr></thead>
+<tbody id="towns"></tbody>
+</table>
+<div id="draft">
+<p id="filed"></p>
+<label>Draft a release<select id="order"></select></label>
+<div id="forecast" aria-live="polite"></div>
+</div>
+<p id="finish" role="status"></p>
+<div class="row"><button id="undo">Undo</button><button id="sign">Sign release</button></div>
+<details open><summary>Supply and demand calendar</summary>
+<div id="supply"></div><p id="demand"></p>
+</details>
+<details><summary>How releases travel</summary>
+<p>The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
+<p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
+<p>Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
+</details>
+</section>
+</main><script type="module" src="campaign.mjs"></script></body></html>

@@ -1,5 +1,19 @@
 # The Two Falls · How much work can the river do?
 
+## When an input order lasts one day
+
+[Daily releases](../campaign.html) change one rule. Withholding raw input expires after production. The next day starts with inputs 2 / 2, including on a day spent changing the split or installing storage. Raw stock carries over. Both versions settle deliveries by remaining head and keep the same calendar, failure conditions and Standard targets.
+
+Run `npm run daily` to repeat the paired width-48 searches on seeds 0–47. Each search returns up to four example wins. Replace orders with holds in chronological order whenever the remaining line still wins. Take the shortest active line among these examples. Recheck each day by trying every legal substitute and replaying the rest of that line, including the two final delivery days.
+
+| Median across 48 boards | Standing | Daily |
+|---|---:|---:|
+| Active orders on the reduced line | 11 | 20 |
+| Days when holding fails to win | 11 | 20 |
+| Days with just one winning order, including holds | 16 | 12 |
+
+Holding failed on 3–16 days in Standing and 18–23 days in Daily. More days demand an active order in Daily, while more than one choice can still work. A replacement can invalidate a later purchase. These [replays](balance/DAEDALUS-daily.json) keep later orders fixed and give no lower bound on the actions required after replanning. Daily may ask for repetitive input. Ask players which releases they would have changed if another town needed head tomorrow.
+
 Every job costs one unit of head. The pump can draw both drops from one batch. It needs three in total, rising to four on scheduled days. The grade order now affects the drawing only.
 
 ## Why three?

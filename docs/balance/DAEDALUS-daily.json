@@ -1,0 +1,823 @@
+{
+  "rules": 3,
+  "daily": "daily-1",
+  "width": 48,
+  "rows": [
+    {
+      "seed": 0,
+      "standing": {
+        "found": 351,
+        "active": 9,
+        "required": 9,
+        "forced": 15,
+        "plan": "f21 - - - - E - F - - - s4 s3 - - f22 f21 - f11 - - - - f02"
+      },
+      "daily": {
+        "found": 129,
+        "active": 20,
+        "required": 20,
+        "forced": 12,
+        "plan": "- f21 f11 E f21 f21 f11 F f21 - f11 - f21 f21 f11 f12 f21 f21 f11 f20 s4 s3 f11 -"
+      }
+    },
+    {
+      "seed": 1,
+      "standing": {
+        "found": 320,
+        "active": 8,
+        "required": 8,
+        "forced": 9,
+        "plan": "f21 - - - - - - F - - - - - - - f11 f12 - - f11 f12 - f21 f11"
+      },
+      "daily": {
+        "found": 57,
+        "active": 22,
+        "required": 22,
+        "forced": 14,
+        "plan": "- f21 f21 f21 f12 f11 E f11 F f21 f21 f11 f12 f11 f21 s4 s3 f11 f20 f11 f12 - f02 f20"
+      }
+    },
+    {
+      "seed": 2,
+      "standing": {
+        "found": 173,
+        "active": 11,
+        "required": 11,
+        "forced": 16,
+        "plan": "f21 - - F - - - - E - - s4 s3 f20 f21 - - f12 - f21 - f12 - f21"
+      },
+      "daily": {
+        "found": 194,
+        "active": 20,
+        "required": 20,
+        "forced": 12,
+        "plan": "- f21 f21 F f11 f12 E f21 s4 s3 - f21 f11 f12 f11 f02 f11 f12 f11 f21 f21 - f11 -"
+      }
+    },
+    {
+      "seed": 3,
+      "standing": {
+        "found": 343,
+        "active": 10,
+        "required": 10,
+        "forced": 18,
+        "plan": "f21 - - F - - E - - - - - s4 s3 f12 - - f11 - - f22 f11 f12 -"
+      },
+      "daily": {
+        "found": 172,
+        "active": 22,
+        "required": 22,
+        "forced": 12,
+        "plan": "- f21 f21 f11 F f21 f12 f21 f21 f21 f12 f21 f21 f11 f12 f11 E f11 f20 f02 - f21 f12 f11"
+      }
+    },
+    {
+      "seed": 4,
+      "standing": {
+        "found": 49,
+        "active": 12,
+        "required": 12,
+        "forced": 19,
+        "plan": "f21 - - F - - - - - E s4 f12 s3 - - - - - f21 f12 s4 s2 f22 f20"
+      },
+      "daily": {
+        "found": 301,
+        "active": 21,
+        "required": 21,
+        "forced": 18,
+        "plan": "- f21 f21 f11 F - f21 f12 f11 E f21 s4 s3 f11 s4 s3 f21 f11 f21 f12 f11 f11 f21 -"
+      }
+    },
+    {
+      "seed": 5,
+      "standing": {
+        "found": 266,
+        "active": 12,
+        "required": 12,
+        "forced": 21,
+        "plan": "f21 - - F - - - E - - - - - - f11 - f12 s4 s2 s4 s2 s4 s3 f20"
+      },
+      "daily": {
+        "found": 184,
+        "active": 20,
+        "required": 20,
+        "forced": 11,
+        "plan": "- f21 f21 F f21 f11 f21 E - f21 f11 s4 s3 f21 f11 - f12 f21 f11 f02 - f21 f11 f21"
+      }
+    },
+    {
+      "seed": 6,
+      "standing": {
+        "found": 278,
+        "active": 12,
+        "required": 12,
+        "forced": 8,
+        "plan": "f12 - - E - s2 s4 s3 f22 F f11 - f21 f12 - - - - - f11 f21 - - -"
+      },
+      "daily": {
+        "found": 255,
+        "active": 20,
+        "required": 20,
+        "forced": 3,
+        "plan": "- - f21 F f11 f12 E f11 s4 s3 - f11 f21 - f21 f11 f21 f12 f21 f11 f21 f12 f21 f11"
+      }
+    },
+    {
+      "seed": 7,
+      "standing": {
+        "found": 355,
+        "active": 10,
+        "required": 10,
+        "forced": 13,
+        "plan": "f21 - - F - f02 f12 E - - - - - - - - f11 f21 f20 - - f21 f12 -"
+      },
+      "daily": {
+        "found": 228,
+        "active": 21,
+        "required": 21,
+        "forced": 12,
+        "plan": "- f21 f21 F f11 f02 E f11 - f21 s4 s3 f21 f21 f12 f21 f11 f21 f20 f11 f11 - f12 f11"
+      }
+    },
+    {
+      "seed": 8,
+      "standing": {
+        "found": 320,
+        "active": 10,
+        "required": 10,
+        "forced": 18,
+        "plan": "f21 - - F - - E - - - - - - s4 s3 - - f11 - f22 f21 - f11 f02"
+      },
+      "daily": {
+        "found": 12,
+        "active": 20,
+        "required": 20,
+        "forced": 10,
+        "plan": "f21 f02 f02 E f21 f02 f21 - F f11 f11 - - f21 f11 s4 s3 f11 f11 - f11 f11 s2 f20"
+      }
+    },
+    {
+      "seed": 9,
+      "standing": {
+        "found": 350,
+        "active": 13,
+        "required": 12,
+        "forced": 7,
+        "plan": "- f21 - F - - E - f20 - f21 - f22 f21 s4 s3 f22 f11 - - f22 f11 - -"
+      },
+      "daily": {
+        "found": 194,
+        "active": 19,
+        "required": 19,
+        "forced": 11,
+        "plan": "- f21 f21 f21 F f21 f21 f11 E f21 f21 f11 - - f11 f11 - f21 f11 f11 - f21 f11 s4"
+      }
+    },
+    {
+      "seed": 10,
+      "standing": {
+        "found": 270,
+        "active": 15,
+        "required": 15,
+        "forced": 8,
+        "plan": "f21 - - - E - F f11 - - f21 f22 s2 s4 s3 f11 - f22 f21 f11 - f22 f11 -"
+      },
+      "daily": {
+        "found": 220,
+        "active": 19,
+        "required": 19,
+        "forced": 12,
+        "plan": "- - f21 F f21 f12 f21 f11 f11 E - f21 f11 s4 s3 f11 f11 - f21 f11 f11 - f11 f21"
+      }
+    },
+    {
+      "seed": 11,
+      "standing": {
+        "found": 352,
+        "active": 14,
+        "required": 14,
+        "forced": 11,
+        "plan": "f21 - - F - - s4 s3 E - f22 s4 s3 f11 - f21 - - f22 f11 - - f20 f11"
+      },
+      "daily": {
+        "found": 286,
+        "active": 18,
+        "required": 18,
+        "forced": 15,
+        "plan": "- f21 f21 F f11 f11 E - f11 f11 - s4 s3 f11 - f21 f11 f11 - f21 f21 f11 f20 -"
+      }
+    },
+    {
+      "seed": 12,
+      "standing": {
+        "found": 350,
+        "active": 11,
+        "required": 10,
+        "forced": 12,
+        "plan": "f21 - - F - - - E - s4 s3 f22 f21 - - f12 - s4 s3 - - - - s2"
+      },
+      "daily": {
+        "found": 182,
+        "active": 22,
+        "required": 22,
+        "forced": 6,
+        "plan": "f21 f21 f11 E f21 f11 F f20 - f21 f21 f12 f21 f21 f11 f12 f21 f21 f11 - f11 f21 f21 f11"
+      }
+    },
+    {
+      "seed": 13,
+      "standing": {
+        "found": 339,
+        "active": 12,
+        "required": 11,
+        "forced": 9,
+        "plan": "- f21 - F - - - - f12 f21 - f11 f12 f21 - s4 s2 s3 f11 - f12 - - -"
+      },
+      "daily": {
+        "found": 18,
+        "active": 21,
+        "required": 21,
+        "forced": 12,
+        "plan": "- f21 f21 f21 f12 f21 f11 f11 E F f21 f11 f02 - f11 f21 f12 f21 f11 f11 f20 f21 - s2"
+      }
+    },
+    {
+      "seed": 14,
+      "standing": {
+        "found": 344,
+        "active": 16,
+        "required": 16,
+        "forced": 13,
+        "plan": "- - f12 s4 s3 E f21 - F f12 f21 - - f22 f21 f11 f21 s2 s3 f11 - f12 - -"
+      },
+      "daily": {
+        "found": 153,
+        "active": 23,
+        "required": 23,
+        "forced": 12,
+        "plan": "- f02 f21 E f11 f12 F f21 f21 f12 f21 f21 f11 f12 f21 f21 f11 f20 f02 f11 f21 f20 f21 f11"
+      }
+    },
+    {
+      "seed": 15,
+      "standing": {
+        "found": 304,
+        "active": 10,
+        "required": 10,
+        "forced": 18,
+        "plan": "f21 - - F - - - - - - E - f11 f21 - s4 s3 - f12 - f11 - f12 -"
+      },
+      "daily": {
+        "found": 292,
+        "active": 20,
+        "required": 20,
+        "forced": 9,
+        "plan": "- f21 f21 F f11 f11 E f21 f21 - f12 f21 f11 s4 s3 f21 f21 f11 f12 f21 f11 f11 - -"
+      }
+    },
+    {
+      "seed": 16,
+      "standing": {
+        "found": 324,
+        "active": 9,
+        "required": 9,
+        "forced": 19,
+        "plan": "f21 - - F - - - E - - - - - s4 s3 - f11 - - f12 - f21 - f12"
+      },
+      "daily": {
+        "found": 210,
+        "active": 19,
+        "required": 19,
+        "forced": 15,
+        "plan": "- - f21 f11 F f21 f11 E f11 s4 s3 - f21 f21 f11 f12 f11 - f11 f12 f02 - f11 f12"
+      }
+    },
+    {
+      "seed": 17,
+      "standing": {
+        "found": 23,
+        "active": 9,
+        "required": 9,
+        "forced": 20,
+        "plan": "- f21 - F - - - - - - - - - - - f11 f12 f11 f21 f11 f12 f11 - -"
+      },
+      "daily": {
+        "found": 296,
+        "active": 21,
+        "required": 21,
+        "forced": 14,
+        "plan": "- - f21 F f11 f11 E f21 f12 f21 f21 f21 f12 f11 f21 s4 s3 f11 f21 f21 - f21 f21 f11"
+      }
+    },
+    {
+      "seed": 18,
+      "standing": {
+        "found": 169,
+        "active": 12,
+        "required": 12,
+        "forced": 13,
+        "plan": "f21 - - - E - F - - - - f02 - - f11 f22 f21 f12 f11 f21 - f12 - f22"
+      },
+      "daily": {
+        "found": 61,
+        "active": 22,
+        "required": 22,
+        "forced": 8,
+        "plan": "- f21 f21 F f21 f12 f21 f21 f21 f12 f11 f02 f11 f12 f11 E f11 f12 f11 f21 f21 f12 - f02"
+      }
+    },
+    {
+      "seed": 19,
+      "standing": {
+        "found": 329,
+        "active": 11,
+        "required": 11,
+        "forced": 20,
+        "plan": "f21 - - F - - E - s4 s3 - - - f12 - - - - - f11 f22 f11 s2 s3"
+      },
+      "daily": {
+        "found": 283,
+        "active": 20,
+        "required": 20,
+        "forced": 15,
+        "plan": "- - f21 F f11 f11 E f21 s4 s3 f12 f11 - f21 f12 f21 f21 f11 f12 f11 - f11 f02 f11"
+      }
+    },
+    {
+      "seed": 20,
+      "standing": {
+        "found": 303,
+        "active": 9,
+        "required": 9,
+        "forced": 20,
+        "plan": "f21 - - F - - - E - - - f12 - - - - - f11 f21 f12 - f11 f21 -"
+      },
+      "daily": {
+        "found": 233,
+        "active": 21,
+        "required": 21,
+        "forced": 13,
+        "plan": "- f21 f21 F f11 f02 E f12 s4 s3 - - f21 f11 f21 f12 f21 f11 f21 f12 f11 f11 f21 f12"
+      }
+    },
+    {
+      "seed": 21,
+      "standing": {
+        "found": 353,
+        "active": 14,
+        "required": 14,
+        "forced": 19,
+        "plan": "f21 - - - E - - - - F f11 f22 s4 s3 f11 f21 - - f11 f21 f12 - f11 f21"
+      },
+      "daily": {
+        "found": 119,
+        "active": 21,
+        "required": 21,
+        "forced": 14,
+        "plan": "- f21 f21 f11 F f02 f21 E f20 - f21 f21 s4 s3 f11 f21 f12 f11 f11 - f12 f11 f11 f21"
+      }
+    },
+    {
+      "seed": 22,
+      "standing": {
+        "found": 262,
+        "active": 9,
+        "required": 9,
+        "forced": 20,
+        "plan": "f12 - - F - - - - f21 - - - - f12 - - - - E f11 f21 f12 - f11"
+      },
+      "daily": {
+        "found": 190,
+        "active": 21,
+        "required": 21,
+        "forced": 15,
+        "plan": "- f21 - F f11 f12 E f21 f21 s4 s3 f11 f21 - f21 f11 f21 f12 f21 f11 f21 f12 f21 f11"
+      }
+    },
+    {
+      "seed": 23,
+      "standing": {
+        "found": 334,
+        "active": 10,
+        "required": 9,
+        "forced": 15,
+        "plan": "f21 - - F - - - - - E f12 - f22 - f12 - f11 - f12 - - f21 f12 -"
+      },
+      "daily": {
+        "found": 224,
+        "active": 21,
+        "required": 21,
+        "forced": 14,
+        "plan": "- f21 f11 E f21 - f02 - f21 F f12 f21 f11 f21 f12 f21 f11 f21 f12 f21 f11 f21 f12 f21"
+      }
+    },
+    {
+      "seed": 24,
+      "standing": {
+        "found": 82,
+        "active": 9,
+        "required": 9,
+        "forced": 15,
+        "plan": "f21 - - F - - E s4 s3 - - - - - - f02 f21 - - - - - f11 f22"
+      },
+      "daily": {
+        "found": 78,
+        "active": 20,
+        "required": 20,
+        "forced": 11,
+        "plan": "f21 f21 f21 F f11 f11 E - f21 f21 s4 s3 f21 f21 f11 - f21 f11 f11 f20 - f21 f11 -"
+      }
+    },
+    {
+      "seed": 25,
+      "standing": {
+        "found": 284,
+        "active": 16,
+        "required": 16,
+        "forced": 17,
+        "plan": "f21 - f22 f21 F E - f22 s4 s3 f11 - f22 - f11 - f22 f11 - s2 - s4 s3 -"
+      },
+      "daily": {
+        "found": 148,
+        "active": 18,
+        "required": 18,
+        "forced": 11,
+        "plan": "f21 f21 - F f21 f11 f11 E - - f21 f11 - f21 f11 f11 - f21 f11 f02 - f21 f21 f11"
+      }
+    },
+    {
+      "seed": 26,
+      "standing": {
+        "found": 278,
+        "active": 12,
+        "required": 12,
+        "forced": 16,
+        "plan": "f21 - - F - - E s4 f22 s3 - f11 - - f22 f11 - - - - - f22 f21 f11"
+      },
+      "daily": {
+        "found": 228,
+        "active": 19,
+        "required": 19,
+        "forced": 10,
+        "plan": "- f21 f11 E f21 f20 f21 F s4 s3 f21 f21 - f02 - f11 f11 - f11 f11 f11 - f11 f11"
+      }
+    },
+    {
+      "seed": 27,
+      "standing": {
+        "found": 346,
+        "active": 14,
+        "required": 14,
+        "forced": 8,
+        "plan": "f21 - - - E - - f11 F f22 - f21 s4 s3 f20 f22 f21 f11 f22 f11 - - - -"
+      },
+      "daily": {
+        "found": 170,
+        "active": 18,
+        "required": 18,
+        "forced": 14,
+        "plan": "- f21 f21 f21 f11 f11 E F f11 f21 - f21 f21 f11 f20 - f11 f11 - f11 - f11 f20 -"
+      }
+    },
+    {
+      "seed": 28,
+      "standing": {
+        "found": 276,
+        "active": 12,
+        "required": 11,
+        "forced": 17,
+        "plan": "f21 - - F - - E - - - s4 s3 - - s4 f22 s3 f11 - f21 - f11 - f12"
+      },
+      "daily": {
+        "found": 98,
+        "active": 19,
+        "required": 19,
+        "forced": 13,
+        "plan": "f21 f21 f11 E - f21 f02 - - F f11 s4 s3 f21 f11 - f21 f21 f11 f02 - f11 f11 f12"
+      }
+    },
+    {
+      "seed": 29,
+      "standing": {
+        "found": 250,
+        "active": 12,
+        "required": 12,
+        "forced": 12,
+        "plan": "f21 - - s4 s3 E - - F - - - f22 f21 - - f11 f21 - - f12 f21 f11 -"
+      },
+      "daily": {
+        "found": 113,
+        "active": 20,
+        "required": 20,
+        "forced": 11,
+        "plan": "f21 - f02 E f12 f21 f11 F f12 s4 s3 - f12 f21 f21 f11 f20 - f11 f11 - f21 f11 f11"
+      }
+    },
+    {
+      "seed": 30,
+      "standing": {
+        "found": 44,
+        "active": 9,
+        "required": 3,
+        "forced": 7,
+        "plan": "f21 - - - F - - - - - - - f11 f12 - - f11 f12 f21 - f11 f12 - -"
+      },
+      "daily": {
+        "found": 100,
+        "active": 20,
+        "required": 20,
+        "forced": 12,
+        "plan": "- f21 f21 f11 F f02 - E f21 f12 f21 f21 f11 - f21 f21 f11 f12 f21 f21 f11 f12 f02 -"
+      }
+    },
+    {
+      "seed": 31,
+      "standing": {
+        "found": 198,
+        "active": 12,
+        "required": 12,
+        "forced": 9,
+        "plan": "- f21 - F - - f12 - - - - f21 - f11 f12 f21 - s4 s2 s3 - f11 - f21"
+      },
+      "daily": {
+        "found": 251,
+        "active": 21,
+        "required": 21,
+        "forced": 13,
+        "plan": "- f21 f11 E f21 f21 f02 F - f21 f12 f21 f21 f11 f12 f21 f21 f11 f20 f02 f11 - f12 f21"
+      }
+    },
+    {
+      "seed": 32,
+      "standing": {
+        "found": 221,
+        "active": 9,
+        "required": 7,
+        "forced": 16,
+        "plan": "f21 - - F - - - E - - - f12 f11 - - f22 f21 - - f02 f21 - - -"
+      },
+      "daily": {
+        "found": 62,
+        "active": 21,
+        "required": 21,
+        "forced": 9,
+        "plan": "- f21 f21 F f11 f21 f11 E s4 s3 f21 f12 f11 - f11 f12 f21 f21 f11 f12 f11 f21 f21 -"
+      }
+    },
+    {
+      "seed": 33,
+      "standing": {
+        "found": 311,
+        "active": 10,
+        "required": 10,
+        "forced": 13,
+        "plan": "f21 - - F - - - - E - - - - - s4 s3 f22 f21 - f11 f12 f11 - -"
+      },
+      "daily": {
+        "found": 277,
+        "active": 20,
+        "required": 20,
+        "forced": 15,
+        "plan": "- f21 f21 F f11 - E f11 f12 f21 f21 s4 s3 f11 s4 s3 f12 f11 - f11 f12 f11 - f11"
+      }
+    },
+    {
+      "seed": 34,
+      "standing": {
+        "found": 339,
+        "active": 11,
+        "required": 11,
+        "forced": 22,
+        "plan": "f21 - - F - - - E - - - - f12 s4 s3 - - - - f21 f11 f12 f11 f21"
+      },
+      "daily": {
+        "found": 26,
+        "active": 19,
+        "required": 19,
+        "forced": 13,
+        "plan": "f21 - f02 E f21 f02 f21 - f21 F f21 - f11 - f11 s4 s3 f12 f11 - f11 f12 f11 f21"
+      }
+    },
+    {
+      "seed": 35,
+      "standing": {
+        "found": 289,
+        "active": 9,
+        "required": 8,
+        "forced": 9,
+        "plan": "f21 - - F f02 f12 E - - - - - - - - f11 f21 - - f11 f21 - - -"
+      },
+      "daily": {
+        "found": 47,
+        "active": 22,
+        "required": 22,
+        "forced": 2,
+        "plan": "- f21 f21 f21 F f21 f12 f21 f21 f21 f12 f11 E f11 f12 f11 f21 f21 f12 f11 f21 f21 f20 -"
+      }
+    },
+    {
+      "seed": 36,
+      "standing": {
+        "found": 195,
+        "active": 7,
+        "required": 7,
+        "forced": 9,
+        "plan": "f21 - - F - - - - - - - f12 - - - - - - f21 f12 - - f02 f12"
+      },
+      "daily": {
+        "found": 311,
+        "active": 22,
+        "required": 22,
+        "forced": 13,
+        "plan": "- - f21 f21 f21 f02 E f20 F f21 f21 f12 f21 f11 f21 f12 f21 f11 f21 f12 f21 f11 f21 f12"
+      }
+    },
+    {
+      "seed": 37,
+      "standing": {
+        "found": 320,
+        "active": 11,
+        "required": 11,
+        "forced": 18,
+        "plan": "f11 - f21 - s2 s3 - F - - - - - - - s4 f12 s3 E - - f11 - f21"
+      },
+      "daily": {
+        "found": 235,
+        "active": 20,
+        "required": 20,
+        "forced": 17,
+        "plan": "- - f21 F f11 f11 E f21 s4 s3 f21 f21 - f21 f11 s4 s3 f11 f11 f21 - f11 f11 f21"
+      }
+    },
+    {
+      "seed": 38,
+      "standing": {
+        "found": 337,
+        "active": 11,
+        "required": 11,
+        "forced": 18,
+        "plan": "f21 - - F - - - - E - s4 s3 - f12 s4 s3 - - - - f21 f20 f11 -"
+      },
+      "daily": {
+        "found": 168,
+        "active": 21,
+        "required": 21,
+        "forced": 14,
+        "plan": "- f21 f11 E f11 f12 F f21 f21 - f11 s4 s3 f12 f21 f11 f21 f20 f11 f11 f21 f12 - f11"
+      }
+    },
+    {
+      "seed": 39,
+      "standing": {
+        "found": 312,
+        "active": 12,
+        "required": 11,
+        "forced": 17,
+        "plan": "f21 - - - E - - - F f22 f12 - f11 - f12 s4 s3 - f11 - - f21 f12 -"
+      },
+      "daily": {
+        "found": 113,
+        "active": 21,
+        "required": 21,
+        "forced": 13,
+        "plan": "- f21 f21 f21 f11 f21 E f11 F f21 f12 f21 f11 f21 f12 f21 f11 f21 f20 f11 - f21 - f21"
+      }
+    },
+    {
+      "seed": 40,
+      "standing": {
+        "found": 328,
+        "active": 13,
+        "required": 12,
+        "forced": 15,
+        "plan": "f21 - - - - E F - f11 f21 f22 s4 f21 s3 - f22 f11 - - f21 - - - f20"
+      },
+      "daily": {
+        "found": 40,
+        "active": 22,
+        "required": 22,
+        "forced": 11,
+        "plan": "f21 f02 f21 E f21 f21 f11 F f21 - f11 s4 f21 s3 f11 - f21 f21 s2 f20 s4 s3 f12 f02"
+      }
+    },
+    {
+      "seed": 41,
+      "standing": {
+        "found": 337,
+        "active": 8,
+        "required": 8,
+        "forced": 16,
+        "plan": "f21 - - F - - - E - - - - - - - f11 f02 - f11 - f02 f21 - -"
+      },
+      "daily": {
+        "found": 153,
+        "active": 19,
+        "required": 19,
+        "forced": 10,
+        "plan": "f21 f21 - F f02 f21 E f11 - - f21 f11 s4 s3 f21 f11 - f11 f21 f11 - f21 f21 f11"
+      }
+    },
+    {
+      "seed": 42,
+      "standing": {
+        "found": 280,
+        "active": 11,
+        "required": 11,
+        "forced": 17,
+        "plan": "f21 - - F - - - E - - - - f11 - f21 s4 s3 f22 f11 - - f22 - f11"
+      },
+      "daily": {
+        "found": 198,
+        "active": 18,
+        "required": 18,
+        "forced": 13,
+        "plan": "- f21 f21 F f11 f02 E f11 - f20 - f11 f11 s4 s3 f21 f11 - f11 f11 f11 - - f11"
+      }
+    },
+    {
+      "seed": 43,
+      "standing": {
+        "found": 298,
+        "active": 13,
+        "required": 12,
+        "forced": 17,
+        "plan": "f21 - - F - - - s4 E s3 f22 - f11 - - - f21 f11 f20 f22 f11 - f22 -"
+      },
+      "daily": {
+        "found": 212,
+        "active": 18,
+        "required": 18,
+        "forced": 2,
+        "plan": "- f21 f21 F f11 f11 E - f21 f11 - f21 f11 f11 - f11 f21 f11 f20 - f21 f11 - f21"
+      }
+    },
+    {
+      "seed": 44,
+      "standing": {
+        "found": 325,
+        "active": 10,
+        "required": 10,
+        "forced": 11,
+        "plan": "- f21 - F - - - f12 - - - - - - f11 f12 f21 - f11 - f21 E - s2"
+      },
+      "daily": {
+        "found": 236,
+        "active": 22,
+        "required": 22,
+        "forced": 6,
+        "plan": "- f21 f21 f21 f21 f11 E f20 F f21 f21 f12 f21 f21 f11 f12 f21 f21 f11 f12 f21 f21 f11 -"
+      }
+    },
+    {
+      "seed": 45,
+      "standing": {
+        "found": 310,
+        "active": 15,
+        "required": 15,
+        "forced": 7,
+        "plan": "f21 - - - E - - - f12 f22 f21 F f12 f21 s4 s3 f02 f22 f21 f11 - f21 - -"
+      },
+      "daily": {
+        "found": 195,
+        "active": 20,
+        "required": 20,
+        "forced": 13,
+        "plan": "- f21 f21 F f11 f21 E f11 f12 s4 s3 - f12 f21 f21 f11 f20 - f11 f11 - f21 f11 f11"
+      }
+    },
+    {
+      "seed": 46,
+      "standing": {
+        "found": 350,
+        "active": 9,
+        "required": 9,
+        "forced": 18,
+        "plan": "f21 - - F - - - - - E - s4 s3 - - f12 - - - f11 - f12 f21 -"
+      },
+      "daily": {
+        "found": 100,
+        "active": 21,
+        "required": 21,
+        "forced": 14,
+        "plan": "- f21 f21 f21 f21 F f21 f21 f21 f12 f21 - f11 s4 E s3 f12 f12 f20 f11 f11 f12 - f11"
+      }
+    },
+    {
+      "seed": 47,
+      "standing": {
+        "found": 353,
+        "active": 14,
+        "required": 14,
+        "forced": 17,
+        "plan": "- - f21 F f11 E f22 - f12 s4 s3 - - - - f21 - f11 f12 f21 - f11 - f21"
+      },
+      "daily": {
+        "found": 195,
+        "active": 23,
+        "required": 23,
+        "forced": 12,
+        "plan": "f21 f21 f21 f11 F f02 f12 E f21 f21 f12 f21 f21 f11 f20 s4 s3 f11 - f21 f11 f11 f11 f21"
+      }
+    }
+  ]
+}

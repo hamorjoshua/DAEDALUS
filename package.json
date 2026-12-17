@@ -21,6 +21,7 @@
     "catalog": "node tools/balance/catalog.mjs",
     "validation": "node tools/balance/validation.mjs",
     "openings": "node tools/balance/openings.mjs",
+    "daily": "node tools/balance/daily-audit.mjs",
     "dispatch": "node tools/balance/dispatch.mjs",
     "decisions": "node tools/balance/decisions.mjs",
     "head": "node tools/balance/head.mjs",
