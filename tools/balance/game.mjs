@@ -1,15 +1,10 @@
-export const rulesVersion=3, catalogSize=1281280;
-export const targets=Object.freeze({"lesson":[22,8],"standard":[23,10],"distinction":[24,11]});
+export const rulesVersion=4, catalogSize=1281280;
+export const targets=Object.freeze({"lesson":[22,8],"standard":[22,11],"distinction":[24,11]});
 export const game='DAEDALUS', horizon=24, checkpoint=6;
-export const references=['f21 - - - - F f12 - f21 E s4 f12 s3 f21 - f20 f21 - - f02 f21 s2 f12 s3'.split(' ')];
 const feeds=['22','21','12','11','20','02'];
 const original=Array.from({length:24},(_,i)=>[4,8,10,12,14,16,18,22].includes(i+1)
   ?7:[9,15,19,20,23,24].includes(i+1)?5:6);
 // Select 6 of the 15 non-peak dates after day one by combination rank.
-// Historical control. Hold peak dates fixed and shift both towns together.
-export function commonClock(seed) {
-  return {measure:'head',base:3,supply:supplyAt(seed%5005),phase:(Math.floor(seed/5005)+seed%5005)%4};
-}
 export function scenario(seed) {
   const i=seed%5005;
   // One clock per town and four independent pairs of peak releases.
@@ -23,7 +18,7 @@ export function scenario(seed) {
       [supply[t-1],supply[t]]=[supply[t],supply[t-1]];
     }
   }
-  return {measure:'head',base:3,supply,phase:variant%4,phaseF:(variant>>2)%4};
+  return {supply,phase:variant%4,phaseF:(variant>>2)%4};
 }
 function supplyAt(seed) {
   if (!seed) return original.slice();
@@ -43,18 +38,10 @@ function supplyAt(seed) {
   return supply;
 }
 
-// For head trials the storage number is measured in units of head.
-// Both arriving packets and storage use the same settlement unit.
-export function trial(seed,measure='head',base=3,fresh=false){
-  if(!['count','head'].includes(measure)||![2,3].includes(base))throw RangeError('Unknown terminal treatment');
-  return {...scenario(seed),measure,base,fresh};
-}
-export function availableHead(delivery){
-  return delivery.reduce((total,grade)=>total+grade,0);
-}
 export function initial() {
   return {split:3,feed:'22',cash:2,gross:0,capacity:[0,0],stored:[0,0],served:[0,0],
-    miss:[0,0],raw:[0,0],upper:[[[1,2,2],1],[[1,2,2],1]],middle:[[[0,1,2],1],[[0,1,2],1]],lost:false};
+    miss:[0,0],raw:[0,0],upper:[{carriers:3,head:5,bales:1},{carriers:3,head:5,bales:1}],
+    middle:[{head:3,cloth:1},{head:3,cloth:1}],lost:false};
 }
 export function orders(s) {
   const xs=['-'];
@@ -82,20 +69,18 @@ export function period(prev,m,t,z,observe) {
       const available=Math.min(4,s.raw[i]+Number(s.feed[i]));
       const made=Math.min(n,2,available);
       s.raw[i]=available-made;
-      s.upper.push([Array(n).fill(2).fill(1,0,made),made]);
+      s.upper.push({carriers:n,head:2*n-made,bales:made});
     }
     if (t<=25) {
-      const grades=prev.upper[i][0].slice();
-      const count=Math.min(grades.length,2,prev.upper[1-i][1]);
-      // Upper packets are already sorted with all positive grades.
-      for (let j=0;j<count;j++) grades[z.fresh?grades.length-1-j:j]--;
-      s.middle.push([grades,count]);
+      const {carriers,head}=prev.upper[i];
+      const cloth=Math.min(carriers,2,prev.upper[1-i].bales);
+      s.middle.push({head:head-cloth,cloth});
     }
-    const [delivery,items]=prev.middle[i];
-    const usable=(z.measure==='head'?availableHead(delivery):delivery.filter(Boolean).length)+s.stored[i];
+    const {head,cloth:items}=prev.middle[i];
+    const usable=head+s.stored[i];
     const offset=i===1?(z.phaseF??z.phase??0):(z.phase??0);
     const need=1+ +(s.served[i]>=6 && t%4===([2,0][i]+offset)%4);
-    const water=(z.base??2)+ +(s.served[i]>=12 && t%4===([1,3][i]+offset)%4);
+    const water=3+ +(s.served[i]>=12 && t%4===([1,3][i]+offset)%4);
     s.stored[i]=Math.max(0,Math.min(s.capacity[i],usable-water));
     if (items>=need && usable>=water) {
       s.served[i]++;
@@ -107,9 +92,6 @@ export function period(prev,m,t,z,observe) {
     if (observe) observe({head:usable, headNeeded:water, goods:items, goodsNeeded:need,
       served:s.served[i]>prev.served[i], exports:earned});
   }
-  // A daily permit withholds inputs for just this release. Inventory,
-  // installed works and the split still carry over to tomorrow.
-  if (z.daily) s.feed='22';
   s.lost=Math.max(...s.miss)>=4;
   return s;
 }
@@ -133,6 +115,3 @@ export function rank(s,t,z) {
     .25*(future.stored[0]+future.stored[1])-.25*Math.max(...future.miss);
 }
 export const key = s => JSON.stringify(s);
-
-// Previously published stress plan, retained for comparisons.
-export const previousPlan='f21 - - - - F f12 - f21 E s4 f12 s3 f21 - f20 f21 - - f20 f21 s2 f12 s3'.split(' ');
