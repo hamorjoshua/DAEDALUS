@@ -12,6 +12,7 @@
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
     "phase": "node tools/balance/phase.mjs",
-    "counterexample": "node tools/balance/counterexample.mjs"
+    "counterexample": "node tools/balance/counterexample.mjs",
+    "playtest": "node tools/balance/playtest.mjs"
   }
 }

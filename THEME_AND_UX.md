@@ -1,8 +1,8 @@
 # DAEDALUS · Theme and mobile interface
 
-Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Two Falls** is the recommended direction for a first prototype. The setting and title remain open.
+Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Two Falls** and **The Accumulator Line** share the [first playable comparison](playtest.html). The setting and title remain open.
 
-[Full five-game study](docs/Five-Games-Theme-and-Interface-Studies.pdf) · DAEDALUS occupies pages 18–22.
+[Original five-game study · earlier terminology and rules](docs/Five-Games-Theme-and-Interface-Studies.pdf) · DAEDALUS occupies pages 18–22.
 
 ## 1. The Two Falls
 
@@ -13,6 +13,12 @@ Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Two F
 Two mill towns share a reservoir above the valley. A batch of water has two useful drops. Each wheel takes one. Water that travels in a bypass keeps its height for the next level.
 
 The western mill spins wool for the eastern looms. The eastern mill sends flax yarn west. Each lower town needs cloth and water with enough drop left to drive its pumps. Every mill has a right to run whenever it has an input. You control the gates and the bales released upstream.
+
+The water compact sets the order in which mills may draw.
+
+> “Spent water is worked before fresh head is drawn.”
+
+A mill must first use water with **one drop left**. It may then draw on batches with two drops. A batch with no drop travels on, too low to drive another wheel. Put the clause on the gate permit beside the obligation to work every available input up to capacity. The priority comes from water rights.
 
 The crossing is the point. Withhold one bale in the east and the western loom has less work to do. Its town can now run the pumps. A useful forecast follows that missing bale across two days.
 
@@ -40,7 +46,7 @@ Two fishing ports share a mountain ice concession. Each handling stage can use a
 
 ### When to choose The Accumulator Line
 
-Test batteries if players believe water disappears every time a wheel turns. An empty battery is plainly still there. Stay with the mills if they can read the water. You get a landscape in which the eye can follow both time and gravity downhill.
+Run both in the first playtest. Under the railway lease a workshop uses a partly charged battery before a full one. A flat battery reaches the lift with its casing intact. If people read the arrival count correctly only with batteries, the water drawing needs work. If both versions are clear, the mills have the advantage of showing gravity and time on the same slope.
 
 ## Portrait study · Follow one missing bale
 
@@ -81,6 +87,14 @@ A town’s sixth success raises its periodic cloth demand. Its twelfth raises it
 ## First playtest
 
 > Point to a failed western pump. Can the player find the eastern control that would have saved it, identify the earliest affected day and explain the lost export payment?
+
+### Paired trial
+
+Open [the mills first](playtest.html#mills) or [the railway first](playtest.html#battery). Alternate the starting setting between players. Keep the same opening split of three carriers per branch, two inputs on each side, no storage, and the same first two days of service. Before revealing the outcome, ask for the first affected day, the western arrival count and the usable count. Record the first unaided answers separately from any second attempt.
+
+After the reveal, ask the player to rescue the west by changing the east. Compare `2 / 2` and `2 / 1`. Ask which export was lost. Then switch the setting without changing the order and ask the player to trace a spent carrier. Treat that second view as a test of explanation, since the player already knows the outcome.
+
+The [comparison](playtest.html#compare) uses the first three periods of the reference simulation. Use `npm run playtest` to refresh the six embedded cases after a rule change. Answers stay on the device until reset or reload. The full campaign remains last in the build order.
 
 ### Before the first order
 
