@@ -10,8 +10,9 @@ function controls(s){
   const legal=orders(s);
   const key=(m,text,aria)=>`<button data-order="${m}" aria-label="${aria}" aria-pressed="false"
     ${legal.includes(m)?'':'disabled'}>${text}</button>`;
-  const bales=['22','21','12','11','20','02'].map(feed=>
-    key('f'+feed,`<b>${feed[0]} W</b><b>${feed[1]} F</b>`,'Wool '+feed[0]+', flax '+feed[1])).join('');
+  const spool=(count,type)=>`<b class="${count==='0'?'empty':''}">${count} ${type}</b>`;
+  const bales=['22','21','12','11','20','02'].map(([w,f])=>
+    key('f'+w+f,spool(w,'W')+spool(f,'F'),'Wool '+w+', flax '+f)).join('');
   const splits=[2,3,4].map(n=>key('s'+n,n+' W',n+' carriers west')).join('');
   el('holdOrder').setAttribute('aria-pressed','true');
   el('order').innerHTML=`<div class="pegs">${bales}</div>
@@ -57,7 +58,7 @@ function preview(){
     `<th class="${d.day===day+2?'due':''}">Day ${d.day}</th>`).join('')}</tr></thead>
     <tbody>${['West','East'].map((name,i)=>`<tr><th>${name}</th>${draft.map(d=>{
       const t=d.towns[i];
-      return `<td><span class="peg ${t.served?'':'red'}">${t.served?'✓':'×'}</span>${t.exports?' +'+t.exports:''}</td>`;
+      return `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`;
     }).join('')}</tr>`).join('')}</tbody></table>`;
   const outcome=days=>days.at(-1).lost?'campaign ends on day '+days.at(-1).day:
     days[2].towns.map((t,i)=>(i?'East':'West')+(t.served?' served':' misses')+' (+'+t.exports+' fund'+(t.exports===1?'':'s')+')').join(' · ');
