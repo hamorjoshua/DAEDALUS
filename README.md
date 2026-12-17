@@ -2,9 +2,9 @@
 
 Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Use **Campaign** to choose a verified seed from 0 to 1281279. Compare a release with holding the filed settings. W and F on the bale pegs mean wool and flax. The four-day service track assumes you hold after today. Each gauge shows the head available against that town's need. **Sign release** files the order and **Undo** returns to the previous decision. The campaign lives in the tab.
+Use the **Seed** menu to choose a verified seed from 0 to 1281279. Compare a release with holding the filed settings. W and F on the bale pegs mean wool and flax. The four-day service track assumes you hold after today. Each gauge shows the head available against that town's need. **Sign release** files the order and **Undo** returns to the previous decision. The campaign lives in the tab.
 
-[View the portrait board](docs/portrait-board.png) · Day one with two wool and one flax
+[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Day one with two wool and one flax
 
 ## Rules and checks
 
