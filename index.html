@@ -14,12 +14,15 @@ p{margin:8px 0}
 header,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 header{border-bottom:2px solid #254f48}
 a,summary,small{color:#225551}
-button,select{font:inherit;min-height:44px;padding:6px 9px;background:#fffdf8;color:inherit;border:1px solid #73837b;border-radius:4px;cursor:pointer;max-width:100%}
+button,input{font:inherit;min-height:44px;padding:6px 9px;background:#fffdf8;color:inherit;border:1px solid #73837b;border-radius:4px;cursor:pointer;max-width:100%}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid #ac542c;outline-offset:2px}
 form{margin-top:10px}
 label{font-weight:600}
-select{display:block;width:100%;font-weight:400;margin-top:4px}
+input{width:8rem}
+#order{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+[aria-pressed=true]{background:#254f48;color:white}
+meter{display:block;height:12px;width:100%;max-width:80px}
 #order{flex:1}
 #sign{background:#254f48;color:white;flex:1}
 #forecast{background:#fffdf8;border-block:1px solid #c6c2ae;margin:12px 0;padding:8px 10px;font-size:.92rem}
@@ -36,11 +39,10 @@ summary{cursor:pointer;padding:12px 0}
 </style>
 </head>
 <body><main>
-<header><h1>The Two Falls</h1><a href="dispatch.html">Dispatch desk</a></header>
-<p>Serve each town on 23 of 26 days and finish with 10 funds. Four misses in a row at either town end the campaign.</p>
+<header><h1>The Two Falls</h1><small>DAEDALUS</small></header>
+<p>Serve each town on 22 of 26 days and finish with 11 funds. Four misses in a row at either town end the campaign.</p>
 <form class="row" id="deal">
-<label>Input orders<select id="mode"><option value="daily">Daily</option><option value="standing">Standing</option></select></label>
-<label>Seed<select id="seed"></select></label>
+<label>Seed <input id="seed" type="number" min="0" max="1281279" value="0" required></label>
 <button id="start" disabled>New campaign</button>
 </form>
 <p id="error" role="alert">Checking campaigns…</p>
@@ -52,7 +54,7 @@ summary{cursor:pointer;padding:12px 0}
 </table>
 <div id="draft">
 <p id="filed"></p>
-<label>Draft a release<select id="order"></select></label>
+<div id="order" role="group" aria-label="Draft a release"></div>
 <div id="forecast" aria-live="polite"></div>
 </div>
 <p id="finish" role="status"></p>
