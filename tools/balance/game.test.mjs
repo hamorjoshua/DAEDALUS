@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
 import {references,previousPlan} from './checks.mjs';
-import {forecast} from './forecast.mjs';
+import {forecast,production} from './forecast.mjs';
 import {readFileSync} from 'node:fs';
 const z=g.scenario(0);
 function play(plan,scenario=z) {
@@ -113,4 +113,18 @@ test('the twelve seed fixtures match the rules and targets',()=>{
   assert.deepEqual(data.targets,g.targets);
   assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
   for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
+});
+
+test('production pegs follow the filed orders, stop at loss and never pass day 26',()=>{
+  const s=g.initial();
+  const plan=production(s,'f21',1,z);
+  assert.deepEqual(plan.map(d=>d.day),[1,2,3,4]);
+  assert.deepEqual(plan[0].state.upper.map(m=>m.bales),[2,1]);
+  assert.deepEqual(plan[1].state.middle.map(m=>m.cloth),[1,2]);
+  assert.deepEqual(plan[2].towns.map(t=>t.goods),[1,2]);
+  const late=play(references[0].slice(0,23));
+  assert.deepEqual(production(late,references[0][23],24,z).at(-1).state,g.step(late,references[0][23],24,z));
+  s.miss[0]=3;
+  s.middle[0].head=0;
+  assert.equal(production(s,'-',1,z).length,1);
 });
