@@ -107,6 +107,9 @@ export function period(prev,m,t,z,observe) {
     if (observe) observe({head:usable, headNeeded:water, goods:items, goodsNeeded:need,
       served:s.served[i]>prev.served[i], exports:earned});
   }
+  // A daily permit withholds inputs for just this release. Inventory,
+  // installed works and the split still carry over to tomorrow.
+  if (z.daily) s.feed='22';
   s.lost=Math.max(...s.miss)>=4;
   return s;
 }
