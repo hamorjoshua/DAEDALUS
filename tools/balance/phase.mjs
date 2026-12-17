@@ -9,7 +9,7 @@ for (let phase=0;phase<4;phase++) {
   let portable=0;
   const checks=[];
   for (let i=0;i<5005;i++) {
-    const z={...g.scenario(i),phase};
+    const z={...g.commonClock(i),phase};
     portable+=+replay(fixed,z).win;
     if (i<5) {
       const {found,firstOrders,checkpointStates,examples}=search(z,48);

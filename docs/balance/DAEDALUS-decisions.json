@@ -1,0 +1,11 @@
+{
+  "routes": 40,
+  "orders": 960,
+  "holds": 263,
+  "changes": 697,
+  "lossOnHold": 310,
+  "illegalAfterHold": 5,
+  "reducible": 382,
+  "removed": 167,
+  "after": 530
+}

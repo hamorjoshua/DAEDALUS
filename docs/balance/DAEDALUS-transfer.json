@@ -1,7 +1,22 @@
 {
   "game": "DAEDALUS",
-  "size": 5005,
-  "references": 1,
+  "version": 2,
+  "size": 1281280,
+  "targets": {
+    "lesson": [
+      22,
+      8
+    ],
+    "standard": [
+      23,
+      10
+    ],
+    "distinction": [
+      24,
+      11
+    ]
+  },
+  "unseen": 480,
   "stats": [
     {
       "plan": [
@@ -30,9 +45,26 @@
         "f12",
         "s3"
       ],
-      "wins": 3275,
-      "illegal": 0,
-      "losses": 1730
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 50,
+          "illegal": 0,
+          "losses": 430
+        },
+        "standard": {
+          "total": 480,
+          "wins": 21,
+          "illegal": 0,
+          "losses": 459
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 6,
+          "illegal": 0,
+          "losses": 474
+        }
+      }
     },
     {
       "plan": [
@@ -61,9 +93,26 @@
         "f20",
         "f12"
       ],
-      "wins": 3149,
-      "illegal": 0,
-      "losses": 1856
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 56,
+          "illegal": 0,
+          "losses": 424
+        },
+        "standard": {
+          "total": 480,
+          "wins": 25,
+          "illegal": 0,
+          "losses": 455
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 9,
+          "illegal": 0,
+          "losses": 471
+        }
+      }
     },
     {
       "plan": [
@@ -92,9 +141,74 @@
         "-",
         "s2"
       ],
-      "wins": 9,
-      "illegal": 0,
-      "losses": 4996
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 2,
+          "illegal": 0,
+          "losses": 478
+        },
+        "standard": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 0,
+          "losses": 480
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 0,
+          "losses": 480
+        }
+      }
+    },
+    {
+      "plan": [
+        "f21",
+        "-",
+        "-",
+        "-",
+        "-",
+        "F",
+        "f12",
+        "-",
+        "f21",
+        "E",
+        "s4",
+        "f12",
+        "s3",
+        "f21",
+        "-",
+        "f20",
+        "f21",
+        "-",
+        "-",
+        "f20",
+        "f21",
+        "s2",
+        "f12",
+        "s3"
+      ],
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 52,
+          "illegal": 0,
+          "losses": 428
+        },
+        "standard": {
+          "total": 480,
+          "wins": 41,
+          "illegal": 0,
+          "losses": 439
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 0,
+          "losses": 480
+        }
+      }
     }
   ]
 }

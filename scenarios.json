@@ -1,0 +1,428 @@
+{
+  "game": "DAEDALUS",
+  "rules": 2,
+  "targets": {
+    "lesson": [
+      22,
+      8
+    ],
+    "standard": [
+      23,
+      10
+    ],
+    "distinction": [
+      24,
+      11
+    ]
+  },
+  "boards": [
+    {
+      "seed": 0,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          6,
+          7,
+          6,
+          6,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          5,
+          5,
+          6,
+          7,
+          5,
+          5
+        ],
+        "phase": 0,
+        "phaseF": 0
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 1,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          7,
+          6,
+          6,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          5,
+          6,
+          7,
+          6,
+          5
+        ],
+        "phase": 1,
+        "phaseF": 1
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 2,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          6,
+          7,
+          5,
+          6,
+          5,
+          7,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          5,
+          5,
+          7,
+          5,
+          6,
+          6,
+          7,
+          6,
+          6
+        ],
+        "phase": 2,
+        "phaseF": 2
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 3,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          7,
+          5,
+          6,
+          6,
+          7,
+          6,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          7,
+          5,
+          5,
+          5,
+          7,
+          6,
+          6,
+          6
+        ],
+        "phase": 3,
+        "phaseF": 3
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 4,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          7,
+          5,
+          6,
+          5,
+          7,
+          5,
+          6,
+          7,
+          6,
+          7,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          6,
+          6,
+          7,
+          6,
+          5,
+          5
+        ],
+        "phase": 0,
+        "phaseF": 1
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 5,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          6,
+          7,
+          6,
+          5,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          5,
+          5,
+          5,
+          7,
+          5,
+          6
+        ],
+        "phase": 1,
+        "phaseF": 2
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 6,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          7,
+          6,
+          6,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          5,
+          6,
+          6,
+          7,
+          6,
+          5
+        ],
+        "phase": 2,
+        "phaseF": 3
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 7,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          7,
+          6,
+          5,
+          5,
+          7,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          6,
+          7,
+          5,
+          5,
+          6,
+          7,
+          6,
+          6
+        ],
+        "phase": 3,
+        "phaseF": 0
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 8,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          5,
+          7,
+          6,
+          5,
+          6,
+          7,
+          7,
+          5,
+          7,
+          6,
+          6,
+          7,
+          6,
+          7,
+          7,
+          6,
+          6,
+          6,
+          7,
+          6,
+          5,
+          5
+        ],
+        "phase": 0,
+        "phaseF": 2
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 9,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          7,
+          5,
+          5,
+          6,
+          7,
+          5,
+          6,
+          7,
+          5,
+          7,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          6,
+          5,
+          7,
+          6,
+          5,
+          6
+        ],
+        "phase": 1,
+        "phaseF": 3
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 10,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          7,
+          6,
+          6,
+          5,
+          7,
+          5,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          6,
+          5,
+          7,
+          5,
+          6
+        ],
+        "phase": 2,
+        "phaseF": 0
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 11,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          6,
+          7,
+          5,
+          6,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          7,
+          6,
+          7,
+          6,
+          5,
+          7,
+          6,
+          6,
+          6,
+          7,
+          5,
+          5
+        ],
+        "phase": 3,
+        "phaseF": 1
+      },
+      "distinctionVerified": false
+    }
+  ]
+}

@@ -1,48 +1,62 @@
-# DAEDALUS · Scenario generation and balance
+# DAEDALUS · Scenario checks under rules 2
 
-[Current mechanics](DESIGN.md) · [Five-game findings](docs/Balance-Findings.md) · [Recorded results](docs/balance/)
+[Rules](DESIGN.md) · [What the results mean](docs/Balance-Findings.md) · [Recorded runs](docs/balance/)
 
-## What changes between runs
+## Provisional targets
 
-Keep the opening supply and the eight high-supply dates fixed. Choose six low-supply dates among the remaining fifteen. Separately offset both towns’ recurring demand dates by zero to three periods. Keep activation thresholds and total supply fixed.
+Lesson 22 service days per town and 8 funds · Standard 23 service days per town and 10 funds · Distinction 24 service days per town and 11 funds
 
-The proposed first catalog has 5,005 distinct input configurations. Seed 0 is the original reference board. Keep the selected configuration, rules version and seed in the save. Show the whole schedule from turn one. Every action and reply thereafter is deterministic.
+All additional victory tests still apply. The [trial set](scenarios.json) uses 12 of 1,281,280 possible generator inputs. Each has two [verified routes](docs/balance/DAEDALUS-routes.json) with different opening orders and different positions at turn 6. In this set 8 boards have a recorded Distinction route. An unverified medal can still be possible.
 
-## Before committing to interface work
+## Reproduce the checks
 
-Build this interface last. The same day-20 change clears 4,962 of 5,005 supply calendars but none with the one-period demand shift. Search found wins on seeds 0–4 for each demand offset. Test a two-day delivery forecast on paper before production. Players should be able to point to the first affected day, the opposite input and the grade left after each stage.
-
-Keep the current thresholds for this comparison. An automatically found win demonstrates feasibility. For a release candidate, inspect two or more substantially different early decisions, assess recovery after a poor order, and look for a fixed script that trivializes many seeds. A failed search requires more investigation. The developer records include solutions and should stay outside the playable build.
-
-## Run locally
-
-Use Node 20 or newer with npm. No dependency installation is needed.
+Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.
 
 ```sh
 npm test
-npm run balance -- --start=0 --count=5 --width=48 --json=sample.json
-npm run transfer
-npm run stress
+npm run balance
+npm run balance -- --start=0 --count=5 --width=48 --json=docs/balance/DAEDALUS.json
+npm run --silent stress > docs/balance/DAEDALUS-stress.json
+npm run --silent transfer > docs/balance/DAEDALUS-transfer.json
+npm run --silent openings > docs/balance/DAEDALUS-openings.json
+npm run --silent validation > docs/balance/DAEDALUS-validation.json
+npm run catalog
+npm run report
+npm test
 ```
 
-Run `npm run phase` to vary peak demand. `npm run counterexample` looks for a universal script within two order substitutions of the day-20 variation. No universal script was found in that neighborhood.
+Run `npm run openings` before `npm run decisions`. Compare one plan per calendar pair with `npm run clocks`. The phase command uses the original synchronized clocks as a control. The counterexample command checks the 20,020 synchronized boards for a universal plan within two replacements. A miss on that subset suffices to rule out a universal plan in this neighborhood.
 
-The default balance run uses a bounded forward search. It keeps high-ranked states plus a sample of alternative first orders. It deduplicates positions at each depth and checks each surviving winning route by replay. It counts a single representative for identical last-step outcomes from a given prefix. It can miss wins. The same prefix can lead to several successes.
+## Search results
 
-| Seed | Wins found | Positions at turn 6 on winning routes | Final states | First orders |
-|---|---:|---:|---:|---:|
-| 0 | 329 | 2 | 220 | 2 |
-| 1 | 284 | 1 | 212 | 1 |
-| 2 | 291 | 2 | 200 | 2 |
-| 3 | 246 | 1 | 193 | 1 |
-| 4 | 344 | 1 | 197 | 1 |
+| Seed | Search | Wins | Structural lines | First orders | Checkpoint positions | Final positions |
+|---|---|---:|---:|---:|---:|---:|
+| 0 | pooled | 329 | 329 | 2 | 2 | 220 |
+| 1 | pooled | 352 | 352 | 1 | 1 | 175 |
+| 2 | pooled | 288 | 288 | 2 | 2 | 183 |
+| 3 | pooled | 287 | 287 | 1 | 1 | 168 |
+| 4 | pooled | 346 | 346 | 2 | 2 | 157 |
 
-`npm run transfer` tests the reference scripts and selected examples across the entire catalog. `npm run stress` searches for a single reusable script. That script won 4,914/4,957 (99.1%) on layouts outside its first 48 training seeds. Failed and illegal scripts stay in the denominator. These statistics describe this generator and this search.
+The pooled beam keeps up to 48 states per pass and reserves some space for different starts. It merges equivalent positions and counts one final outcome per retained prefix and final position. It replays every reported victory. Structural lines ignore priority suffixes. If a pooled search misses every win, the report shows the first successful opening-specific retry alone. All these counts are lower bounds. A search miss leaves the board unresolved.
 
-## Replay notation
+## Can a plan travel?
 
-The f prefix sets raw feed and s sets the split. E or F installs storage. A dash holds. Refiling the same feed or split is normalized to hold. The day-24 action settles both automatic delivery days. The optional phase field delays all post-growth demand residues by that many periods modulo four.
+Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on 480 other boards produced **41 wins**, 439 losses and 0 illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.
 
-## Scope
+Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 
-The model reproduces the rules required to test wins. It omits presentation, persistence and historical detail that cannot influence play. It validates player input through the replay path. Use `orders` before calling the lower-level `step` directly. Keep the provisional rule examples in developer tests.
+Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the selected script produced 4 wins, 20 losses and 0 illegal continuations. The [independent lines](docs/balance/DAEDALUS-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.
+
+## First play
+
+Open [the paired three-day trial](playtest.html) before reading the explanation. Use `npm run playtest` to refresh all six embedded cases from seed zero.
+
+## Reading the results
+
+The f prefix sets the raw order and s sets the split. E or F installs storage. A dash holds. Refiling the current setting also holds. Day 24 resolves both final deliveries. The offsets phase and phaseF refer to E and F respectively.
+
+These are machine trials. Keep the keys and winning routes away from participants. The archived five-game PDF predates these rules.
+
+## Maintaining the tools
+
+Each checkout runs offline. Tests check the shared modules against [their pinned hashes](tools/balance/kit-lock.json). The source for the common search and report code lives in MIDAS. ARGUS maintains the matched opening and rival probes. Local rules and findings remain game-specific.
