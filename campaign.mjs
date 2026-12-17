@@ -11,7 +11,7 @@ function controls(s){
   const key=(m,text,aria)=>`<button data-order="${m}" aria-label="${aria}" aria-pressed="false"
     ${legal.includes(m)?'':'disabled'}>${text}</button>`;
   const bales=['22','21','12','11','20','02'].map(feed=>
-    key('f'+feed,`<b>${feed[0]} W</b> / <b>${feed[1]} F</b>`,'Wool '+feed[0]+', flax '+feed[1])).join('');
+    key('f'+feed,`<b>${feed[0]} W</b><b>${feed[1]} F</b>`,'Wool '+feed[0]+', flax '+feed[1])).join('');
   const splits=[2,3,4].map(n=>key('s'+n,n+' W',n+' carriers west')).join('');
   el('holdOrder').setAttribute('aria-pressed','true');
   el('order').innerHTML=`<div class="pegs">${bales}</div>
@@ -67,9 +67,14 @@ function preview(){
     return [days[2]?days[2].towns.filter(t=>t.served).length+' / 2':'—',last.state.cash,Math.max(...last.state.miss)];
   };
   const base=summary(hold);
+  const comparison=i=>{
+    if(move==='-')return '';
+    const dayLabel=i&&draft.length!==hold.length?' day '+hold.at(-1).day:'';
+    return 'Hold'+dayLabel+' · '+base[i];
+  };
   const labels=['Served day '+(day+2),'Funds day '+draft.at(-1).day,'Streak day '+draft.at(-1).day];
   el('forecast').innerHTML=summary(draft).map((v,i)=>
-    `<div>${labels[i]}<b>${v}</b>Hold${i&&draft.length!==hold.length?' day '+hold.at(-1).day:''} · ${base[i]}</div>`).join('');
+    `<div>${labels[i]}<b>${v}</b>${comparison(i)}</div>`).join('');
   el('deliveries').innerHTML=`<table><thead><tr><th>Day</th><th>Cloth</th><th>Head</th><th>Service</th><th>Exports</th></tr></thead><tbody>
     ${draft.flatMap(d=>d.towns.map((t,i)=>`<tr><th>${d.day} · ${names[i]}</th>
       <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
@@ -81,7 +86,7 @@ function preview(){
 function render(){
   const state=history.at(-1), day=history.length;
   const done=state.lost||day>horizon;
-  el('settings').innerHTML='Campaign ▾<small>Seed '+seed+'</small>';
+  el('settings').textContent='Seed '+seed;
   el('day').textContent=done?'Final':'Day '+day+' of 24 → Delivery '+(day+2);
   el('cash').textContent=state.cash+' / 11 funds';
   el('towns').innerHTML=names.map((name,i)=>
@@ -93,7 +98,7 @@ function render(){
   el('demand').textContent='E / F need one cloth and three head. After six services, need two cloth on days '+
     dates([2,0])+' of each four-day cycle. After twelve, need four head on days '+dates([1,3])+'.';
   el('undo').disabled=day===1;
-  el('draft').hidden=done;
+  el('draft').hidden=el('release').hidden=done;
   el('sign').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':verdict(state).win?'Standard won.':'Standard missed.'):'';
   if(done)return;

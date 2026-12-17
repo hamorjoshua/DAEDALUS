@@ -3,47 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="wheel.svg" type="image/svg+xml">
 <title>The Two Falls · Release orders</title>
 <link rel="stylesheet" href="board.css">
 </head>
-<body><main>
-<header>
-  <div><small>Daedalus · Mill ledger</small><h1>The Two Falls</h1></div>
-  <button id="settings" aria-haspopup="dialog">Campaign ▾</button>
-</header>
-<dialog id="setup" aria-label="Campaign">
-<div class="line"><h2>Release orders</h2><button id="close">Close</button></div>
-<p>Serve each town on 22 of 26 days and finish with 11 funds. Four misses in a row at either town end the campaign.</p>
-<form class="row" id="deal">
-<label>Seed <input id="seed" type="number" min="0" max="1281279" value="0" required></label>
-<button id="start" disabled>New campaign</button>
-</form>
-</dialog>
-<p id="error" role="alert">Checking campaign…</p>
-<section id="desk" hidden>
-  <div class="line"><b id="day"></b><span id="cash"></span></div>
-  <div id="towns"></div>
-  <div id="draft">
-    <div id="valley"></div>
-    <div id="calendar"></div>
-    <p class="counter" id="hold"></p>
-    <div class="rail">
-      <div id="filed"></div>
-      <div id="order" role="group" aria-label="Draft one change or hold"></div>
-      <div id="forecast" class="stats" aria-live="polite"></div>
-      <div class="actions"><button id="undo">Undo</button><button id="holdOrder" data-order="-">Hold</button><button id="sign" class="primary">Sign release</button></div>
+<body>
+<main>
+  <header>
+    <div class="edition">
+      <span>DAEDALUS</span>
+      <button id="settings" aria-haspopup="dialog">Campaign</button>
     </div>
-    <details><summary>Delivery ledger · available / needed</summary><div id="deliveries"></div></details>
-  </div>
-  <p id="finish" role="status"></p>
-  <button id="reopen" hidden>Undo last release</button>
-  <details><summary>Supply and demand calendar</summary>
-<div id="supply"></div><p id="demand"></p>
-</details>
-<details><summary>How releases travel</summary>
-<p>Change just one setting per release. W means wool from the west, F means flax from the east. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
-<p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
-<p>Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
-</details>
-</section>
-</main><script type="module" src="campaign.mjs"></script></body></html>
+    <h1>The Two<br>Falls</h1>
+  </header>
+  <dialog id="setup" aria-label="Campaign">
+    <div class="line"><h2>Release orders</h2><button id="close">Close</button></div>
+    <p>Serve each town on 22 of 26 days and finish with 11 funds. Four misses in a row at either town end the campaign.</p>
+    <form class="row" id="deal">
+      <label>Seed <input id="seed" type="number" min="0" max="1281279" value="0" required></label>
+      <button id="start" disabled>New campaign</button>
+    </form>
+  </dialog>
+  <p id="error" role="alert">Checking campaign…</p>
+  <section id="desk" hidden>
+    <div class="play">
+      <div class="board">
+        <div class="line"><b id="day"></b><span id="cash"></span></div>
+        <div id="towns"></div>
+        <div id="draft">
+          <div id="valley"></div>
+          <div id="calendar"></div>
+        </div>
+      </div>
+      <div class="desk">
+        <div id="release">
+          <p class="counter" id="hold"></p>
+          <div class="rail">
+            <div id="filed"></div>
+            <div id="order" role="group" aria-label="Draft one change or hold"></div>
+            <div id="forecast" class="stats" aria-live="polite"></div>
+            <div class="actions"><button id="undo">Undo</button><button id="holdOrder" data-order="-">Hold</button><button id="sign" class="primary">Sign release</button></div>
+          </div>
+          <details><summary>Delivery ledger · available / needed</summary><div id="deliveries"></div></details>
+        </div>
+        <p id="finish" role="status"></p>
+        <button id="reopen" hidden>Undo last release</button>
+        <details><summary>Supply and demand calendar</summary>
+          <div id="supply"></div><p id="demand"></p>
+        </details>
+        <details><summary>How releases travel</summary>
+          <p>Change just one setting per release. W means wool from the west, F means flax from the east. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
+          <p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
+          <p>Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="campaign.mjs"></script>
+</body>
+</html>
