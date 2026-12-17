@@ -33,6 +33,19 @@ Withholding is necessary. Switching sides repeatedly remains a weaker propositio
 
 The [opening probe](balance/DAEDALUS-openings.json) found 39 wins in 40 seed and opening combinations. Of 784 active orders on those lines, replacing one by a hold preserved 459 wins, caused 320 losses and broke five later orders. [Greedy pruning](balance/DAEDALUS-decisions.json) removed 254 orders and left 530, or 13.6 per campaign. The intervention count barely moved. Give players a forecast that can run to the next change in service or exports, then stop before the last useful release.
 
+## One release on a signed schedule
+
+The [dispatch desk](../dispatch.html) opens a verified campaign on days 17–23, with the later orders already signed. The player can compare the incoming cloth and head two days after each draft. Signing resolves the remaining schedule and compares the result with holding. A player who breaks a consecutive-miss streak can stay in the running even when holding would have ended the campaign early.
+
+| Set | Seeds | Legal orders per board | Orders winning Standard per board | Boards won by holding |
+|---|---|---:|---:|---:|
+| Practice | 0–4 | 8 | 3 | 0/5 |
+| Precision | 0–4 | 8 | 1 | 0/5 |
+
+Run `npm run dispatch` to rebuild the ten positions from the 39 verified opening routes. The selector requires holding to lose, tests every legal release against the signed schedule, and favors winning moves that appear less often in the set. The test suite independently replays all 80 choices. Practice offers three chances in eight for a blind choice on every seed, and Precision offers one in eight. Those counts describe these selected positions. Human difficulty and the distribution of winning lines in unrestricted campaigns are separate measurements.
+
+For full-length campaigns the dispatch desk also lists the width-48 search count and the smallest and largest numbers of active orders left across that seed’s pruned opening routes. Seed 0 yielded 351 lines and 9–17 active orders. Seed 1 yielded 320 and 9–17, and seed 3 yielded 343 and 10–16. Those three give the dealer a matched series by both measures. Seed 4 yielded 49 lines yet still had a ten-order winning route. A smaller search count need not mean a longer winning plan.
+
 ## First play
 
 Try [the mills and battery trial](../playtest.html) with different people seeing each setting first. Record arrival day, number of carriers and power left separately. Then ask what to change when a demand peak moves. A correct sum alone says little about whether a player feels responsible for the shortage.
