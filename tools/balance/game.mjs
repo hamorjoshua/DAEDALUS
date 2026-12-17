@@ -1,11 +1,32 @@
+export const rulesVersion=2, catalogSize=1281280;
+export const targets=Object.freeze({"lesson":[22,8],"standard":[23,10],"distinction":[24,11]});
 export const game='DAEDALUS', horizon=24, checkpoint=6;
 export const references=['f21 - - - - F f12 - f21 E s4 f12 s3 f21 - f20 f21 - - f02 f21 s2 f12 s3'.split(' ')];
 const feeds=['22','21','12','11','20','02'];
 const original=Array.from({length:24},(_,i)=>[4,8,10,12,14,16,18,22].includes(i+1)
   ?7:[9,15,19,20,23,24].includes(i+1)?5:6);
 // Select 6 of the 15 non-peak dates after day one by combination rank.
+// Historical control. Hold peak dates fixed and shift both towns together.
+export function commonClock(seed) {
+  return {supply:supplyAt(seed%5005),phase:(Math.floor(seed/5005)+seed%5005)%4};
+}
 export function scenario(seed) {
-  if (!seed) return {supply:original.slice()};
+  const i=seed%5005;
+  // One clock per town and four independent pairs of peak releases.
+  // For a fixed base supply, each of the 256 variants appears exactly once.
+  const variant=(Math.floor(seed/5005)+53*i)%256;
+  const supply=supplyAt(i);
+  const peaks=[4,8,10,12,14,16,18,22];
+  for(const [j,day] of peaks.entries()){
+    if(variant & (16<<(j>>1))){
+      const t=day-1;
+      [supply[t-1],supply[t]]=[supply[t],supply[t-1]];
+    }
+  }
+  return {supply,phase:variant%4,phaseF:(variant>>2)%4};
+}
+function supplyAt(seed) {
+  if (!seed) return original.slice();
   const choose=(n,k)=>{
     let v=1;
     for(let i=1;i<=k;i++) v=v*(n-i+1)/i;
@@ -19,7 +40,7 @@ export function scenario(seed) {
     r-=prefix; k--;
     return 5;
   });
-  return {supply};
+  return supply;
 }
 
 export function initial() {
@@ -63,8 +84,9 @@ export function period(prev,m,t,z) {
     }
     const [delivery,items]=prev.middle[i];
     const usable=delivery.filter(Boolean).length+s.stored[i];
-    const need=1+ +(s.served[i]>=6 && t%4===([2,0][i]+(z.phase??0))%4);
-    const water=2+ +(s.served[i]>=12 && t%4===([1,3][i]+(z.phase??0))%4);
+    const offset=i===1?(z.phaseF??z.phase??0):(z.phase??0);
+    const need=1+ +(s.served[i]>=6 && t%4===([2,0][i]+offset)%4);
+    const water=2+ +(s.served[i]>=12 && t%4===([1,3][i]+offset)%4);
     s.stored[i]=Math.max(0,Math.min(s.capacity[i],usable-water));
     if (items>=need && usable>=water) {
       s.served[i]++;
@@ -82,8 +104,10 @@ export function step(input,m,t,z) {
   if (t===24) for (const day of [25,26]) if (!s.lost) s=period(s,'-',day,z);
   return s;
 }
-export function verdict(s) {
-  return {win:!s.lost && Math.min(...s.served)>=23 && s.cash>=10,
+export function verdict(s,level='standard') {
+  if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
+  const target=targets[level];
+  return {win:!s.lost && Math.min(...s.served)>=target[0] && s.cash>=target[1],
     served:s.served,cash:s.cash,gross:s.gross};
 }
 // Score actual service plus the effect of two packets already in transit.
@@ -95,3 +119,6 @@ export function rank(s,t,z) {
     .25*(future.stored[0]+future.stored[1])-.25*Math.max(...future.miss);
 }
 export const key = s => JSON.stringify(s);
+
+// Previously published stress plan, retained for comparisons.
+export const previousPlan='f21 - - - - F f12 - f21 E s4 f12 s3 f21 - f20 f21 - - f20 f21 s2 f12 s3'.split(' ');

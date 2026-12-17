@@ -86,6 +86,16 @@ A town’s sixth success raises its periodic cloth demand. Its twelfth raises it
 
 ## First playtest
 
+### Read two calendars
+
+Pin the next large cloth order and the next high-water requirement beside each town. Mark the output day of a drafted release on those same calendars. If the towns diverge, show both dates. A player should be able to explain why the same split works this week and fails next week.
+
+### Does the player still see the batch?
+
+Counterbalance which setting appears first in [the paired trial](playtest.html). Before revealing day three, ask the player to point to each spent batch or flat battery and predict whether it can still serve the town. Then ask which input caused the shortage and on which day it was sent.
+
+On a fresh example explain the compact once. If people can repeat the clause but still delete the spent batch in their forecast, remove the extra legal explanation and try a persistent batch with two visible uses. Compare that result with the battery reading before choosing a setting. Give a standing order a visible next delivery date, with a stop at the first projected shortfall.
+
 > Point to a failed western pump. Can the player find the eastern control that would have saved it, identify the earliest affected day and explain the lost export payment?
 
 ### Paired trial
@@ -112,7 +122,7 @@ Resume a saved position with two decisions already in motion. Ask the player to 
 
 ### One place worth remembering
 
-Crown & Shire lets a particular reeve remember an injury. Trucks & Stuff lets a carrier’s performance in a different market change the patience of this one. In each game a place acquires a past. On return, show the name, the pressure and the earlier choice that produced it.
+On return to a town, mark the upstream release that supplied today’s delivery. Show the day it left and the work it did along the way.
 
 ### One habit to carry between games
 

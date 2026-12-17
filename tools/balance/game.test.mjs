@@ -49,11 +49,13 @@ test('growth, storage and automatic terminal settlement',()=>{
   assert.deepEqual([r.served,r.cash],[[21,17],17]);
   assert.deepEqual([s.upper,s.middle],[[],[]]);
 });
-test('supply timing preserves volume and peak dates',()=>{
+test('supply timing preserves volume, opening deliveries and peak windows',()=>{
   for(let seed=1;seed<80;seed++) {
     const a=g.scenario(seed).supply;
     assert.equal(a.filter(x=>x===5).length,6);
-    assert.deepEqual(a.map(x=>x===7),z.supply.map(x=>x===7));
+    assert.equal(a[0],6);
+    assert.equal(a.filter(x=>x===7).length,8);
+    for(const t of [4,8,10,12,14,16,18,22])assert.equal(a.slice(t-2,t).filter(x=>x===7).length,1);
   }
 });
 
@@ -74,4 +76,19 @@ test('paired prototypes embed the same six opening cases as the game',async()=>{
   assert.deepEqual(embedded['22'].sides.map(s=>s.grades),[[0,0,2],[0,0,2]]);
   assert.deepEqual(embedded['21'].sides.map(s=>s.grades),[[0,1,2],[0,1,2]]);
   assert.deepEqual(embedded['21'].sides.map(s=>s.exports),[0,1]);
+});
+
+test('identical supply can require four different demand forecasts',()=>{
+  const boards=Array.from({length:4},(_,i)=>g.scenario(5005*5*i));
+  assert.deepEqual(boards.map(x=>x.phase),[0,1,2,3]);
+  for(const b of boards)assert.deepEqual(b.supply,z.supply);
+  assert.deepEqual(boards.map(b=>replay(g.previousPlan,b).win),[true,false,false,false]);
+});
+
+test('a supply has 16 demand pairs crossed with 16 peak schedules',()=>{
+  const configs=Array.from({length:256},(_,i)=>g.scenario(5005*i));
+  assert.equal(new Set(configs.map(z=>JSON.stringify(z))).size,256);
+  assert.equal(new Set(configs.map(z=>z.phase+' '+z.phaseF)).size,16);
+  assert.equal(new Set(configs.map(z=>z.supply.join(''))).size,16);
+  assert(configs.every(z=>z.supply.reduce((x,y)=>x+y,0)===146));
 });

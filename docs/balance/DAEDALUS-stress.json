@@ -1,6 +1,65 @@
 {
   "game": "DAEDALUS",
-  "plan": [
+  "version": 2,
+  "size": 1281280,
+  "targets": {
+    "lesson": [
+      22,
+      8
+    ],
+    "standard": [
+      23,
+      10
+    ],
+    "distinction": [
+      24,
+      11
+    ]
+  },
+  "strict": {
+    "plan": [
+      "f21",
+      "-",
+      "-",
+      "-",
+      "-",
+      "F",
+      "f12",
+      "-",
+      "f21",
+      "E",
+      "s4",
+      "f12",
+      "s3",
+      "f21",
+      "-",
+      "f20",
+      "f21",
+      "-",
+      "-",
+      "f20",
+      "f21",
+      "s2",
+      "f12",
+      "s3"
+    ],
+    "progress": [
+      7
+    ],
+    "training": {
+      "total": 48,
+      "wins": 7,
+      "illegal": 0,
+      "losses": 41
+    },
+    "heldOut": {
+      "total": 480,
+      "wins": 41,
+      "illegal": 0,
+      "losses": 439
+    }
+  },
+  "previousPlan": [
     "f21",
     "-",
     "-",
@@ -26,14 +85,10 @@
     "f12",
     "s3"
   ],
-  "progress": [
-    36,
-    48
-  ],
-  "training": 48,
-  "heldOut": 4957,
-  "heldOutWins": 4914,
-  "heldOutIllegal": 0,
-  "total": 5005,
-  "totalWins": 4962
+  "previousOnNewBoards": {
+    "total": 480,
+    "wins": 41,
+    "illegal": 0,
+    "losses": 439
+  }
 }

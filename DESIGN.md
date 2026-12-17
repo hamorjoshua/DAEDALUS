@@ -16,13 +16,23 @@ The player should learn to read the board in time as well as space. A shortage a
 
 ### Core scenario generation
 
-Seed zero preserves the reference campaign below. Keep the opening supply and the eight high-supply dates fixed. Choose six low-supply dates among the remaining fifteen. Separately offset both towns’ recurring demand dates by zero to three periods. Keep activation thresholds and total supply fixed. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+Start from the eight peak dates in the seed-zero table. Hold day one at six carriers. Choose six of the remaining fifteen non-peak dates to receive five. Each of the pairs (4, 8), (10, 12), (14, 16) and (18, 22) can move both peaks one day earlier by swapping each release with its predecessor. This preserves exactly 146 carriers while changing when the reserves run low.
+
+Give E and F independent demand offsets from zero to three. Apply each town’s offset to both its recurring requirements. Activation thresholds and the two-day delivery lag stay fixed. All dates are public before the first order.
+
+The generator has 1,281,280 candidate configurations under rules version 2. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+
+**Provisional objectives**
+
+Lesson 22 service days per town and 8 funds · Standard 23 service days per town and 10 funds · Distinction 24 service days per town and 11 funds
+
+Standard is the default for balance tests. All other victory conditions apply at every level. Offer Distinction only when a replay on this board has earned it.
 
 ### Before building the interface
 
-Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/DAEDALUS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
-Verify the calendar effect with `npm run phase`. Build the full game last. Use the [paired first-play study](playtest.html) for the opening three days. Ask the player to predict the day, branch and remaining grade of a delivery before seeing a trace. Preserve the complete crossing and both days of travel. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+Build the full game last. Use the [mills and batteries comparison](playtest.html) for the opening three days. Test how often an order changes the eventual outcome with the later orders held fixed.
 
 ## 2. A network small enough to inspect
 
@@ -49,7 +59,7 @@ Use integers. A packet can be represented by three grade counts, plus the quanti
 - E and F each have an arrival already in transit containing grades `[0,1,2]` and one finished unit.
 - There are 24 production periods followed by two delivery periods. All grades shown in brackets are individual carriers in ascending order.
 
-### Source schedule
+### Source schedule on seed zero
 
 | Supply | Production periods |
 |---|---|
@@ -105,6 +115,8 @@ Calculate both requirements from the terminal's own cumulative fully served peri
 | Finished units | 1 | After 6 successes, E needs 2 when the period modulo 4 is 2. F needs 2 when it is 0. |
 | Usable carriers | 2 | After 12 successes, E needs 3 when the period modulo 4 is 1. F needs 3 when it is 3. |
 
+The table gives the dates for offset zero. Apply the town’s own offset to its two remainders, wrapping modulo four. For example, at offset one, E needs extra finished units on remainder three and extra carriers on remainder two once the respective thresholds activate.
+
 Add the number of arriving positive-grade carriers to the stored usable count. Compare this sum and the incoming finished count to the two requirements independently.
 
 1. Each demand takes as much of its own resource as is available, even if the other requirement fails.
@@ -158,7 +170,7 @@ The default comparison spans today and the next two periods. Highlight the **fir
 
 ## 8. Implementation and evaluation
 
-Persist period, standing split and raw order, funds, gross receipts, inventories, dated packets on every link, terminal storage and capacity, totals, miss streaks and history. Separate packets on a crossing by destination and kind. Derive the next requirements from the saved service totals and calendar.
+Persist the supply calendar, both demand offsets, period, standing split and raw order, funds, gross receipts, inventories, dated packets on every link, terminal storage and capacity, totals, miss streaks and history. Separate packets on a crossing by destination and kind. Derive the next requirements from the saved service totals and calendar.
 
 1. Implement one stage at a time. Verify carrier count conservation across each processor and a loss of exactly one grade per conversion. Verify raw stock, discarded surplus, completed work, trade proceeds and stored counts independently.
 2. Run the same period in reverse node iteration order. Compare all outputs after sorting by link ID. Test a raw backlog after closing supply, simultaneous growth at both terminals and an excess sale during failure.

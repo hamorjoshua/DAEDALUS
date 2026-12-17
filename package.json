@@ -7,12 +7,18 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/balance/game.test.mjs",
+    "test": "node --test tools/balance/*.test.mjs",
     "balance": "node tools/balance/balance.mjs",
+    "report": "node tools/balance/report.mjs",
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
     "phase": "node tools/balance/phase.mjs",
+    "clocks": "node tools/balance/clocks.mjs",
     "counterexample": "node tools/balance/counterexample.mjs",
-    "playtest": "node tools/balance/playtest.mjs"
+    "playtest": "node tools/balance/playtest.mjs",
+    "catalog": "node tools/balance/catalog.mjs",
+    "validation": "node tools/balance/validation.mjs",
+    "openings": "node tools/balance/openings.mjs",
+    "decisions": "node tools/balance/decisions.mjs"
   }
 }
