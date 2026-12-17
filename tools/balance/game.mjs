@@ -1,0 +1,97 @@
+export const game='DAEDALUS', horizon=24, checkpoint=6;
+export const references=['f21 - - - - F f12 - f21 E s4 f12 s3 f21 - f20 f21 - - f02 f21 s2 f12 s3'.split(' ')];
+const feeds=['22','21','12','11','20','02'];
+const original=Array.from({length:24},(_,i)=>[4,8,10,12,14,16,18,22].includes(i+1)
+  ?7:[9,15,19,20,23,24].includes(i+1)?5:6);
+// Select 6 of the 15 non-peak dates after day one by combination rank.
+export function scenario(seed) {
+  if (!seed) return {supply:original.slice()};
+  const choose=(n,k)=>{
+    let v=1;
+    for(let i=1;i<=k;i++) v=v*(n-i+1)/i;
+    return v;
+  };
+  let n=15,k=6,r=(92+seed*3079)%5005;
+  const supply=original.map((a,i)=>{
+    if (!i || a===7) return a;
+    const prefix=choose(--n,k);
+    if (r<prefix) return 6;
+    r-=prefix; k--;
+    return 5;
+  });
+  return {supply};
+}
+
+export function initial() {
+  return {split:3,feed:'22',cash:2,gross:0,capacity:[0,0],stored:[0,0],served:[0,0],
+    miss:[0,0],raw:[0,0],upper:[[[1,2,2],1],[[1,2,2],1]],middle:[[[0,1,2],1],[[0,1,2],1]],lost:false};
+}
+export function orders(s) {
+  const xs=['-'];
+  for (const a of [2,3,4]) if (a!==s.split) xs.push('s'+a);
+  for (const b of feeds) if (b!==s.feed) xs.push('f'+b);
+  for (let i=0;i<2;i++) if (!s.capacity[i]&&s.cash>=3) xs.push('EF'[i]);
+  return xs;
+}
+// Setting the order already on file is equivalent to holding it.
+export function normalize(s,m) {
+  return m==='s'+s.split || m==='f'+s.feed ? '-' : m;
+}
+export function period(prev,m,t,z) {
+  const s={...prev,upper:[],middle:[]};
+  for(const a of ['capacity','stored','served','miss','raw']) s[a]=prev[a].slice();
+  if (m[0]==='s') s.split=+m[1];
+  if (m[0]==='f') s.feed=m.slice(1);
+  if (m==='E'||m==='F') {
+    s.capacity['EF'.indexOf(m)]=2;
+    s.cash-=3;
+  }
+  for (let i=0;i<2;i++) {
+    if (t<=24) {
+      const n=i===0 ? s.split : z.supply[t-1]-s.split;
+      const available=Math.min(4,s.raw[i]+Number(s.feed[i]));
+      const made=Math.min(n,2,available);
+      s.raw[i]=available-made;
+      s.upper.push([Array(n).fill(2).fill(1,0,made),made]);
+    }
+    if (t<=25) {
+      const grades=prev.upper[i][0].slice();
+      const count=Math.min(grades.length,2,prev.upper[1-i][1]);
+      // Upper packets are already sorted with all positive grades.
+      for (let j=0;j<count;j++) grades[j]--;
+      s.middle.push([grades,count]);
+    }
+    const [delivery,items]=prev.middle[i];
+    const usable=delivery.filter(Boolean).length+s.stored[i];
+    const need=1+ +(s.served[i]>=6 && t%4===([2,0][i]+(z.phase??0))%4);
+    const water=2+ +(s.served[i]>=12 && t%4===([1,3][i]+(z.phase??0))%4);
+    s.stored[i]=Math.max(0,Math.min(s.capacity[i],usable-water));
+    if (items>=need && usable>=water) {
+      s.served[i]++;
+      s.miss[i]=0;
+    } else s.miss[i]++;
+    const earned=Math.max(0,items-need);
+    s.cash+=earned;
+    s.gross+=earned;
+  }
+  s.lost=Math.max(...s.miss)>=4;
+  return s;
+}
+export function step(input,m,t,z) {
+  let s=period(input,m,t,z);
+  if (t===24) for (const day of [25,26]) if (!s.lost) s=period(s,'-',day,z);
+  return s;
+}
+export function verdict(s) {
+  return {win:!s.lost && Math.min(...s.served)>=23 && s.cash>=10,
+    served:s.served,cash:s.cash,gross:s.gross};
+}
+// Score actual service plus the effect of two packets already in transit.
+export function rank(s,t,z) {
+  let future=s;
+  for(let d=t+1;d<=Math.min(24,t+2);d++) future=period(future,'-',d,z);
+  return Math.min(...future.served)*4+future.served[0]+future.served[1]+
+    .5*Math.min(future.cash,10)+.6*(s.capacity[0]+s.capacity[1])+
+    .25*(future.stored[0]+future.stored[1])-.25*Math.max(...future.miss);
+}
+export const key = s => JSON.stringify(s);
