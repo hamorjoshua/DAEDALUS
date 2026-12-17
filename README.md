@@ -2,7 +2,7 @@
 
 Two towns share a river. A mill uses a drop of head to make goods for the opposite bank. The water keeps travelling downstream. Two days after an order, a town can have a warehouse full of goods and too little usable head to meet its needs.
 
-Start with [the three-day trial](playtest.html). Try the mills or the battery line before opening the comparison. Predict when the release arrives, how many carriers arrive and how many can still work. The page runs locally with no installation or network access.
+Start with [the three-day trial](playtest.html). Try the mills or the battery line before opening the comparison. Predict when the release arrives, how many carriers arrive and how much head or charge they carry in total. The page runs locally with no installation or network access.
 
 ## The campaign
 
@@ -21,6 +21,8 @@ Use Node 20 or later. The simulator has no external dependencies.
 npm test
 npm run balance
 npm run clocks
+npm run head
+npm run deal -- 0
 ```
 
 The simulator covers the full campaign. The interactive page covers the opening decision only. Build the campaign interface after players can follow the two-day delay and distinguish an exhausted carrier from a missing one.

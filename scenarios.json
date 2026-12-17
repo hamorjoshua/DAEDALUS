@@ -1,6 +1,6 @@
 {
   "game": "DAEDALUS",
-  "rules": 2,
+  "rules": 3,
   "targets": {
     "lesson": [
       22,
@@ -19,6 +19,8 @@
     {
       "seed": 0,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -53,6 +55,8 @@
     {
       "seed": 1,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           5,
@@ -82,11 +86,13 @@
         "phase": 1,
         "phaseF": 1
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 2,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -116,11 +122,13 @@
         "phase": 2,
         "phaseF": 2
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 3,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           5,
@@ -150,11 +158,13 @@
         "phase": 3,
         "phaseF": 3
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 4,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -189,6 +199,8 @@
     {
       "seed": 5,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -218,11 +230,13 @@
         "phase": 1,
         "phaseF": 2
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 6,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           5,
@@ -252,11 +266,13 @@
         "phase": 2,
         "phaseF": 3
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 7,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -286,11 +302,13 @@
         "phase": 3,
         "phaseF": 0
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 8,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           5,
@@ -325,6 +343,8 @@
     {
       "seed": 9,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -354,11 +374,13 @@
         "phase": 1,
         "phaseF": 3
       },
-      "distinctionVerified": true
+      "distinctionVerified": false
     },
     {
       "seed": 10,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           6,
@@ -393,6 +415,8 @@
     {
       "seed": 11,
       "scenario": {
+        "measure": "head",
+        "base": 3,
         "supply": [
           6,
           5,

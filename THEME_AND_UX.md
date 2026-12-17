@@ -14,11 +14,7 @@ Two mill towns share a reservoir above the valley. A batch of water has two usef
 
 The western mill spins wool for the eastern looms. The eastern mill sends flax yarn west. Each lower town needs cloth and water with enough drop left to drive its pumps. Every mill has a right to run whenever it has an input. You control the gates and the bales released upstream.
 
-The water compact sets the order in which mills may draw.
-
-> “Spent water is worked before fresh head is drawn.”
-
-A mill must first use water with **one drop left**. It may then draw on batches with two drops. A batch with no drop travels on, too low to drive another wheel. Put the clause on the gate permit beside the obligation to work every available input up to capacity. The priority comes from water rights.
+A pump uses the combined head of the arriving water. Two drops in one batch turn it just as far as a drop in each of two batches. Show a three-mark gauge beside the cloth requirement. At the twelfth success mark the future dates when the pump will need a fourth drop.
 
 The crossing is the point. Withhold one bale in the east and the western loom has less work to do. Its town can now run the pumps. A useful forecast follows that missing bale across two days.
 
@@ -46,7 +42,7 @@ Two fishing ports share a mountain ice concession. Each handling stage can use a
 
 ### When to choose The Accumulator Line
 
-Run both in the first playtest. Under the railway lease a workshop uses a partly charged battery before a full one. A flat battery reaches the lift with its casing intact. If people read the arrival count correctly only with batteries, the water drawing needs work. If both versions are clear, the mills have the advantage of showing gravity and time on the same slope.
+Run both in the first playtest. A flat battery reaches the lift with its casing intact. The lift can drain both charges from a full battery. Compare whether players understand this as readily with the mills.
 
 ## Portrait study · Follow one missing bale
 
@@ -54,7 +50,7 @@ Run both in the first playtest. Under the railway lease a workshop uses a partly
 
 <img src="docs/portrait-study.png" alt="Two wool bales and one flax bale leave both towns with two usable batches on day 3. Only the east earns an export." width="400">
 
-Two wool bales and one flax bale leave both towns with two usable batches on day 3. Only the east earns an export.
+The image is an earlier count-based study. Use the live trial for the current rule. At two wool bales and one flax bale both towns get three drops on day 3. Only the east earns an export.
 
 ## Let gravity do the explaining
 
@@ -78,7 +74,7 @@ The opening deliveries have already left. Switching the upper inputs from two an
 
 ### Compare useful deliveries
 
-At full production each town gets two finished units and one usable batch on day 3. Both earn an export payment and both miss service. With one fewer eastern input, the west gets one finished unit and the east gets two. Each receives two usable batches. Both towns work.
+At full production each town gets two finished units and two drops on day 3. Both earn an export payment and miss service. With one fewer eastern input, the west gets one finished unit and the east gets two. Each receives three drops. Both towns work.
 
 ### Preserve the memory of success
 
@@ -94,13 +90,13 @@ Pin the next large cloth order and the next high-water requirement beside each t
 
 Counterbalance which setting appears first in [the paired trial](playtest.html). Before revealing day three, ask the player to point to each spent batch or flat battery and predict whether it can still serve the town. Then ask which input caused the shortage and on which day it was sent.
 
-On a fresh example explain the compact once. If people can repeat the clause but still delete the spent batch in their forecast, remove the extra legal explanation and try a persistent batch with two visible uses. Compare that result with the battery reading before choosing a setting. Give a standing order a visible next delivery date, with a stop at the first projected shortfall.
+Ask whether two drops in one batch can replace a drop in each of two. If players hesitate, let them drag the drops into the gauge. Give a standing order a visible next delivery date and stop at the first projected shortfall.
 
 > Point to a failed western pump. Can the player find the eastern control that would have saved it, identify the earliest affected day and explain the lost export payment?
 
 ### Paired trial
 
-Open [the mills first](playtest.html#mills) or [the railway first](playtest.html#battery). Alternate the starting setting between players. Keep the same opening split of three carriers per branch, two inputs on each side, no storage, and the same first two days of service. Before revealing the outcome, ask for the first affected day, the western arrival count and the usable count. Record the first unaided answers separately from any second attempt.
+Open [the mills first](playtest.html#mills) or [the railway first](playtest.html#battery). Alternate the starting setting between players. Keep the same opening split of three carriers per branch, two inputs on each side, no storage, and the same first two days of service. Before revealing the outcome, ask for the first affected day, the western arrival count and the total remaining head or charge. Record the first unaided answers separately from any second attempt.
 
 After the reveal, ask the player to rescue the west by changing the east. Compare `2 / 2` and `2 / 1`. Ask which export was lost. Then switch the setting without changing the order and ask the player to trace a spent carrier. Treat that second view as a test of explanation, since the player already knows the outcome.
 
@@ -144,7 +140,7 @@ Tap once to pin the current plan, again to return to the draft. Preserve the sel
 
 ### Give the small marks a second reading
 
-Make the whole group of water marks selectable. Offer a reading such as “Three batches. Two usable. One spent.” At larger type sizes, put the details in a scrollable sheet and keep the selection visible on the board.
+Make the whole group of water marks selectable. Offer a reading such as “Three batches. Three drops. One batch spent.” At larger type sizes, put the details in a scrollable sheet and keep the selection visible on the board.
 
 ### Respect an interruption
 

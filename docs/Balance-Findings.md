@@ -1,27 +1,38 @@
-# DAEDALUS · Does the player have to read the river?
+# The Two Falls · How much work can the river do?
 
-**Four memorized schedules nearly solved the first revision.** On the original 5,005 supply calendars the old day-20 edit won 4,962 times. Moving both towns’ recurring demand one, two or three days defeated that particular script every time. Yet a player who read the shared offset once and chose one of four trained plans could still win 448 of 480 evaluation boards.
+Every job costs one unit of head. The pump can draw both drops from one batch. It needs three in total, rising to four on scheduled days. The grade order now affects the drawing only.
 
-Each town now has its own offset. Four pairs of peak releases can come a day early. The same total water arrives over 24 production days. The first delivery affected by a new release still comes two days later.
+## Why three?
 
-| What the player reads before choosing a plan | Wins | Evaluation boards |
+Adding the grades with the old requirement of two left 129–144 full-input wins per seed in a width-48 search on seeds 0–4. That would teach players to keep the gates open. With three, the total supply imposes a limit.
+
+| Release | Days | Best head reaching both towns at full input |
 |---|---:|---:|
-| One shared clock on the synchronized control, four plans | 448 | 480 |
-| No calendar on the revised generator, one plan | 41 | 480 |
-| Both revised clocks, up to sixteen plans | 336 | 480 |
+| Five batches | 6 | 5 per day |
+| Six batches | 10 | 4 per day |
+| Seven batches | 8 | 6 per day |
 
-Each comparison uses its own training results, with the evaluation seeds excluded from selection. The synchronized control and current generator have different board populations. The clock comparison selects one training winner per offset pair, with ties resolved in candidate order. The revised set gives just three training boards per pair. A larger library of plans may do better. **The clocks still explain a lot.** Test whether players revise a release after a peak moves, even when both town dates stay the same.
+On a five-batch day a 4/1 split makes three components. The middle mills make just two finished goods between them. That leaves five of the initial ten drops. On the other days every split lets both pairs of mills do eight jobs in total. Across all 24 controllable releases, at most **118** units remain. Both towns already receive two fixed successes. Storage costs three, and the player has only two funds until day three. No initial surplus can be saved.
 
-## How narrow is the opening?
+Standard still needs at least 21 further successes per town at three drops each. That costs **126** before peak demand, waste or missed days. No rearrangement of splits, storage purchases or draw order can supply it at full input. The [six controls](balance/DAEDALUS-head.json) compare both draw orders under each rule. At three drops, the open searches find 351, 320, 173, 343 and 49 winning lines in either order.
 
-Allow each of the eight legal opening orders a separate width-12 search. All eight can win on each of seeds 0–4. Their period-six positions number 7, 7, 8, 7 and 8. The earlier pooled search discarded alternatives before the first delivery could distinguish them.
+## How often does the player have to rethink the plan?
 
-## How often does holding work?
+All 1,281,280 inputs have a [verified Standard route](balance/DAEDALUS-cover.json). A library of 701 routes organized by clock pair covered them all. That library was built using the whole catalogue. It tells us about solvability. For transfer, choose plans on the 48 training boards only.
 
-On those 40 winning lines there are 960 decisions, including 263 holds and 697 orders. Replacing a single active order with a hold while leaving the future alone yields 310 legal losses, five illegal continuations and 382 wins. In a separate pass, delete an order whenever the modified line still wins, working forward. That removes 167 orders and leaves 530, or 13.25 per campaign. This is one simplification procedure. It does not establish a minimum, or whether a player enjoyed making those decisions.
+| Policy | Wins on 480 evaluation boards |
+|---|---:|
+| One selected plan | 46 |
+| One per clock pair, old count rule | 336 |
+| One per clock pair, summed head | 189 |
+| Synchronized clocks with summed head on the smaller control catalogue | 445 |
 
-## First session
+[Clock comparison](balance/DAEDALUS-clocks.json) · [Selected script](balance/DAEDALUS-stress.json)
 
-Open [the paired trial](../playtest.html). Alternate the first setting between participants. Before showing the result, record the predicted day, number arriving and number still usable. After the reveal, ask which change on the opposite bank could rescue the town. Score only the first setting as an unaided prediction. If the water compact prompts a recital of the rule without a correct trace, test persistent spent batches with less text. Keep the full game last in development.
+Withholding is necessary. Switching sides repeatedly remains a weaker proposition. Keeping the left mill fully fed worked on 12 of 16 boards and keeping the right fully fed worked on 13. These are lower bounds from separate searches.
 
-[Demand offsets](balance/phases.json) · [Clock comparison](balance/DAEDALUS-clocks.json) · [Opening proofs](balance/DAEDALUS-openings.json) · [Held orders](balance/DAEDALUS-decisions.json) · [How to reproduce](../BALANCE.md)
+The [opening probe](balance/DAEDALUS-openings.json) found 39 wins in 40 seed and opening combinations. Of 784 active orders on those lines, replacing one by a hold preserved 459 wins, caused 320 losses and broke five later orders. [Greedy pruning](balance/DAEDALUS-decisions.json) removed 254 orders and left 530, or 13.6 per campaign. The intervention count barely moved. Give players a forecast that can run to the next change in service or exports, then stop before the last useful release.
+
+## First play
+
+Try [the mills and battery trial](../playtest.html) with different people seeing each setting first. Record arrival day, number of carriers and power left separately. Then ask what to change when a demand peak moves. A correct sum alone says little about whether a player feels responsible for the shortage.
