@@ -67,7 +67,7 @@ export function orders(s) {
 export function normalize(s,m) {
   return m==='s'+s.split || m==='f'+s.feed ? '-' : m;
 }
-export function period(prev,m,t,z) {
+export function period(prev,m,t,z,observe) {
   const s={...prev,upper:[],middle:[]};
   for(const a of ['capacity','stored','served','miss','raw']) s[a]=prev[a].slice();
   if (m[0]==='s') s.split=+m[1];
@@ -104,6 +104,8 @@ export function period(prev,m,t,z) {
     const earned=Math.max(0,items-need);
     s.cash+=earned;
     s.gross+=earned;
+    if (observe) observe({head:usable, headNeeded:water, goods:items, goodsNeeded:need,
+      served:s.served[i]>prev.served[i], exports:earned});
   }
   s.lost=Math.max(...s.miss)>=4;
   return s;
