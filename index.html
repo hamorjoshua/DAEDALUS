@@ -14,6 +14,8 @@
 <title>The Two Falls · Release orders</title>
 <link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="tips.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="terms.css">
 </head>
 <body>
 <main>
@@ -41,7 +43,9 @@
         <div id="towns"></div>
       </div>
       <div class="desk">
+        <section id="story" class="story" aria-live="polite" hidden></section>
         <div id="release">
+          <p id="outlook" class="outlook"></p>
           <div class="actions">
             <button id="undo">Undo</button>
             <button id="holdOrder" data-order="-">Hold</button>
@@ -71,7 +75,7 @@
 <dialog id="intro" aria-labelledby="bookTitle">
   <div class="painting"><span>DAEDALUS</span><h1 id="bookTitle">The Two Falls</h1></div>
   <p>Follow three releases down the valley. Serve both towns 22 times and save 11 funds. Four straight misses at either town end the season.</p>
-  <p class="tip">Set wool and flax, move the split or buy storage. The top release arrives two days later.</p>
+  <p class="tip">Set wool and flax, move the split or buy storage. The top release arrives two days later. Tap a dotted word, or press and hold a button, to see what it means.</p>
   <button class="primary" autofocus>Open the sluice</button>
 </dialog>
 <button id="skip" hidden>Skip animation</button>
