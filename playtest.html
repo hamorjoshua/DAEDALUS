@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3e9">
+<title>Water and charge · DAEDALUS</title>
+<style>
+:root{color-scheme:light;--paper:#f7f3e9;--sheet:#fffdf6;--ink:#1e3331;--olive:#505e58;--line:#d1d1be;--copper:#954423;--dark:#1d453e;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--book:Georgia,'Iowan Old Style','Times New Roman',serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{margin:auto;max-width:1080px;padding:10px clamp(10px,3.3vw,36px) 38px}
+button,a,select{touch-action:manipulation;color:inherit;font:inherit}
+button,a{cursor:pointer}
+button,select{min-height:44px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+button:hover{border-color:var(--dark)}
+:focus-visible{outline:3px solid #bd531e;outline-offset:3px}
+[hidden]{display:none!important}
+.row,.mast,.seg,.pair,.switch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mast{border-bottom:1px solid var(--ink)}
+.eyebrow,.stamp,.day,.step,.delta,.town small{font:600 12px/1.25 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.eyebrow{display:flex;gap:8px;align-items:center}
+.emblem{width:27px;height:30px}
+#reset{background:none;border:none;color:var(--dark);font-size:14px;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(31px,4.2vw,48px)/1.08 var(--book);letter-spacing:-.04em;margin:17px 0 6px}
+.hint{max-width:760px;color:var(--olive);font-size:15px}
+#setup{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+#setup .stamp{color:var(--olive)}
+#setup button{font-weight:600;font-size:14px;padding:6px 12px}
+#setup .row{justify-content:flex-start;flex-wrap:wrap}
+#setup .solid,.solid,[aria-pressed="true"]{background:var(--dark);color:white;border-color:var(--dark)}
+#settings{margin:18px 0 14px;padding:13px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center}
+#settings strong{font:600 18px/1.25 var(--book)}
+.note{font-size:13px;color:var(--olive);margin-top:3px}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.seg button{font:600 16px var(--mono);padding:6px 1px;white-space:nowrap;letter-spacing:-.05em}
+.switch{display:none;margin-bottom:10px}
+.switch button{flex:1;font-size:14px;font-weight:650}
+#spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#spread.solo{grid-template-columns:1fr;max-width:550px;margin:15px auto}
+.plate{--tint:#e2f1ef;--accent:#1e6263;--pale:#ebf4f2;--lake:#76b1b1;border-radius:12px;border:1px solid var(--accent);background:var(--sheet);overflow:hidden;color:var(--ink)}
+.plate.rail{--tint:#ececf7;--accent:#404979;--pale:#f1f0f8;--lake:#a2a7cc}
+.scene{display:flex;position:relative;align-items:center;padding:12px 15px;min-height:82px;background:var(--tint);color:var(--accent);overflow:hidden;isolation:isolate}
+.scene .stamp{font-size:11px}
+.scene svg{position:absolute;right:0;bottom:0;width:35%;max-height:90px;z-index:-1}
+h2{font:normal clamp(23px,2.5vw,32px)/1.1 var(--book);letter-spacing:-.035em;margin-top:4px;max-width:100%}
+.rule{padding:11px 14px 10px;font:italic 16px/1.25 var(--book);border-bottom:1px solid var(--line);color:var(--accent)}
+.rule p{font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);margin-top:6px}
+.flow{padding:12px 13px 13px}
+.step{font-size:11.5px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.step:after{content:"";background:var(--line);height:1px;flex:1}
+.pair{align-items:stretch;gap:10px}
+.branch{width:calc(50% - 5px);text-align:center}
+.branch h3{font:600 17px/1.2 var(--book);margin:9px 0 3px}
+.count{font-size:14px;font-weight:560}
+.products{font-size:13px;color:var(--copper);font-weight:600;margin:4px 0 0}
+.tokens{display:flex;gap:6px;justify-content:center;margin:4px auto 3px}
+.token{display:flex;align-items:center;justify-content:center;gap:2px;width:41px;height:36px;border:1px solid var(--accent);border-radius:5px;background:var(--pale);color:var(--accent);font:bold 16px var(--mono);font-variant-numeric:tabular-nums}
+.token svg{width:18px;height:25px;flex-shrink:0}
+.token.zero{background:transparent;color:#646a67;border:1px dashed #767973}
+.cross{display:block;width:100%;height:46px;margin:0 auto}
+.legend{display:flex;gap:15px;align-items:center;justify-content:center;font:500 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:3px 0 10px;color:var(--accent)}
+.legend span:last-child{color:var(--copper)}
+.today{margin:0 0 9px;font-size:13px;text-align:center;color:var(--olive)}
+.goal{margin:8px 0 9px;text-align:center;font-size:13.5px}
+.drop{font-weight:600;font-size:13px;color:var(--accent);margin:3px 0 9px}
+.town{flex:1;min-width:0;padding:9px 4px;border:1px solid #b5cec3;border-radius:6px;text-align:center;font-size:13.5px;background:#edf5ed;color:#18533f}
+.town.miss{border-color:#e3bfa9;background:#fff1e7;color:#863719}
+.town small{font-size:11px;letter-spacing:.04em}
+.town h3{font:600 20px/1.35 var(--book);margin:1px 0}
+.town p{color:var(--ink)}
+.explain{margin-top:15px;border-block:1px solid var(--line);padding:14px 0}
+.explain h3{font:600 21px/1.15 var(--book);margin-bottom:6px}
+.explain p{font-size:15px;max-width:810px}
+.explain .row{justify-content:flex-start;flex-wrap:wrap;margin-top:10px}
+.explain button{font-weight:600;font-size:14px}
+#quiz{max-width:550px;margin:12px auto;padding:15px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:10px}
+#quiz h3{font:600 23px var(--book)}
+#quiz p{margin:6px 0 10px;font-size:14px}
+#quiz label{display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:8px;font-size:15px}
+#quiz select{min-width:86px;font-size:16px}
+#quiz button{width:100%;margin-top:12px;font-weight:600}
+#answers{margin-block:14px;background:#e8eee2;padding:12px 14px;border-left:3px solid var(--dark);font-size:15px}
+#answers b{display:block;margin-bottom:4px}
+#answers:focus{outline:none}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--olive);padding:12px 0}
+#blindText{max-width:550px;margin:0 auto}
+.trial main{max-width:660px}
+.trial h1{font-size:32px}
+.trial .hint{font-size:14px}
+.trial .scene{min-height:74px}
+.trial .rule{font-style:normal}
+@media(max-width:780px){
+ main{max-width:550px}#settings{grid-template-columns:1fr;gap:8px;margin:12px 0;padding:10px 0}
+ #settings .label{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+ .switch{display:flex}#spread{grid-template-columns:1fr}#spread:not(.solo)[data-active=mills] .rail,#spread:not(.solo)[data-active=battery] .mills{display:none}
+ .scene{min-height:70px;padding:10px 13px}.scene svg{width:32%}.scene .stamp{font-size:10px}
+ .scene h2{font-size:clamp(22px,6.2vw,27px)}
+ .rule{font-size:15.5px;padding:9px 12px}.step{letter-spacing:.055em}
+ .flow{padding:11px 10px}.count{font-size:13px}.cross{height:42px}
+ .hint{font-size:14px}#setup{gap:6px;margin-top:12px}.seg{gap:4px}.seg button{font-size:15px}
+ h1{margin-top:13px}.eyebrow{font-size:11px}.town p{font-size:13px}.legend{font-size:12px}
+ .town h3{font-size:18px}.note{margin:0}
+}
+@media(max-width:405px){
+ .scene svg{width:27%}.rail .scene svg{width:23%}.tokens{gap:3px}.token{width:37px}
+ .town h3{font-size:17px}.town{padding:8px 1px}.town small{font-size:10px}.town p{font-size:12px}
+ #setup button{font-size:13px;padding:6px 11px}#setup .stamp{font-size:11px}
+ .seg button{font-size:14px}.products{font-size:12px}.goal{font-size:13px}
+}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+#choices .scene{min-height:114px}
+#choices .scene svg{width:41%;max-height:108px}
+#choices .scene>div,.scene>div{max-width:65%}
+#choices h2{font-size:clamp(22px,3vw,36px)}
+#choices .scene>div{max-width:60%}
+#choices p{font:18px/1.38 var(--book);margin:15px;min-height:52px}
+#choices button{width:calc(100% - 30px);margin:0 15px 15px;background:var(--accent);color:white;font-weight:600}
+#compare{font-weight:600;margin-bottom:4px}
+@media(max-width:780px){
+ #choices{grid-template-columns:1fr;margin:15px 0;gap:12px}
+ #choices p{font-size:16px;margin:10px 13px;min-height:0}
+ #choices button{margin:0 13px 12px;width:calc(100% - 26px)}
+ #choices .scene{min-height:88px}
+ #choices h2{font-size:25px}
+ .scene>div{max-width:69%}
+}
+@media(max-width:405px){
+ #choices .scene{min-height:79px}
+ #choices .scene svg{width:34%}
+ #choices h2{font-size:23px}
+ .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+<div class="eyebrow"><svg class="emblem" aria-hidden="true" viewBox="0 0 28 32" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 1v12l24 10v8M26 1v12L2 23v8M8 1v8l6 2.5L20 9V1M8 31v-5l6-3 6 3v5"/><circle cx="14" cy="18" r="3.1" fill="#f7f3e9"/></svg>DAEDALUS &nbsp; / &nbsp; Study 01</div>
+<button id="reset" type="button">Start over</button>
+</header>
+<h1 id="title">Water and charge</h1>
+<p class="hint" id="intro"></p>
+<div id="welcome" hidden>
+<div id="choices"></div>
+<button type="button" id="compare" class="solid">Compare both settings</button>
+<p class="note">Comparison shows the deliveries immediately. Use a single setting for a first prediction.</p>
+</div>
+<nav id="setup" aria-label="First playtest">
+<span class="stamp">Start a new trial</span>
+<div class="row"><button data-trial="mills">Mills first</button><button data-trial="battery">Batteries first</button></div>
+</nav>
+<div id="answers" hidden role="status" tabindex="-1"></div>
+<section id="settings" aria-label="Input order">
+<div class="label"><strong>Day 1 · West / East</strong><p class="note" id="feedLabel">Inputs per side</p></div>
+<div class="seg" role="group" aria-label="West and east inputs"></div>
+</section>
+<div class="switch" role="group" aria-label="Setting">
+<button data-theme="mills">Mills</button><button data-theme="battery">Batteries</button>
+</div>
+<div id="spread"></div>
+<form id="quiz" hidden>
+<h3>Predict the western delivery</h3>
+<p id="question"></p>
+<div id="fields"></div>
+<button class="solid" type="submit">Reveal the delivery</button>
+</form>
+<section id="trace" class="explain" aria-live="polite"></section>
+<footer><span>Opening study · Scenario 0</span><span>Responses stay on this page</span></footer>
+</main>
+<script type="application/json" id="runs">{"11":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,2,2],"sent":1,"grades":[0,2,2],"goods":1,"served":true,"exports":0},{"upper":[1,2,2],"sent":1,"grades":[0,2,2],"goods":1,"served":true,"exports":0}]},"12":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,2,2],"sent":1,"grades":[0,1,2],"goods":2,"served":true,"exports":1},{"upper":[1,1,2],"sent":2,"grades":[0,1,2],"goods":1,"served":true,"exports":0}]},"20":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"grades":[1,1,2],"goods":0,"served":false,"exports":0},{"upper":[2,2,2],"sent":0,"grades":[1,1,2],"goods":2,"served":true,"exports":1}]},"21":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"grades":[0,1,2],"goods":1,"served":true,"exports":0},{"upper":[1,2,2],"sent":1,"grades":[0,1,2],"goods":2,"served":true,"exports":1}]},"22":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[1,1,2],"sent":2,"grades":[0,0,2],"goods":2,"served":false,"exports":1},{"upper":[1,1,2],"sent":2,"grades":[0,0,2],"goods":2,"served":false,"exports":1}]},"02":{"earlier":[[1,1],[2,2]],"sides":[{"upper":[2,2,2],"sent":0,"grades":[1,1,2],"goods":2,"served":true,"exports":1},{"upper":[1,1,2],"sent":2,"grades":[1,1,2],"goods":0,"served":false,"exports":0}]}}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const runs=JSON.parse($('#runs').textContent);
+const feeds=['22','21','12','11','20','02'];
+const sides=['West','East'];
+let feed='22', active='mills', blind=false, trial='', result=null, focusSide=0;
+const settings={
+  mills:{name:'The Two Falls',policy:'Water compact',rule:'“Spent water is worked before fresh head is drawn.”',
+    note:'Each batch starts with two drops. Each wheel uses one. Work the one-drop batches before the fresh ones. At zero drops the water still flows, but cannot turn a wheel.',
+    raw:'bales',unit:'batches',power:'drops',stock:'Yarn',goods:'cloth',up:'Spinning mills',low:'Looms',end:'Pumping houses',town:'pump',
+    need:'1 roll of cloth and 2 batches with a drop left',link:'Water',move:'crosses',design:'mills'},
+  battery:{name:'The Accumulator Line',policy:'Railway lease',rule:'“Draw on a partly charged battery before a full one.”',
+    note:'Each battery starts with two charges. Each machine uses one. Use the one-charge batteries before the full ones. A flat battery with zero charge can do no more work.',
+    raw:'kits',unit:'batteries',power:'charges',stock:'Parts',goods:'loads',up:'Machine shops',low:'Assembly works',end:'Terminal lifts',town:'lift',
+    need:'1 load and 2 batteries with charge left',link:'Batteries',move:'cross',design:'rail'}
+};
+function count(n,word) {
+ const singular={bales:'bale',kits:'kit',Parts:'part',loads:'load',exports:'export'};
+ if(word==='Yarn') return n+(n===1?' spool':' spools');
+ if(word==='cloth') return n+(n===1?' roll':' rolls');
+ return n+' '+(n===1 ? singular[word]||word : word.toLowerCase());
+}
+function vignette(mill) {
+ const spokes=Array.from({length:12},(_,i)=>'<path d="M0 -2V-19h4" transform="rotate('+i*30+')"/>').join('');
+ const wheels=Array.from({length:5},(_,i)=>'<circle cx="'+(66+13*i)+'" cy="69" r="5.8"/>').join('');
+ const art=mill?`
+ <path d="M37 70v-29l25-16 21 16v29zM83 70V41h44v29M31 43l31-22h46l24 22-46-1L62 25M84 20v-9h10v9"/>
+ <path d="M40 45h9v12h-9zM64 43h9v13h-9zM53 70V55h8v15M91 46v9m4-9v9m8-9v9m4-9v9M52 34h9M5 69h134M2 74h27m64 0h48M47 79h59"/>
+ <g transform="translate(106 62)" fill="var(--tint)"><circle r="20"/><circle r="16"/>${spokes}<circle r="3.4"/></g>
+ <path d="M18 68V34l-8 17h5l-9 12h23l-9-12h5l-7-17M23 64l11-18v22"/>`:`
+ <path d="M2 75h146M6 79h140M28 70V14M30 70V14M18 20h30M19 19l2-4m10 4 2-4m9 4 2-4M48 20Q83 34 146 9M47 20Q74 44 151 23"/>
+ <path d="M64 44l14-9 24 8M70 35h15M44 68l7-22h65l10 12v10zM51 50h23v12H48M111 49l8 9h-16v-9zM40 68h91M55 65h48M77 48v15M81 48v15M85 48v15M89 48v15M93 48v15M97 48v15"/>
+ <g fill="var(--tint)">${wheels}</g><path d="M50 59h13M18 28h20"/>`;
+ return `<svg aria-hidden="true" viewBox="0 0 148 85" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round">
+ <circle cx="118" cy="23" r="14" fill="#e5b879" stroke="none"/>
+ <path d="M1 61Q24 43 54 51T123 41L148 27M1 58Q24 40 54 48T123 38L148 24" opacity=".32"/>
+ ${art}</svg>`;
+}
+function tokens(grades,t) {
+ return '<div class="tokens">'+grades.map(n=>{
+   const marks=[0,1].map(k=>`<rect x="5" y="${17-k*8}" width="10" height="6.5" rx="1" fill="${k<n?'currentColor':'none'}" stroke="currentColor" stroke-width=".7"/>`).join('');
+   const icon=t.design==='rail'?`<path d="M7 4V1h6v3M3 4h14v22H3z"/>${marks}`:
+     `<path d="M10 1C8 6 2 11 2 17a8 8 0 0 0 16 0C18 11 12 6 10 1Z" fill="var(--lake)"/>
+     <path d="M3 16q3-2 7 0t7 0" stroke="var(--sheet)"/>`;
+   return `<span class="token ${n===0?'zero':''}" role="img" aria-label="${n} ${n===1?t.power.slice(0,-1):t.power} remaining"><svg aria-hidden="true" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.45">${icon}</svg>${n}</span>`;
+ }).join('')+'</div>';
+}
+function crossing(t) {
+ return `<svg aria-hidden="true" class="cross" viewBox="0 0 320 46" preserveAspectRatio="none" fill="none" stroke-width="2">
+ <g stroke="var(--accent)"><path d="M56 3v39m-5-6 5 6 5-6M264 3v39m-5-6 5 6 5-6"/></g>
+ <g stroke="var(--copper)" stroke-linejoin="round">
+ <path d="M222 4C222 22 98 24 98 42M92 36l6 6 6-6"/>
+ <path d="M98 4C98 22 222 24 222 42" stroke="var(--sheet)" stroke-width="8"/>
+ <path d="M98 4C98 22 222 24 222 42M216 36l6 6 6-6"/></g></svg>
+ <div class="legend"><span>↓ ${t.link} ${t.design==='rail'?'stay':'stays'} local</span><span>↘ ${t.stock} ${t.move}</span></div>`;
+}
+const both=f=>'<div class="pair">'+[0,1].map(f).join('')+'</div>';
+function sceneFor(type) {
+ const t=settings[type];
+ return `<div class="scene"><div><div class="stamp">${t.policy}</div><h2>${t.name}</h2></div>${vignette(type==='mills')}</div>`;
+}
+function plate(type) {
+ const t=settings[type],run=runs[feed].sides;
+ const scene=sceneFor(type);
+ const opening=`<div class="rule">${t.rule}<p>${t.note}</p></div>
+ <div class="flow"><div class="step">Day 1 · ${t.up}</div>`+both(i=>`<div class="branch">
+ <h3>${sides[i]} · ${count(+feed[i],t.raw)}</h3>${tokens(run[i].upper,t)}
+ <div class="count">${t.power} left</div>
+ <div class="products">${count(run[i].sent,t.stock)} to ${sides[1-i]}</div></div>`)+crossing(t);
+ const lower=`<div class="step">Day 2 · ${t.low}</div>`+both(i=>{
+   const a=run[i];
+   return `<div class="branch"><h3>${sides[i]} · ${count(a.goods,t.goods)}</h3>
+   ${tokens(a.grades,t)}<div class="drop">${a.grades.filter(Boolean).length} usable ↓</div></div>`;
+ });
+ const final=`<div class="step">Day 3 · ${t.end}</div><p class="goal">Each ${t.town} needs ${t.need}.</p>`+both(i=>{
+   const a=run[i];
+   return `<div class="town ${a.served?'ok':'miss'}"><small>${sides[i]} ${t.town}</small>
+   <h3>${a.served?'Running':(a.goods?'Too little '+(type==='mills'?'head':'charge'):(type==='mills'?'No cloth':'No load'))}</h3>
+   <p>${a.grades.length} arrive · ${a.grades.filter(Boolean).length} usable</p>
+   <p>${count(a.goods,t.goods)} · ${count(a.exports,'exports')}</p></div>`;
+ });
+ const locked=`<div class="step">${t.low} · next stop</div>
+ <p class="goal">Each incoming ${type==='mills'?'spool makes one roll of cloth':'part makes one load'}. Each uses one ${type==='mills'?'drop':'charge'} from a different ${type==='mills'?'batch':'battery'}. Each ${t.town} needs ${t.need}.</p>`;
+ return `<article aria-label="${t.name}" class="plate ${t.design}">${scene}${opening}${blind?locked:lower+final}</div></article>`;
+}
+function trace() {
+ const a=runs[feed].sides, i=focusSide, b=a[i], other=sides[1-i], west=i===0;
+ const title=sides[i]+' · '+(b.served?'service met':b.goods?'too little power':'no finished delivery');
+ let why;
+ if(!b.goods) why=other+' sent nothing across. All three have power left, but the town needs finished goods too.';
+ else if(!b.served) why=other+' sent two inputs across. Both of the half-used carriers did a second job. All three arrived, but only one could work. The extra finished unit still earned an export.';
+ else if(b.goods===1 && b.upper[0]===1) why=other+' sent one input across. The lower works used one partly spent carrier. Two carriers can still work. The town gets its one finished unit with none left to export.';
+ else if(b.goods===2) why=other+' still sent two inputs. Fewer jobs upstream left enough fresh capacity to finish both. The town runs and sells the surplus.';
+ else why='Less work upstream kept fresh capacity available. The town received one finished unit and enough usable carriers to run.';
+ const next=west?'21':'12';
+ const offer=feed===next?'22':next;
+ const action=offer==='22'?'Restore 2 / 2':'Try '+offer[0]+' / '+offer[1];
+ const mobile=window.matchMedia('(max-width:780px)').matches;
+ if(mobile) why=why.replaceAll('carriers',settings[active].unit).replaceAll('carrier',active==='mills'?'batch':'battery');
+ $('#trace').innerHTML=`<h3>${title}</h3><p>${why}</p><div class="row"><button class="solid" type="button" id="example">${action}</button>
+ <button type="button" id="follow">Trace ${other}</button></div>`;
+ $('#example').onclick=()=>{choose(offer);$('#settings').scrollIntoView({block:'start'});$('.seg [aria-pressed=true]').focus({preventScroll:true})};
+ $('#follow').onclick=()=>{focusSide=1-focusSide;trace();$('#follow').focus({preventScroll:true})};
+}
+function draw() {
+ document.body.classList.toggle('trial',blind);
+ $('#setup').hidden=blind||!!result;
+ $('#settings').hidden=blind;
+ $('.switch').hidden=blind;
+ $('#spread').classList.toggle('solo',blind);
+ $('#spread').dataset.active=active;
+ $('#spread').innerHTML=blind?plate(active):plate(active)+plate(active==='mills'?'battery':'mills');
+ $('#title').textContent=blind?'Follow the first order':'Water and charge';
+ $('#intro').textContent=blind?
+ 'Each side starts with three '+settings[active].unit+' at full power. Every station must work when supplied. Follow today’s release through two journeys of one day each.':
+ 'Today’s inputs first reach the towns on day 3. Both towns already have their deliveries for days 1 and 2.';
+ $('.seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feed===feed)));
+ $('.switch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===active)));
+ $('#quiz').hidden=!blind;
+ $('#trace').hidden=blind;
+ $('#answers').hidden=!result;
+ if(blind) {
+   $('#question').textContent='Follow today’s release all the way to the west '+settings[trial].town+'.';
+   const fields=[['day','Which day does it arrive?',[1,2,3,4]],['total','How many '+settings[trial].unit+' arrive?',[0,1,2,3]],['usable','How many can still work?',[0,1,2,3]]];
+   $('#fields').innerHTML=fields.map(([name,label,options])=>`<label>${label}<select name="${name}" required><option selected value="">Pick</option>${options.map(n=>'<option>'+n+'</option>').join('')}</select></label>`).join('');
+ } else {
+   if(result) {
+     const [day,n,u]=result, grades=runs['22'].sides[0].grades;
+     const expected=[3,grades.length,grades.filter(Boolean).length];
+     const score=expected.filter((n,i)=>n===result[i]).length;
+     $('#answers').innerHTML=`<b>${settings[trial].name} · ${score} of 3 correct on 2 / 2</b>You predicted day ${day}, ${n} arriving and ${u} usable. On day 3, ${grades.length} arrived and ${expected[2]} could work. Now try to save the west by changing the eastern release. You can switch settings and keep the same order.`;
+   }
+   trace();
+ }
+}
+function choose(code){feed=code;draw()}
+function start(mode) {
+ const welcome=!['mills','battery','compare'].includes(mode);
+ $('#welcome').hidden=!welcome;
+ $('#reset').hidden=welcome;
+ $('#spread').hidden=welcome;
+ trial=['mills','battery'].includes(mode)?mode:'';
+ active=trial||'mills';blind=!!trial;result=null;focusSide=0;
+ $('#answers').textContent='';$('#fields').innerHTML='';window.scrollTo(0,0);
+ if(welcome) {
+   document.body.classList.toggle('trial',false);
+   for (const sel of ['#quiz','#setup','#settings','.switch','#answers','#trace']) $(sel).hidden=true;
+   $('#spread').innerHTML='';
+   $('#title').textContent='Water and charge';
+   $('#intro').textContent='Pick a setting for your first prediction. You’ll follow a single order across the valley and see what reaches the town.';
+   return;
+ }
+ choose('22');
+}
+function navigate(mode) {
+ if (location.hash.slice(1)===mode) start(mode);
+ else location.hash=mode;
+}
+$('#quiz').addEventListener('submit',e=>{
+ e.preventDefault();
+ const answers=new FormData(e.currentTarget);
+ result=['day','total','usable'].map(k=>Number(answers.get(k)));
+ blind=false;draw();$('#answers').focus();$('#answers').scrollIntoView({block:'start'});
+});
+$('.seg').innerHTML=feeds.map(f=>`<button data-feed="${f}" aria-label="West ${f[0]}, East ${f[1]}">${f[0]} / ${f[1]}</button>`).join('');
+document.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>choose(b.dataset.feed));
+$('#choices').innerHTML=['mills','battery'].map(type=>{
+ const t=settings[type];
+ const summary=type==='mills'?'Follow wool and flax through two mills. Will the town have enough head to run the pumps?':'Follow the electric railway through two workshops. Will the terminal have enough charge to run the lift?';
+ return `<article class="plate ${t.design}">${sceneFor(type)}<p>${summary}</p><button type="button" data-trial="${type}">Try ${t.name}</button></article>`;
+}).join('');
+$('#compare').onclick=()=>navigate('compare');
+document.querySelectorAll('[data-trial]').forEach(b=>b.onclick=()=>navigate(b.dataset.trial));
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{active=b.dataset.theme;draw()});
+$('#reset').onclick=()=>navigate('');
+window.addEventListener('hashchange',()=>start(location.hash.slice(1)));
+start(location.hash.slice(1));
+</script>
+</body>
+</html>

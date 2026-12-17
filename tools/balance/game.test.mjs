@@ -56,3 +56,22 @@ test('supply timing preserves volume and peak dates',()=>{
     assert.deepEqual(a.map(x=>x===7),z.supply.map(x=>x===7));
   }
 });
+
+test('paired prototypes embed the same six opening cases as the game',async()=>{
+  const {cases,dataTag,file}=await import('./playtest.mjs');
+  const {readFileSync}=await import('node:fs');
+  const embedded=JSON.parse(readFileSync(file,'utf8').match(dataTag)[1]);
+  assert.deepEqual(embedded,cases());
+  assert.deepEqual(Object.keys(embedded).sort(),['02','11','12','20','21','22']);
+  for (const trial of Object.values(embedded)) {
+    assert.deepEqual(trial.earlier,[[1,1],[2,2]]);
+    for (const [i,side] of trial.sides.entries()) {
+      assert.equal(side.grades.length,3);
+      assert.equal(side.goods,trial.sides[1-i].sent);
+      assert.equal(side.served,side.goods>=1 && side.grades.filter(Boolean).length>=2);
+    }
+  }
+  assert.deepEqual(embedded['22'].sides.map(s=>s.grades),[[0,0,2],[0,0,2]]);
+  assert.deepEqual(embedded['21'].sides.map(s=>s.grades),[[0,1,2],[0,1,2]]);
+  assert.deepEqual(embedded['21'].sides.map(s=>s.exports),[0,1]);
+});

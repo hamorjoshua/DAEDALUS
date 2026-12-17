@@ -22,7 +22,7 @@ Seed zero preserves the reference campaign below. Keep the opening supply and th
 
 Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
 
-Verify the calendar effect with npm run phase. Build this game last. Ask the player to predict the day, branch and remaining grade of a delivery before seeing a trace. Preserve the complete crossing and both days of travel. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+Verify the calendar effect with `npm run phase`. Build the full game last. Use the [paired first-play study](playtest.html) for the opening three days. Ask the player to predict the day, branch and remaining grade of a delivery before seeing a trace. Preserve the complete crossing and both days of travel. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
 
 ## 2. A network small enough to inspect
 
@@ -89,6 +89,8 @@ Example of a delayed response. During a five-carrier period, splitting four to A
 ### B. Middle processing
 
 C processes the carrier packet from A using the component count from B. D does the reverse. Each must convert as many units as possible, limited by two, its incoming components and its incoming positive-grade carriers.
+
+The water compact requires mills to use the least remaining head first. “Spent water is worked before fresh head is drawn.” Here spent means a batch used once, with one drop still available. Grade 0 passes through.
 
 Spend one grade on each of that many distinct carriers, consuming **grade 1 before grade 2**. Fix the selected set before changing any grades. Each conversion consumes one component and produces one finished unit. Discard unused components and record the waste. Dispatch every carrier and every finished unit together to the local terminal for next period.
 
