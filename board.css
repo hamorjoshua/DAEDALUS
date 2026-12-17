@@ -101,8 +101,8 @@ body { background:radial-gradient(ellipse at top,#28514a,#081f1f) fixed }
 .tag { margin-bottom:5px; padding:3px 13px; background:#542a15; color:#ffe6b1; font-size:13px; border-radius:18px }
 .plaque { width:39%; padding:5px 1px 8px; position:relative; font-weight:600; font-size:clamp(11px,3.2vw,14px) }
 .plaque b { display:block; font:bold 14px var(--display); margin-bottom:2px }
-.stream { position:absolute; bottom:0; left:2%; width:96%; height:6px; border-radius:6px; overflow:hidden; background:#152c28 }
-.stream:after { content:''; display:block; width:var(--flow); height:100%; background:repeating-linear-gradient(115deg,#3ebdc5,#83f0f2 7px,#49c9de 10px) }
+.stream { position:absolute; overflow:hidden }
+.stream:after { content:''; display:block; height:100% }
 .cistern {
   background:linear-gradient(#ffefd3,#f1cc8e); border:2px solid #754226; border-radius:7px;
   box-shadow:inset 0 0 0 2px #ffeaac,0 3px 0 #4b2717; padding:5px 5px 3px; width:46%;
@@ -168,10 +168,7 @@ meter { width:30% }
   #sign { padding-inline:4px }
   .mill b:before,.loom b:before { width:18px; height:18px }
 }
-.stream { height:8px; border:1px solid #22433a }
-.stream:after { box-shadow:inset 0 2px #c4faff80 }
 .plaque { padding-bottom:10px }
-.plaque .stream { bottom:1px }
 .dam b:before,.cistern button:before {
   content:''; display:inline-block; width:24px; height:24px; vertical-align:middle;
   margin:-4px 4px -2px 0; background:url(mill.webp) 50% 100%/300% 300% no-repeat;
@@ -198,3 +195,53 @@ meter { width:30% }
 }
 .rack i { display:inline-block; width:12px; height:14px; background:url(mill.webp) 0 50%/300% 300%; vertical-align:middle; margin-left:-2px }
 @media(max-width:390px) { .rack i { display:none } }
+#intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
+#intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
+#skip { bottom:12px }
+.flying { line-height:1 }
+.arrivalGate { display:block; height:2px }
+.tag { background:transparent url(pieces/sign.webp) center/100% 100% no-repeat; border:0; box-shadow:none; color:#ffedd1; padding:6px 22px; border-radius:0; text-shadow:0 1px 2px #351907 }
+.bridge { width:53%; height:42px; position:relative; margin:auto; display:flex; align-items:center; justify-content:space-around; background:url(pieces/bridge.webp) center/100% 100% no-repeat }
+.bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
+.bridge span { display:flex; filter:drop-shadow(0 2px 2px #160e06); margin-top:-7px }
+.tank { background:transparent url(pieces/cistern.webp) center/100% 100% no-repeat; border:none; border-radius:0; overflow:visible }
+.tank .well { position:absolute; inset:14% 16% 27%; overflow:hidden; border-radius:16px 16px 3px 3px }
+.lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
+.lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
+.level,.stream:after { background:#007598 url(pieces/water.webp) center/100% 100%; opacity:.95; box-shadow:none }
+.plain .tag,.plain .bridge { background:#683316; border:1px solid #aa7139 }
+.plain .lamps i { background:#6e4532 }
+.plain .lamps .on { background:#fa5721 }
+.plain .tank { background:#164749; border:2px solid #875a2c }
+.plain .bridge .bundle { background:#dfc284; border:2px solid #70451f }
+#valley { height:auto; min-height:clamp(612px,146vw,760px); gap:4px; padding:9px 3% 12px }
+.stage { position:relative; display:flex; flex-direction:column; justify-content:center }
+.stage .tag { align-self:center; font-size:14px; margin:0 0 -7px; z-index:1 }
+.plaque { width:36%; padding:0; background:none; border:none; box-shadow:none; text-align:center; display:flex; flex-direction:column; align-items:center }
+.plaque b,.plaque small,.arrival,.cistern>b,.readout>div+div { background:#fff2cde8; color:#321e12; border-radius:3px; box-shadow:0 1px 3px #240b0477; padding:2px 5px }
+.plaque b { z-index:1; margin:-7px 0 0; line-height:1.35 }
+.plaque small { font-size:clamp(11px,3.15vw,14px); font-weight:700; margin-top:-2px; padding-top:0 }
+.pool { width:82%; height:clamp(49px,10vw,71px); position:relative; background:#0a313399; border-radius:50% 50% 20% 20% / 10% 10% 24% 24%; overflow:hidden; box-shadow:0 0 0 1px #fed88699,inset 0 1px 4px #041317 }
+.pool .stream { bottom:0; width:100%; left:0; border:0; border-radius:0; background:transparent }
+.pool .stream:after { width:100%; box-shadow:inset 0 1px #ceffff }
+.pool i { position:absolute; left:0; width:100%; border-bottom:2px dashed #ffdb78 }
+.bridge { margin:-8px auto -4px; height:clamp(32px,7vw,54px) }
+.cistern { background:none; border:none; box-shadow:none; padding:0; width:47% }
+.cistern>b { padding:1px 3px }
+.cistern .tank { min-height:68px; width:45% }
+.readout { gap:1%; align-items:center }
+.readout>div+div { font-size:clamp(11px,3vw,14px); padding:3px; white-space:nowrap }
+.arrival,.store { background:#fff0cfdd; padding:2px; font-size:12px }
+.tank .future { filter:drop-shadow(0 1px #164144) }
+.tank .ghost { left:0; width:100%; opacity:.7; border-top:2px dotted white }
+.cistern button,.store { backdrop-filter:blur(3px); font:bold 15px var(--display) }
+.stage:last-child .tag { margin:0 0 3px }
+.waterway { inset:22% 0 23%; opacity:.54 }
+.race { left:15%; width:10% }
+.race+.race { left:75% }
+@media(min-width:880px){ #valley { min-height:clamp(680px,81vh,860px) } .cistern .tank { min-height:90px } }
+.tank .future { border-color:#fff081; transform:translateY(-1px) }
+.tank .ghost { border-top-color:#bbfcff; width:90%; left:5%; transform:translateY(1px) }
+.cistern { position:relative }
+.playing .arrivalGate { position:absolute; z-index:2; width:14px; left:18%; top:-10px; height:80px; transform-origin:top; background:linear-gradient(90deg,#0a78a4,#90f7ff,#0c97c3); border-radius:4px 4px 12px 12px; pointer-events:none }
+.playing .future,.playing .ghost { opacity:0 }
