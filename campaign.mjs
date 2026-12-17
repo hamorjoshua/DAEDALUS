@@ -1,7 +1,10 @@
 import {drag,play} from './interaction.mjs';
 import {initial,orders,step,normalize,verdict,horizon} from './tools/balance/game.mjs';
 import {production} from './tools/balance/forecast.mjs';
+import {createTips} from './tips.mjs';
+import {hints} from './hints.mjs';
 
+const guide=createTips('DAEDALUS',hints);
 const el=id=>document.getElementById(id);
 const names=['E','F'];
 const pair=values=>values.join(' / ');
@@ -84,6 +87,7 @@ function valley(s,days,hold){
 function preview(){
   const day=history.length, state=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
+  guide.update({turn:day,state,towns:draft[0].towns});
   el('warning').textContent='';
   valley(state,draft,hold);
   el('calendar').innerHTML=`<table><thead><tr><th>Service</th>${draft.map(d=>
@@ -137,7 +141,7 @@ function render(){
   el('draft').hidden=el('release').hidden=done;
   el('sign').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':verdict(state).win?'Standard won.':'Standard missed.'):'';
-  if(done)return;
+  if(done)return guide.update({turn:day,done});
   el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
   move='-';
 
@@ -164,6 +168,7 @@ function start(){
     if(!data.board)return;
     seed=choice;
     board=data.board;
+    guide.restart();
     history=[initial(board)];
     el('desk').hidden=false;
     render();
