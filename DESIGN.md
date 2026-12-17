@@ -14,6 +14,16 @@ The player should learn to read the board in time as well as space. A shortage a
 
 **Baseline.** The following numbers and schedules are one test network. Preserve compulsory conversion, downstream reuse, cross-branch dependency and travel time when tuning.
 
+### Core scenario generation
+
+Seed zero preserves the reference campaign below. Keep the opening supply and the eight high-supply dates fixed. Choose six low-supply dates among the remaining fifteen. Separately offset both towns’ recurring demand dates by zero to three periods. Keep activation thresholds and total supply fixed. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+
+### Before building the interface
+
+Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+
+Verify the calendar effect with npm run phase. Build this game last. Ask the player to predict the day, branch and remaining grade of a delivery before seeing a trace. Preserve the complete crossing and both days of travel. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+
 ## 2. A network small enough to inspect
 
 | Location | Receives | Output |
@@ -154,7 +164,7 @@ Persist period, standing split and raw order, funds, gross receipts, inventories
 4. Build the trace view and offline resume. Test a save with spent carriers, a full buffer and an asymmetric cross-branch shipment.
 5. Compare maximum inputs, equal throttling, single-branch storage and adaptive splitting over the same supply calendar. Track service by branch, avoidable conversion, lost grade, waste, exports during shortages and changes to standing orders.
 
-**Experiment.** Offer an irreversible middle-stage upgrade that takes grade 2 before grade 1. Measure whether it erases the value of limiting inputs. Independently vary the timing of the five-carrier periods while holding total supply constant. Keep the baseline network available for a direct comparison. The open design question is whether the fixed crossing should eventually become a second infrastructure decision.
+**Optional rule experiment.** Test an irreversible middle-stage upgrade that spends grade 2 first. Check whether withholding raw inputs still has value.
 
 ### Longer campaign experiment
 
@@ -179,4 +189,4 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `daedalus` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
-Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a period with different shipments on the two crossing paths, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. These are targets for the future implementation.
+Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a period with different shipments on the two crossing paths, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.

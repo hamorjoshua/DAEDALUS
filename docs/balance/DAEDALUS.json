@@ -1,0 +1,989 @@
+{
+  "game": "DAEDALUS",
+  "version": 1,
+  "params": {
+    "start": 0,
+    "count": 5,
+    "width": 48
+  },
+  "checkpoint": 6,
+  "probes": [
+    {
+      "plan": [
+        "f21",
+        "-",
+        "-",
+        "-",
+        "-",
+        "F",
+        "f12",
+        "-",
+        "f21",
+        "E",
+        "s4",
+        "f12",
+        "s3",
+        "f21",
+        "-",
+        "f20",
+        "f21",
+        "-",
+        "-",
+        "f02",
+        "f21",
+        "s2",
+        "f12",
+        "s3"
+      ],
+      "score": {
+        "win": true,
+        "served": [
+          24,
+          25
+        ],
+        "cash": 11,
+        "gross": 15
+      },
+      "sensitivity": {
+        "tested": 178,
+        "wins": 77,
+        "failed": 90,
+        "illegalLater": 11,
+        "byTurn": [
+          {
+            "t": 1,
+            "tested": 7,
+            "wins": 1,
+            "failed": 5,
+            "illegalLater": 1
+          },
+          {
+            "t": 2,
+            "tested": 7,
+            "wins": 1,
+            "failed": 5,
+            "illegalLater": 1
+          },
+          {
+            "t": 3,
+            "tested": 7,
+            "wins": 1,
+            "failed": 5,
+            "illegalLater": 1
+          },
+          {
+            "t": 4,
+            "tested": 9,
+            "wins": 1,
+            "failed": 6,
+            "illegalLater": 2
+          },
+          {
+            "t": 5,
+            "tested": 9,
+            "wins": 3,
+            "failed": 4,
+            "illegalLater": 2
+          },
+          {
+            "t": 6,
+            "tested": 9,
+            "wins": 0,
+            "failed": 8,
+            "illegalLater": 1
+          },
+          {
+            "t": 7,
+            "tested": 8,
+            "wins": 3,
+            "failed": 4,
+            "illegalLater": 1
+          },
+          {
+            "t": 8,
+            "tested": 8,
+            "wins": 5,
+            "failed": 2,
+            "illegalLater": 1
+          },
+          {
+            "t": 9,
+            "tested": 8,
+            "wins": 1,
+            "failed": 6,
+            "illegalLater": 1
+          },
+          {
+            "t": 10,
+            "tested": 8,
+            "wins": 0,
+            "failed": 8,
+            "illegalLater": 0
+          },
+          {
+            "t": 11,
+            "tested": 7,
+            "wins": 1,
+            "failed": 6,
+            "illegalLater": 0
+          },
+          {
+            "t": 12,
+            "tested": 7,
+            "wins": 3,
+            "failed": 4,
+            "illegalLater": 0
+          },
+          {
+            "t": 13,
+            "tested": 7,
+            "wins": 0,
+            "failed": 7,
+            "illegalLater": 0
+          },
+          {
+            "t": 14,
+            "tested": 7,
+            "wins": 4,
+            "failed": 3,
+            "illegalLater": 0
+          },
+          {
+            "t": 15,
+            "tested": 7,
+            "wins": 5,
+            "failed": 2,
+            "illegalLater": 0
+          },
+          {
+            "t": 16,
+            "tested": 7,
+            "wins": 5,
+            "failed": 2,
+            "illegalLater": 0
+          },
+          {
+            "t": 17,
+            "tested": 7,
+            "wins": 1,
+            "failed": 6,
+            "illegalLater": 0
+          },
+          {
+            "t": 18,
+            "tested": 7,
+            "wins": 5,
+            "failed": 2,
+            "illegalLater": 0
+          },
+          {
+            "t": 19,
+            "tested": 7,
+            "wins": 6,
+            "failed": 1,
+            "illegalLater": 0
+          },
+          {
+            "t": 20,
+            "tested": 7,
+            "wins": 3,
+            "failed": 4,
+            "illegalLater": 0
+          },
+          {
+            "t": 21,
+            "tested": 7,
+            "wins": 7,
+            "failed": 0,
+            "illegalLater": 0
+          },
+          {
+            "t": 22,
+            "tested": 7,
+            "wins": 7,
+            "failed": 0,
+            "illegalLater": 0
+          },
+          {
+            "t": 23,
+            "tested": 7,
+            "wins": 7,
+            "failed": 0,
+            "illegalLater": 0
+          },
+          {
+            "t": 24,
+            "tested": 7,
+            "wins": 7,
+            "failed": 0,
+            "illegalLater": 0
+          }
+        ]
+      }
+    }
+  ],
+  "reports": [
+    {
+      "seed": 0,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          6,
+          7,
+          6,
+          6,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          5,
+          5,
+          6,
+          7,
+          5,
+          5
+        ]
+      },
+      "transitions": 9037,
+      "found": 329,
+      "terminalStates": 220,
+      "checkpointStates": 2,
+      "firstOrders": [
+        "f11",
+        "f21"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "f21",
+            "-",
+            "-",
+            "-",
+            "-",
+            "F",
+            "-",
+            "f12",
+            "f21",
+            "E",
+            "s4",
+            "f12",
+            "s3",
+            "f21",
+            "-",
+            "f12",
+            "-",
+            "f02",
+            "f21",
+            "f20",
+            "f21",
+            "-",
+            "f20",
+            "f12"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              24,
+              25
+            ],
+            "cash": 12,
+            "gross": 16
+          }
+        },
+        {
+          "plan": [
+            "f11",
+            "-",
+            "f21",
+            "s4",
+            "s3",
+            "E",
+            "-",
+            "f22",
+            "f20",
+            "f22",
+            "f21",
+            "f12",
+            "F",
+            "f21",
+            "f02",
+            "f12",
+            "-",
+            "f21",
+            "s4",
+            "s2",
+            "s4",
+            "-",
+            "-",
+            "s2"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              23,
+              23
+            ],
+            "cash": 10,
+            "gross": 14
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": true,
+          "served": [
+            24,
+            25
+          ],
+          "cash": 11,
+          "gross": 15
+        }
+      ],
+      "label": "candidate"
+    },
+    {
+      "seed": 1,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          6,
+          7,
+          6,
+          6,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          5,
+          6,
+          7,
+          6,
+          5
+        ]
+      },
+      "transitions": 8961,
+      "found": 284,
+      "terminalStates": 212,
+      "checkpointStates": 1,
+      "firstOrders": [
+        "f21"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "f21",
+            "s2",
+            "s3",
+            "-",
+            "-",
+            "F",
+            "-",
+            "f12",
+            "f21",
+            "E",
+            "f12",
+            "s4",
+            "s3",
+            "f02",
+            "f12",
+            "s4",
+            "s3",
+            "f21",
+            "f12",
+            "s2",
+            "s3",
+            "f21",
+            "f20",
+            "f12"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              24,
+              25
+            ],
+            "cash": 11,
+            "gross": 15
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": true,
+          "served": [
+            24,
+            23
+          ],
+          "cash": 11,
+          "gross": 15
+        }
+      ],
+      "label": "review"
+    },
+    {
+      "seed": 2,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          6,
+          7,
+          5,
+          6,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          5,
+          7,
+          5,
+          7,
+          5,
+          6,
+          6,
+          7,
+          6,
+          6
+        ]
+      },
+      "transitions": 8925,
+      "found": 291,
+      "terminalStates": 200,
+      "checkpointStates": 2,
+      "firstOrders": [
+        "f21",
+        "s2"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "f21",
+            "-",
+            "-",
+            "-",
+            "F",
+            "-",
+            "f20",
+            "f12",
+            "E",
+            "f21",
+            "f12",
+            "s4",
+            "s3",
+            "f21",
+            "f12",
+            "s2",
+            "s3",
+            "f02",
+            "f21",
+            "f12",
+            "f21",
+            "s4",
+            "s3",
+            "f12"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              25,
+              25
+            ],
+            "cash": 11,
+            "gross": 15
+          }
+        },
+        {
+          "plan": [
+            "s2",
+            "f21",
+            "s3",
+            "F",
+            "-",
+            "-",
+            "-",
+            "f12",
+            "-",
+            "f21",
+            "-",
+            "f12",
+            "-",
+            "f21",
+            "f02",
+            "f12",
+            "E",
+            "f21",
+            "f02",
+            "f12",
+            "-",
+            "f21",
+            "-",
+            "f12"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              23,
+              24
+            ],
+            "cash": 11,
+            "gross": 15
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": true,
+          "served": [
+            24,
+            23
+          ],
+          "cash": 11,
+          "gross": 15
+        }
+      ],
+      "label": "candidate"
+    },
+    {
+      "seed": 3,
+      "scenario": {
+        "supply": [
+          6,
+          5,
+          5,
+          7,
+          6,
+          6,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          5,
+          7,
+          5,
+          5,
+          6,
+          7,
+          6,
+          6
+        ]
+      },
+      "transitions": 9085,
+      "found": 246,
+      "terminalStates": 193,
+      "checkpointStates": 1,
+      "firstOrders": [
+        "f21"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "f21",
+            "-",
+            "s2",
+            "s4",
+            "s3",
+            "E",
+            "f12",
+            "s4",
+            "s3",
+            "f21",
+            "f12",
+            "F",
+            "-",
+            "f21",
+            "-",
+            "f12",
+            "f21",
+            "s2",
+            "f12",
+            "s3",
+            "f21",
+            "s4",
+            "s3",
+            "f12"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              24,
+              25
+            ],
+            "cash": 10,
+            "gross": 14
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": false,
+          "served": [
+            24,
+            22
+          ],
+          "cash": 12,
+          "gross": 16
+        }
+      ],
+      "label": "review"
+    },
+    {
+      "seed": 4,
+      "scenario": {
+        "supply": [
+          6,
+          6,
+          5,
+          7,
+          6,
+          5,
+          5,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          6,
+          7,
+          5,
+          7,
+          6,
+          6,
+          6,
+          7,
+          5,
+          5
+        ]
+      },
+      "transitions": 8988,
+      "found": 344,
+      "terminalStates": 197,
+      "checkpointStates": 1,
+      "firstOrders": [
+        "f21"
+      ],
+      "examples": [
+        {
+          "plan": [
+            "f21",
+            "-",
+            "s2",
+            "s3",
+            "F",
+            "f02",
+            "f12",
+            "E",
+            "-",
+            "f21",
+            "f12",
+            "s4",
+            "s3",
+            "f21",
+            "f12",
+            "s4",
+            "s3",
+            "f21",
+            "-",
+            "f12",
+            "-",
+            "f21",
+            "f20",
+            "f12"
+          ],
+          "score": {
+            "win": true,
+            "served": [
+              24,
+              25
+            ],
+            "cash": 11,
+            "gross": 15
+          }
+        }
+      ],
+      "referenceResults": [
+        {
+          "win": true,
+          "served": [
+            24,
+            23
+          ],
+          "cash": 11,
+          "gross": 15
+        }
+      ],
+      "label": "review"
+    }
+  ],
+  "portability": [
+    {
+      "from": 0,
+      "plan": [
+        "f21",
+        "-",
+        "-",
+        "-",
+        "-",
+        "F",
+        "-",
+        "f12",
+        "f21",
+        "E",
+        "s4",
+        "f12",
+        "s3",
+        "f21",
+        "-",
+        "f12",
+        "-",
+        "f02",
+        "f21",
+        "f20",
+        "f21",
+        "-",
+        "f20",
+        "f12"
+      ],
+      "wins": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "from": 0,
+      "plan": [
+        "f11",
+        "-",
+        "f21",
+        "s4",
+        "s3",
+        "E",
+        "-",
+        "f22",
+        "f20",
+        "f22",
+        "f21",
+        "f12",
+        "F",
+        "f21",
+        "f02",
+        "f12",
+        "-",
+        "f21",
+        "s4",
+        "s2",
+        "s4",
+        "-",
+        "-",
+        "s2"
+      ],
+      "wins": [
+        0
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "f21",
+        "s2",
+        "s3",
+        "-",
+        "-",
+        "F",
+        "-",
+        "f12",
+        "f21",
+        "E",
+        "f12",
+        "s4",
+        "s3",
+        "f02",
+        "f12",
+        "s4",
+        "s3",
+        "f21",
+        "f12",
+        "s2",
+        "s3",
+        "f21",
+        "f20",
+        "f12"
+      ],
+      "wins": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "from": 2,
+      "plan": [
+        "f21",
+        "-",
+        "-",
+        "-",
+        "F",
+        "-",
+        "f20",
+        "f12",
+        "E",
+        "f21",
+        "f12",
+        "s4",
+        "s3",
+        "f21",
+        "f12",
+        "s2",
+        "s3",
+        "f02",
+        "f21",
+        "f12",
+        "f21",
+        "s4",
+        "s3",
+        "f12"
+      ],
+      "wins": [
+        2,
+        4
+      ]
+    },
+    {
+      "from": 2,
+      "plan": [
+        "s2",
+        "f21",
+        "s3",
+        "F",
+        "-",
+        "-",
+        "-",
+        "f12",
+        "-",
+        "f21",
+        "-",
+        "f12",
+        "-",
+        "f21",
+        "f02",
+        "f12",
+        "E",
+        "f21",
+        "f02",
+        "f12",
+        "-",
+        "f21",
+        "-",
+        "f12"
+      ],
+      "wins": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "from": 3,
+      "plan": [
+        "f21",
+        "-",
+        "s2",
+        "s4",
+        "s3",
+        "E",
+        "f12",
+        "s4",
+        "s3",
+        "f21",
+        "f12",
+        "F",
+        "-",
+        "f21",
+        "-",
+        "f12",
+        "f21",
+        "s2",
+        "f12",
+        "s3",
+        "f21",
+        "s4",
+        "s3",
+        "f12"
+      ],
+      "wins": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "from": 4,
+      "plan": [
+        "f21",
+        "-",
+        "s2",
+        "s3",
+        "F",
+        "f02",
+        "f12",
+        "E",
+        "-",
+        "f21",
+        "f12",
+        "s4",
+        "s3",
+        "f21",
+        "f12",
+        "s4",
+        "s3",
+        "f21",
+        "-",
+        "f12",
+        "-",
+        "f21",
+        "f20",
+        "f12"
+      ],
+      "wins": [
+        0,
+        2,
+        4
+      ]
+    }
+  ]
+}
