@@ -21,8 +21,7 @@ function valley(s,days,hold){
   const caption=(text,arrival)=>`<b class="tag">${text} · day ${arrival}</b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1], at=k=>100*k/total+'%';
-  // The first two always go west and all past the fourth always go east.
-  const pips=Array.from({length:total},(_,k)=>`<i class="${k<next.split?'west':'east'}${k<2||k>=4?' fixed':''}"></i>`).join('');
+  const pips=Array.from({length:total},(_,k)=>`<i class="${k<next.split?'west':'east'}"></i>`).join('');
   const gate=`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
       aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
       aria-valuetext="${next.split} west, ${total-next.split} east">
