@@ -58,7 +58,10 @@ function valley(s,days,hold){
     return pool('loom',l.cloth,l.head,s.upper[i].head,'cloth');
   }
   function crossing(i){
-    return `<span>${'<i class="bundle"></i>'.repeat(s.upper[i].bales)}</span>`;
+    // Bales made yesterday cross today: west wool feeds the east loom, east flax the west loom.
+    const n=s.upper[i].bales;
+    return `<span class="load ${i?'east':'west'} ${n?'':'empty'}">${'<i class="bundle"></i>'.repeat(n)}
+      <b>${n} ${i?'flax':'wool'} bale${n===1?'':'s'} → ${i?'west':'east'} loom</b></span>`;
   }
   function cistern(i){
     const t=towns[i],future=days[2]?.towns[i],unchanged=hold[2]?.towns[i];
@@ -92,7 +95,11 @@ function valley(s,days,hold){
       <i style="--depth:${s.middle[i].head}"></i></div>`)}</div>
     <div class="banks bins">${banks(hopper)}</div>
     <div class="stage">${caption('Sheds',day+2)}<div class="banks">${banks(mill)}</div></div>
-    <div class="bridge" role="img" aria-label="${s.upper[0].bales} bales east, ${s.upper[1].bales} west">${banks(crossing)}</div>
+    <div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
+      <svg class="cross" viewBox="0 0 200 64" aria-hidden="true">
+        <path class="wool ${s.upper[0].bales?'':'empty'}" d="M34 20 C92 22 108 44 168 58"/><path class="wool head" d="M168 58 l-11 -7 l1 10z"/>
+        <path class="flax ${s.upper[1].bales?'':'empty'}" d="M166 20 C108 22 92 44 32 58"/><path class="flax head" d="M32 58 l10 -8 l1 10z"/>
+      </svg>${banks(crossing)}</div>
     <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
     <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
 }
@@ -242,7 +249,7 @@ el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
     const edge=selector=>document.querySelectorAll(selector)[bank];
     const town=today.towns[bank],upper=prev.upper[bank];
     const tank=edge('.tank'),mill=edge('.mill'),loom=edge('.loom');
-    const crossing=edge('.bridge span');
+    const crossing=edge('.bridge .load');
     const drop=(start,end,art,time,count=1)=>{
       for(let i=0;i<count;i++)fly(start,end,'<i class="'+art+'"></i>',time+58*i,270);
     };
