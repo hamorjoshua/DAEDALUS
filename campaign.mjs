@@ -108,12 +108,30 @@ function valley(s,days,hold){
     <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
     <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
 }
+// The crossing arrows leave from the base of each shed vessel, under its bale count,
+// and keep their heads where the bridge drew them.
+function aimCross(){
+  const svg=document.querySelector('.bridge .cross');
+  if(!svg)return;
+  const box=svg.getBoundingClientRect(), k=Math.min(box.width/200,box.height/64);
+  const x0=(box.width-200*k)/2, y0=(box.height-64*k)/2;
+  svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+  document.querySelectorAll('.mill .pool').forEach((pool,i)=>{
+    const p=pool.getBoundingClientRect(), [hx,hy]=i?[34,58]:[166,58];
+    const tail=[p.left+p.width/2-box.left,p.bottom-box.top-4].map(n=>n.toFixed(1));
+    svg.querySelector(':scope>path.'+(i?'flax':'wool'))
+      .setAttribute('d',`M${tail} L${(x0+hx*k).toFixed(1)} ${(y0+hy*k).toFixed(1)}`);
+  });
+}
+addEventListener('resize',aimCross);
+document.fonts?.ready.then(aimCross);
 function preview(){
   const day=history.length, state=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
   guide.update({turn:day,state,towns:draft[0].towns});
   el('warning').textContent='';
   valley(state,draft,hold);
+  aimCross();
   el('calendar').innerHTML=`<table><thead><tr><th>Service</th>${draft.map(d=>
     `<th class="${d.day===day+2?'due':''}">Day ${d.day}</th>`).join('')}</tr></thead>
     <tbody>${['West','East'].map((name,i)=>`<tr><th>${name}</th>${draft.map(d=>{
