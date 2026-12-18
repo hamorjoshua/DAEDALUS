@@ -14,6 +14,8 @@ const names=['E','F'];
 const pair=values=>values.join(' / ');
 let move,seed,board,history;
 
+const reportHtml=t=>`<strong>${t.served?'Served':'Miss'}${t.exports?' +'+t.exports:''}</strong>
+  <span class="headline">${t.head}/${t.headNeeded} head</span><span class="rack">${t.goods}/${t.goodsNeeded} cloth${'<i></i>'.repeat(t.goods)}</span>`;
 // A single vertical slice through time. Each row belongs to a different release.
 function valley(s,days,hold){
   const {day,state:next,towns}=days[0], legal=orders(s);
@@ -43,15 +45,17 @@ function valley(s,days,hold){
   }
   // Both banks share a scale. A five-carrier eastern release can start at ten.
   function pool(kind,i,goods,head,initial,unit){
-    // The vessel shows what is left; the badge beside it shows what the bales or cloth used.
+    // The vessel shows what is left; the red badge beside it shows what the bales or cloth used.
+    // Every number is always present, so the Sign animation has somewhere to land.
     const used=initial-head;
+    const word=unit==='cloth'?'cloth':goods===1?'bale':'bales';
     return `<div class="${kind} plaque ${i?'east':'west'}">
       <div class="vessel">
-        <span class="now" aria-label="${head} head left">${head}</span>
+        <span class="n-head" aria-label="${head} head left">${head}</span>
         <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span></div>
-        ${used>0?`<span class="used" aria-label="${used} head used">−${used}</span>`:''}
+        <span class="n-used" ${used>0?'':'data-none'} aria-label="${used} head used">−${used}</span>
       </div>
-      <b>${goods} ${unit}${unit==='bale'&&goods!==1?'s':''}</b></div>`;
+      <div class="goods"><span class="n-count" aria-label="${goods}">${goods}</span><b>${word}</b></div></div>`;
   }
   function mill(i){
     const u=next.upper[i];
@@ -72,7 +76,7 @@ function valley(s,days,hold){
     const height=n=>Math.min(98,n*10)+'%';
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
-      <b>${i?'East':'West'} · ${s.served[i]}/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
+      <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
       <i class="arrivalGate"></i><div class="readout">
         <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
@@ -80,8 +84,7 @@ function valley(s,days,hold){
           ${future?`<i class="future" style="bottom:${height(future.head)}"></i>`:''}
           ${unchanged?`<i class="ghost" style="bottom:${height(unchanged.head)}"></i>`:''}
         </div></div>
-        <div><strong>${t.served?'Served':'Miss'}${t.exports?' +'+t.exports:''}</strong>
-        <span>${t.head}/${t.headNeeded} head</span><span class="rack">${t.goods}/${t.goodsNeeded} cloth${'<i></i>'.repeat(t.goods)}</span></div>
+        <div class="report">${reportHtml(t)}</div>
       </div>
       <div class="arrival">${future?`Day ${day+2} · ${future.head} head`:'Season ends'}</div>
       ${s.capacity[i]?`<div class="store">Stored <meter min="0" max="2" value="${s.stored[i]}"></meter> ${s.stored[i]}/${cap}</div>`:
@@ -266,37 +269,109 @@ el('valley').addEventListener('keydown',e=>{
   el('valley').querySelector('.dial').focus({preventScroll:true});
 });
 el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
-el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
-  const prev=history.at(-1),[today]=production(prev,move,history.length,board);
-  for(const bank of [0,1]){
-    const edge=selector=>document.querySelectorAll(selector)[bank];
-    const town=today.towns[bank],upper=prev.upper[bank];
-    const tank=edge('.tank'),mill=edge('.mill'),loom=edge('.loom');
-    const crossing=edge('.bridge .load');
-    const drop=(start,end,art,time,count=1)=>{
-      for(let i=0;i<count;i++)fly(start,end,'<i class="'+art+'"></i>',time+58*i,270);
+// Signing moves every number one row down the valley, in the order the water runs:
+// looms deliver to the towns, bales cross to the far looms, then the dam fills the sheds.
+el('sign').onclick=()=>{
+  const prev=history.at(-1), day=history.length, [today]=production(prev,move,day,board);
+  const after=today.state;
+  let ahead=null;
+  if(!after.lost&&day<horizon)ahead=production(after,'-',day+1,board)[0];
+  play(el('valley'),({fly,animate,at})=>{
+    const all=selector=>[...document.querySelectorAll(selector)];
+    // Hide and show set the style at their moment, so the order they were scheduled in does not matter.
+    const hide=(node,time,length=220)=>{
+      if(!node)return;
+      animate(node,[{opacity:1},{opacity:0}],length,time,'none');
+      at(time+length,()=>{node.style.opacity='0';});
     };
-    // Today's delivery was woven before today's bales cross.
-    if(prev.middle[bank].head)drop(edge('.arrivalGate'),tank,'droplet',0);
-    animate(edge('.level'),[{height:prev.stored[bank]*10+'%'},{height:Math.min(98,town.head*10)+'%'}],300,0);
-    at(260,()=>edge('.lamps').querySelectorAll('i').forEach((lamp,i)=>
-      lamp.classList.toggle('on',i<today.state.miss[bank])));
-    drop(loom,edge('.arrivalGate'),'bolt',155,prev.middle[bank].cloth);
-    drop(crossing,document.querySelectorAll('.loom')[1-bank],'bundle',353,upper.bales);
-    animate(crossing,[{opacity:1},{opacity:0}],95,353);
-    animate(edge('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],255);
-    if(!prev.middle[bank].head)edge('.arrivalGate').hidden=true;
-    drop(document.querySelector('.dial .lever'),mill,'droplet',614);
-    for(const [node,amount,to,start] of [[loom,upper.head,today.state.middle[bank].head,505],
-      [mill,2*today.state.upper[bank].carriers,today.state.upper[bank].head,765]]){
-      animate(node.querySelector('.stream'),[{height:amount*10+'%'},{height:to*10+'%'}],210,start);
+    const pulse=(node,time)=>node&&animate(node,[{scale:1},{scale:1.35},{scale:1}],420,time,'none');
+    // Reveal a number where it now belongs, with its new value.
+    const show=(node,time,text)=>{
+      if(!node)return;
+      at(time,()=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';});
+      animate(node,[{opacity:0,scale:.6},{opacity:1,scale:1}],300,time,'none');
+    };
+    // A copy of a number travels; its value may change halfway, as bales meet a short loom.
+    const carry=(from,to,cls,text,time,length,later)=>{
+      if(!from||!to)return;
+      fly(from,to,`<span class="${cls}">${text}</span>`,time,length);
+      const token=document.body.lastElementChild.firstElementChild;
+      if(later!==undefined&&later!==text){
+        at(time+length/2,()=>{token.textContent=later;});
+        pulse(token,time+length/2-210);
+      }
+    };
+    const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
+    const height=n=>Math.min(98,n*10)+'%';
+    for(const bank of [0,1]){
+      const mill=all('.mill')[bank], loom=all('.loom')[bank], far=all('.loom')[1-bank];
+      const town=all('.cistern')[bank], tank=town.querySelector('.tank');
+      const part=(node,cls)=>node.querySelector('.'+cls);
+      const cut=today.towns[bank];
+
+      // 1 · Today's delivery lands. 0–900
+      if(prev.middle[bank].head)fly(town.querySelector('.arrivalGate'),tank,'<i class="droplet"></i>',0,600);
+      animate(town.querySelector('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],700);
+      animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
+      at(800,()=>{
+        town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
+        town.querySelector('.served').textContent=after.served[bank];
+      });
+      for(const marker of town.querySelectorAll('.future,.ghost,.need'))hide(marker,0);
+      hide(town.querySelector('.arrival'),0);
+
+      // 2 · The looms' water and cloth flow down to the towns. 900–2100
+      for(const cls of ['n-head','n-count','n-used'])hide(part(loom,cls),900);
+      carry(part(loom,'n-head'),tank,'n-head',part(loom,'n-head').textContent,900,1100);
+      carry(part(loom,'n-count'),town.querySelector('.rack'),'n-count',part(loom,'n-count').textContent,950,1100);
+      fill(part(loom,'stream'),after.middle[bank].head,0,900,900);
+      const report=town.querySelector('.report');
+      hide(report,900);
+      if(ahead){
+        const next=ahead.towns[bank];
+        animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1500);
+        at(2000,()=>{report.innerHTML=reportHtml(next);town.classList.toggle('missed',!next.served);});
+        at(2000,()=>{report.style.opacity='';});
+        animate(report,[{opacity:0},{opacity:1}],300,2000,'none');
+      }
+
+      // 3 · Shed water runs down its own bank; bales and their water cost cross the bridge. 2100–3700
+      const upper=after.upper[bank];
+      for(const cls of ['n-head','n-count','n-used'])hide(part(mill,cls),2100);
+      carry(part(mill,'n-head'),part(loom,'n-head'),'n-head',upper.head,2100,1100);
+      fill(part(mill,'stream'),upper.head,0,2100,900);
+      fill(part(loom,'stream'),0,upper.head,2600,700);
+      show(part(loom,'n-head'),3200,upper.head);
+      const crossing=all('.bridge .load')[bank];
+      for(let i=0;i<prev.upper[bank].bales;i++)fly(crossing,far,'<i class="bundle"></i>',2150+90*i,1000);
+      hide(crossing,2150,150);
+      if(ahead){
+        const cloth=ahead.state.middle[1-bank].cloth;
+        carry(part(mill,'n-count'),part(far,'n-count'),'n-count',upper.bales,2200,1300,cloth);
+        if(upper.bales)carry(part(mill,'n-used'),part(far,'n-used'),'n-used','−'+upper.bales,2200,1300,'−'+cloth);
+        show(part(far,'n-count'),3450,cloth);
+        show(part(far,'n-used'),3450,'−'+cloth);
+        // The far loom's water drops by the cloth it now weaves.
+        const left=ahead.state.middle[1-bank].head, full=after.upper[1-bank].head;
+        at(3550,()=>{part(far,'n-head').textContent=left;});
+        pulse(part(far,'n-head'),3450);
+        fill(part(far,'stream'),full,left,3550,400);
+
+        // 4 · The dam fills the sheds for the next release. 3700–4600
+        const fresh=ahead.state.upper[bank];
+        fly(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
+        fill(part(mill,'stream'),0,fresh.head,3900,600);
+        show(part(mill,'n-head'),4200,fresh.head);
+        show(part(mill,'n-used'),4200,'−'+fresh.bales);
+        show(part(mill,'n-count'),4200,fresh.bales);
+      }
     }
-  }
-  document.querySelectorAll('.race i').forEach(n=>animate(n,[
-    {backgroundPosition:'0 0',opacity:.4},{opacity:1},{backgroundPosition:'0 100px',opacity:.4}
-  ],900));
-},()=>{
-  history.push(step(history.at(-1),move,history.length,board));
-  render();
-});
+    document.querySelectorAll('.race i').forEach(n=>animate(n,[
+      {backgroundPosition:'0 0',opacity:.4},{opacity:1},{backgroundPosition:'0 300px',opacity:.4}
+    ],4600));
+  },()=>{
+    history.push(step(history.at(-1),move,history.length,board));
+    render();
+  },4800);
+};
 start();
