@@ -3,7 +3,7 @@ export const glossary=[
   {id:'head',words:['head'],title:'Head of water',
     text:'Units of water. Each carrier released brings 2. A town needs 3 head a day, or 4 on some days once it has 12 services.'},
   {id:'carriers',words:['carriers · split west','split west','carriers','Carriers'],title:'Carriers and the split',
-    text:'Today’s release from the dam. You choose how many carriers go west; the rest go east. Each brings 2 head down its bank.'},
+    text:'Today’s release from the dam. Drag the lever to send 2, 3 or 4 carriers west; the rest go east. Each brings 2 head down its bank.'},
   {id:'wool',words:['Wool','wool'],title:'Wool',
     text:'Raw fibre for the west shed, 0 to 2 a day. Wool and flax together must be at least 2.'},
   {id:'flax',words:['Flax','flax'],title:'Flax',

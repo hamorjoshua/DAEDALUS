@@ -1,4 +1,4 @@
-import {drag,play} from './interaction.mjs';
+import {play} from './interaction.mjs';
 import {initial,orders,step,normalize,verdict,horizon} from './tools/balance/game.mjs';
 import {production} from './tools/balance/forecast.mjs';
 import {createTips} from './tips.mjs';
@@ -21,8 +21,17 @@ function valley(s,days,hold){
   const {day,state:next,towns}=days[0], legal=orders(s);
   const banks=fn=>[0,1].map(fn).join('');
   const caption=(text,arrival)=>`<b class="tag">${text} · day ${arrival}</b>`;
-  const gate=[2,3,4].map(n=>`<button data-key="s${n}" data-order="s${n}" aria-pressed="${next.split===n}"
-      aria-label="${n} carriers west">${n}</button>`).join('');
+  // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
+  const total=board.supply[day-1], at=k=>100*k/total+'%';
+  // The first two always go west and all past the fourth always go east.
+  const pips=Array.from({length:total},(_,k)=>`<i class="${k<next.split?'west':'east'}${k<2||k>=4?' fixed':''}"></i>`).join('');
+  const gate=`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
+      aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
+      aria-valuetext="${next.split} west, ${total-next.split} east">
+    <span class="side">West<b>${next.split}</b></span>
+    <span class="track"><span class="pips">${pips}</span>${next.split!==s.split?`<i class="was" style="left:${at(s.split)}" aria-hidden="true"></i>`:''}
+      <i class="lever" style="left:${at(next.split)}" aria-hidden="true"></i></span>
+    <span class="side">East<b>${total-next.split}</b></span></div>`;
   function hopper(i){
     const name=i?'Flax':'Wool';
     const buttons=[0,1,2].map(n=>{
@@ -79,7 +88,7 @@ function valley(s,days,hold){
   }
   el('holdOrder').setAttribute('aria-pressed',move==='-');
   el('valley').innerHTML=`
-    <section class="dam"><b>${board.supply[day-1]} carriers · split west</b><div class="gate">${gate}</div></section>
+    <section class="dam"><b>${total} carriers today · drag to split</b>${gate}</section>
     <div class="waterway" aria-hidden="true">${banks(i=>`<div class="race">
       <i style="--depth:${next.upper[i].head}"></i>
       <i style="--depth:${next.middle[i].head}"></i>
@@ -202,7 +211,36 @@ el('valley').onclick=e=>{
   choose(btn.dataset.order);
   el('valley').querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
 };
-drag('.gate button','.gate button',()=> 'Split west',(_,to)=>choose(to.dataset.order));
+// Drag or tap along the dial; the nearest legal boundary wins. Arrow keys step it.
+function splitAt(x){
+  const track=el('valley').querySelector('.dial .track').getBoundingClientRect();
+  const total=board.supply[history.length-1];
+  const k=Math.max(2,Math.min(4,Math.round((x-track.left)/track.width*total)));
+  if(k!==currentSplit())choose('s'+k);
+}
+const currentSplit=()=>+el('valley').querySelector('.dial').getAttribute('aria-valuenow');
+let sliding=false;
+el('valley').addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.dial'))return;
+  sliding=true;
+  e.preventDefault();
+  splitAt(e.clientX);
+});
+document.addEventListener('pointermove',e=>{if(sliding)splitAt(e.clientX)});
+for(const end of ['pointerup','pointercancel'])document.addEventListener(end,()=>{
+  if(!sliding)return;
+  sliding=false;
+  el('valley').querySelector('.dial')?.focus({preventScroll:true});
+});
+el('valley').addEventListener('keydown',e=>{
+  if(!e.target.closest('.dial'))return;
+  const step={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const k=currentSplit()+step;
+  if(k>=2&&k<=4)choose('s'+k);
+  el('valley').querySelector('.dial').focus({preventScroll:true});
+});
 el('undo').onclick=el('reopen').onclick=()=>{history.pop();told.pop();render();};
 el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
   const prev=history.at(-1),[today]=production(prev,move,history.length,board);
@@ -224,7 +262,7 @@ el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
     animate(crossing,[{opacity:1},{opacity:0}],95,353);
     animate(edge('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],255);
     if(!prev.middle[bank].head)edge('.arrivalGate').hidden=true;
-    drop(document.querySelector('.gate button[aria-pressed=true]'),mill,'droplet',614);
+    drop(document.querySelector('.dial .lever'),mill,'droplet',614);
     for(const [node,amount,to,start] of [[loom,upper.head,today.state.middle[bank].head,505],
       [mill,2*today.state.upper[bank].carriers,today.state.upper[bank].head,765]]){
       animate(node.querySelector('.stream'),[{height:amount*10+'%'},{height:to*10+'%'}],210,start);
