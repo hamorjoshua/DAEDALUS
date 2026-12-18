@@ -14,6 +14,11 @@ const names=['E','F'];
 const pair=values=>values.join(' / ');
 let move,seed,board,history;
 
+function raceWidths(state,forecast,bank){
+  return [forecast.upper[bank].head,forecast.middle[bank].head,state.middle[bank].head]
+    .map(head=>Math.min(95,head*12)+'%');
+}
+
 // What each town must receive on the days already in the valley (today, the looms, the sheds).
 // A need the current plan falls short of shows in red.
 const schedule=(days,i)=>days.slice(0,3).map(({day,towns})=>{
@@ -101,9 +106,7 @@ function valley(s,days,hold){
   el('valley').innerHTML=`
     <section class="dam"><b>${total} carriers today · drag to split</b>${gate}</section>
     <div class="waterway" aria-hidden="true">${banks(i=>`<div class="race">
-      <i style="--depth:${next.upper[i].head}"></i>
-      <i style="--depth:${next.middle[i].head}"></i>
-      <i style="--depth:${s.middle[i].head}"></i></div>`)}</div>
+      ${raceWidths(s,next,i).map(width=>`<i style="width:${width}"></i>`).join('')}</div>`)}</div>
     <div class="banks bins">${banks(hopper)}</div>
     <div class="stage">${caption('Sheds',day+2)}<div class="banks">${banks(mill)}</div></div>
     <div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
@@ -115,7 +118,7 @@ function valley(s,days,hold){
       </svg>${banks(crossing)}</div>
     <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
     <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>
-    <button class="wheel" aria-label="Turn the wheel to sign release ${day}"></button>`;
+    <button class="wheel" aria-label="Turn the wheel to sign release ${day}"><span aria-hidden="true"></span></button>`;
 }
 // The crossing arrows leave from the base of each shed vessel, under its bale count,
 // and keep their heads where the bridge drew them.
@@ -286,6 +289,11 @@ el('sign').onclick=()=>{
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('valley'),({fly,animate,at})=>{
+    // The 17 painted frames cover one spoke interval, ending in the resting pose.
+    animate(el('valley').querySelector('.wheel span'),[
+      {backgroundPosition:'0% 0',opacity:1,easing:'steps(16, end)'},
+      {backgroundPosition:'100% 0',opacity:1}
+    ],850,0,'none');
     const all=selector=>[...document.querySelectorAll(selector)];
     const set=(node,text)=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';};
     // A solid copy travels with no fading: the original vanishes as it leaves, and the
@@ -386,9 +394,15 @@ el('sign').onclick=()=>{
         appear(part(mill,'n-count'),String(fresh.bales));
       }
     }
-    document.querySelectorAll('.race i').forEach(n=>animate(n,[
-      {backgroundPosition:'0 0',opacity:.4},{opacity:1},{backgroundPosition:'0 300px',opacity:.4}
-    ],4600));
+    all('.race').forEach((race,bank)=>{
+      const widths=ahead && raceWidths(after,ahead.state,bank);
+      [...race.children].forEach((stream,i)=>{
+        // Travel six texture tiles downstream and land at the resting position.
+        animate(stream,[{backgroundPosition:'0 calc(-6 * var(--tile-height))'},{opacity:1},{backgroundPosition:'0 0'}],4600);
+        if(widths && widths[i]!==stream.style.width)
+          animate(stream,[{width:stream.style.width},{width:widths[i]}],700,3700);
+      });
+    });
   },()=>{
     history.push(step(history.at(-1),move,history.length,board));
     render();

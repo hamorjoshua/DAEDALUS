@@ -188,8 +188,10 @@ meter { width:30% }
 .race { display:flex; flex-direction:column; align-items:center; position:absolute; width:13%; height:100%; left:25% }
 .race+.race { left:62% }
 .race i {
-  flex:1; width:min(95%,calc(var(--depth) * 12%)); opacity:.72; border-radius:42%;
+  flex:1; opacity:.72; border-radius:42%;
   background:repeating-linear-gradient(168deg,#7af5ff 0,#1cadd1 11px,#23a5c4 22px,#b5fbff 24px);
+  --tile-height:49px;
+  background-size:100% var(--tile-height);
   box-shadow:inset 4px 0 5px #bffffe, inset -4px 0 6px #097d9e;
 }
 .rack i { display:inline-block; width:12px; height:14px; background:url(mill.webp) 0 50%/300% 300%; vertical-align:middle; margin-left:-2px }
@@ -198,7 +200,8 @@ meter { width:30% }
 #intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
 #skip { bottom:12px }
 .flying { line-height:1 }
-.arrivalGate { display:block; height:2px }
+/* Keep the gate out of the layout, including while it is idle. */
+.arrivalGate { position:absolute }
 .tag { background:transparent url(pieces/sign.webp) center/100% 100% no-repeat; border:0; box-shadow:none; color:#ffedd1; padding:6px 22px; border-radius:0; text-shadow:0 1px 2px #351907 }
 .bridge { width:53%; height:42px; position:relative; margin:auto; display:flex; align-items:center; justify-content:space-around; background:url(pieces/bridge.webp) center/100% 100% no-repeat }
 .bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
@@ -241,7 +244,7 @@ meter { width:30% }
 .tank .future { border-color:#fff081; transform:translateY(-1px) }
 .tank .ghost { border-top-color:#bbfcff; width:90%; left:5%; transform:translateY(1px) }
 .cistern { position:relative }
-.playing .arrivalGate { position:absolute; z-index:2; width:14px; left:18%; top:-10px; height:80px; transform-origin:top; background:linear-gradient(90deg,#0a78a4,#90f7ff,#0c97c3); border-radius:4px 4px 12px 12px; pointer-events:none }
+.playing .arrivalGate { z-index:2; width:14px; left:18%; top:-10px; height:80px; transform-origin:top; background:linear-gradient(90deg,#0a78a4,#90f7ff,#0c97c3); border-radius:4px 4px 12px 12px; pointer-events:none }
 .playing .future,.playing .ghost { opacity:0 }
 
 /* Carry the header colour into the iOS status area, with no rubber-band pull past the top or bottom of the page. */
@@ -317,13 +320,15 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 /* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
 #skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
 /* The cloth tucks onto the tank, as at the looms; the schedule is a separate card below. */
-.cistern .readout { gap:0 }
+.cistern .readout { gap:0; margin-top:2px }
 .cistern .readout>div.goods { margin-top:-9px; position:relative; z-index:1 }
 .needs { margin-top:9px; background:#2b1a10d9; color:#ffe9c2; border:1px solid #b5895a; padding:3px 4px }
 .needs div+div { border-top:1px dashed #b5895a88 }
 .needs .short { color:#ff8f7d }
-/* A tap area over the wheel painted in falls.webp (centre about 50% / 81%), which signs the release. */
-#valley .wheel { position:absolute; left:50%; top:81%; translate:-50% -50%; width:21%; height:10%; min-width:0; min-height:0;
+/* Match the 224 × 160 valve crop at (400,1172) in the 1024 × 1536 board painting. */
+#valley .wheel { position:absolute; left:50%; top:81.5104%; translate:-50% -50%; width:21.875%; height:10.4167%; min-width:0; min-height:0;
   padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; z-index:3 }
+#valley .wheel span { display:block; width:100%; height:100%; opacity:0; pointer-events:none;
+  background:url(pieces/valve-turn.webp) 0 0/1700% 100% no-repeat }
 #valley .wheel:focus-visible { outline:3px solid #ffd369; outline-offset:2px }
 .needs div { font-size:clamp(10px,3vw,12px); white-space:nowrap }
