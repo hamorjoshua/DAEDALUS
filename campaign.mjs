@@ -14,9 +14,12 @@ const names=['E','F'];
 const pair=values=>values.join(' / ');
 let move,seed,board,history;
 
-// What the town must receive; a part that falls short shows in red.
-const needs=t=>`Needs <span class="${t.head<t.headNeeded?'short':''}">${t.headNeeded} head</span> · `+
-  `<span class="${t.goods<t.goodsNeeded?'short':''}">${t.goodsNeeded} cloth</span>`;
+// What each town must receive on the days already in the valley (today, the looms, the sheds).
+// A need the current plan falls short of shows in red.
+const schedule=(days,i)=>days.slice(0,3).map(({day,towns})=>{
+  const t=towns[i], short=bad=>bad?' class="short"':'';
+  return `<div>Day ${day} · <span${short(t.head<t.headNeeded)}>${t.headNeeded} head</span> · <span${short(t.goods<t.goodsNeeded)}>${t.goodsNeeded} cloth</span></div>`;
+}).join('');
 // A single vertical slice through time. Each row belongs to a different release.
 function valley(s,days,hold){
   const {day,state:next,towns}=days[0], legal=orders(s);
@@ -73,7 +76,6 @@ function valley(s,days,hold){
   }
   function cistern(i){
     const t=towns[i];
-    const buy=names[i], cap=next.capacity[i], selected=move===buy;
     const height=n=>Math.min(98,n*10)+'%';
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
@@ -85,12 +87,15 @@ function valley(s,days,hold){
         </div><span class="n-head">${t.head}</span></div>
         <div class="goods" aria-hidden="true"><span class="n-count">${t.goods}</span><b>cloth</b></div>
       </div>
-      <div class="needs">${needs(t)}</div>
-      ${s.capacity[i]?`<div class="store">Stored <meter min="0" max="2" value="${s.stored[i]}"></meter> ${s.stored[i]}/${cap}</div>`:
-        `<button data-key="${buy}" data-order="${buy}" aria-pressed="${selected}" ${legal.includes(buy)?'':'disabled'}>
-          ${selected?'Buy tank':'Add tank'} · 3</button>`}
+      <div class="needs">${schedule(days,i)}</div>
     </section>`;
   }
+  // Tanks are bought below the board, out of the default view.
+  el('tanks').innerHTML=[0,1].map(i=>{
+    const buy=names[i], side=i?'East':'West';
+    return s.capacity[i]?`<div class="store">${side} tank <meter min="0" max="2" value="${s.stored[i]}"></meter> ${s.stored[i]}/${next.capacity[i]}</div>`:
+      `<button data-order="${buy}" aria-pressed="${move===buy}" ${legal.includes(buy)?'':'disabled'}>${side} · ${move===buy?'Buy tank':'Add tank'} · 3</button>`;
+  }).join('');
   el('holdOrder').setAttribute('aria-pressed',move==='-');
   el('valley').innerHTML=`
     <section class="dam"><b>${total} carriers today · drag to split</b>${gate}</section>
@@ -230,6 +235,7 @@ function choose(choice){
   preview();
 }
 el('holdOrder').onclick=()=>choose('-');
+el('tanks').onclick=e=>{const btn=e.target.closest('button');if(btn)choose(btn.dataset.order);};
 el('valley').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
@@ -273,8 +279,8 @@ el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
 el('sign').onclick=()=>{
   const prev=history.at(-1), day=history.length, [today]=production(prev,move,day,board);
   const after=today.state;
-  let ahead=null;
-  if(!after.lost&&day<horizon)ahead=production(after,'-',day+1,board)[0];
+  let coming=null,ahead=null;
+  if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('valley'),({fly,animate,at})=>{
     const all=selector=>[...document.querySelectorAll(selector)];
     // Hide and show set the style at their moment, so the order they were scheduled in does not matter.
@@ -332,7 +338,7 @@ el('sign').onclick=()=>{
         animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1500);
         show(part(town,'n-head'),2000,next.head);
         show(part(town,'n-count'),2000,next.goods);
-        at(2000,()=>{need.innerHTML=needs(next);town.classList.toggle('missed',!next.served);need.style.opacity='';});
+        at(2000,()=>{need.innerHTML=schedule(coming,bank);town.classList.toggle('missed',!next.served);need.style.opacity='';});
         animate(need,[{opacity:0},{opacity:1}],300,2000,'none');
       }
 
