@@ -273,12 +273,12 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 .dial:focus-visible { outline:2px solid #ffdd8f }
 @media (prefers-reduced-motion: reduce) { .dial .lever { transition:none } }
 
-/* The crossing: two arrows in an X show each bank's bales going to the other bank's loom. */
+/* The crossing: two straight arrows in an X, starting under each label, carry each bank's bales to the other bank's loom. */
 .bridge { display:block; width:92%; height:72px; margin:4px auto -2px }
 .bridge .cross { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 1px 2px #000c) }
 .bridge .cross path { fill:none; stroke-width:6; stroke-linecap:round }
 .bridge .cross .wool { stroke:#e0703a } .bridge .cross .flax { stroke:#2aa3b3 }
-.bridge .cross .head { stroke-width:2; stroke-linejoin:round }
+.bridge .cross .head { stroke:none }
 .bridge .cross .wool.head { fill:#e0703a } .bridge .cross .flax.head { fill:#2aa3b3 }
 .bridge .cross .empty { stroke-dasharray:4 7; opacity:.7 }
 .bridge .load { position:absolute; top:0; display:flex; align-items:center; gap:2px; margin:0; filter:none }

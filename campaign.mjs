@@ -97,8 +97,10 @@ function valley(s,days,hold){
     <div class="stage">${caption('Sheds',day+2)}<div class="banks">${banks(mill)}</div></div>
     <div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
       <svg class="cross" viewBox="0 0 200 64" aria-hidden="true">
-        <path class="wool ${s.upper[0].bales?'':'empty'}" d="M34 20 C92 22 108 44 168 58"/><path class="wool head" d="M168 58 l-11 -7 l1 10z"/>
-        <path class="flax ${s.upper[1].bales?'':'empty'}" d="M166 20 C108 22 92 44 32 58"/><path class="flax head" d="M32 58 l10 -8 l1 10z"/>
+        <defs>${['wool','flax'].map(k=>`<marker id="${k}Head" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">
+          <path class="${k} head" d="M0 0 4 2 0 4z"/></marker>`).join('')}</defs>
+        <path class="wool ${s.upper[0].bales?'':'empty'}" d="M46 8 L166 58" marker-end="url(#woolHead)"/>
+        <path class="flax ${s.upper[1].bales?'':'empty'}" d="M154 8 L34 58" marker-end="url(#flaxHead)"/>
       </svg>${banks(crossing)}</div>
     <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
     <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
