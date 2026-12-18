@@ -115,7 +115,7 @@ function valley(s,days,hold){
       </svg>${banks(crossing)}</div>
     <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
     <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>
-    <button class="wheel" aria-label="Turn the wheel to sign release ${day}"></button>`;
+    <button class="wheel" aria-label="Turn the wheel to sign release ${day}"><span aria-hidden="true"></span></button>`;
 }
 // The crossing arrows leave from the base of each shed vessel, under its bale count,
 // and keep their heads where the bridge drew them.
@@ -286,6 +286,11 @@ el('sign').onclick=()=>{
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('valley'),({fly,animate,at})=>{
+    // The 17 painted frames cover one spoke interval, ending in the resting pose.
+    animate(el('valley').querySelector('.wheel span'),[
+      {backgroundPosition:'0% 0',opacity:1,easing:'steps(16, end)'},
+      {backgroundPosition:'100% 0',opacity:1}
+    ],850,0,'none');
     const all=selector=>[...document.querySelectorAll(selector)];
     const set=(node,text)=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';};
     // A solid copy travels with no fading: the original vanishes as it leaves, and the
