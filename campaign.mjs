@@ -316,6 +316,12 @@ el('sign').onclick=()=>{
       at(time+length,()=>piece.remove());
     };
     const vanish=(node,time)=>node&&at(time,()=>{node.style.opacity='0';});
+    // Fade without a forwards fill, so a later set() can show the node again.
+    const fade=(node,time,length=600)=>{
+      if(!node)return;
+      animate(node,[{opacity:getComputedStyle(node).opacity},{opacity:0}],length,time,'none');
+      at(time+50,()=>{node.style.opacity='0';});
+    };
     const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
     const height=n=>Math.min(98,n*10)+'%';
     for(const bank of [0,1]){
@@ -338,7 +344,10 @@ el('sign').onclick=()=>{
       const loomCloth=part(loom,'n-count').textContent;
       travel(part(loom,'n-head'),part(town,'n-head'),'n-head',next?next.head:part(loom,'n-head').textContent,900,1100);
       travel(part(loom,'n-count'),part(town,'n-count'),'n-count',loomCloth,900,1100,next?next.goods:loomCloth);
-      vanish(part(loom,'n-used'),900);
+      fade(part(loom,'n-used'),900);
+      // Yesterday's delivered numbers fade out while today's come down.
+      fade(part(town,'n-head'),900,800);
+      fade(part(town,'n-count'),900,800);
       fill(part(loom,'stream'),after.middle[bank].head,0,900,900);
       const need=town.querySelector('.needs');
       if(next){
