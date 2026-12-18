@@ -14,8 +14,9 @@ const names=['E','F'];
 const pair=values=>values.join(' / ');
 let move,seed,board,history;
 
-const reportHtml=t=>`<strong>${t.served?'Served':'Miss'}${t.exports?' +'+t.exports:''}</strong>
-  <span class="headline">${t.head}/${t.headNeeded} head</span><span class="rack">${t.goods}/${t.goodsNeeded} cloth${'<i></i>'.repeat(t.goods)}</span>`;
+// What the town must receive; a part that falls short shows in red.
+const needs=t=>`Needs <span class="${t.head<t.headNeeded?'short':''}">${t.headNeeded} head</span> · `+
+  `<span class="${t.goods<t.goodsNeeded?'short':''}">${t.goodsNeeded} cloth</span>`;
 // A single vertical slice through time. Each row belongs to a different release.
 function valley(s,days,hold){
   const {day,state:next,towns}=days[0], legal=orders(s);
@@ -71,22 +72,20 @@ function valley(s,days,hold){
     return `<span class="load ${i?'east':'west'} ${n?'':'empty'}">${'<i class="bundle"></i>'.repeat(n)}</span>`;
   }
   function cistern(i){
-    const t=towns[i],future=days[2]?.towns[i],unchanged=hold[2]?.towns[i];
+    const t=towns[i];
     const buy=names[i], cap=next.capacity[i], selected=move===buy;
     const height=n=>Math.min(98,n*10)+'%';
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
-      <i class="arrivalGate"></i><div class="readout">
+      <i class="arrivalGate"></i><div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
         <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
-          ${future?`<i class="future" style="bottom:${height(future.head)}"></i>`:''}
-          ${unchanged?`<i class="ghost" style="bottom:${height(unchanged.head)}"></i>`:''}
-        </div></div>
-        <div class="report">${reportHtml(t)}</div>
+        </div><span class="n-head">${t.head}</span></div>
+        <div class="goods" aria-hidden="true"><span class="n-count">${t.goods}</span><b>cloth</b></div>
       </div>
-      <div class="arrival">${future?`Day ${day+2} · ${future.head} head`:'Season ends'}</div>
+      <div class="needs">${needs(t)}</div>
       ${s.capacity[i]?`<div class="store">Stored <meter min="0" max="2" value="${s.stored[i]}"></meter> ${s.stored[i]}/${cap}</div>`:
         `<button data-key="${buy}" data-order="${buy}" aria-pressed="${selected}" ${legal.includes(buy)?'':'disabled'}>
           ${selected?'Buy tank':'Add tank'} · 3</button>`}
@@ -317,22 +316,24 @@ el('sign').onclick=()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
         town.querySelector('.served').textContent=after.served[bank];
       });
-      for(const marker of town.querySelectorAll('.future,.ghost,.need'))hide(marker,0);
-      hide(town.querySelector('.arrival'),0);
+      hide(town.querySelector('.need'),0);
 
       // 2 · The looms' water and cloth flow down to the towns. 900–2100
       for(const cls of ['n-head','n-count','n-used'])hide(part(loom,cls),900);
-      carry(part(loom,'n-head'),tank,'n-head',part(loom,'n-head').textContent,900,1100);
-      carry(part(loom,'n-count'),town.querySelector('.rack'),'n-count',part(loom,'n-count').textContent,950,1100);
+      carry(part(loom,'n-head'),part(town,'n-head'),'n-head',part(loom,'n-head').textContent,900,1100);
+      carry(part(loom,'n-count'),part(town,'n-count'),'n-count',part(loom,'n-count').textContent,950,1100);
+      hide(part(town,'n-head'),900);
+      hide(part(town,'n-count'),900);
       fill(part(loom,'stream'),after.middle[bank].head,0,900,900);
-      const report=town.querySelector('.report');
-      hide(report,900);
+      const need=town.querySelector('.needs');
+      hide(need,900);
       if(ahead){
         const next=ahead.towns[bank];
         animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1500);
-        at(2000,()=>{report.innerHTML=reportHtml(next);town.classList.toggle('missed',!next.served);});
-        at(2000,()=>{report.style.opacity='';});
-        animate(report,[{opacity:0},{opacity:1}],300,2000,'none');
+        show(part(town,'n-head'),2000,next.head);
+        show(part(town,'n-count'),2000,next.goods);
+        at(2000,()=>{need.innerHTML=needs(next);town.classList.toggle('missed',!next.served);need.style.opacity='';});
+        animate(need,[{opacity:0},{opacity:1}],300,2000,'none');
       }
 
       // 3 · Shed water runs down its own bank; bales and their water cost cross the bridge. 2100–3700

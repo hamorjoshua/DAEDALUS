@@ -154,13 +154,13 @@ meter { width:30% }
   #forecast { margin-bottom:20px; font-size:14px }
   #forecast b { font-size:22px }
 }
-.bin b:before,.mill b:before,.loom b:before,#sign:before,.bolt,.bundle,.droplet {
+.bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,#sign:before,.bolt,.bundle,.droplet {
   content:''; display:inline-block; width:24px; height:24px; margin:-5px 4px -4px 0; vertical-align:middle;
   background:url(mill.webp) 0 0/300% 300% no-repeat;
 }
 .bin:nth-child(2) b:before { background-position:50% 0 }
 .mill b:before,.bundle { background-position:100% 0 }
-.loom b:before,.bolt { background-position:0 50% }
+.loom b:before,.cistern .goods b:before,.bolt { background-position:0 50% }
 .droplet { background-position:50% 50% }
 #sign:before { background-position:100% 50%; width:32px; height:32px }
 @media(max-width:360px) {
@@ -299,3 +299,9 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 /* The count and its goods are separate: a number, then the icon and word. */
 .goods { display:flex; align-items:center; gap:4px; margin-top:-7px; z-index:1; position:relative }
 .plaque .goods b { margin:0 }
+/* Each town shows what it was delivered: head in the tank, cloth beside it, then its need. */
+.cistern .tank .n-head { position:absolute; top:50%; left:50%; translate:-50% -50%; z-index:2 }
+.readout>div.goods { background:none; box-shadow:none; padding:0; margin:0; gap:4px; white-space:nowrap }
+.cistern .goods b { display:inline-flex; align-items:center; background:#fff2cde8; color:#321e12; border-radius:3px; box-shadow:0 1px 3px #240b0477; padding:2px 5px; font:bold 14px var(--display) }
+.needs { background:#fff0cfdd; border-radius:3px; padding:2px; margin-bottom:3px; font-size:12px; font-weight:bold }
+.needs .short { color:#b3261e }
