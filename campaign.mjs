@@ -42,20 +42,25 @@ function valley(s,days,hold){
     return `<div class="bin"><b>${name}</b><div>${buttons}</div></div>`;
   }
   // Both banks share a scale. A five-carrier eastern release can start at ten.
-  function pool(kind,goods,head,initial,unit){
-    return `<div class="${kind} plaque">
-      <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span>
-        <i style="bottom:${initial*10}%"></i></div>
-      <b>${goods} ${unit}${unit==='bale'&&goods!==1?'s':''}</b>
-      <small>${initial} → ${head} head</small></div>`;
+  function pool(kind,i,goods,head,initial,unit){
+    // The vessel shows what is left; the badge beside it shows what the bales or cloth used.
+    const used=initial-head;
+    return `<div class="${kind} plaque ${i?'east':'west'}">
+      <div class="vessel">
+        <span class="now" aria-label="${head} head left">${head}</span>
+        <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span>
+          <i style="bottom:${initial*10}%"></i></div>
+        ${used>0?`<span class="used" aria-label="${used} head used">−${used}</span>`:''}
+      </div>
+      <b>${goods} ${unit}${unit==='bale'&&goods!==1?'s':''}</b></div>`;
   }
   function mill(i){
     const u=next.upper[i];
-    return pool('mill',u.bales,u.head,2*u.carriers,'bale');
+    return pool('mill',i,u.bales,u.head,2*u.carriers,'bale');
   }
   function loom(i){
     const l=next.middle[i];
-    return pool('loom',l.cloth,l.head,s.upper[i].head,'cloth');
+    return pool('loom',i,l.cloth,l.head,s.upper[i].head,'cloth');
   }
   function crossing(i){
     // Bales made yesterday cross today: west wool feeds the east loom, east flax the west loom.
