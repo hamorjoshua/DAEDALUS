@@ -375,11 +375,15 @@ el('sign').onclick=()=>{
         const fresh=ahead.state.upper[bank];
         glide(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
         fill(part(mill,'stream'),0,fresh.head,3900,600);
-        at(4300,()=>{
-          set(part(mill,'n-head'),String(fresh.head));
-          set(part(mill,'n-used'),'−'+fresh.bales);
-          set(part(mill,'n-count'),String(fresh.bales));
-        });
+        // The new shed numbers fade in as the water fills.
+        const appear=(node,text)=>{
+          at(4000,()=>{set(node,text);node.style.opacity='0';});
+          animate(node,[{opacity:0},{opacity:1}],600,4000,'none');
+          at(4020,()=>{node.style.opacity='';});
+        };
+        appear(part(mill,'n-head'),String(fresh.head));
+        appear(part(mill,'n-used'),'−'+fresh.bales);
+        appear(part(mill,'n-count'),String(fresh.bales));
       }
     }
     document.querySelectorAll('.race i').forEach(n=>animate(n,[
