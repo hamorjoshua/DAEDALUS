@@ -283,94 +283,91 @@ el('sign').onclick=()=>{
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('valley'),({fly,animate,at})=>{
     const all=selector=>[...document.querySelectorAll(selector)];
-    // Hide and show set the style at their moment, so the order they were scheduled in does not matter.
-    const hide=(node,time,length=220)=>{
-      if(!node)return;
-      animate(node,[{opacity:1},{opacity:0}],length,time,'none');
-      at(time+length,()=>{node.style.opacity='0';});
-    };
-    const pulse=(node,time)=>node&&animate(node,[{scale:1},{scale:1.35},{scale:1}],420,time,'none');
-    // Reveal a number where it now belongs, with its new value.
-    const show=(node,time,text)=>{
-      if(!node)return;
-      at(time,()=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';});
-      animate(node,[{opacity:0,scale:.6},{opacity:1,scale:1}],300,time,'none');
-    };
-    // A copy of a number travels; its value may change halfway, as bales meet a short loom.
-    const carry=(from,to,cls,text,time,length,later)=>{
+    const set=(node,text)=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';};
+    // A solid copy travels with no fading: the original vanishes as it leaves, and the
+    // destination takes its value as it lands. Water carries its new value from the start;
+    // cloth and its water cost change, if they change, only on arrival.
+    const travel=(from,to,cls,text,time,length,arrive=text)=>{
       if(!from||!to)return;
       fly(from,to,`<span class="${cls}">${text}</span>`,time,length);
-      const token=document.body.lastElementChild.firstElementChild;
-      if(later!==undefined&&later!==text){
-        at(time+length/2,()=>{token.textContent=later;});
-        pulse(token,time+length/2-210);
-      }
+      const piece=document.body.lastElementChild;
+      piece.getAnimations().forEach(a=>a.cancel());
+      piece.style.opacity='0';
+      const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+      const dx=b.x+b.width/2-a.x-a.width/2, dy=b.y+b.height/2-a.y-a.height/2;
+      at(time,()=>{piece.style.opacity='';from.style.opacity='0';});
+      animate(piece,[{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`}],length,time);
+      at(time+length,()=>{set(to,String(arrive));piece.remove();});
     };
+    // Icons glide without fading and shrink into where they land.
+    const glide=(from,to,html,time,length)=>{
+      if(!from||!to)return;
+      fly(from,to,html,time,length);
+      const piece=document.body.lastElementChild;
+      piece.getAnimations().forEach(a=>a.cancel());
+      piece.style.opacity='0';
+      const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+      const move=`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px)`;
+      at(time,()=>{piece.style.opacity='';});
+      animate(piece,[{transform:'translate(0,0)'},{transform:move,offset:.85},{transform:move+' scale(.2)'}],length,time);
+      at(time+length,()=>piece.remove());
+    };
+    const vanish=(node,time)=>node&&at(time,()=>{node.style.opacity='0';});
     const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
     const height=n=>Math.min(98,n*10)+'%';
     for(const bank of [0,1]){
       const mill=all('.mill')[bank], loom=all('.loom')[bank], far=all('.loom')[1-bank];
       const town=all('.cistern')[bank], tank=town.querySelector('.tank');
       const part=(node,cls)=>node.querySelector('.'+cls);
-      const cut=today.towns[bank];
+      const cut=today.towns[bank], next=ahead?.towns[bank];
 
       // 1 · Today's delivery lands. 0–900
-      if(prev.middle[bank].head)fly(town.querySelector('.arrivalGate'),tank,'<i class="droplet"></i>',0,600);
+      if(prev.middle[bank].head)glide(town.querySelector('.arrivalGate'),tank,'<i class="droplet"></i>',0,600);
       animate(town.querySelector('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],700);
       animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
       at(800,()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
         town.querySelector('.served').textContent=after.served[bank];
       });
-      hide(town.querySelector('.need'),0);
+      vanish(town.querySelector('.need'),0);
 
-      // 2 · The looms' water and cloth flow down to the towns. 900–2100
-      for(const cls of ['n-head','n-count','n-used'])hide(part(loom,cls),900);
-      carry(part(loom,'n-head'),part(town,'n-head'),'n-head',part(loom,'n-head').textContent,900,1100);
-      carry(part(loom,'n-count'),part(town,'n-count'),'n-count',part(loom,'n-count').textContent,950,1100);
-      hide(part(town,'n-head'),900);
-      hide(part(town,'n-count'),900);
+      // 2 · The looms' water and cloth flow down to the towns. 900–2000
+      const loomCloth=part(loom,'n-count').textContent;
+      travel(part(loom,'n-head'),part(town,'n-head'),'n-head',next?next.head:part(loom,'n-head').textContent,900,1100);
+      travel(part(loom,'n-count'),part(town,'n-count'),'n-count',loomCloth,900,1100,next?next.goods:loomCloth);
+      vanish(part(loom,'n-used'),900);
       fill(part(loom,'stream'),after.middle[bank].head,0,900,900);
       const need=town.querySelector('.needs');
-      hide(need,900);
-      if(ahead){
-        const next=ahead.towns[bank];
-        animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1500);
-        show(part(town,'n-head'),2000,next.head);
-        show(part(town,'n-count'),2000,next.goods);
-        at(2000,()=>{need.innerHTML=schedule(coming,bank);town.classList.toggle('missed',!next.served);need.style.opacity='';});
-        animate(need,[{opacity:0},{opacity:1}],300,2000,'none');
+      if(next){
+        animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1400);
+        at(2000,()=>{need.innerHTML=schedule(coming,bank);town.classList.toggle('missed',!next.served);});
       }
 
-      // 3 · Shed water runs down its own bank; bales and their water cost cross the bridge. 2100–3700
+      // 3 · Shed water runs down its own bank already net of the cloth it will weave;
+      //     bales and their water cost cross the bridge. 2100–3500
       const upper=after.upper[bank];
-      for(const cls of ['n-head','n-count','n-used'])hide(part(mill,cls),2100);
-      carry(part(mill,'n-head'),part(loom,'n-head'),'n-head',upper.head,2100,1100);
+      const left=ahead?ahead.state.middle[bank].head:upper.head;
+      travel(part(mill,'n-head'),part(loom,'n-head'),'n-head',left,2100,1100);
       fill(part(mill,'stream'),upper.head,0,2100,900);
-      fill(part(loom,'stream'),0,upper.head,2600,700);
-      show(part(loom,'n-head'),3200,upper.head);
+      fill(part(loom,'stream'),0,left,2600,700);
       const crossing=all('.bridge .load')[bank];
-      for(let i=0;i<prev.upper[bank].bales;i++)fly(crossing,far,'<i class="bundle"></i>',2150+90*i,1000);
-      hide(crossing,2150,150);
-      if(ahead){
-        const cloth=ahead.state.middle[1-bank].cloth;
-        carry(part(mill,'n-count'),part(far,'n-count'),'n-count',upper.bales,2200,1300,cloth);
-        if(upper.bales)carry(part(mill,'n-used'),part(far,'n-used'),'n-used','−'+upper.bales,2200,1300,'−'+cloth);
-        show(part(far,'n-count'),3450,cloth);
-        show(part(far,'n-used'),3450,'−'+cloth);
-        // The far loom's water drops by the cloth it now weaves.
-        const left=ahead.state.middle[1-bank].head, full=after.upper[1-bank].head;
-        at(3550,()=>{part(far,'n-head').textContent=left;});
-        pulse(part(far,'n-head'),3450);
-        fill(part(far,'stream'),full,left,3550,400);
+      for(let i=0;i<prev.upper[bank].bales;i++)glide(crossing,far,'<i class="bundle"></i>',2150+90*i,1000);
+      vanish(crossing,2150);
+      const cloth=ahead?ahead.state.middle[1-bank].cloth:upper.bales;
+      travel(part(mill,'n-count'),part(far,'n-count'),'n-count',upper.bales,2200,1300,cloth);
+      if(upper.bales)travel(part(mill,'n-used'),part(far,'n-used'),'n-used','−'+upper.bales,2200,1300,'−'+cloth);
+      else at(3500,()=>set(part(far,'n-used'),'−0'));
 
-        // 4 · The dam fills the sheds for the next release. 3700–4600
+      // 4 · The dam fills the sheds for the next release. 3700–4400
+      if(ahead){
         const fresh=ahead.state.upper[bank];
-        fly(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
+        glide(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
         fill(part(mill,'stream'),0,fresh.head,3900,600);
-        show(part(mill,'n-head'),4200,fresh.head);
-        show(part(mill,'n-used'),4200,'−'+fresh.bales);
-        show(part(mill,'n-count'),4200,fresh.bales);
+        at(4300,()=>{
+          set(part(mill,'n-head'),String(fresh.head));
+          set(part(mill,'n-used'),'−'+fresh.bales);
+          set(part(mill,'n-count'),String(fresh.bales));
+        });
       }
     }
     document.querySelectorAll('.race i').forEach(n=>animate(n,[
