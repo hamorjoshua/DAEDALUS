@@ -113,7 +113,8 @@ function valley(s,days,hold){
         <path class="flax ${s.upper[1].bales?'':'empty'}" d="M154 8 L34 58" marker-end="url(#flaxHead)"/>
       </svg>${banks(crossing)}</div>
     <div class="stage weaving">${caption('Looms',day+1)}<div class="banks">${banks(loom)}</div></div>
-    <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
+    <div class="stage">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>
+    <button class="wheel" aria-label="Turn the wheel to sign release ${day}"></button>`;
 }
 // The crossing arrows leave from the base of each shed vessel, under its bale count,
 // and keep their heads where the bridge drew them.
@@ -239,6 +240,8 @@ el('tanks').onclick=e=>{const btn=e.target.closest('button');if(btn)choose(btn.d
 el('valley').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
+  // The painted wheel between the towns signs the release, like the Sign button.
+  if(btn.classList.contains('wheel'))return el('sign').click();
   const key=btn.dataset.key;
   choose(btn.dataset.order);
   el('valley').querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
