@@ -49,14 +49,15 @@ function valley(s,days,hold){
   }
   // Both banks share a scale. A five-carrier eastern release can start at ten.
   function pool(kind,i,goods,head,initial,unit){
-    // The vessel shows what is left; the red badge beside it shows what the bales or cloth used.
-    // Every number is always present, so the Sign animation has somewhere to land.
+    // The vessel shows the water arriving; the red badge beside it is what the bales or cloth
+    // take, so the water passed on is vessel minus badge. Every number is always present,
+    // so the Sign animation has somewhere to land.
     const used=initial-head;
     const word=unit==='cloth'?'cloth':goods===1?'bale':'bales';
     return `<div class="${kind} plaque ${i?'east':'west'}">
       <div class="vessel">
-        <span class="n-head" aria-label="${head} head left">${head}</span>
-        <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span></div>
+        <span class="n-head" aria-label="${initial} head arriving">${initial}</span>
+        <div class="pool" aria-hidden="true"><span class="stream" style="height:${initial*10}%"></span></div>
         <span class="n-used" ${used>0?'':'data-none'} aria-label="${used} head used">−${used}</span>
       </div>
       <div class="goods"><span class="n-count" aria-label="${goods}">${goods}</span><b>${word}</b></div></div>`;
@@ -348,20 +349,19 @@ el('sign').onclick=()=>{
       // Yesterday's delivered numbers fade out while today's come down.
       fade(part(town,'n-head'),900,800);
       fade(part(town,'n-count'),900,800);
-      fill(part(loom,'stream'),after.middle[bank].head,0,900,900);
+      fill(part(loom,'stream'),prev.upper[bank].head,0,900,900);
       const need=town.querySelector('.needs');
       if(next){
         animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1400);
         at(2000,()=>{need.innerHTML=schedule(coming,bank);town.classList.toggle('missed',!next.served);});
       }
 
-      // 3 · Shed water runs down its own bank already net of the cloth it will weave;
-      //     bales and their water cost cross the bridge. 2100–3500
+      // 3 · Shed water leaves net of its bales and arrives at its own loom;
+      //     bales and the loom's water cost cross the bridge. 2100–3500
       const upper=after.upper[bank];
-      const left=ahead?ahead.state.middle[bank].head:upper.head;
-      travel(part(mill,'n-head'),part(loom,'n-head'),'n-head',left,2100,1100);
-      fill(part(mill,'stream'),upper.head,0,2100,900);
-      fill(part(loom,'stream'),0,left,2600,700);
+      travel(part(mill,'n-head'),part(loom,'n-head'),'n-head',upper.head,2100,1100);
+      fill(part(mill,'stream'),2*upper.carriers,0,2100,900);
+      fill(part(loom,'stream'),0,upper.head,2600,700);
       const crossing=all('.bridge .load')[bank];
       for(let i=0;i<prev.upper[bank].bales;i++)glide(crossing,far,'<i class="bundle"></i>',2150+90*i,1000);
       vanish(crossing,2150);
@@ -374,14 +374,14 @@ el('sign').onclick=()=>{
       if(ahead){
         const fresh=ahead.state.upper[bank];
         glide(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
-        fill(part(mill,'stream'),0,fresh.head,3900,600);
+        fill(part(mill,'stream'),0,2*fresh.carriers,3900,600);
         // The new shed numbers fade in as the water fills.
         const appear=(node,text)=>{
           at(4000,()=>{set(node,text);node.style.opacity='0';});
           animate(node,[{opacity:0},{opacity:1}],600,4000,'none');
           at(4020,()=>{node.style.opacity='';});
         };
-        appear(part(mill,'n-head'),String(fresh.head));
+        appear(part(mill,'n-head'),String(2*fresh.carriers));
         appear(part(mill,'n-used'),'−'+fresh.bales);
         appear(part(mill,'n-count'),String(fresh.bales));
       }
