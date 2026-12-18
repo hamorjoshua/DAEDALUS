@@ -3,8 +3,6 @@ import {initial,orders,step,normalize,verdict,horizon} from './tools/balance/gam
 import {production} from './tools/balance/forecast.mjs';
 import {createTips} from './tips.mjs';
 import {hints} from './hints.mjs';
-import {report,outlook} from './tools/balance/story.mjs';
-import {tell,foresee} from './story-ui.mjs';
 import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
@@ -14,7 +12,7 @@ const guide=createTips('DAEDALUS',hints);
 const el=id=>document.getElementById(id);
 const names=['E','F'];
 const pair=values=>values.join(' / ');
-let move,seed,board,history,told=[];
+let move,seed,board,history;
 
 // A single vertical slice through time. Each row belongs to a different release.
 function valley(s,days,hold){
@@ -135,12 +133,10 @@ function preview(){
   const {split,feed}=draft[0].state;
   const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':(move==='E'?'West':'East')+' tank · 3 funds';
   el('filed').textContent=`${choice} · ${split} west · ${feed[0]} wool · ${feed[1]} flax`;
-  foresee(el('outlook'),'If you sign:',outlook(draft,hold,day,move));
   el('sign').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
 
 function render(){
-  tell(el('story'),told.at(-1)??null);
   const state=history.at(-1), day=history.length;
   const done=state.lost||day>horizon;
   el('settings').textContent='Campaign';
@@ -187,7 +183,6 @@ function start(){
     board=data.board;
     guide.restart();
     history=[initial(board)];
-    told=[];
     el('desk').hidden=false;
     render();
   };
@@ -241,7 +236,7 @@ el('valley').addEventListener('keydown',e=>{
   if(k>=2&&k<=4)choose('s'+k);
   el('valley').querySelector('.dial').focus({preventScroll:true});
 });
-el('undo').onclick=el('reopen').onclick=()=>{history.pop();told.pop();render();};
+el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
 el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
   const prev=history.at(-1),[today]=production(prev,move,history.length,board);
   for(const bank of [0,1]){
@@ -272,9 +267,7 @@ el('sign').onclick=()=>play(el('valley'),({fly,animate,at})=>{
     {backgroundPosition:'0 0',opacity:.4},{opacity:1},{backgroundPosition:'0 100px',opacity:.4}
   ],900));
 },()=>{
-  told.push(report(history,move,history.length,board));
   history.push(step(history.at(-1),move,history.length,board));
   render();
-  tell(el('story'),told.at(-1),true);
 });
 start();
