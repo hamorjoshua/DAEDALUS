@@ -65,8 +65,7 @@ function valley(s,days,hold){
   function crossing(i){
     // Bales made yesterday cross today: west wool feeds the east loom, east flax the west loom.
     const n=s.upper[i].bales;
-    return `<span class="load ${i?'east':'west'} ${n?'':'empty'}">${'<i class="bundle"></i>'.repeat(n)}
-      <b>${n} ${i?'flax':'wool'} bale${n===1?'':'s'} → ${i?'west':'east'} loom</b></span>`;
+    return `<span class="load ${i?'east':'west'} ${n?'':'empty'}">${'<i class="bundle"></i>'.repeat(n)}</span>`;
   }
   function cistern(i){
     const t=towns[i],future=days[2]?.towns[i],unchanged=hold[2]?.towns[i];
