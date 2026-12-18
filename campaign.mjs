@@ -48,8 +48,7 @@ function valley(s,days,hold){
     return `<div class="${kind} plaque ${i?'east':'west'}">
       <div class="vessel">
         <span class="now" aria-label="${head} head left">${head}</span>
-        <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span>
-          <i style="bottom:${initial*10}%"></i></div>
+        <div class="pool" aria-hidden="true"><span class="stream" style="height:${head*10}%"></span></div>
         ${used>0?`<span class="used" aria-label="${used} head used">−${used}</span>`:''}
       </div>
       <b>${goods} ${unit}${unit==='bale'&&goods!==1?'s':''}</b></div>`;
