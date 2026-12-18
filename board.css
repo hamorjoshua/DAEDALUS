@@ -314,3 +314,11 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 #tanks>* { flex:1; min-height:44px; background:#ffedc6; border:1px solid #ae7b4a; color:#653519; border-radius:4px; font:bold 15px var(--display) }
 #tanks .store { display:flex; align-items:center; justify-content:space-around; font-size:13px }
 #tanks button[aria-pressed=true] { background:#723013; color:white }
+/* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
+#skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
+/* The cloth tucks onto the tank, as at the looms; the schedule is a separate card below. */
+.cistern .readout { gap:0 }
+.cistern .readout>div.goods { margin-top:-9px; position:relative; z-index:1 }
+.needs { margin-top:9px; background:#2b1a10d9; color:#ffe9c2; border:1px solid #b5895a; padding:3px 4px }
+.needs div+div { border-top:1px dashed #b5895a88 }
+.needs .short { color:#ff8f7d }
