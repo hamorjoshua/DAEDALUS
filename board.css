@@ -135,11 +135,25 @@ meter { width:30% }
 .droplet { background-position:left }
 #towns:not(:empty),#forecast { display:flex; justify-content:space-evenly; text-align:center; padding:9px 3px; font-size:12px }
 #forecast b { display:block; font:700 18px var(--display) }
+/* Reserve the comparison line so clearing a draft doesn't lift the ledger. */
+#forecast .comparison { display:block; min-height:1lh }
+#hold { min-height:2lh }
 #calendar { padding:5px 12px 0 }
-.due { background:var(--night); color:white }
+/* Only the dated rows move. Hold the headings and the frame still, even at season's end. */
+.days { display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; height:calc(var(--rows) * var(--row-height)) }
+.days>* { flex:none; height:var(--row-height); white-space:nowrap }
+#calendar .days { --rows:4; --row-height:1.65em }
+#deliveries .days { --rows:8; --row-height:2.15em }
+#release table,#release thead { display:block }
+#release tr { display:table; table-layout:fixed; width:100% }
+#release tbody :is(th,td) { padding:0 1px }
+/* The marker stays on the sheds' slot as day labels pass through it. */
+#calendar .days:has(.due) {
+  background:linear-gradient(90deg,var(--night) 4px,#0b302f20 4px) left var(--row-height) / 33.333% var(--row-height) no-repeat;
+}
 .peg:after { content:'✓'; color:#086259; font-weight:bold }
 .peg.red:after { content:'×'; color:#a63314 }
-#warning { background:#a63314; color:white; padding:9px }
+#warning { background:#a63314; color:white; padding:9px; overflow:hidden }
 #supply { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; text-align:center }
 #supply small { display:block }
 #supply [aria-current] { background:var(--night); color:white }
@@ -151,7 +165,7 @@ meter { width:30% }
   .actions { padding:13px }
   #valley { height:clamp(630px,82vh,800px) }
   #calendar { padding:20px }
-  #forecast { margin-bottom:20px; font-size:14px }
+  #forecast { font-size:14px }
   #forecast b { font-size:22px }
 }
 .bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,#sign:before,.bolt,.bundle,.droplet {
@@ -181,32 +195,21 @@ meter { width:30% }
 @media(min-width:880px) {
   #deliveries { margin-top:15px }
   #deliveries table { font-size:14px }
-  #deliveries tr:nth-child(4n+1),#deliveries tr:nth-child(4n+2) { background:#ddc59655 }
+  #deliveries thead,#deliveries .shaded { background:#ddc59655 }
 }
 #valley { position:relative; isolation:isolate }
-.waterway { position:absolute; inset:12% 0 21%; z-index:-1; pointer-events:none }
-.race { display:flex; flex-direction:column; align-items:center; position:absolute; width:13%; height:100%; left:25% }
-.race+.race { left:62% }
-.race i {
-  flex:1; opacity:.72; border-radius:42%;
-  background:repeating-linear-gradient(168deg,#7af5ff 0,#1cadd1 11px,#23a5c4 22px,#b5fbff 24px);
-  --tile-height:49px;
-  background-size:100% var(--tile-height);
-  box-shadow:inset 4px 0 5px #bffffe, inset -4px 0 6px #097d9e;
-}
 .rack i { display:inline-block; width:12px; height:14px; background:url(mill.webp) 0 50%/300% 300%; vertical-align:middle; margin-left:-2px }
 @media(max-width:390px) { .rack i { display:none } }
 #intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
 #intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
 #skip { bottom:12px }
 .flying { line-height:1 }
-/* Keep the gate out of the layout, including while it is idle. */
-.arrivalGate { position:absolute }
 .tag { background:transparent url(pieces/sign.webp) center/100% 100% no-repeat; border:0; box-shadow:none; color:#ffedd1; padding:6px 22px; border-radius:0; text-shadow:0 1px 2px #351907 }
 .bridge { width:53%; height:42px; position:relative; margin:auto; display:flex; align-items:center; justify-content:space-around; background:url(pieces/bridge.webp) center/100% 100% no-repeat }
 .bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
 .bridge>span { display:flex; filter:drop-shadow(0 2px 2px #160e06); margin-top:-7px }
 .tank { background:transparent url(pieces/cistern.webp) center/100% 100% no-repeat; border:none; border-radius:0; overflow:visible }
+.tank .inlet { position:absolute; left:0; top:10px }
 .tank .well { position:absolute; inset:14% 16% 27%; overflow:hidden; border-radius:16px 16px 3px 3px }
 .lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
 .lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
@@ -238,14 +241,9 @@ meter { width:30% }
 .tank .ghost { left:0; width:100%; opacity:.7; border-top:2px dotted white }
 .cistern button,.store { backdrop-filter:blur(3px); font:bold 15px var(--display) }
 .stage:last-child .tag { margin:0 0 3px }
-.waterway { inset:22% 0 23%; opacity:.54 }
-.race { left:15%; width:10% }
-.race+.race { left:75% }
 @media(min-width:880px){ #valley { min-height:clamp(680px,81vh,860px) } .cistern .tank { min-height:90px } }
 .tank .future { border-color:#fff081; transform:translateY(-1px) }
 .tank .ghost { border-top-color:#bbfcff; width:90%; left:5%; transform:translateY(1px) }
-.cistern { position:relative }
-.playing .arrivalGate { z-index:2; width:14px; left:18%; top:-10px; height:80px; transform-origin:top; background:linear-gradient(90deg,#0a78a4,#90f7ff,#0c97c3); border-radius:4px 4px 12px 12px; pointer-events:none }
 .playing .future,.playing .ghost { opacity:0 }
 
 /* Carry the header colour into the iOS status area, with no rubber-band pull past the top or bottom of the page. */
@@ -312,8 +310,9 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 /* Delivery: tank, then cloth below it, leaving the wheel between the towns clear. */
 .cistern .readout { flex-direction:column; align-items:center; gap:3px }
 .cistern .tank { width:55% }
-.needs div { line-height:1.3; white-space:nowrap }
-.needs div+div { opacity:.78; border-top:1px dashed #b5895a }
+.needs .days { --rows:3; --row-height:calc(1.3em + 1px); line-height:1.3 }
+.needs .days>div { border-top:1px dashed #b5895a88 }
+.needs .days>div:last-child { color:#fff6df }
 #tanks { display:flex; gap:6px; padding:6px 8px 2px }
 #tanks>* { flex:1; min-height:44px; background:#ffedc6; border:1px solid #ae7b4a; color:#653519; border-radius:4px; font:bold 15px var(--display) }
 #tanks .store { display:flex; align-items:center; justify-content:space-around; font-size:13px }
@@ -324,7 +323,6 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 .cistern .readout { gap:0; margin-top:2px }
 .cistern .readout>div.goods { margin-top:-9px; position:relative; z-index:1 }
 .needs { margin-top:9px; background:#2b1a10d9; color:#ffe9c2; border:1px solid #b5895a; padding:3px 4px }
-.needs div+div { border-top:1px dashed #b5895a88 }
 .needs .short { color:#ff8f7d }
 /* Match the 224 × 160 valve crop at (400,1172) in the 1024 × 1536 board painting. */
 #valley .wheel { position:absolute; left:50%; top:81.5104%; translate:-50% -50%; width:21.875%; height:10.4167%; min-width:0; min-height:0;
@@ -332,5 +330,3 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 #valley .wheel span { display:block; width:100%; height:100%; opacity:0; pointer-events:none;
   background:url(pieces/valve-turn.webp) 0 0/1700% 100% no-repeat }
 #valley .wheel:focus-visible { outline:3px solid #ffd369; outline-offset:2px }
-/* Keep the valley still when a forecast ends with fewer than three rows. */
-.needs { min-height:calc(3 * 1.3em + 10px) }

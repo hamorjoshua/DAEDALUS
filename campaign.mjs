@@ -14,17 +14,18 @@ const names=['E','F'];
 const pair=values=>values.join(' / ');
 let move,seed,board,history;
 
-function raceWidths(state,forecast,bank){
-  return [forecast.upper[bank].head,forecast.middle[bank].head,state.middle[bank].head]
-    .map(head=>Math.min(95,head*12)+'%');
-}
-
-// What each town must receive on the days already in the valley (today, the looms, the sheds).
-// A need the current plan falls short of shows in red.
-const schedule=(days,i)=>days.slice(0,3).map(({day,towns})=>{
+// Like the valley, the furthest release is at the top and today's is at the bottom.
+const needRow=({day,towns},i)=>{
   const t=towns[i], short=bad=>bad?' class="short"':'';
   return `<div>Day ${day} · <span${short(t.head<t.headNeeded)}>${t.headNeeded} head</span> · <span${short(t.goods<t.goodsNeeded)}>${t.goodsNeeded} cloth</span></div>`;
-}).join('');
+};
+const schedule=(days,i)=>days.slice(0,3).reverse().map(d=>needRow(d,i)).join('');
+const serviceRow=({day,towns},due)=>`<tr><th scope="row" class="${day===due?'due':''}">Day ${day}</th>${towns.map(t=>
+  `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`
+).join('')}</tr>`;
+const deliveryRows=({day,towns})=>towns.map((t,i)=>`<tr class="${day%2?'shaded':''}"><th scope="row">${day} · ${names[i]}</th>
+  <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
+  <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`).join('');
 const bundles=n=>'<i class="bundle"></i>'.repeat(n);
 const baleLabel=n=>n===1?'bale':'bales';
 const carriers=(total,split)=>Array.from({length:total},(_,k)=>`<i class="${k<split?'west':'east'}"></i>`).join('');
@@ -90,20 +91,18 @@ function valley(s,days){
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
-      <i class="arrivalGate"></i><div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
-        <div class="tank" aria-hidden="true"><div class="well">
+      <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
+        <div class="tank" aria-hidden="true"><span class="inlet"></span><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
         </div><span class="n-head">${t.head}</span></div>
         <div class="goods" aria-hidden="true"><span class="n-count">${t.goods}</span><b>cloth</b></div>
       </div>
-      <div class="needs">${schedule(days,i)}</div>
+      <div class="needs"><div class="days">${schedule(days,i)}</div></div>
     </section>`;
   }
   el('valley').innerHTML=`
     <section class="dam"><b><span class="total">${total}</span> carriers today · drag to split</b>${gate}</section>
-    <div class="waterway" aria-hidden="true">${banks(i=>`<div class="race">
-      ${raceWidths(s,next,i).map(width=>`<i style="width:${width}"></i>`).join('')}</div>`)}</div>
     <div class="banks bins">${banks(hopper)}</div>
     <div class="stage">${caption('Sheds',day+2)}<div class="banks">${banks(mill)}</div></div>
     <div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
@@ -152,12 +151,9 @@ function showOrder(state,move,draft,hold){
   }).join('');
   el('holdOrder').setAttribute('aria-pressed',move==='-');
   el('warning').textContent='';
-  el('calendar').innerHTML=`<table><thead><tr><th>Service</th>${draft.map(d=>
-    `<th class="${d.day===day+2?'due':''}">Day ${d.day}</th>`).join('')}</tr></thead>
-    <tbody>${['West','East'].map((name,i)=>`<tr><th>${name}</th>${draft.map(d=>{
-      const t=d.towns[i];
-      return `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`;
-    }).join('')}</tr>`).join('')}</tbody></table>`;
+  const dates=draft.slice().reverse();
+  el('calendar').innerHTML=`<table><thead><tr><th>Service</th><th>West</th><th>East</th></tr></thead>
+    <tbody class="days">${dates.map(d=>serviceRow(d,day+2)).join('')}</tbody></table>`;
   const outcome=days=>days.at(-1).lost?'campaign ends on day '+days.at(-1).day:
     days[2].towns.map((t,i)=>(i?'East':'West')+(t.served?' served':' misses')+' (+'+t.exports+' fund'+(t.exports===1?'':'s')+')').join(' · ');
   el('hold').innerHTML=`<b>If you hold ${pair([...state.feed])}</b> · ${outcome(hold)}.`;
@@ -173,11 +169,9 @@ function showOrder(state,move,draft,hold){
   };
   const labels=['Served day '+(day+2),'Funds day '+draft.at(-1).day,'Streak day '+draft.at(-1).day];
   el('forecast').innerHTML=summary(draft).map((v,i)=>
-    `<div>${labels[i]}<b>${v}</b>${comparison(i)}</div>`).join('');
-  el('deliveries').innerHTML=`<table><thead><tr><th>Day</th><th>Cloth</th><th>Head</th><th>Service</th><th>Exports</th></tr></thead><tbody>
-    ${draft.flatMap(d=>d.towns.map((t,i)=>`<tr><th>${d.day} · ${names[i]}</th>
-      <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
-      <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`)).join('')}</tbody></table>`;
+    `<div>${labels[i]}<b>${v}</b><span class="comparison">${comparison(i)}</span></div>`).join('');
+  el('deliveries').innerHTML=`<table><thead><tr><th>Day</th><th>Cloth</th><th>Head</th><th>Service</th><th>Exports</th></tr></thead>
+    <tbody class="days">${dates.map(deliveryRows).join('')}</tbody></table>`;
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
   const {split,feed}=draft[0].state;
   const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':(move==='E'?'West':'East')+' tank · 3 funds';
@@ -345,6 +339,13 @@ el('sign').onclick=()=>{
         animate(node,[{},{opacity:low,offset:.4},{opacity:low,offset:.6},{}],length,time-length/2,'none');
       at(time,update);
     };
+    // The bottom-aligned frame holds the incoming day just above its top edge.
+    // A shortened forecast simply lets the oldest day leave without adding another.
+    const slideDays=(frame,incoming,time,rows=1)=>{
+      if(incoming)frame.insertAdjacentHTML('afterbegin',incoming);
+      for(const row of frame.children)
+        animate(row,[{transform:'translateY(0)'},{transform:`translateY(${100*rows}%)`}],650,time);
+    };
     // Fade without a forwards fill, so a later set() can show the node again.
     const fade=(node,time,length=600)=>{
       if(!node)return;
@@ -355,9 +356,9 @@ el('sign').onclick=()=>{
     if(ahead){
       // Advance each date with its delivery, from the towns back up to the dam.
       const [sheds,looms,delivery]=all('.tag .date');
-      change([delivery],2000,()=>delivery.textContent=ahead.day);
-      change([looms],3300,()=>looms.textContent=ahead.day+1);
-      change([sheds],4000,()=>sheds.textContent=ahead.day+2);
+      at(2000,()=>delivery.textContent=ahead.day);
+      at(3300,()=>looms.textContent=ahead.day+1);
+      at(4000,()=>sheds.textContent=ahead.day+2);
 
       const total=board.supply[day], split=after.split;
       fade(document.querySelector('.dial .was'),3700,300);
@@ -373,14 +374,21 @@ el('sign').onclick=()=>{
       }
 
       // Preview the same Hold order render() will show. Only play's completion commits it.
-      const fields=all('#day, #signText, #warning, #calendar, #forecast, #hold, #deliveries');
+      slideDays(document.querySelector('#calendar .days'),coming[3] && serviceRow(coming[3]),3600);
+      slideDays(document.querySelector('#deliveries .days'),coming[3] && deliveryRows(coming[3]),3600,2);
+      const fields=all('#day, #signText, #warning, #forecast, #hold');
       if(after.cash!==prev.cash)fields.push(el('cash'));
       if(move!=='-')fields.push(el('orderText'));
       if(names.includes(move)||after.stored.some((n,i)=>n!==prev.stored[i]))fields.push(el('tanks'));
       if(day===1)animate(el('undo'),[{opacity:getComputedStyle(el('undo')).opacity},{opacity:1}],500,4050);
       change(fields,4300,()=>{
+        const warning=el('warning'), hadWarning=!!warning.textContent;
         showDay(after,ahead.day);
         showOrder(after,'-',coming,coming);
+        // Make space gradually when the new forecast first reaches a loss.
+        if(!hadWarning && warning.textContent)
+          animate(warning,[{height:'0px',marginBlock:'0px',paddingBlock:'0px'},
+            {height:warning.getBoundingClientRect().height+'px'}],350,0,'none');
       },.5);
     }else{
       // The final score replaces the whole board, including its layout.
@@ -388,13 +396,12 @@ el('sign').onclick=()=>{
     }
     for(const bank of [0,1]){
       const mill=all('.mill')[bank], loom=all('.loom')[bank], far=all('.loom')[1-bank];
-      const town=all('.cistern')[bank], tank=town.querySelector('.tank');
+      const town=all('.cistern')[bank];
       const part=(node,cls)=>node.querySelector('.'+cls);
       const cut=today.towns[bank], next=ahead?.towns[bank];
 
       // 1 · Today's delivery lands. 0–900
-      if(prev.middle[bank].head)glide(town.querySelector('.arrivalGate'),tank,'<i class="droplet"></i>',0,600);
-      animate(town.querySelector('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],700);
+      if(prev.middle[bank].head)glide(part(town,'inlet'),part(town,'tank'),'<i class="droplet"></i>',0,600);
       animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
       at(800,()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
@@ -412,14 +419,15 @@ el('sign').onclick=()=>{
       fade(part(town,'n-head'),900,800);
       fade(part(town,'n-count'),900,800);
       fill(part(loom,'stream'),prev.upper[bank].head,0,900,900);
-      const need=town.querySelector('.needs');
       if(next){
+        const need=town.querySelector('.needs .days');
+        slideDays(need,coming[2] && needRow(coming[2],bank),1650);
+        at(2350,()=>need.innerHTML=schedule(coming,bank));
         animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1400);
-        change([need],2000,()=>{
-          need.innerHTML=schedule(coming,bank);
+        at(2000,()=>{
           town.classList.toggle('missed',!next.served);
           marker.style.bottom=height(next.headNeeded);
-        },.5);
+        });
         animate(marker,[{opacity:0},{opacity:1}],400,2000);
       }
 
@@ -464,15 +472,6 @@ el('sign').onclick=()=>{
         appear(part(mill,'n-count'),String(fresh.bales));
       }
     }
-    all('.race').forEach((race,bank)=>{
-      const widths=ahead && raceWidths(after,ahead.state,bank);
-      [...race.children].forEach((stream,i)=>{
-        // Travel six texture tiles downstream and land at the resting position.
-        animate(stream,[{backgroundPosition:'0 calc(-6 * var(--tile-height))'},{opacity:1},{backgroundPosition:'0 0'}],4600);
-        if(widths && widths[i]!==stream.style.width)
-          animate(stream,[{width:stream.style.width},{width:widths[i]}],700,3700);
-      });
-    });
   },()=>{
     history.push(result);
     render();

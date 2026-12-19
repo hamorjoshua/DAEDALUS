@@ -61,10 +61,24 @@ def check(page):
             elif mode == "reduce":
                 page.emulate_media(reduced_motion="reduce")
             if mode == "normal":
+                expect(page.locator('.tag .date')).to_have_count(3)
+                assert page.locator('.tag').evaluate_all(
+                    "tags => tags.every(tag => !tag.getAnimations({subtree:true}).length)"
+                )
+                # Mid-slide the outgoing date straddles the frame's lower edge.
+                for selector in (".needs .days", "#calendar .days, #deliveries .days"):
+                    if page.locator(selector).first.is_visible():
+                        page.wait_for_function("""selector => [...document.querySelectorAll(selector)].every(frame => {
+                            const row = frame.lastElementChild.getBoundingClientRect();
+                            const edge = frame.getBoundingClientRect().bottom;
+                            return row.top < edge && row.bottom > edge + 1 &&
+                                getComputedStyle(frame).overflow === 'hidden' &&
+                                getComputedStyle(frame.parentElement.closest('.needs, #calendar, #deliveries')).opacity === '1';
+                        })""", arg=selector, timeout=4000)
                 # Compare the last visible playback frame with the newly rendered board.
                 page.evaluate("""() => {
                     window.boardFrame = () => Array.from(document.querySelectorAll(
-                        '#day, #cash, .dam, .lever, .tag, .load, .need, .needs, .goods, .stream, .level, #filed, #sign'
+                        '#day, #cash, .dam, .lever, .tag, .load, .need, .days, .goods, .stream, .level, #filed, #sign'
                     ), node => {
                         const box = node.getBoundingClientRect();
                         return [node.textContent, node.childElementCount, getComputedStyle(node).opacity,
@@ -89,6 +103,13 @@ def check(page):
     expect(page.locator('.needs').first).to_contain_text('Day 3')
     sign(cue='.flying .bundle')
     expect(page.locator('.bridge .bundle')).to_have_count(3)
+    expect(page.locator('.needs').first.locator('.days > div')).to_have_text([
+        f'Day {day} · 3 head · 1 cloth' for day in (4, 3, 2)
+    ])
+    expect(page.locator('#calendar tbody th')).to_have_text(['Day 5', 'Day 4', 'Day 3', 'Day 2'])
+    expect(page.locator('#deliveries tbody th')).to_have_text([
+        f'{day} · {bank}' for day in (5, 4, 3, 2) for bank in ('E', 'F')
+    ])
     click('#undo')
     expect(page.locator('#day')).to_contain_text('Day 1 /')
     page.locator('.dial').press('ArrowLeft')
