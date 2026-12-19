@@ -115,9 +115,11 @@ function processGoods(map,prev,s){
   // A packet in the lock keeps its destination when the lock turns, so on
   // the turn one mill grinds two days' water and the other grinds nothing.
   const due=[];
+  // Each packet is ground on its own, so two days at one mill make no more
+  // flour than they would have made apart.
   const add=(to,p)=>{
-    const q=due[to];
-    due[to]=q?{carriers:q.carriers+p.carriers,head:q.head+p.head,sacks:q.sacks+p.sacks}:p;
+    const q=due[to],flour=Math.min(p.carriers,p.sacks);
+    due[to]=q?{flour:q.flour+flour,head:q.head+p.head}:{flour,head:p.head};
   };
   for(const {from,to,delay} of s.ccw?map.reverse:map.routes){
     const water=prev.upper[to], goods=prev.upper[from];
@@ -125,17 +127,15 @@ function processGoods(map,prev,s){
     const packet=water&&{carriers:water.carriers,head:water.head,sacks:goods.sacks};
     if(delay){
       s.lock=packet&&{...packet,to};
-      if(prev.lock)add(prev.lock.to??to,prev.lock);
+      // Optionally, turning the lock spills what it held.
+      const spilled=map.turnSpills&&!!s.ccw!==!!prev.ccw;
+      if(prev.lock&&!spilled)add(prev.lock.to??to,prev.lock);
     }else if(packet)add(to,packet);
   }
   // While releases continue, a mill that receives nothing still delivers
   // nothing to its town, which counts as a missed day.
-  if(prev.upper.length)for(let i=0;i<map.banks.length;i++)due[i]??={carriers:0,head:0,sacks:0};
-  due.forEach((p,to)=>{
-    if(!p)return;
-    const flour=Math.min(p.carriers,p.sacks);
-    packets[to]={flour,head:p.head-flour,cloth:flour};
-  });
+  if(prev.upper.length)for(let i=0;i<map.banks.length;i++)due[i]??={flour:0,head:0};
+  due.forEach(({flour,head},to)=>packets[to]={flour,head:head-flour,cloth:flour});
   return packets;
 }
 

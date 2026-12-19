@@ -118,7 +118,7 @@ test('optional Three Streams rules: a committed gate and a reversible lock',()=>
     assert.equal(s.lock.to,2);
     assert.deepEqual(s.middle[2],{flour:0,head:0,cloth:0});
     const p=before.upper,l=before.lock;
-    const carriers=p[0].carriers+l.carriers,sacks=p[1].sacks+l.sacks,flour=Math.min(carriers,sacks);
+    const flour=Math.min(p[0].carriers,p[1].sacks)+Math.min(l.carriers,l.sacks);
     assert.deepEqual(s.middle[0],{flour,head:p[0].head+l.head-flour,cloth:flour});
     assert(!orders(s).includes('r'));
   }finally{
