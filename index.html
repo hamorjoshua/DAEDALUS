@@ -13,19 +13,22 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>The Two Falls · Release orders</title>
 <link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="tips.css">
   <link rel="stylesheet" href="terms.css">
 </head>
 <body>
 <main>
   <header>
-    <button id="cover" aria-label="Title screen"><img alt="" src="wheel.svg">The Two Falls</button>
+    <button id="cover" aria-label="Title screen"><img alt="" src="pieces/handwheel.svg"><span id="mapName">The Two Falls</span></button>
     <button id="settings" aria-haspopup="dialog">Campaign</button>
   </header>
   <dialog id="setup" aria-label="Campaign">
     <div class="line"><h2>Release orders</h2><button id="close">Close</button></div>
-    <p>Serve each town on 22 of 26 days and finish with 11 funds. Four misses in a row at either town end the campaign.</p>
-    <form class="row" id="deal">
+    <p id="objective"></p>
+    <form id="deal">
+      <label>Map <select id="mapChoice"></select></label>
+      <label>Target <select id="level"><option value="lesson">Lesson</option><option value="standard">Standard</option><option value="distinction">Distinction</option></select></label>
       <label>Seed <input id="seed" type="number" min="0" max="1281279" value="0" required></label>
       <button id="start" disabled>New campaign</button>
     </form>
@@ -61,10 +64,10 @@
         <details><summary id="demand-tab">Supply and demand calendar</summary>
           <div id="supply"></div><p id="demand"></p>
         </details>
-        <details><summary>How releases travel</summary>
+        <details id="rules"><summary>How releases travel</summary>
           <p>Change just one setting per release. Tap wool and flax to adjust the feed together. Zero on one side requires two on the other. The handle sets the split. Changing a different setting replaces the draft. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
           <p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
-          <p>The tank shows today. A dashed line shows the incoming release in two days, with a white notch for holding. Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
+          <p>The tank shows today’s delivery. The red mark shows how much water the town needs. Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
         </details>
       </div>
     </div>
@@ -72,8 +75,9 @@
 </main>
 <dialog id="intro" aria-labelledby="bookTitle">
   <div class="painting"><span>DAEDALUS</span><h1 id="bookTitle">The Two Falls</h1></div>
-  <p>Follow three releases down the valley. Serve both towns 22 times and save 11 funds. Four straight misses at either town end the season.</p>
-  <p class="tip">Set wool and flax, move the split or buy storage. The top release arrives two days later. Tap a dotted word, or press and hold a button, to see what it means.</p>
+  <div id="atlas" role="group" aria-label="Choose a map"></div>
+  <p id="overview"></p>
+  <p class="tip"></p>
   <button class="primary" autofocus>Open the sluice</button>
 </dialog>
 <button id="skip" hidden>Skip animation</button>

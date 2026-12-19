@@ -1,11 +1,12 @@
+import {maps,mapFor,allocation} from './maps.mjs';
 export const rulesVersion=4, catalogSize=1281280;
-export const targets=Object.freeze({"lesson":[22,8],"standard":[22,11],"distinction":[24,11]});
+export const targets=Object.freeze(maps.falls.targets);
 export const game='DAEDALUS', horizon=24, checkpoint=6;
 const feeds=['22','21','12','11','20','02'];
 const original=Array.from({length:24},(_,i)=>[4,8,10,12,14,16,18,22].includes(i+1)
   ?7:[9,15,19,20,23,24].includes(i+1)?5:6);
 // Select 6 of the 15 non-peak dates after day one by combination rank.
-export function scenario(seed) {
+export function scenario(seed,map='falls') {
   const i=seed%5005;
   // One clock per town and four independent pairs of peak releases.
   // For a fixed base supply, each of the 256 variants appears exactly once.
@@ -18,7 +19,10 @@ export function scenario(seed) {
       [supply[t-1],supply[t]]=[supply[t],supply[t-1]];
     }
   }
-  return {supply,phase:variant%4,phaseF:(variant>>2)%4};
+  if(!Object.hasOwn(maps,map))throw new RangeError('Unknown map');
+  const z={supply,phase:variant%4,phaseF:(variant>>2)%4};
+  if(map!=='falls')z.map=map;
+  return z;
 }
 function supplyAt(seed) {
   if (!seed) return original.slice();
@@ -38,80 +42,134 @@ function supplyAt(seed) {
   return supply;
 }
 
-export function initial() {
-  return {split:3,feed:'22',cash:2,gross:0,capacity:[0,0],stored:[0,0],served:[0,0],
-    miss:[0,0],raw:[0,0],upper:[{carriers:3,head:5,bales:1},{carriers:3,head:5,bales:1}],
-    middle:[{head:3,cloth:1},{head:3,cloth:1}],lost:false};
+export function initial(z) {
+  const map=mapFor(z);
+  const zeros=()=>map.banks.map(()=>0);
+  const s={split:map.initialSplit,feed:'22',cash:2,gross:0,capacity:zeros(),stored:zeros(),
+    served:zeros(),miss:zeros(),raw:zeros(),lost:false,
+    upper:map.banks.map(()=>({carriers:3,head:5,bales:1})),
+    middle:map.towns.map(t=>({head:t.head,cloth:t.goods}))};
+  if(z?.map)s.map=z.map;
+  if(map.yard){
+    s.yard=zeros();
+    s.waiting=0;
+  }
+  if(map.id==='streams'){
+    s.upper=map.banks.map(()=>({carriers:2,head:6,sacks:1}));
+    s.lock={carriers:2,head:6,sacks:1};
+  }
+  return s;
 }
 export function orders(s) {
-  const xs=['-'];
-  for (const a of [2,3,4]) if (a!==s.split) xs.push('s'+a);
-  for (const b of feeds) if (b!==s.feed) xs.push('f'+b);
-  for (let i=0;i<2;i++) if (!s.capacity[i]&&s.cash>=3) xs.push('EF'[i]);
+  const map=mapFor(s),xs=['-'];
+  for(const a of map.split)if(a!==s.split)xs.push('s'+a);
+  if(map.inputs)for(const b of feeds)if(b!==s.feed)xs.push('f'+b);
+  for(let i=0;i<map.towns.length;i++)if(!s.capacity[i]&&s.cash>=3)xs.push('EFG'[i]);
   return xs;
 }
-// Setting the order already on file is equivalent to holding it.
 export function normalize(s,m) {
   return m==='s'+s.split || m==='f'+s.feed ? '-' : m;
 }
+
+function release(map,s,total) {
+  return allocation(map,total,s.split).map((carriers,i)=>{
+    const head=map.water*carriers;
+    if(!map.inputs)return {carriers,head,sacks:Math.min(2,carriers)};
+    const available=Math.min(4,s.raw[i]+Number(s.feed[i]));
+    // On the shared works route one carrier tends the ferry.
+    const limit=map.yard?Math.max(1,carriers-1):carriers;
+    const bales=Math.min(limit,2,available);
+    s.raw[i]=available-bales;
+    return {carriers,head:head-bales,bales};
+  });
+}
+
+function dye(map,prev,s){
+  const stock=map.routes.map(({from})=>prev.upper[from].bales+prev.yard[from]);
+  const bolts=Math.min(2,...stock);
+  s.yard=stock.map(n=>Math.min(map.yard,n-bolts));
+  const [west,east]=prev.upper;
+  const hamlet=west.carriers-1;
+  // One head at most crosses the west weir. Two take the wash channel.
+  // All bypass water rejoins the mill tailrace before the market.
+  const race=Math.max(0,east.head+Math.min(1,west.head-hamlet)-2);
+  const running=race>=map.headAtLeast;
+  const cloth=running?bolts+prev.waiting:0;
+  s.waiting=running?0:bolts;
+  s.works={bolts,race,running,spoiled:running?0:prev.waiting};
+  return [{head:hamlet,cloth:0},{head:west.head+east.head-hamlet,cloth}];
+}
+
+function processGoods(map,prev,s){
+  if(map.yard)return dye(map,prev,s);
+  const packets=[];
+  for(const {from,to,delay} of map.routes){
+    const water=prev.upper[to], goods=prev.upper[from];
+    if(map.output==='cloth'){
+      const cloth=Math.min(water.carriers,2,goods.bales);
+      packets[to]={head:water.head-cloth,cloth};
+    }else{
+      // Hold the associated mill water with the East sacks in the lock.
+      const packet=water&&{...water,sacks:goods.sacks};
+      if(delay)s.lock=packet;
+      const due=delay?prev.lock:packet;
+      if(!due)continue;
+      const flour=Math.min(due.carriers,due.sacks);
+      packets[to]={flour,head:due.head-flour,cloth:flour};
+    }
+  }
+  return packets;
+}
+
 export function period(prev,m,t,z,observe) {
-  const s={...prev,upper:[],middle:[]};
-  for(const a of ['capacity','stored','served','miss','raw']) s[a]=prev[a].slice();
-  if (m[0]==='s') s.split=+m[1];
-  if (m[0]==='f') s.feed=m.slice(1);
-  if (m==='E'||m==='F') {
-    s.capacity['EF'.indexOf(m)]=2;
+  const map=mapFor(prev),s={...prev,upper:[],middle:[]};
+  for(const a of ['capacity','stored','served','miss','raw'])s[a]=prev[a].slice();
+  if(m[0]==='s')s.split=+m[1];
+  if(m[0]==='f')s.feed=m.slice(1);
+  const tank='EFG'.indexOf(m);
+  if(tank>=0){
+    s.capacity[tank]=2;
     s.cash-=3;
   }
-  for (let i=0;i<2;i++) {
-    if (t<=24) {
-      const n=i===0 ? s.split : z.supply[t-1]-s.split;
-      const available=Math.min(4,s.raw[i]+Number(s.feed[i]));
-      const made=Math.min(n,2,available);
-      s.raw[i]=available-made;
-      s.upper.push({carriers:n,head:2*n-made,bales:made});
-    }
-    if (t<=25) {
-      const {carriers,head}=prev.upper[i];
-      const cloth=Math.min(carriers,2,prev.upper[1-i].bales);
-      s.middle.push({head:head-cloth,cloth});
-    }
-    const {head,cloth:items}=prev.middle[i];
-    const usable=head+s.stored[i];
-    const offset=i===1?(z.phaseF??z.phase??0):(z.phase??0);
-    const need=1+ +(s.served[i]>=6 && t%4===([2,0][i]+offset)%4);
-    const water=3+ +(s.served[i]>=12 && t%4===([1,3][i]+offset)%4);
+  if(t<=horizon)s.upper=release(map,s,z.supply[t-1]);
+  if(t<horizon+map.tail)s.middle=processGoods(map,prev,s);
+  for(let i=0;i<prev.middle.length;i++){
+    const town=map.towns[i],{head,cloth:items,flour=0}=prev.middle[i];
+    // Bread spends its second head in the bakery on delivery day.
+    const usable=head-flour+s.stored[i];
+    const offset=[z.phase??0,z.phaseF??z.phase??0,((z.phase??0)+(z.phaseF??0))%4][i];
+    const need=town.goods+ +(s.served[i]>=6 && t%4===(town.goodsDay+offset)%4);
+    const water=town.head+ +(s.served[i]>=12 && t%4===(town.headDay+offset)%4);
     s.stored[i]=Math.max(0,Math.min(s.capacity[i],usable-water));
-    if (items>=need && usable>=water) {
+    if(items>=need && usable>=water){
       s.served[i]++;
       s.miss[i]=0;
-    } else s.miss[i]++;
+    }else s.miss[i]++;
     const earned=Math.max(0,items-need);
     s.cash+=earned;
     s.gross+=earned;
-    if (observe) observe({head:usable, headNeeded:water, goods:items, goodsNeeded:need,
-      served:s.served[i]>prev.served[i], exports:earned});
+    if(observe)observe({head:usable,headNeeded:water,goods:items,goodsNeeded:need,
+      served:s.served[i]>prev.served[i],exports:earned});
   }
   s.lost=Math.max(...s.miss)>=4;
   return s;
 }
 export function step(input,m,t,z) {
   let s=period(input,m,t,z);
-  if (t===24) for (const day of [25,26]) if (!s.lost) s=period(s,'-',day,z);
+  if(t===horizon)for(let day=t+1;day<=t+mapFor(s).tail&&!s.lost;day++)s=period(s,'-',day,z);
   return s;
 }
 export function verdict(s,level='standard') {
-  if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
-  const target=targets[level];
-  return {win:!s.lost && Math.min(...s.served)>=target[0] && s.cash>=target[1],
+  if(!Object.hasOwn(targets,level))throw new RangeError('Unknown target level');
+  const target=mapFor(s).targets[level];
+  return {win:!s.lost&&Math.min(...s.served)>=target[0]&&s.cash>=target[1],
     served:s.served,cash:s.cash,gross:s.gross};
 }
-// Score actual service plus the effect of two packets already in transit.
 export function rank(s,t,z) {
   let future=s;
-  for(let d=t+1;d<=Math.min(24,t+2);d++) future=period(future,'-',d,z);
-  return Math.min(...future.served)*4+future.served[0]+future.served[1]+
-    .5*Math.min(future.cash,10)+.6*(s.capacity[0]+s.capacity[1])+
-    .25*(future.stored[0]+future.stored[1])-.25*Math.max(...future.miss);
+  for(let d=t+1;d<=Math.min(horizon,t+mapFor(s).tail);d++)future=period(future,'-',d,z);
+  const sum=xs=>xs.reduce((a,b)=>a+b,0);
+  return Math.min(...future.served)*4+sum(future.served)+
+    .5*Math.min(future.cash,10)+.6*sum(s.capacity)+.25*sum(future.stored)-.25*Math.max(...future.miss);
 }
 export const key = s => JSON.stringify(s);

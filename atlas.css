@@ -1,0 +1,163 @@
+/* Map picker and cover */
+#intro .painting { background:linear-gradient(transparent 25%,var(--night)),var(--scene) center 25%/cover; height:clamp(120px,28dvh,272px) }
+#intro h1 { font-size:clamp(25px,7.4vw,46px) }
+#atlas { display:flex; margin:12px 4%; gap:5px }
+#atlas button { flex:1; width:auto; margin:0; padding:5px 2px; color:#ffe9bd; background:#061e1c80; font:700 clamp(11px,3vw,14px)/1.25 var(--display); border-color:#dba96277 }
+#atlas button small { display:block; margin-bottom:3px; letter-spacing:.2em }
+#atlas button[aria-pressed=true] { background:var(--gold); color:var(--night); box-shadow:inset 0 0 0 2px #ffdc99 }
+#intro p { margin:10px auto; padding:0 6%; line-height:1.35 }
+#deal { display:grid; gap:12px }
+#deal label { display:grid; grid-template-columns:26% 1fr; align-items:center }
+#deal select { width:100% }
+#sign:before { background:url(pieces/handwheel.svg) center/contain no-repeat }
+#clock { font-size:clamp(13px,3.6vw,16px) }
+#valley { min-height:clamp(590px,calc(100svh - 208px),820px) }
+[data-map=confluence] #valley { background-image:url(confluence.webp) }
+[data-map=streams] #valley { background-image:url(streams.webp) }
+.landing { display:flex; justify-content:center; align-items:center; margin-bottom:5px }
+.landing .tag { margin:0 }
+/* The flanges sit on the inner walls of the two outer cisterns. The
+   wheel rotates in the plane of the valve, independently of its stem. */
+.delivery { container-type:inline-size }
+.delivery .banks {
+  --tank-h:clamp(54px,17cqw,88px);
+  --town-h:23px;
+  --valve-y:calc(.62 * var(--tank-h));
+  --base-h:calc(1.02 * var(--tank-h));
+  --wheel-w:clamp(58px,20cqw,100px);
+  position:relative;
+}
+.delivery .cistern>b { height:var(--town-h) }
+#valley .delivery .tank { min-height:var(--tank-h) }
+.delivery .readout { position:relative; height:calc(var(--valve-y) + .88 * var(--base-h)); justify-content:start }
+.manifold {
+  position:absolute; left:0; right:0; top:calc(var(--town-h) + var(--valve-y));
+  height:0; z-index:2; pointer-events:none;
+  filter:drop-shadow(0 2px 1px #321609b3);
+}
+.manifold:before {
+  content:""; position:absolute; width:52%; height:var(--base-h);
+  left:50%; translate:-50% -14%; background:url(pieces/valve-body.webp) center/100% 100% no-repeat;
+}
+.wheel {
+  position:absolute; top:0; left:50%; translate:-50% -50%; width:var(--wheel-w); height:max(44px,calc(.72 * var(--wheel-w)));
+  padding:0; border:0; background:none; border-radius:50%; pointer-events:auto;
+}
+.wheel .mount {
+  position:absolute; width:100%; aspect-ratio:1; top:50%; left:0; translate:0 -50%;
+  transform:scaleY(.62); pointer-events:none;
+  filter:drop-shadow(0 2px 0 #83421e) drop-shadow(0 2px 0 #48210b) drop-shadow(0 2px 1px #251307aa);
+}
+.wheel span { display:block; width:100%; height:100%; background:url(pieces/handwheel.svg) center/contain no-repeat }
+.wheel:after {
+  content:""; position:absolute; top:43%; left:50%; translate:-50% -50%;
+  width:19%; aspect-ratio:1.3; border-radius:50%; border:1px solid #673711;
+  background:radial-gradient(ellipse at 65% 25%,#fff7ce 4%,#e5aa5a 19%,#9d4f16 50%,#60270d 63%,#ffe694 72%,#703511);
+  box-shadow:0 2px 0 #49220a;
+}
+#valley .wheel:hover { outline:none; filter:brightness(1.12) }
+.wheel:active { margin-top:2px }
+.routes { position:relative; height:clamp(58px,10vh,90px); margin:auto 0; display:grid; align-items:center }
+.routes svg { position:absolute; width:100%; height:100%; filter:drop-shadow(0 2px 1px #2c190a) }
+.routes svg>path { stroke:currentColor; stroke-width:4; fill:none }
+.routes marker path { fill:currentColor }
+.way0 { color:#ff9e4c }
+.way1 { color:#64e3e7 }
+.way2 { color:#ffdc69; stroke-dasharray:5 3 }
+.loads { display:flex; position:absolute; top:2px; width:100%; justify-content:space-around }
+.cargo,.buffer,.baking,.works { color:#ffefc8; background:#123932f5; border:1px solid #f5c471; padding:3px 6px; border-radius:6px; font:bold clamp(11px,3vw,14px) var(--display); box-shadow:0 2px 4px #0007 }
+.buffer { position:relative; justify-self:center; align-self:end; color:#ffe7b5; background:#512d18 }
+.works { position:absolute; left:50%; top:60%; translate:-50% -50%; display:grid; padding:4px; min-width:26%; color:#f7efcd }
+.works.stopped { background:#882d20 }
+.works b:before,.sack,.dyed { display:inline-block; content:''; width:21px; height:21px; margin-right:2px; vertical-align:middle; background:url(pieces/trade.svg) 100% 0/400% 100% }
+.sack { background-position:0 0 }
+[data-map=confluence] :is(.delivery,.weaving) .banks>:first-child .goods { visibility:hidden }
+[data-map=confluence] .routes { margin:0 }
+[data-map=confluence] .loads { justify-content:space-between; padding-inline:5% }
+[data-map=confluence] .buffer { align-self:center }
+[data-map=confluence] .weaving .tag { margin-bottom:0 }
+.gates { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px }
+.gates small { grid-column:1/-1; font:12px var(--text) }
+.gates button { padding:4px; font:700 13px var(--display); color:#45270e; background:linear-gradient(#fff0bf,#eba35a) }
+.gates [aria-pressed=true] { background:#91311a; color:white; border:2px solid #ffd079 }
+.gates strong { display:block; font-size:20px }
+[data-map=streams] .dam { width:96% }
+[data-map=streams] .banks { gap:3px }
+[data-map=streams] :is(.plaque,.cistern) { width:33%; min-width:0 }
+[data-map=streams] .goods { gap:2px }
+[data-map=streams] .goods b { font-size:12px; padding:3px }
+[data-map=streams] .goods b:before { background:url(pieces/trade.svg) 0 0/400% 100%; width:20px; height:20px; margin-right:1px }
+[data-map=streams] .loom .goods b:before { background-position:33.333% 0 }
+[data-map=streams] .cistern .goods b:before { background-position:66.667% 0 }
+[data-map=streams] #valley .n-used { right:-6px; left:auto; top:18%; font-size:11px; line-height:1; min-width:18px }
+[data-map=streams] .cistern>b { flex-wrap:wrap; font-size:12px }
+[data-map=streams] .lamps { display:flex; justify-content:center; width:100% }
+[data-map=streams] .lamps i { height:14px; width:11px }
+[data-map=streams] .landing { gap:6px; margin-bottom:3px }
+[data-map=streams] .delivery .banks {
+  --town-h:32px;
+  --valve-y:calc(1.23 * var(--tank-h));
+  --base-h:calc(.93 * var(--tank-h));
+}
+[data-map=streams] .manifold:before { width:66% }
+[data-map=streams] .manifold:after {
+  content:""; position:absolute; width:3.4%; height:calc(.55 * var(--tank-h)); left:50%;
+  translate:-50% -98%; background:linear-gradient(90deg,#56270e,#c47d3a,#f6c681,#853c12,#351708);
+  box-shadow:inset 0 3px #62300b,inset 0 5px #e2ab63;
+}
+[data-map=streams] .wheel { z-index:1 }
+[data-map=streams] #valley .cistern:nth-child(2) .tank { min-height:0; height:calc(var(--valve-y) - max(22px,.36 * var(--wheel-w)) - 3px) }
+[data-map=streams] .cistern:not(:nth-child(2)) .tank { margin-top:calc(.46 * var(--tank-h)) }
+[data-map=streams] .cistern:first-child .tank { translate:12% 0 }
+[data-map=streams] .cistern:nth-child(3) .tank { translate:-12% 0 }
+[data-map=streams] #valley .cistern:nth-child(2) .goods { position:absolute; bottom:-23px }
+[data-map=streams] .needs { margin-top:27px }
+[data-map=streams] .landing .tag { padding:6px 9px; font-size:12px; text-wrap:balance }
+[data-map=streams] .needs .days { --rows:4; font-size:clamp(10px,2.8vw,12px) }
+[data-map=streams] .cistern .tank { width:72% }
+[data-map=streams] #deliveries .days { --rows:12 }
+[data-map=streams] #calendar .days { background:none }
+[data-map=streams] #tanks>* { font-size:12px; flex-wrap:wrap }
+[data-map=streams] .routes { margin:0 }
+[data-map=confluence] .weaving .banks { align-items:flex-start }
+[data-map=streams] .weaving .tag { margin-bottom:0 }
+[data-map=streams] .gates small { font-size:clamp(10px,2.8vw,12px) }
+[data-map=streams] .cistern:nth-child(2) .readout { margin:0; padding:0 }
+
+@media (max-height:780px), (max-width:360px) {
+  #valley { gap:3px; padding-block:5px }
+  .pool { height:43px }
+  .stage .tag { font-size:12px }
+  .routes { height:50px }
+  .needs { margin-top:4px }
+  #intro .painting { height:19dvh }
+  #intro p { font-size:14px }
+}
+@media (max-width:879px) {
+  .routes { height:clamp(52px,7svh,70px) }
+  .pool { height:clamp(42px,5.5svh,54px) }
+  .actions { padding:4px 8px }
+  .actions .primary { min-height:44px; padding-block:4px }
+  #filed { padding-block:2px }
+}
+@media (max-height:740px) and (max-width:879px) {
+  header { padding-block:env(safe-area-inset-top,0px) 0 }
+  #clock { padding-block:0 4px }
+  #valley { min-height:calc(100svh - 150px); padding-block:4px; gap:2px }
+  .stage .tag { padding-block:4px }
+  .pool { height:39px }
+  .bridge { height:58px }
+  .routes { height:47px }
+  .dam { padding:3px 6px }
+  .dial .track { height:32px }
+  .actions { padding-block:2px }
+  [data-map=streams] .delivery .banks { --tank-h:50px }
+  [data-map=streams] .needs .days { --row-height:1.2em; line-height:1.2 }
+  [data-map=streams] .routes { height:42px }
+  [data-map=streams] .gates button { padding:1px }
+  [data-map=streams] .gates small { margin:-2px 0 }
+  [data-map=streams] .gates strong { display:inline; font-size:15px }
+  [data-map=streams] .pool { height:36px }
+  [data-map=streams] .stage .tag { padding-block:3px }
+  [data-map=streams] .landing { margin:0 }
+}

@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node --test tools/balance/*.test.mjs",
     "build": "node tools/build.mjs",
+    "balance:maps": "node tools/balance/map-balance.mjs",
     "balance": "node tools/balance/balance.mjs"
   }
 }

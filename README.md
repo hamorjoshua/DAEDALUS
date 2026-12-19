@@ -1,16 +1,26 @@
-# DAEDALUS · The Two Falls
+# DAEDALUS · Three valleys
 
 Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Use the **Campaign** menu to choose a verified seed from 0 to 1281279. Compare a release with holding the filed settings. Tap the hoppers for wool and flax or slide the gate to change the split. Read the sheds, looms and cisterns as three releases due on successive days. The ledger’s four-day service track assumes you hold after today. Each gauge shows the head available against that town's need. **Sign release** files the order and **Undo** returns to the previous decision. The campaign lives in the tab.
+Choose a valley on the title screen. The **Campaign** menu starts a new game with a map, target and verified seed from 0 to 1281279. All three maps are open from the start. A link such as `?map=streams&seed=0&level=standard` starts that deal.
+
+| Map | Decision |
+| --- | --- |
+| [The Two Falls](http://localhost:3000/?map=falls) | Balance water on each bank against cloth woven from the opposite bank’s bales. |
+| [The Confluence](http://localhost:3000/?map=confluence) | Pair bales at a shared dye works and divide water between the hamlet and mill. |
+| [The Three Streams](http://localhost:3000/?map=streams) | Route grain clockwise and allow one extra day for the West lock. |
+
+Compare a release with holding the filed settings. The ledger’s four-day service track assumes you hold after today. Each gauge shows the head available against that town's need. Tap the bronze valve between the cisterns or press **Sign release** to file the order. **Undo** returns to the previous decision. The campaign lives in the tab.
 
 [Title screen](docs/title-screen.jpg) · [Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Day one with two wool and one flax
 
 ## Rules and checks
 
-[Rules 4](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md) · [New maps (plan)](docs/MAPS.md)
+[Rules 4](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md) · [Map rules and design](docs/MAPS.md)
 
 Use Node.js 20 or newer. Run `npm test` for the rules and fixtures, then `npm run balance` for the three checks. No package installation is needed.
+
+Run `npm run balance:maps` for a 480-seed sample on each new map. Add `-- --all` to verify a Standard win on every seed. Run `python -B tools/check_maps.py` with Python Playwright and Chromium to sign all 24 orders at normal speed on all three maps and verify the final scores and undo.
 
 The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including the archived studies, tools and route data. Inspect it with `git ls-tree -r --name-only lab-2026-12-17`.
 
