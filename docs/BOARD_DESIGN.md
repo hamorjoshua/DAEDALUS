@@ -77,6 +77,15 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 - Keep all town demand calendars together below the entire board, signing controls and ledger, off the initial play screen. **Demand** beside the day counter jumps there. **Back to board** returns to play. Keep today's row at the bottom, highlight shortages and slide the rows together inside stationary frames.
 - Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. Keep the landscape visible around the controls.
 
+## Planned: flow overlays
+
+*Not built yet.* Add two optional overlays that the player can turn on to see where everything goes. Each draws arrows over the board between the places it connects.
+
+- **Water overlay.** Shows each glass's water and where it flows next: from the upper glasses down the banks, and on the Confluence through the West fork to the Hamlet, over the weir and the wash channel past the Mill, and back together to the Market. Label each arrow with its head count.
+- **Goods overlay.** Shows dry goods: fibre into the sheds, bales across the bridge, into the yard or through the lock, then cloth and bread to the towns. Label each arrow with its quantity.
+
+Show one overlay at a time, so water and goods arrows never mix. The overlays explain the board and never change play. They should match the release animation, which moves the same quantities along the same routes.
+
 ## Implementation and review
 
 [atlas.css](../atlas.css) positions the buildings, glass openings, dry bays and wheel in the 887 × 1774 landscape. [campaign.mjs](../campaign.mjs) draws the board and advances each release. [routes.mjs](../routes.mjs) handles cargo, the Confluence mill race and yard, and the Three Streams lock. The [cover](../cover.css) and [journal](../journal.css) have their own styles.
