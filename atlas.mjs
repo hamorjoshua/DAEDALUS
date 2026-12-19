@@ -30,7 +30,7 @@ const instructions={
 export const mapHints=map.id==='falls'?[]:[
   opening('goal',copy[map.id][0],copy[map.id][1],'#valley'),
   opening('gate','Set the gate',instructions[map.id][0],'.dam'),
-  opening('turn','Sign a release',`Choose one change or hold, then tap the bronze wheel. Serve each town ${goal} times and keep ${funds} funds. Four consecutive misses at one town end the campaign.`,'#sign')
+  opening('turn','Sign a release',`Choose one change or hold, then tap the red handwheel. Serve each town ${goal} times and keep ${funds} funds. Four consecutive misses at one town end the campaign.`,'#sign')
 ];
 export function installAtlas(start){
   document.body.dataset.map=map.id;

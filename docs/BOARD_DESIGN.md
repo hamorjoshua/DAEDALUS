@@ -24,8 +24,8 @@ Each bank should be readable as a small working site. A player should be able to
 
 At the Confluence, both banks' water meets at the dye works and divides between the Hamlet and the Market. The middle row shows where that water goes. It does not show which bank it came from.
 
-- **Hamlet share (left).** One head for each West carrier after the first, so 1 to 3 head. The Hamlet always needs two, so its glass reads full at two, here and at delivery. A third head spills: it is lost, or kept in a Hamlet tank. Use a narrow, water-only facade. The Hamlet has a dedicated stone facade with one glass and a terracotta roof.
-- **Mill (centre).** A timber waterwheel surrounds the circular mill race. The paddles turn while the mill runs and stop when it stalls. Keep the paddles still under reduced motion. The glass shows how much water turns the wheel. That is East head plus at most one spare West head, less two head that bypass the wheel for washing. The glass reads full at the three head the mill needs, so a full glass means the mill runs. Water above three does nothing more for the mill. A stalled mill shows a part-full glass and a tinted count. The race takes no water from the towns.
+- **Hamlet share (left).** One head for each West carrier after the first, so 1 to 3 head. The Hamlet always needs two, so its glass reads full at two, here and at delivery. A third head spills: it is lost, or kept in a Hamlet tank. Use a narrow, water-only facade. The Hamlet and the Mill share a terracotta roof design and a single central glass.
+- **Mill (centre).** A timber waterwheel sits behind the Mill. Only the outer paddles peek out along its right wall beside the Market. Leave the river clear below them. While the mill runs, the paddles turn slowly between orders and make one full turn during a release at either playback speed. Pause or resume at the current angle as the water supply changes. Keep the paddles still under reduced motion. The glass shows how much water turns the wheel. That is East head plus at most one spare West head, less two head that bypass the wheel for washing. The glass reads full at the three head the mill needs, so a full glass means the mill runs. Water above three does nothing more for the mill. A stalled mill shows a part-full glass and a tinted count. The race takes no water from the towns.
 - **Market (right).** The cloth bay and the rest of the water. The Hamlet share and the Market water add up to everything both banks passed on.
 - **Waiting bales.** A small strip on the Mill's roof, in place of a label, counts the bales waiting to be paired: a cream wool bale for West and a golden flax bale for East, each with its count. It has no "Yard" label. When the yard overflows, the lost bales show as a red loss, like the costs on the upper glass. Bales fly into the strip from the sheds above. Cloth leaves it for the Market bay down the open lane beside the Mill glass.
 - No route row runs between the sheds and the dye works, and there is no separate mill panel. Avoid slash readings such as "0 / 0" or "5/3". Where a glass has a fixed need, show it full at that need. Show stock as icons in slots.
@@ -38,7 +38,7 @@ At the Confluence, both banks' water meets at the dye works and divides between 
 
 ## Art direction
 
-The illustrations combine the layered silhouettes of woodblock prints with textured gouache skies and water. Repeat the cover's gold, deep blue and vermilion in the buildings, brass fittings and wave patterns on the controls. Let small details move with the air, from petals above the falls to fireflies over the wheat.
+The valley paintings pair textured gouache skies and water with anime-style buildings. Use warm ink contours, curved eaves and simple cel shading to keep each silhouette clear at phone size. Repeat the cover's gold, deep blue and vermilion in the buildings, brass fittings and wave patterns on the controls. Let small details move with the air, from petals above the falls to fireflies over the wheat.
 
 | Valley | Visual identity | Gameplay the art must explain |
 | --- | --- | --- |
@@ -50,9 +50,9 @@ Keep the building, glass rim and dry bay aligned as the board scales. Render wat
 
 ## Signing wheel
 
-- Center the bronze wheel between **Undo** and **Hold**, with **Sign release** directly beneath it. The wheel and caption share one button. Support tap, click, Enter and Space.
+- Center the red handwheel between **Undo** and **Hold**, with **Sign release** directly beneath it. The wheel and caption share one button. Support tap, click, Enter and Space.
 - Leave the landscape open below the town cisterns on every map. No connecting pipes, outlet fittings or junctions run to the wheel.
-- Rotate only the handwheel on a fixed round mount. Use five spokes for The Two Falls and The Confluence, three for The Three Streams. One turn returns the wheel to its resting orientation.
+- Give the handwheel an open red rim and a brass crank near the edge. The small mount and curved arrows stay fixed while the rim, spokes and crank turn clockwise. Use [five spokes](../pieces/wheel.webp) for The Two Falls and The Confluence and [three](../pieces/wheel-three.webp) for The Three Streams. One turn returns the wheel to its resting orientation.
 
 ## Release animation
 
@@ -100,8 +100,8 @@ The **Water flow** and **Goods flow** buttons sit below the board, beside the ta
 ## Illustration files
 
 - The four WebP paintings are the [cover](../cover.webp), [Two Falls](../falls.webp), [Confluence](../confluence.webp) and [Three Streams](../streams.webp). The map selector uses the top of each valley painting.
-- The [alpine](../pieces/alpine.webp), [autumn](../pieces/autumn.webp) and [night](../pieces/night.webp) buildings use three painted 640 × 396 frames stacked vertically, from the upper stage through delivery. Use weathered timber, individual tiles and broken edges where flowers or ivy meet the landscape. The [timber bridge](../pieces/bridge.webp) carries the waiting bales on the Two Falls.
-- The top of the glass sits 45% down each frame. On a standard building, the glass and goods are centred at 29.5% and 70.5% of its width before mirroring. The [Hamlet](../pieces/hamlet.webp) and [fulling mill](../pieces/fullery.webp) each have a single central opening. The [oak paddles](../pieces/mill-wheel.webp) rotate independently of the glass.
+- The [alpine](../pieces/alpine.webp), [autumn](../pieces/autumn.webp) and [night](../pieces/night.webp) buildings use three painted 640 × 396 frames stacked vertically, from the upper stage through delivery. Use bold timber beams, bright roof tiles and a few leaves at the eaves. The [timber bridge](../pieces/bridge.webp) carries the waiting bales on the Two Falls.
+- The top of the glass sits 45% down each frame. On a standard building, the glass and goods are centred at 29.5% and 70.5% of its width before mirroring. The Hamlet and fulling mill share a [single-glass facade](../pieces/hamlet.webp). The [oak paddles](../pieces/mill-wheel.webp) rotate on a separate layer behind the mill.
 - [Goods](../pieces/goods.svg) uses two rows of five icons. The first row contains loose fibre, flax, the Two Falls bale, cloth and the wool bale. The second holds dyed fabric, a sack, flour, bread and the flax bale.
 - [The journal illustration](../pieces/journal-landscape.svg) echoes the aqueduct on the cover. The [icon source](icon.svg) uses the same [crest](../pieces/crest.svg) as the title.
 

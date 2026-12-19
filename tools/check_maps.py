@@ -87,6 +87,30 @@ def check_mill(page):
         page.click('#undo')
     page.emulate_media(reduced_motion='no-preference')
 
+    # Watch the rendered paddles on both sides of a change in the water supply.
+    def check_paddles(stalled):
+        assert page.locator('.playing .waterwheel').evaluate("""async (wheel, stalled) => {
+            const angle = () => getComputedStyle(wheel, '::before').rotate;
+            const turn = wheel.getAnimations({subtree:true}).find(a => a.animationName === 'mill-turn');
+            await turn.ready;
+            const start = angle();
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            return (angle() === start) === stalled && (turn.playState === 'paused') === stalled;
+        }""", stalled)
+
+    for move, stalled in [('s4', True), ('-', True), ('s3', False)]:
+        choose(page, move)
+        was_stalled = 'stalled' in race.get_attribute('class')
+        page.click('#sign')
+        check_paddles(was_stalled)
+        if was_stalled != stalled:
+            page.wait_for_function("s => !!document.querySelector('.race.stalled') === s", arg=stalled)
+            check_paddles(stalled)
+        page.keyboard.press('Escape')
+        expect(page.locator('#skip')).to_be_hidden()
+    for _ in range(3):
+        page.click('#undo')
+
 
 def check(browser, url):
     errors = []
@@ -109,12 +133,21 @@ def check(browser, url):
         rows = [444, 808, 1172] if name == 'streams' else [419.5, 787.5, 1155.5]
         wheel = 'wheel-three' if name == 'streams' else 'wheel'
         expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
-        expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.svg")')
+        expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.webp")')
         expect(page.locator('.lamps i')).to_have_count(4 * len(columns[-1]))
         expect(page.locator('.goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
         for width, height in ((320, 667), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
+            if name == 'confluence':
+                # Only the outer paddles should show between the mill wall and the Market.
+                assert page.locator('.waterwheel').evaluate("""wheel => {
+                    const wall = wheel.parentElement.getBoundingClientRect().right;
+                    const rotor = wheel.getBoundingClientRect();
+                    const exposed = (rotor.right - wall) / rotor.width;
+                    return Number(getComputedStyle(wheel).zIndex) < 0 && exposed > .06 && exposed < .2 &&
+                        rotor.right < document.querySelector('.weaving .goods').getBoundingClientRect().left;
+                }"""), (name, width, height)
             assert page.evaluate(r"""([columns, rows]) => {
                 const rect = s => document.querySelector(s).getBoundingClientRect();
                 const art = rect('#valley'), wheel = rect('.wheel');

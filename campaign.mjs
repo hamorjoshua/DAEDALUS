@@ -55,6 +55,10 @@ function stock(i,n){
   return `<b role="img" aria-label="${label}" title="${label}">${n}/4</b>`;
 }
 
+// The same rotation runs through a release and pauses when the mill stalls.
+const millTurn=()=>document.querySelector('.waterwheel')?.getAnimations?.({subtree:true})
+  .find(animation=>animation.animationName==='mill-turn');
+
 // A single vertical slice through time. Each row belongs to a different release.
 function valley(s,days){
   const {day,state:next,towns}=days[0];
@@ -133,9 +137,7 @@ function valley(s,days){
   </section>`);
   // The fullery is redrawn with each preview. Keep the paddle angle
   // through order changes, stalls and the last frame of a release.
-  const wheel=()=>document.querySelector('.race .vessel')?.getAnimations?.({subtree:true})
-    .find(animation=>animation.animationName==='mill-turn');
-  const angleTime=map.yard && wheel()?.currentTime;
+  const angleTime=map.yard && millTurn()?.currentTime;
   el('valley').innerHTML=`
     <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
@@ -146,7 +148,7 @@ function valley(s,days){
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
       <div class="banks">${banks(cistern)}</div></div>`;
   if(angleTime){
-    const rotor=wheel();
+    const rotor=millTurn();
     if(rotor)rotor.currentTime=angleTime;
   }
 }
@@ -333,7 +335,11 @@ el('sign').onclick=()=>{
   const result=step(prev,move,day,board);
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
-  play(el('draft'),({fly,animate,at})=>{
+  play(el('draft'),({fly,animate,at,playbackMs})=>{
+    // A running mill makes one revolution per release at either playback speed.
+    // Keep its angle and let the race's stalled class pause or resume it mid-turn.
+    const rotor=millTurn();
+    if(rotor)rotor.updatePlaybackRate(rotor.effect.getTiming().duration/playbackMs);
     // Rotate the handwheel while its circular mount stays still.
     animate(el('sign').querySelector('.mount span'),[
       {transform:'rotate(0turn)'},{transform:'rotate(1turn)'}

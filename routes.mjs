@@ -57,6 +57,7 @@ function yardSlots({yard,works}){
 export function raceView(state){
   const {race,running}=state.works;
   return `<div class="race plaque ${running?'':'stalled'}">
+    <span class="waterwheel" aria-hidden="true"></span>
     <div class="vessel" role="img" aria-label="${raceLabel(state)}" title="${raceLabel(state)}">
       <span class="n-head">${race}</span>
       <div class="pool" aria-hidden="true"><span class="stream" style="height:${tenths(race,map.headAtLeast)*10}%"></span></div>

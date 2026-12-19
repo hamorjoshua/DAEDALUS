@@ -10,7 +10,7 @@ Read the board from top to bottom. The upper row previews the order you are prep
 - **Goods** sit in the neighboring dry shed. The painted icon identifies the item and the number shows stock. A dim icon with zero marks an empty bay. Select **Goods flow** below the board to see routes and quantities. **Water flow** traces the water instead.
 - **Towns** have red ticks for water demand and lamps for consecutive misses. **Demand** opens every town’s calendar below the board and ledger. Today is at the bottom. **Back to board** returns to the controls.
 
-Tap the wheel or **Sign release** to file one order. The wheel turns on a fixed round mount, leaving the river visible below the cisterns. Each cistern drains fully and begins refilling when water reaches it. **Undo** restores the previous decision. **Hold** restores the filed settings.
+Tap the red handwheel or **Sign release** to file one order. The wheel turns on a fixed round mount, leaving the river visible below the cisterns. Each cistern drains fully and begins refilling when water reaches it. **Undo** restores the previous decision. **Hold** restores the filed settings.
 
 ## Try The Two Falls
 

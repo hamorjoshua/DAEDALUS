@@ -6,7 +6,7 @@
   height:clamp(590px,calc(100svh - var(--mast) - env(safe-area-inset-bottom)),1040px);
   color:#fff3d8; background:var(--night);
   --painting:url(falls.webp); --houses:url(pieces/alpine.webp);
-  --rotor:url(pieces/wheel.svg); --hub:1506;
+  --rotor:url(pieces/wheel.webp); --hub:1506;
   --lacquer:#092d36; --light:#176166; --rim:#ffda89;
   --enamel:url(pieces/tide.svg),linear-gradient(var(--light),var(--lacquer) 85%);
   --trim:0 0 0 1px #492e1a,0 2px 0 #452313,0 4px 6px #20160773;
@@ -17,7 +17,7 @@
 }
 [data-map=streams] #draft {
   --painting:url(streams.webp); --houses:url(pieces/night.webp);
-  --rotor:url(pieces/wheel-three.svg); --lacquer:#101c38; --light:#25457f;
+  --rotor:url(pieces/wheel-three.webp); --lacquer:#101c38; --light:#25457f;
 }
 #valley,.actions {
   --rail:clamp(53px,7.7cqh,70px);
@@ -62,25 +62,28 @@
 }
 [data-map=streams] .stage .banks>:nth-child(2) { --cx:443.5 }
 [data-map=streams] .stage .banks>:last-child { --cx:739 }
-/* The Hamlet and fullery have one opening each. The fullery paddles
-   turn around the glass, leaving the race and its count stationary. */
+/* The fullery shares the Hamlet facade. Leave just enough room
+   for the outer paddles behind the right wall, next to the Market. */
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child,[data-map=confluence] .race {
   --w:230; --cx:120; --glass:50%; --span:40%;
 }
-[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before {
-  top:4%; bottom:-2%; background:url(pieces/hamlet.webp) center / 100% 100% no-repeat;
+[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before,.stage .banks>.race:before {
+  background:url(pieces/hamlet.webp) center / 100% 100% no-repeat;
 }
-[data-map=confluence] .race { --cx:360; --span:44.5% }
-[data-map=confluence] .race:before { background:url(pieces/fullery.webp) center / 100% 100% no-repeat }
-.race .vessel:before {
-  content:''; position:absolute; top:50%; left:50%; translate:-50% -50%;
-  width:196%; aspect-ratio:1; background:url(pieces/mill-wheel.webp) center / contain no-repeat;
+[data-map=confluence] .race { --cx:360 }
+.waterwheel {
+  position:absolute; z-index:-1; right:-8%; bottom:4%;
+  width:min(76%,calc(180 * var(--y))); aspect-ratio:1;
+  filter:drop-shadow(0 2px 1px #28170dc4);
 }
-.race .vessel .pool { border-radius:50% }
+.waterwheel:before {
+  content:''; position:absolute; inset:0;
+  background:url(pieces/mill-wheel.webp) center / contain no-repeat;
+}
 .race .vessel>.n-head { top:50% }
 @media (prefers-reduced-motion:no-preference) {
-  .race .vessel:before { animation:mill-turn 24s linear infinite }
-  .race.stalled .vessel:before { animation-play-state:paused }
+  .waterwheel:before { animation:mill-turn 24s linear infinite }
+  .race.stalled .waterwheel:before { animation-play-state:paused }
 }
 @keyframes mill-turn { to { rotate:1turn } }
 
@@ -291,7 +294,7 @@
 [data-map=streams] .routes { inset:32.4% 1% auto; height:3.1% }
 
 /* A separate fixed casting and spinning handwheel. */
-.actions { pointer-events:none; --size:clamp(50px,min(20cqw,9.6cqh),96px) }
+.actions { pointer-events:none; --size:clamp(50px,min(22cqw,10.6cqh),108px) }
 .actions button { pointer-events:auto; position:absolute; padding:0; color:#fff5da; font:700 clamp(14px,4cqw,18px)/1.1 var(--display); text-shadow:0 1px 2px #331607 }
 .actions button:not(#sign),#signText {
   display:flex; align-items:center; justify-content:center; gap:5px; border:1px solid var(--rim);
@@ -310,8 +313,11 @@
 .wheel,.mount,.mount span { display:block; width:var(--size); height:var(--size); flex:none }
 .wheel {
   position:relative; border-radius:50%;
-  background:radial-gradient(circle,#432225 25%,#105560 26%,#062234 41%,#da8b40 42%,#4e2526 46%,#134953 47% 55%,#0c202b 56% 60%,#e7ab55 61% 63%,#261d29 64% 66%,transparent 67%);
+  background:radial-gradient(circle,#124a4f 17%,#082636 18% 21%,#f1ba62 22% 24%,#4f281f 25% 27%,transparent 28%);
   filter:drop-shadow(0 3px 3px #301809b0);
+}
+.wheel:before {
+  content:''; position:absolute; inset:0 -25%; background:url(pieces/turn.svg) center/contain no-repeat;
 }
 .mount { pointer-events:none; filter:drop-shadow(0 2px 0 #653918) drop-shadow(0 3px 2px #140902d9) }
 .mount span { background:var(--rotor) center/contain no-repeat }

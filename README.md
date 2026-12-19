@@ -14,7 +14,7 @@ Choose a valley on the title screen. The **Campaign** menu starts a new game wit
 
 Read each bank from top to bottom. The droplet shows incoming water. Subtract the red cost centered on the lower glass rim to see how much continues downstream. Look in the adjacent dry shed for the item icon and quantity. At the towns, red ticks on each cistern mark water demand.
 
-Compare your order with holding the filed settings. The delivery ledger assumes you hold after today. Tap the bronze wheel or **Sign release** to file the order. **Undo** returns to the previous decision. **Hold** restores the filed settings for this turn. The campaign lives in the tab.
+Compare your order with holding the filed settings. The delivery ledger assumes you hold after today. Tap the red handwheel or **Sign release** to file the order. **Undo** returns to the previous decision. **Hold** restores the filed settings for this turn. The campaign lives in the tab.
 
 [Title screen](docs/title-screen.jpg) · [Phone cover](docs/title-portrait.jpg) · [The Confluence](docs/confluence.jpg) · [The Three Streams](docs/streams.jpg)
 

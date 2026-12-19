@@ -80,7 +80,7 @@ export function play(board,stage,resolve,duration=1000){
   reduced.addEventListener('change',finish,options);
   window.addEventListener('resize',()=>{if(innerWidth!==width)finish()},options);
   try{
-    stage({fly,animate,at});
+    stage({fly,animate,at,playbackMs:duration*pace});
     timers.push(setTimeout(finish,duration*pace));
   }catch(error){finish();throw error}
 }
