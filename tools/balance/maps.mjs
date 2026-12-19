@@ -3,13 +3,16 @@
 const pair=['West','East'];
 const levels={lesson:[22,8],standard:[22,11],distinction:[24,11]};
 const town=(name,head,goods,goodsDay,headDay)=>({name,head,goods,goodsDay,headDay});
-const textile={banks:pair,split:[2,3,4],initialSplit:3,water:2,inputs:['Wool','Flax'],
+// Only the Confluence tells the fibres apart, because a bolt pairs one of each.
+// On the Two Falls each bank simply feeds raw fibre to its shed.
+const textile={banks:pair,split:[2,3,4],initialSplit:3,water:2,inputs:['West fibre','East fibre'],
   upper:'Sheds',product:'bale',output:'cloth',tail:2,targets:levels};
 export const maps={
   falls:{...textile,id:'falls',name:'The Two Falls',middle:'Looms',
     routes:[{from:0,to:1},{from:1,to:0}],
     towns:[town('West',3,1,2,1),town('East',3,1,0,3)]},
   confluence:{...textile,id:'confluence',name:'The Confluence',middle:'Dye works',
+    inputs:['Wool','Flax'],fibres:['Wool','Flax'],
     routes:[{from:0,to:0},{from:1,to:0}],yard:1,headAtLeast:3,spoilsAfter:1,
     towns:[town('Hamlet',2,0),town('Market',5,1,0)],
     targets:{...levels,distinction:[25,13]}},

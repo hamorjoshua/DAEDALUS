@@ -20,7 +20,7 @@ export function hintsFor(level){
       s=>cistern(missed(s))+' .lamps',s=>missed(s)>=0),
     tip('sluice','The carriers','Drag the lever to split today’s carriers between the banks. Each carrier brings 2 head of water down its bank.',
       '.dial',s=>s.turn>=3),
-    tip('feed','Wool and flax','Choose wool on the left and flax on the right. The count above each row shows reserves. Making a bale costs 1 head of water.',
+    tip('feed','Raw fibre','Choose raw fibre for each shed, west on the left. The count above each row shows reserves. Making a bale costs 1 head of water.',
       '.bins',s=>s.turn>=4),
     tip('crossing','The crossing','Bales cross the bridge to the other bank’s loom. Weaving each cloth uses another head of water.',
       '.bridge',s=>s.turn>=5),

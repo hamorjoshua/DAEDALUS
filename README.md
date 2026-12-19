@@ -18,7 +18,7 @@ Compare your order with holding the filed settings. The delivery ledger assumes 
 
 [Title screen](docs/title-screen.jpg) · [Phone cover](docs/title-portrait.jpg) · [The Confluence](docs/confluence.jpg) · [The Three Streams](docs/streams.jpg)
 
-The Two Falls on day one with two wool and one flax · [Phone](docs/portrait-board.png) · [Desktop](docs/wide-board.jpg)
+The Two Falls on day one with two west fibre and one east fibre · [Phone](docs/portrait-board.png) · [Desktop](docs/wide-board.jpg)
 
 ## Rules and checks
 

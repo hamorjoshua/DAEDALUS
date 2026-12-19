@@ -119,10 +119,11 @@
   content:''; display:inline-block; flex:none; width:1.48em; height:1.48em;
   background:url(pieces/goods.webp) 0 0/400% 200% no-repeat; vertical-align:middle;
 }
-.bin:last-child b:before,.fibre.flax { background-position:33.333% 0 }
+[data-map=confluence] .bin:last-child b:before,.fibre.flax { background-position:33.333% 0 }
 .parcel .bundle,.bundle { background-position:66.667% 0 }
-/* One bale picture serves both fibres: wool is bleached to cream, flax keeps its straw gold. */
-.bundle.wool,.load.west .bundle { filter:grayscale(1) sepia(.25) brightness(1.45) }
+/* Placeholder until dedicated art: at the Confluence one bale picture serves
+   both fibres. Wool is bleached to cream and flax keeps its straw gold. */
+.bundle.wool { filter:grayscale(1) sepia(.25) brightness(1.45) }
 .parcel .cloth { background-position:100% 0 }
 .dyed,.parcel .dyed { background-position:0 100% }
 .sack,.parcel .sack { background-position:33.333% 100% }

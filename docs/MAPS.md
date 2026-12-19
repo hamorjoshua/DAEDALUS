@@ -6,7 +6,7 @@ All three maps are playable from the title screen and the Campaign menu. Each us
 
 ## Playing the three valleys
 
-**The Two Falls** keeps the [original rules](../DESIGN.md) and the same demand clocks, orders, service targets and settlement. Water flows from the alpine sheds, past the crossing and looms, to the two towns.
+**The Two Falls** keeps the [original rules](../DESIGN.md) and the same demand clocks, orders, service targets and settlement. It has a single material: raw fibre becomes bales, then cloth. Wool and flax appear only at the Confluence. Water flows from the alpine sheds, past the crossing and looms, to the two towns.
 
 **The Confluence** pairs one bale from each bank to make a bolt. The yard keeps up to one unmatched bale on each side. Each bank has room for one bale on one or two carriers, two on three or more. Fibre still costs one head per bale and unused fibre remains in raw stock up to four. The ferry makes a 4/2 split less productive than 3/3.
 

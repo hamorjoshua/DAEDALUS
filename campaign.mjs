@@ -75,7 +75,7 @@ function valley(s,days){
       // Orders with fewer than two total inputs do not exist.
       if(+feed[1-i]+n<2)feed[1-i]=String(2-n);
       return `<button data-key="${i}-${n}" data-order="f${feed.join('')}" aria-pressed="${+next.feed[i]===n}"
-        aria-label="${name} ${n}, sets ${feed[0]} wool and ${feed[1]} flax">${n}</button>`;
+        aria-label="${name} ${n}, sets ${feed[0]} ${map.inputs[0].toLowerCase()} and ${feed[1]} ${map.inputs[1].toLowerCase()}">${n}</button>`;
     }).join('');
     return `<div class="bin" role="group" aria-label="${name} input">${stock(i,s.raw[i])}<div>${buttons}</div></div>`;
   }
@@ -104,7 +104,7 @@ function valley(s,days){
     return pool('loom',i,l.cloth,l.head,water,streams?'flour':'cloth');
   }
   function crossing(i){
-    // Bales made yesterday cross today: west wool feeds the east loom, east flax the west loom.
+    // Bales made yesterday cross today: west bales feed the east loom, east bales the west loom.
     const n=s.upper[i].bales;
     return `<span class="load ${map.banks[i].toLowerCase()} ${n?'':'empty'}">${bundles(n)}</span>`;
   }
@@ -129,7 +129,7 @@ function valley(s,days){
     <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
     <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
-    ${!falls?routeView(s,next):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
+    ${!falls?routeView(s,next):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">
       <svg class="cross" viewBox="0 0 200 64" aria-hidden="true">
         <defs>${['wool','flax'].map(k=>`<marker id="${k}Head" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">
           <path class="${k} head" d="M0 0 4 2 0 4z"/></marker>`).join('')}</defs>
@@ -201,7 +201,7 @@ function showOrder(state,move,draft,hold){
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
   const {split,feed}=draft[0].state;
   const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':map.towns[names.indexOf(move)].name+' tank · 3 funds';
-  const input=i=>`<i class="fibre ${map.inputs[i].toLowerCase()}" role="img" aria-label="${map.inputs[i]}"></i> ${feed[i]}`;
+  const input=i=>`<i class="fibre${fibre(i)}" role="img" aria-label="${map.inputs[i]}"></i> ${feed[i]}`;
   el('orderText').innerHTML=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:
     `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
   el('signText').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
@@ -228,7 +228,7 @@ function showDay(state,day){
   el('draft').hidden=el('release').hidden=el('demand-calendar').hidden=done;
   el('clock').querySelector('a').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':tier[0].toUpperCase()+tier.slice(1)+(verdict(state,tier).win?' won.':' missed.')):'';
-  if(!done&&map.inputs)el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
+  if(!done&&map.inputs)el('demand').textContent+=' Raw '+(map.fibres?'wool / flax':'fibre west / east')+' · '+pair(state.raw)+'.';
   return done;
 }
 

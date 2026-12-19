@@ -18,7 +18,7 @@ export const tenths=(n,need)=>need?Math.min(10,n*10/need):n;
 const reserve=state=>map.yard?state.yard.join(' / '):state.lock.sacks;
 
 // Bales take their bank's fibre: cream wool from the West, golden flax from the East.
-export const fibre=i=>map.inputs?' '+map.inputs[i].toLowerCase():'';
+export const fibre=i=>map.fibres?' '+map.fibres[i].toLowerCase():'';
 export function parcel(unit,n,kind=''){
   return `<span class="parcel" data-unit="${unit}" ${n?'':'data-empty'}>
     <b class="${icons[unit]}${kind}"></b><span class="n-count">${n}</span></span>`;

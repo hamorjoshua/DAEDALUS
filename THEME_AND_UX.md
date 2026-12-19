@@ -14,7 +14,7 @@ Tap the wheel or **Sign release** to file one order. The wheel turns on a fixed 
 
 ## Try The Two Falls
 
-On seed zero, leave the split at three west. Choose two wool on the left and one flax on the right. The counts above the selectors show raw stock out of four. Today’s delivery stays unchanged and the ledger forecasts service for both towns on day three. Sign, undo and compare with moving the split instead. Buying storage for three funds uses the day’s order.
+On seed zero, leave the split at three west. Choose two raw fibre on the left and one on the right. The counts above the selectors show raw stock out of four. Today’s delivery stays unchanged and the ledger forecasts service for both towns on day three. Sign, undo and compare with moving the split instead. Buying storage for three funds uses the day’s order.
 
 ## Controls and access
 

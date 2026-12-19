@@ -9,7 +9,7 @@ export const map=Object.hasOwn(maps,id)?maps[id]:maps.falls;
 export const level=Object.hasOwn(map.targets,params.get('level'))?params.get('level'):'standard';
 export const [goal,funds]=map.targets[level];
 const copy={
-  falls:['Cross the falls','Send wool and flax across the bridge. Each loom needs the other bank’s bales and its own water.'],
+  falls:['Cross the falls','Send bales across the bridge. Each loom needs the other bank’s bales and its own water.'],
   confluence:['Pair the bales','Match wool with flax at the dye works. Keep the mill running and leave enough water for the hamlet.'],
   streams:['Time the lock','Grain travels clockwise. East sacks spend an extra day in the lock on the way to the West mill.']
 };
