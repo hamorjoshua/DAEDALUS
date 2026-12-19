@@ -92,7 +92,7 @@ function valley(s,days){
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
       <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
-        <div class="tank" aria-hidden="true"><span class="inlet"></span><div class="well">
+        <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
         </div><span class="n-head">${t.head}</span></div>
@@ -401,7 +401,6 @@ el('sign').onclick=()=>{
       const cut=today.towns[bank], next=ahead?.towns[bank];
 
       // 1 · Today's delivery lands. 0–900
-      if(prev.middle[bank].head)glide(part(town,'inlet'),part(town,'tank'),'<i class="droplet"></i>',0,600);
       animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
       at(800,()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
@@ -459,7 +458,6 @@ el('sign').onclick=()=>{
         const fresh=ahead.state.upper[bank];
         const label=mill.querySelector('.goods b'), word=baleLabel(fresh.bales);
         if(label.textContent!==word)change([label],4000,()=>label.textContent=word);
-        glide(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
         fill(part(mill,'stream'),0,2*fresh.carriers,3900,600);
         // The new shed numbers fade in as the water fills.
         const appear=(node,text)=>{
