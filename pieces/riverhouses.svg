@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 2250" preserveAspectRatio="none">
+  <!-- A 404 × 250 cell for each stage. The left glass starts at 51,104.
+       The light source and bays reverse together on the opposite bank. -->
+  <defs>
+    <linearGradient id="cedar" x2="1" y2=".1">
+      <stop stop-color="#4b221a"/><stop offset=".19" stop-color="#9e4b28"/>
+      <stop offset=".31" stop-color="#e89a4d"/><stop offset=".48" stop-color="#ad592e"/>
+      <stop offset=".8" stop-color="#713320"/><stop offset="1" stop-color="#44212a"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#ffc273"/><stop offset=".2" stop-color="#bc6433"/>
+      <stop offset=".8" stop-color="#693023"/><stop offset="1" stop-color="#371c20"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".27" y2="1">
+      <stop stop-color="#fff2ad"/><stop offset=".38" stop-color="#ba672a"/>
+      <stop offset=".55" stop-color="#ffe5a1"/><stop offset=".79" stop-color="#bf6b2e"/><stop offset="1" stop-color="#7f3a21"/>
+    </linearGradient>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#120f1a"/><stop offset=".6" stop-color="#301d21"/><stop offset="1" stop-color="#713a23"/>
+    </linearGradient>
+    <linearGradient id="tiles" x2=".1" y2="1">
+      <stop stop-color="#fff8c6" stop-opacity=".58"/><stop offset=".43" stop-color="#4f3131" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#100f25" stop-opacity=".48"/>
+    </linearGradient>
+    <pattern id="shingles" width="42" height="24" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#100f28" stroke-opacity=".47" stroke-width="3" d="M0 0H42M0 12H42M12 0L10 12M32 12L30 24"/>
+      <path fill="none" stroke="#ffe2a1" stroke-opacity=".57" stroke-width="2" d="M0 3H42M0 15H42M15 4L13 10M35 16L33 21"/>
+    </pattern>
+    <pattern id="stone" width="62" height="32" patternUnits="userSpaceOnUse">
+      <path fill="#302c35" d="M0 0H62V32H0Z"/>
+      <path fill="#a48268" d="M2 1H47L49 12H1ZM51 1H62V12H52ZM0 16H17V29H0ZM20 16H61V29H21Z"/>
+      <path fill="#e5be83" d="M4 1H42L38 5H4ZM22 16H60L54 19H23Z"/>
+      <path fill="#6a5251" d="M22 29L40 26L58 21L61 29ZM31 13L46 5V13ZM2 16H17V29H4Z"/>
+    </pattern>
+    <pattern id="slats" width="19" height="138" patternUnits="userSpaceOnUse">
+      <path stroke="#fcc572" stroke-width="2" stroke-opacity=".14" d="M2 0V138"/>
+      <path stroke="#130e1c" stroke-width="3" stroke-opacity=".6" d="M0 0V138"/>
+    </pattern>
+    <g id="post" stroke="#2c1a22" stroke-width="3">
+      <path fill="url(#cedar)" d="M-12 86H12L10 217H-11Z"/>
+      <path fill="none" stroke="#48241a" d="M-5 104L-3 153L-6 180M4 194L5 129"/>
+      <path fill="url(#brass)" d="M-15 93H15L13 111H-13ZM-13 189H13L15 210H-15Z"/>
+      <path fill="#5e3528" d="M0 96L5 101L0 106L-5 101ZM0 193L5 198L0 203L-5 198Z"/>
+    </g>
+    <g id="arch">
+      <rect x="43" y="95" width="152" height="121" rx="27" fill="#102736" stroke="#1e151c" stroke-width="9"/>
+      <rect x="46" y="99" width="146" height="113" rx="24" fill="none" stroke="url(#brass)" stroke-width="9"/>
+      <path fill="none" stroke="#fff6bf" stroke-width="3" d="M47 132Q41 99 78 99H156M192 170V135M74 212H153"/>
+      <path fill="#104851" stroke="#ffc669" stroke-width="2" d="M47 139L52 147L47 155L42 147ZM191 139L196 147L191 155L186 147Z"/>
+    </g>
+    <g id="frame">
+      <path fill="#211926" stroke="#211926" stroke-linejoin="round" stroke-width="5" d="M22 71H382V221L372 242H32L22 221Z"/>
+      <path fill="url(#stone)" d="M24 215H380L371 242H33Z"/>
+      <path fill="url(#bay)" d="M202 86H375V209H202Z"/>
+      <path fill="url(#slats)" d="M202 86H375V209H202Z"/>
+      <path fill="url(#beam)" stroke="#271626" stroke-width="3" d="M221 195H351L372 213H203ZM211 95L211 139L265 95ZM358 94L358 143L307 94Z"/>
+      <path stroke="#f3b966" stroke-width="3" d="M213 134L261 94M359 137L313 96M233 199H337"/>
+      <use href="#arch"/>
+      <use href="#post" x="32"/><use href="#post" x="202"/><use href="#post" x="372"/>
+      <path fill="url(#beam)" stroke="#24171c" stroke-width="3" d="M14 206H390L381 225H23ZM13 76H391L381 98H23Z"/>
+      <path stroke="#edab58" fill="none" stroke-width="2" d="M34 212L106 213 193 210M227 220L339 217M36 87H366"/>
+      <path fill="#fdca73" d="M28 211H38V220H28ZM197 211H207V220H197ZM366 211H376V220H366Z"/>
+      <path fill="#110e20" opacity=".35" d="M22 85H382L381 107L253 101L208 105L80 101L24 115Z"/>
+      <path fill="none" stroke="#242235" stroke-width="5" d="M44 244H360"/>
+    </g>
+    <g id="window">
+      <path fill="#472720" stroke="#252332" stroke-width="4" d="M-30 0V-39L0-57L30-39V0Z"/>
+      <path fill="#ffc450" d="M-19-8V-25Q0-47 19-25V-8Z"/>
+      <path fill="none" stroke="#6d2a17" stroke-width="5" d="M0-35V-7M-20-21H20"/>
+      <path fill="currentColor" stroke="#221c28" stroke-width="4" d="M-40-33L0-68L40-33L29-31L0-50L-29-31Z"/>
+      <path stroke="#ffd586" stroke-width="4" fill="none" d="M-38-35L0-65L39-35M-28-3H28"/>
+    </g>
+    <g id="kiln">
+      <path fill="url(#stone)" stroke="#1f1b29" stroke-width="4" d="M55 47V14H82V47Z"/>
+      <path fill="url(#beam)" stroke="#37232a" stroke-width="4" d="M49 7H88V18H49Z"/>
+    </g>
+    <path id="eave" d="M53 26Q210 17 351 26Q371 65 401 68L389 83Q200 94 15 83L3 68Q35 65 53 26Z"/>
+    <g id="roof">
+      <use href="#eave" fill="currentColor" stroke="#231c2a" stroke-width="5" stroke-linejoin="round"/>
+      <use href="#eave" fill="url(#tiles)"/>
+      <use href="#eave" fill="url(#shingles)"/>
+      <path fill="url(#beam)" stroke="#211622" stroke-width="4" d="M3 68Q203 79 401 68L390 84Q201 96 14 84Z"/>
+      <path fill="none" stroke="#ffda8e" stroke-width="4" d="M6 69Q204 81 398 69M38 24Q48 29 76 24Q204 19 329 24Q357 29 366 24"/>
+      <path fill="none" stroke="#1f1726" stroke-width="5" d="M6 65Q45 65 54 27M398 65Q359 65 350 27M40 21Q50 26 77 21Q203 14 327 21Q354 26 364 21"/>
+      <path fill="none" stroke="#ecae60" stroke-width="3" d="M24 65Q52 57 59 31M380 65Q352 57 345 31"/>
+      <path fill="url(#brass)" d="M32 71L43 79L32 87L21 78ZM372 71L383 79L372 87L361 78Z"/>
+    </g>
+    <g id="dome">
+      <path fill="#ffc458" stroke="#341d29" stroke-width="4" d="M-33 64V39H33V64Z"/>
+      <path fill="none" stroke="#52202a" stroke-width="6" d="M-17 42V64M0 42V64M17 42V64M-36 64H36"/>
+      <path fill="url(#brass)" stroke="#291c2e" stroke-width="4" d="M-41 44C-39 14-6 24 0 3C6 24 39 14 41 44Z"/>
+      <path fill="none" stroke="#8b3a20" stroke-width="3" d="M-18 43Q-18 26 0 13Q18 26 18 43M0 17V44"/>
+    </g>
+    <g id="sails" fill="#ffdfa2" stroke="#221b31" stroke-width="3">
+      <path d="M-4 0L-16-46H4V0ZM4 0L16 46H-4V0ZM0-4L46-16V4H0ZM0 4L-46 16V-4H0Z"/>
+      <circle r="8" fill="#d57d32"/>
+    </g>
+    <g id="town">
+      <use href="#frame"/><use href="#roof"/>
+      <path stroke="#281828" stroke-width="7" d="M63 21H341"/>
+      <path stroke="#ffbe66" stroke-width="3" d="M66 19H338"/>
+    </g>
+    <g id="granary">
+      <use href="#frame"/><use href="#kiln"/><use href="#roof"/>
+    </g>
+  </defs>
+  <g color="#28837a">
+    <use href="#granary"/><use href="#window" x="202" y="71"/>
+    <g transform="translate(0 250)">
+      <use href="#frame"/><use href="#roof"/>
+      <use href="#window" x="119" y="71"/><use href="#window" x="285" y="71"/>
+    </g>
+    <use href="#town" y="500"/>
+  </g>
+  <g color="#d3502a" transform="translate(0 750)">
+    <use href="#granary"/><use href="#dome" x="202"/>
+    <g transform="translate(0 250)">
+      <use href="#frame"/><use href="#roof"/>
+      <use href="#dome" x="119"/><use href="#dome" x="285"/>
+    </g>
+    <use href="#town" y="500"/>
+  </g>
+  <g color="#4b5eaa" transform="translate(0 1500)">
+    <use href="#granary"/><use href="#window" x="202" y="71"/>
+    <g transform="translate(0 250)">
+      <use href="#frame"/><use href="#roof"/><use href="#window" x="202" y="71"/>
+      <use href="#sails" transform="translate(202 43) rotate(32)"/>
+    </g>
+    <use href="#town" y="500"/>
+  </g>
+</svg>

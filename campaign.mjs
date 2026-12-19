@@ -46,7 +46,7 @@ const townHeight=(n,i)=>i===0&&hamletNeed?tenths(n,hamletNeed)*10+'%':height(n);
 
 // A bay stays in place even at zero. Only the icon and quantity move.
 function storage(n,unit,kind=''){
-  const label=n+' '+unit+((unit==='bale'||unit==='sack')&&n!==1?'s':'');
+  const label=n+kind+' '+unit+((unit==='bale'||unit==='sack')&&n!==1?'s':'');
   return `<div class="goods" role="img" aria-label="${label}" title="${label}">
     ${parcel(unit,n,kind)}</div>`;
 }
@@ -131,6 +131,11 @@ function valley(s,days){
   el('requirements').innerHTML=banks(i=>`<section class="needs">
     <b>${map.towns[i].name}</b><div class="days">${schedule(days,i)}</div>
   </section>`);
+  // The fullery is redrawn with each preview. Keep the paddle angle
+  // through order changes, stalls and the last frame of a release.
+  const wheel=()=>document.querySelector('.race .vessel')?.getAnimations?.({subtree:true})
+    .find(animation=>animation.animationName==='mill-turn');
+  const angleTime=map.yard && wheel()?.currentTime;
   el('valley').innerHTML=`
     <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
@@ -140,6 +145,10 @@ function valley(s,days){
     <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
       <div class="banks">${banks(cistern)}</div></div>`;
+  if(angleTime){
+    const rotor=wheel();
+    if(rotor)rotor.currentTime=angleTime;
+  }
 }
 // Bales on the bridge sit beneath the shed they left. The flow overlay shows where they go.
 function aimCross(){

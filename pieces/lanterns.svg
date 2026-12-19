@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64">
+  <defs>
+    <radialGradient id="fire">
+      <stop stop-color="#fffce2"/><stop offset=".5" stop-color="#ffca55"/><stop offset=".8" stop-color="#fa5b21"/><stop offset="1" stop-color="#b82a16"/>
+    </radialGradient>
+    <linearGradient id="iron">
+      <stop stop-color="#19242d"/><stop offset=".44" stop-color="#34484c"/><stop offset="1" stop-color="#0c1e29"/>
+    </linearGradient>
+    <g id="paper" stroke="#1a1d22" stroke-width="3">
+      <path d="M20 1V12M20 48V63" stroke="#de9947" stroke-width="5"/>
+      <path d="M13 12Q20 5 27 12Q41 24 35 42L27 51H13L5 42Q0 20 13 12Z"/>
+      <path fill="none" d="M6 20H34M4 31H36M6 42H34" opacity=".36" stroke-width="2"/>
+      <path fill="#e5af5d" d="M8 9H32L30 15H10ZM8 48H32V54H8Z"/>
+    </g>
+  </defs>
+  <use href="#paper" fill="url(#iron)"/>
+  <use href="#paper" x="40" fill="url(#fire)"/>
+  <path fill="#fff5c0" d="M60 16L64 27L70 31L64 35L60 46L56 35L50 31L56 27Z"/>
+</svg>

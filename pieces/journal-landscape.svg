@@ -1,57 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="120" viewBox="0 0 600 120">
-  <!-- The surveyor's stamp in the release book. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 155">
   <defs>
-    <path id="fir" d="M0 0L-5 14l3-1-6 10 4-1-7 10 9-2v5h4v-5l9 2-7-10 4 1-6-10 3 1z"/>
-    <g id="mill">
-      <path fill="#fff4d7" stroke="#387269" stroke-width="2" d="M-10 2h20l3 38h-26z"/>
-      <path fill="#78a391" d="M4 4h6l3 36H6z"/>
-      <path fill="#b8472d" d="M-15 5l3-6q8-9 12-16 4 7 12 16l3 6Z"/>
-      <path fill="#2b574e" d="M-15 5h30v2h-30zm9 35V28q3-6 6 0v12zm2-21v-5h4v5z"/>
-      <g transform="rotate(30)" fill="#33695e" stroke="#33695e" stroke-linejoin="round">
-        <path id="sail" d="M0 0v-30l-5 1 1 18 4 1z" stroke-width="1.6"/>
-        <use xlink:href="#sail" transform="rotate(90)"/>
-        <use xlink:href="#sail" transform="rotate(180)"/>
-        <use xlink:href="#sail" transform="rotate(270)"/>
-      </g>
-      <circle r="3" fill="#f7d085" stroke="#2b574e" stroke-width="1.5"/>
+    <g id="pier">
+      <path fill="#286264" fill-rule="evenodd" d="M0 0H65V90H0ZM10 90V42C10 11 55 11 55 42V90Z"/>
+      <path fill="#d1ae69" d="M5 8H60V10H5ZM5 39Q8 14 32 14Q59 14 61 40Q56 17 32 17Q12 16 5 39Z"/>
     </g>
-    <g id="house">
-      <path fill="#fff5dc" d="M0 0h18l4 4v8H0z"/>
-      <path fill="#3e7469" d="M0 0h13v12H0zM15 4h3v5h-3zm5 1h2v3h-2z"/>
-      <path fill="#c7623e" d="M-2 2l5-8h14l-5 8z"/>
-      <path fill="#2b574e" d="M12 2l5-8 7 8h-3l-4-5-3 5zM4-6v-4h3v4z"/>
+    <g id="fir" fill="#113f46">
+      <path d="M0 0L-9 25L-5 24L-14 41L-7 39L-20 59L-3 55V73H4V55L19 58L7 39L14 42L6 23L10 25Z"/>
     </g>
   </defs>
-  <circle cx="397" cy="56" r="32" fill="#e88650"/>
-  <path d="M263 47h72q12-16 29-12 10-18 36-6l-20 1q-10 0-13 8l17 1c6-8 25-11 32-2q16-2 21 4l34 3-95 1-29 5zM392 55q8-6 15-4l31 2 17 4z" fill="#fff5db"/>
-  <path fill="#d2d9bd" d="m46 110 38-9 28-13 17 3 23-17 21 11 66-47 12 1 20-16 6 5 7 1 27 27 14 3 19 19 31 2 45-24 16 2 63-25 36 36 13 2 42 35z"/>
-  <path fill="#fff9e5" d="m210 60 29-22 11 3 21-18 7 5 7 1 26 27-21-16-5 3-7-6-3 9-4-12-16 17 6-13-9 7-6-2-7 8-3-5z"/>
-  <path fill="#8eb1a0" d="M10 112q50-2 93-13l26-11 27 5 22-7 20-9 8-1 14-10 36 17 35-10 24-12 39 13 11-3 24 7 25-14 49 3 44 20 79 24Z"/>
-  <path fill="#f9ecd0" d="M190 94q92-3 134-7l33-1q-68 9-24 10l111 3-92 4-39 6 41 11h-94l35-11q41-9-22-10z"/>
-  <g fill="#638f7d">
-    <path d="M0 118q104-8 138-25t96-4l50 13-78-1 55 14-29 3zM327 94q79-2 136-28t105 13l24 17-48-6-61 12z"/>
-    <use xlink:href="#fir" transform="translate(154 70) scale(.6)"/>
-    <use xlink:href="#fir" transform="translate(166 76) scale(.4)"/>
-    <use xlink:href="#fir" transform="translate(219 66) scale(.7)"/>
-    <use xlink:href="#fir" transform="translate(450 57) scale(.6)"/>
-    <use xlink:href="#fir" transform="translate(478 46) scale(.8)"/>
+  <circle cx="358" cy="64" r="47" fill="#dd7042"/>
+  <path fill="#e4c18a" d="M189 96L267 33L279 44L296 41L334 71L380 49L413 56L477 6L502 37L520 32V145H100Z"/>
+  <path fill="#8eb4a1" d="M12 146L137 103L206 60L231 68L283 50L335 97L415 62L431 64L488 29L520 51V155H12Z"/>
+  <path fill="#487876" d="M16 145L151 119L187 88L221 100L241 93L318 126L385 108L439 78L520 52V146Z"/>
+  <path fill="#eedaaf" d="M130 155Q308 125 355 138Q423 137 435 106L520 102V155Z"/>
+  <g transform="translate(233 75)">
+    <use href="#pier"/><use href="#pier" x="65"/><use href="#pier" x="130"/><use href="#pier" x="195"/>
+    <path fill="#143944" d="M-4-5H265V2H-4Z"/>
+    <path fill="#ffdd87" d="M-4-2H265V0H-4Z"/>
   </g>
-  <use xlink:href="#house" transform="translate(403 84) scale(.7)"/>
-  <use xlink:href="#house" transform="translate(426 80)"/>
-  <use xlink:href="#mill" transform="translate(506 35) scale(1.5)"/>
-  <g fill="#38685c">
-    <path d="M319 115q65-12 114-23t99-5l29 12 39 10v11H370zM48 119q74-12 116-20t84 21z"/>
-    <use xlink:href="#fir" transform="translate(537 42) scale(1.5)"/>
-    <use xlink:href="#fir" transform="translate(568 58) scale(1.35)"/>
-    <use xlink:href="#fir" transform="translate(553 71)"/>
-    <use xlink:href="#fir" transform="translate(589 83) scale(.8)"/>
-    <use xlink:href="#fir" transform="translate(455 66) scale(.8)"/>
-    <use xlink:href="#fir" transform="translate(469 74) scale(.6)"/>
-    <use xlink:href="#fir" transform="translate(106 83) scale(.8)"/>
-    <use xlink:href="#fir" transform="translate(124 71) scale(1.1)"/>
-    <use xlink:href="#fir" transform="translate(138 80) scale(.7)"/>
-  </g>
-  <use xlink:href="#house" transform="translate(142 91) scale(1.3)"/>
-  <use xlink:href="#house" transform="translate(177 91)"/>
-  <path fill="none" stroke="#38685c" stroke-width="2" d="M327 30q6-3 12 3 2-7 8-7m-38 12q4-2 9 2 4-6 9-5m27-19q4-1 9 2 4-6 8-4"/>
+  <path fill="#55a6a1" d="M362 73H389L398 147H355Z"/>
+  <path fill="#f9e9b2" d="M364 73H371L364 134L361 125ZM375 73H378L382 138L375 114ZM387 73L397 138L391 134Z"/>
+  <path fill="#18484c" d="M0 155L76 141L126 143L148 130L196 127L230 110L259 109L311 140L351 147L287 153H0ZM402 141L427 134L450 106L486 104L520 77V155H362Z"/>
+  <use href="#fir" x="196" y="77"/><use href="#fir" x="222" y="50"/>
+  <use href="#fir" x="247" y="63"/><use href="#fir" x="460" y="50"/>
+  <use href="#fir" x="486" y="37"/><use href="#fir" x="508" y="15"/>
+  <path fill="#f9db99" d="M302 32Q313 29 324 40Q333 30 347 31Q331 35 324 46Z"/>
+  <path fill="#fff6ce" d="M327 146L365 142L353 135L380 142L392 134L391 142L410 145Z"/>
 </svg>

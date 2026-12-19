@@ -34,7 +34,7 @@ The Confluence yard rule changed on December 19, 2026. A stalled mill now pairs 
 
 ## Artwork and playback
 
-Each board combines an 887 × 1774 landscape with painted buildings. Water and its cost appear in the glass. Dry goods travel between sheds, with an icon and quantity in each bay. At the Confluence, the dye works row shows a narrow Hamlet share, the mill race, which reads full at the three head the mill needs, and the Market. The Hamlet glasses read full at its need of two. The yard above it holds unpaired bales and any held bolts. The Hamlet receives water only. See [The Two Falls](portrait-board.png), [The Confluence](confluence.jpg) and [The Three Streams](streams.jpg).
+Each board combines an 887 × 1774 landscape with painted buildings. Water and its cost appear in the glass. Dry goods travel between sheds, with an icon and quantity in each bay. At the Confluence, the dye works row shows a narrow Hamlet share, the mill race, which reads full at the three head the mill needs, and the Market. The Hamlet glasses read full at its need of two. The yard on the mill roof holds up to three wool bales and three flax bales. The waterwheel stops when the race falls below three head. The Hamlet receives water only. See [The Two Falls](portrait-board.png), [The Confluence](confluence.jpg) and [The Three Streams](streams.jpg).
 
 Choose **Demand** beside the day counter to see all town calendars below the board. The bottom row is today. Red figures indicate a forecast shortage. **Back to board** returns to the controls.
 

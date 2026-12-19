@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32">
+  <defs>
+    <g id="arc" fill="none" stroke="#ffde94" stroke-width="1.4">
+      <path d="M-32 0A32 32 0 0 1 32 0M-25 0A25 25 0 0 1 25 0M-18 0A18 18 0 0 1 18 0M-11 0A11 11 0 0 1 11 0M-4 0A4 4 0 0 1 4 0"/>
+    </g>
+  </defs>
+  <g opacity=".065">
+    <use href="#arc" y="16"/><use href="#arc" x="64" y="16"/>
+    <use href="#arc" x="32" y="32"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
 
 ## Current design
 
-**All three valleys now use the redesigned board.** The winged water emblem links the illustrated cover to the game. Each bank has a painted timber shed for its dry goods and quantities. Water costs sit beneath the head counts. The signing wheel sits on a fixed round mount with no connecting pipes.
+A river keeper in a vermilion cloak looks across the aqueduct on the cover. The winged water emblem repeats on the cover, the board and the app icon. Each valley has a distinct landscape, with illustrated timber buildings layered over the water. Water costs sit beneath the head counts. The signing wheel sits on a fixed round mount with no connecting pipes.
 
 [Cover](title-screen.jpg) · [The Two Falls on phone](portrait-board.png) · [Desktop ledger](wide-board.jpg) · [The Confluence](confluence.jpg) · [The Three Streams](streams.jpg)
 
@@ -14,18 +14,18 @@ Each bank should be readable as a small working site. A player should be able to
 
 - Pair each vessel that handles goods with a recognizable little shed beside it. Give the shed a roof, structural supports, an open dry bay and a floor where the goods sit. Match the adjacent building's perspective, material, light and shadows. Keep the dry bay recognizable even when it is empty.
 - Center the droplet and incoming head count in the glass. Center the red production cost directly beneath them on the lower glass rim. Hide zero costs. Use red ticks for town demand. Keep every dry item and its quantity outside the glass, including during transport. A water-only destination such as the Hamlet stays water-only.
-- Only the Confluence tells materials apart: cream wool from the West and golden flax from the East, because a bolt pairs one of each. The Two Falls uses one raw fibre, one bale and one cloth. The Confluence bale icons are placeholders. Until dedicated art exists, both come from one bale picture, with wool bleached by a CSS filter.
+- Only the Confluence tells materials apart: cream wool from the West and golden flax from the East, because a bolt pairs one of each. The Two Falls uses one raw fibre, one bale and one cloth. The wool bale has a soft outline and crossed teal ties. The flax bale has straw ends and two dark bands. Use the same drawings in the shed, yard, overlay and release animation.
 - Put bales in the upper sheds and in the waiting strip at the Mill, and cloth in the loom and delivery sheds. Apply the same distinction to sacks, flour and bread on Three Streams. Preserve the yard, lock and any waiting or spoiled stock.
 - Use the painted resource icon with a legible quantity. Omit visible resource words such as “bales” and “cloth” wherever the icon identifies the item, including input selectors. Keep stage and town names, dates, costs, service counts, miss lamps and action labels. Keep full resource names in accessible labels, glossary help and explanatory text.
 - The shed remains in place at zero. Show a clear zero without implying stock is present. A fixed identifying icon can stay on the building. Keep the quantity anchored as it changes.
-- Keep each bank's water and goods together until the water leaves its bank. Leave the river and route arrows visible between stages.
+- Keep each bank's water and goods together until the water leaves its bank. Keep the river visible between stages. Draw route arrows only when a flow overlay is active.
 
 ### The Confluence dye works row
 
 At the Confluence, both banks' water meets at the dye works and divides between the Hamlet and the Market. The middle row shows where that water goes. It does not show which bank it came from.
 
-- **Hamlet share (left).** One head for each West carrier after the first, so 1 to 3 head. The Hamlet always needs two, so its glass reads full at two, here and at delivery. A third head spills: it is lost, or kept in a Hamlet tank. Use a narrow, water-only facade. Slice the painted facade so the posts and lanterns keep their shape and only the middle of the glass gets shorter.
-- **Mill (centre).** *To redo:* the Mill currently borrows the Hamlet's window facade, so it looks like another water store. It needs its own art that reads as a mill at a glance, such as a waterwheel turning in the race, distinct from every cistern and shed. A narrow glass with no label holds the mill race: the water that turns the wheel. That is East head plus at most one spare West head, less two head that bypass the wheel for washing. The glass reads full at the three head the mill needs, so a full glass means the mill runs. Water above three does nothing more for the mill. A stalled mill shows a part-full glass and a tinted count. The race takes no water from the towns.
+- **Hamlet share (left).** One head for each West carrier after the first, so 1 to 3 head. The Hamlet always needs two, so its glass reads full at two, here and at delivery. A third head spills: it is lost, or kept in a Hamlet tank. Use a narrow, water-only facade. The Hamlet has a dedicated stone facade with one glass and a terracotta roof.
+- **Mill (centre).** A timber waterwheel surrounds the circular mill race. The paddles turn while the mill runs and stop when it stalls. Keep the paddles still under reduced motion. The glass shows how much water turns the wheel. That is East head plus at most one spare West head, less two head that bypass the wheel for washing. The glass reads full at the three head the mill needs, so a full glass means the mill runs. Water above three does nothing more for the mill. A stalled mill shows a part-full glass and a tinted count. The race takes no water from the towns.
 - **Market (right).** The cloth bay and the rest of the water. The Hamlet share and the Market water add up to everything both banks passed on.
 - **Waiting bales.** A small strip on the Mill's roof, in place of a label, counts the bales waiting to be paired: a cream wool bale for West and a golden flax bale for East, each with its count. It has no "Yard" label. When the yard overflows, the lost bales show as a red loss, like the costs on the upper glass. Bales fly into the strip from the sheds above. Cloth leaves it for the Market bay down the open lane beside the Mill glass.
 - No route row runs between the sheds and the dye works, and there is no separate mill panel. Avoid slash readings such as "0 / 0" or "5/3". Where a glass has a fixed need, show it full at that need. Show stock as icons in slots.
@@ -38,13 +38,13 @@ At the Confluence, both banks' water meets at the dye works and divides between 
 
 ## Art direction
 
-Give each valley the atmosphere of a hand-painted fantasy film. Carry its light and perspective across the landscape, stonework, weathered timber and bronze. Let small details move with the air, from petals above the falls to fireflies over the wheat.
+The illustrations combine the layered silhouettes of woodblock prints with textured gouache skies and water. Repeat the cover's gold, deep blue and vermilion in the buildings, brass fittings and wave patterns on the controls. Let small details move with the air, from petals above the falls to fireflies over the wheat.
 
 | Valley | Visual identity | Gameplay the art must explain |
 | --- | --- | --- |
-| The Two Falls | Alpine daylight, waterfalls and a bridge | Bales cross to the opposite loom. Water stays on its bank. |
-| The Confluence | Autumn sunset, a river town and a shared dye works | Bales meet in the yard. Both banks' water divides between the water-only Hamlet and the Market. The mill race shows whether the mill runs, and the Market receives cloth. |
-| The Three Streams | Moonlit wheat terraces, warm windows and windmills | Three routes run clockwise. The East-to-West lock adds a day and shows both what it holds: West's mill water and the East sacks. Keep grinding and baking distinct. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
+| The Two Falls | Alpine daylight, twin falls, jade roofs and a timber crossing | Bales cross to the opposite loom. Water stays on its bank. |
+| The Confluence | Maple leaves at sunset, copper domes and a shared dye works | Bales meet in the yard. Both banks' water divides between the water-only Hamlet and the Market. The mill race shows whether the mill runs, and the Market receives cloth. |
+| The Three Streams | Moonlit wheat terraces, indigo roofs and windmills | Three routes run clockwise. The East-to-West lock adds a day and shows both what it holds: West's mill water and the East sacks. Keep grinding and baking distinct. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
 
 Keep the building, glass rim and dry bay aligned as the board scales. Render water, goods, live values and interaction targets independently. Keep numbers and labels out of the paintings.
 
@@ -84,9 +84,9 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 - Hang every day caption the same distance above its row: centred 32 painting units above the roofs (`--caption` in atlas.css). Keep the bale gates, the Streams gate panel, the Falls bridge and the Streams lock sign clear of the caption rather than moving a caption for them.
 - Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Mark West's additional day on Three Streams.
 - Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps.
-- Hang each town's four miss lanterns from its roof, one lit per consecutive miss, and put the town tally (name and served count) on a plaque below the building. *Art needed in the next update:* the lanterns are CSS placeholders. The town roof art must carry four lanterns of its own, with lit and unlit states, for each valley. Keep the split, gate, feed and storage actions discoverable.
+- Hang each town's four miss lanterns from its roof, one lit per consecutive miss, and put the town tally (name and served count) on a plaque below the building. Use the unlit and glowing paper lanterns from [lanterns.svg](../pieces/lanterns.svg). Keep the split, gate, feed and storage actions discoverable.
 - Keep all town demand calendars together below the entire board, signing controls and ledger, off the initial play screen. **Demand** beside the day counter jumps there. **Back to board** returns to play. Keep today's row at the bottom, highlight shortages and slide the rows together inside stationary frames.
-- Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. Keep the landscape visible around the controls.
+- Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. The wide feed and gate buttons currently have a 32 px minimum height. Keep the landscape visible around the controls.
 
 ## Flow overlays
 
@@ -96,6 +96,13 @@ The **Water flow** and **Goods flow** buttons sit below the board, beside the ta
 - **Goods overlay.** Arrows show where each shed's bales or sacks go, and where the middle row's cloth or flour goes, each with its icon and quantity. That covers the Two Falls crossing, the Confluence waiting bales and the Three Streams lock.
 - Every arrow shows what the next Sign moves. So a middle glass can show today's contents leaving for the towns while its incoming arrows add up to the new contents. Arrows use the same quantities as the release animation, and zero flows are left out. A light wash dims the painting under the arrows. The overlay hides while a release plays and redraws for each new order.
 - *To refine:* the overlay styling and label placement are first versions.
+
+## Illustration files
+
+- The four WebP paintings are the [cover](../cover.webp), [Two Falls](../falls.webp), [Confluence](../confluence.webp) and [Three Streams](../streams.webp). The map selector uses the top of each valley painting.
+- [River houses](../pieces/riverhouses.svg) has nine 404 × 250 cells stacked vertically. Each valley uses three cells in order from upper stage through delivery. The water glass begins at (51, 104) before mirroring. The [Hamlet](../pieces/hamlet.svg) and [fulling mill](../pieces/fullery.svg) have separate 230 × 250 facades. The [paddles](../pieces/mill-wheel.svg) rotate independently of the glass.
+- [Goods](../pieces/goods.svg) uses two rows of five icons. The first row contains loose fibre, flax, the Two Falls bale, cloth and the wool bale. The second holds dyed fabric, a sack, flour, bread and the flax bale.
+- [The journal illustration](../pieces/journal-landscape.svg) echoes the aqueduct on the cover. The [icon source](icon.svg) uses the same [crest](../pieces/crest.svg) as the title.
 
 ## Implementation and review
 

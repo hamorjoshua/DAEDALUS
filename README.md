@@ -44,4 +44,4 @@ Tap the game title to turn tips on or off, or choose **Show every tip again**. O
 
 The notes read the delivery forecast and the signed service and miss counts. Tank purchases remain available throughout Standard campaigns.
 
-Run `npm run build` for a Pages-ready `dist/` with relative manifest and icon links. The build adds startup links for 20 device profiles in both orientations. To refresh the checked-in artwork from `docs/icon-master.png`, run `node tools/icons.mjs` with ImageMagick’s `convert` installed. Normal builds use the exported PNGs directly.
+Run `npm run build` for a Pages-ready `dist/` with relative manifest and icon links. The build adds startup links for 20 device profiles in both orientations. After changing the crest or icon design, run `inkscape docs/icon.svg --export-filename=docs/icon-master.png` from the repository root. To refresh the checked-in artwork from `docs/icon-master.png`, run `node tools/icons.mjs` with ImageMagick’s `convert` installed. Normal builds use the exported PNGs directly.

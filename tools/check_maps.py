@@ -34,6 +34,20 @@ def check_mill(page):
     expect(yard).to_be_visible()
     expect(race).not_to_have_class('race plaque stalled')
     expect(page.locator('.works, .routes, .dyed')).to_have_count(0)
+    # A new preview replaces the whole board, but must keep the paddle angle.
+    rotation = "e => e.getAnimations({subtree:true}).find(a => a.animationName === 'mill-turn')"
+    race.evaluate(f"e => ({rotation})(e).currentTime = 6000")
+    choose(page, 's4')
+    assert race.evaluate(f"e => ({rotation})(e).currentTime") >= 6000
+    choose(page, 's3')
+    for fibre in ('wool', 'flax'):
+        expect(page.locator('.upper .goods').filter(has=page.locator('.' + fibre))).to_have_attribute(
+            'aria-label', '2 ' + fibre + ' bales')
+    assert page.evaluate("""() => {
+        const icon = selector => getComputedStyle(document.querySelector(selector)).backgroundPosition;
+        return icon('.upper .wool') !== icon('.upper .flax') &&
+            ['wool','flax'].every(f => icon('.upper .' + f) === icon('.yard .' + f));
+    }""")
     baseline = page.evaluate("""() => {
         window.millFrame = () => {
             const mill = document.querySelector('.race'), yard = document.querySelector('.yard');
@@ -58,6 +72,7 @@ def check_mill(page):
 
     # A stall leaves the bales waiting, a second stall overflows the yard, then the mill restarts.
     page.emulate_media(reduced_motion='reduce')
+    assert not race.evaluate(f"e => !!({rotation})(e)")
     for move, stalled, waiting in [('s4', True, '2 wool, 1 flax'), ('-', True, '3 wool, 1 wool lost, 2 flax'),
                                    ('s3', False, '3 wool, 2 flax')]:
         choose(page, move)
@@ -94,6 +109,7 @@ def check(browser, url):
         wheel = 'wheel-three' if name == 'streams' else 'wheel'
         expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
         expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.svg")')
+        expect(page.locator('.lamps i')).to_have_count(4 * len(columns[-1]))
         expect(page.locator('.goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
         for width, height in ((320, 667), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})

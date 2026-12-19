@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 250" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wall">
+      <stop stop-color="#52313a"/><stop offset=".25" stop-color="#f8c97f"/><stop offset=".57" stop-color="#ce8243"/><stop offset="1" stop-color="#6a352a"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".2" y2="1">
+      <stop stop-color="#ff9b4f"/><stop offset=".7" stop-color="#c43c21"/><stop offset="1" stop-color="#682024"/>
+    </linearGradient>
+    <pattern id="masonry" width="62" height="28" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#67312a" stroke-width="4" d="M0 0H62M0 14H62M12 0V14M40 14V28"/>
+      <path stroke="#ffe692" stroke-width="2" d="M0 3H62M0 17H62"/>
+    </pattern>
+  </defs>
+  <g stroke="#2e1825" stroke-width="5" stroke-linejoin="round">
+    <path fill="url(#wall)" d="M18 76H212V221L221 243H9L18 221Z"/>
+    <path fill="url(#masonry)" d="M18 76H212V221L221 243H9L18 221Z"/>
+    <path fill="url(#tile)" d="M4 71Q48 65 56 19Q117 14 174 19Q182 65 226 71L215 86H15Z"/>
+    <path fill="none" stroke="#8f3425" d="M46 43H184M32 59H198M82 20L63 69M148 20L167 69M115 20V69"/>
+    <path fill="none" stroke="#ffd374" d="M36 14Q116 22 194 14M6 70Q112 79 224 70M26 90H204"/>
+    <path fill="#703325" d="M9 213H221V226H9Z"/>
+    <path fill="none" stroke="#ef9d4c" d="M12 216H218"/>
+    <rect x="56" y="98" width="118" height="115" rx="25" fill="#0e2634" stroke="#673120" stroke-width="11"/>
+    <rect x="62" y="101" width="106" height="109" rx="18" fill="none" stroke="#ffcf74" stroke-width="7"/>
+    <path fill="#a02d21" d="M33 103L46 120V178L33 195L21 178V120ZM197 103L209 120V178L197 195L184 178V120Z"/>
+    <path stroke="#ffdf8a" d="M33 126V173M197 126V173"/>
+  </g>
+</svg>

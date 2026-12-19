@@ -74,8 +74,8 @@ function draw(){
   layer.setAttribute('aria-hidden','true');
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox',`0 0 ${frame.width} ${frame.height}`);
-  svg.innerHTML=`<defs><marker id="flowTip" viewBox="0 0 6 6" refX="4.5" refY="3" markerWidth="4" markerHeight="4"
-    orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>`;
+  svg.innerHTML=`<defs><marker id="flowTip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+    orient="auto"><path d="M0 0Q6 2 10 5Q6 8 0 10L2 5Z"/></marker></defs>`;
   layer.append(svg);
   const box=anchor=>{
     const [selector,i=0,part]=Array.isArray(anchor)?anchor:[anchor];
@@ -103,10 +103,12 @@ function draw(){
     label.className='flow-label';
     const [icon,variant='']=(unit??'').split(' ');
     label.innerHTML=kind==='water'?`<span class="n-head">${n}</span>`:`<i class="${icons[icon]}${variant?' '+variant:''}"></i>${n}`;
-    // A little before the curve's midpoint, so crossing arrows keep separate labels.
-    const at=(u,k)=>(1-u)**2*start[k]+2*(1-u)*u*bend[k]+u*u*end[k];
-    label.style.left=at(.3,0)+'px';
-    label.style.top=at(.3,1)+'px';
+    // Label most routes near departure. The lock occupies that space on
+    // the way to the three mills, so label those arrows nearer the mills.
+    const u=map.id==='streams' && to[0]==='.weaving .loom' ? .74 : .3;
+    const at=k=>(1-u)**2*start[k]+2*(1-u)*u*bend[k]+u*u*end[k];
+    label.style.left=at(0)+'px';
+    label.style.top=at(1)+'px';
     layer.append(label);
   }
   valley.append(layer);

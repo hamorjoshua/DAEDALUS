@@ -5,19 +5,19 @@
   position:relative; container-type:size; isolation:isolate;
   height:clamp(590px,calc(100svh - var(--mast) - env(safe-area-inset-bottom)),1040px);
   color:#fff3d8; background:var(--night);
-  --painting:url(falls.webp); --building:url(pieces/alpine.webp);
+  --painting:url(falls.webp); --first:0;
   --rotor:url(pieces/wheel.svg); --hub:1506;
-  --lacquer:#143e3c; --light:#29605a; --rim:#ffe09a;
-  --enamel:linear-gradient(var(--light),var(--lacquer) 75%);
+  --lacquer:#092d36; --light:#176166; --rim:#ffda89;
+  --enamel:url(pieces/tide.svg),linear-gradient(var(--light),var(--lacquer) 85%);
   --trim:0 0 0 1px #492e1a,0 2px 0 #452313,0 4px 6px #20160773;
 }
 [data-map=confluence] #draft {
-  --painting:url(confluence.webp); --building:url(pieces/autumn.webp);
-  --lacquer:#552422; --light:#80372a;
+  --painting:url(confluence.webp); --first:3;
+  --lacquer:#461c28; --light:#993b20;
 }
 [data-map=streams] #draft {
-  --painting:url(streams.webp); --building:url(pieces/night.webp);
-  --rotor:url(pieces/wheel-three.svg); --lacquer:#142e49; --light:#295171;
+  --painting:url(streams.webp); --first:6;
+  --rotor:url(pieces/wheel-three.svg); --lacquer:#101c38; --light:#25457f;
 }
 #valley,.actions {
   --rail:clamp(53px,7.7cqh,70px);
@@ -26,18 +26,20 @@
 }
 [data-map=streams] :is(#valley,.actions) { --rail:0px }
 #valley { background:var(--painting) center/100% 100% no-repeat }
+/* Leave the windmills visible between the gate and the first caption. */
+[data-map=streams] #valley { background-color:#112548; background-position:center bottom; background-size:100% 94% }
 #valley:before {
   content:''; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(transparent 76%,#1930231a 81%,#132921a1 96%,#102d2e);
   box-shadow:inset 0 0 20px #36260f35;
 }
 .stage { --caption:32 }
-.upper { --top:307 }
+.upper { --top:307; --row:0 }
 /* The gates, the three rows and the wheel are spaced with equal gaps. Each row
    block runs from its caption to the foot of its buildings,
    or on the towns to the foot of the tally below them. */
-.weaving { --top:675 }
-.delivery { --top:1043 }
+.weaving { --top:675; --row:1 }
+.delivery { --top:1043; --row:2 }
 [data-map=streams] .upper { --top:337 }
 [data-map=streams] .weaving { --top:701 }
 [data-map=streams] .delivery { --top:1065 }
@@ -50,7 +52,9 @@
 }
 .stage .banks>:last-child { --cx:685; --glass:70.5%; --bay:29.5%; --facing:-1 }
 .stage .banks>*:before {
-  content:''; position:absolute; inset:0; background:var(--building) center/100% 100% no-repeat;
+  content:''; position:absolute; inset:0;
+  /* Nine cells with one roof design for each stage in each valley. */
+  background:url(pieces/riverhouses.svg) center calc((var(--first) + var(--row)) * 12.5%) / 100% 900% no-repeat;
   transform:scaleX(var(--facing,1)); filter:drop-shadow(0 2px 2px #261403ad);
 }
 [data-map=streams] .stage .banks>* {
@@ -58,17 +62,27 @@
 }
 [data-map=streams] .stage .banks>:nth-child(2) { --cx:443.5 }
 [data-map=streams] .stage .banks>:last-child { --cx:739 }
-/* The Hamlet only ever holds one to three head, so its facades are narrow.
-   The mill race sits between it and the Market. Both narrow facades keep the
-   painted posts and lanterns and shorten only the middle of the glass. */
+/* The Hamlet and fullery have one opening each. The fullery paddles
+   turn around the glass, leaving the race and its count stationary. */
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child,[data-map=confluence] .race {
-  --building:url(pieces/hamlet.webp); --w:230; --cx:120; --glass:50%;
-  --cap:calc(var(--h) * var(--y) * .3); --span:calc(100% - var(--h) * var(--y) * .53);
+  --w:230; --cx:120; --glass:50%; --span:44.5%;
+}
+[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before {
+  background:url(pieces/hamlet.svg) center / 100% 100% no-repeat;
 }
 [data-map=confluence] .race { --cx:360 }
-[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before,[data-map=confluence] .race:before {
-  background:none; border:0 solid; border-image:var(--building) 0 15% fill / 0 var(--cap) stretch;
+[data-map=confluence] .race:before { background:url(pieces/fullery.svg) center / 100% 100% no-repeat }
+.race .vessel:before {
+  content:''; position:absolute; top:50%; left:50%; translate:-50% -50%;
+  width:190%; aspect-ratio:1; background:url(pieces/mill-wheel.svg) center / contain no-repeat;
 }
+.race .vessel .pool { border-radius:50% }
+.race .vessel>.n-head { top:50% }
+@media (prefers-reduced-motion:no-preference) {
+  .race .vessel:before { animation:mill-turn 24s linear infinite }
+  .race.stalled .vessel:before { animation-play-state:paused }
+}
+@keyframes mill-turn { to { rotate:1turn } }
 
 /* Animated water fills the glass only. The dry bay is a separate target. */
 .readout,.pool,.well { position:absolute; inset:0 }
@@ -98,10 +112,8 @@
   color:#fffbe7; text-shadow:0 1px 2px #00191a,0 1px 4px #00191a,0 0 2px #00191a;
 }
 .n-head:before {
-  content:''; width:.49em; height:.49em; margin-right:.2em; transform:rotate(45deg);
-  border-radius:1px 65% 65%; border:1px solid #c5fffe;
-  background:radial-gradient(circle at 48% 80%,#bbfffe,#2fccea 46%,#14779e);
-  box-shadow:0 1px 3px #052d3a;
+  content:''; width:.62em; height:.8em; margin-right:.2em;
+  background:url(pieces/drop.svg) center/contain no-repeat; filter:drop-shadow(0 1px 1px #00345a);
 }
 .vessel>.n-head,.tank>.n-head,.vessel>.n-used,.tank>.n-used {
   position:absolute; z-index:1; left:50%; top:50%; translate:-50% -50%;
@@ -122,27 +134,26 @@
 [data-map=streams] :is(.n-head,.n-count) { font-size:clamp(14px,min(4.3cqw,2.35cqh),21px) }
 [data-map=streams] .parcel { gap:1px }
 
-/* Both the stationary and travelling inventory use this sprite sheet. */
-.parcel b,.sack,.dyed,.bundle,.bin b:before,.fibre {
+/* Share the ten drawings between resting stock, moving tokens and overlays. */
+.parcel b,.sack,.dyed,.bundle,.bin b:before,.fibre,.flow-label i {
   content:''; display:inline-block; flex:none; width:1.48em; height:1.48em;
-  background:url(pieces/goods.webp) 0 0/400% 200% no-repeat; vertical-align:middle;
+  background:url(pieces/goods.svg) 0 0 / 500% 200% no-repeat; vertical-align:middle;
 }
-[data-map=confluence] .bin:last-child b:before,.fibre.flax { background-position:33.333% 0 }
-.parcel .bundle,.bundle { background-position:66.667% 0 }
-/* Placeholder until dedicated art: at the Confluence one bale picture serves
-   both fibres. Wool is bleached to cream and flax keeps its straw gold. */
-.bundle.wool { filter:grayscale(1) sepia(.25) brightness(1.45) }
-.parcel .cloth { background-position:100% 0 }
+[data-map=confluence] .bin:last-child b:before,.fibre.flax { background-position:25% 0 }
+:is(.parcel,.flow-label) .bundle,.bundle { background-position:50% 0 }
+:is(.parcel,.flow-label) .cloth { background-position:75% 0 }
+.bundle.wool { background-position:100% 0 }
 .dyed,.parcel .dyed { background-position:0 100% }
-.sack,.parcel .sack { background-position:33.333% 100% }
-.parcel .flour { background-position:66.667% 100% }
-.parcel .bread { background-position:100% 100% }
+.sack,:is(.parcel,.flow-label) .sack { background-position:25% 100% }
+:is(.parcel,.flow-label) .flour { background-position:50% 100% }
+:is(.parcel,.flow-label) .bread { background-position:75% 100% }
+.bundle.flax { background-position:100% 100% }
 .parcel b { width:8.4cqw; height:8.4cqw }
 [data-map=streams] .parcel b { width:6.8cqw; height:6.8cqw }
 .fibre { width:1.3em; height:1.3em; vertical-align:-.3em }
 
 /* The date ribbons hang between the banks. */
-.stage>.tag,.landing,.cargo,.buffer,.cistern>b,.bin,[data-map=streams] .dam {
+.stage>.tag,.landing,.buffer,.cistern>b,.bin,[data-map=streams] .dam {
   background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim);
   color:#fff5d6; border-radius:5px; text-shadow:0 1px 2px #140701cc;
   font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
@@ -151,8 +162,8 @@
   /* Every day caption sits the same distance above its row's roofs. */
   position:absolute; left:50%; top:calc((var(--top) - var(--caption)) * var(--y)); translate:-50% -50%;
   padding:.26em 1.45em; white-space:nowrap; z-index:2;
-  color:#392c1b; background:linear-gradient(100deg,#e4b970,#ffefc0 24%,#fff4d0 79%,#efc076);
-  border-color:#784022; text-shadow:0 1px #fff7; border-radius:16px 4px;
+  color:#392c1b; background:url(pieces/paper-grain.svg),linear-gradient(105deg,#ecbb64,#ffefc0 20%,#fff5d2 80%,#ebb365);
+  border-color:#784022; text-shadow:0 1px #fff7; border-radius:3px 12px;
   box-shadow:inset 0 0 0 1px #ffe6a2,0 2px 0 #542f1c,0 3px 5px #28120870;
 }
 .stage>.tag:before,.stage>.tag:after,.landing:before,.landing:after {
@@ -168,18 +179,16 @@
   left:50%; translate:-50% 0; width:max-content; padding:3px 8px; white-space:nowrap;
 }
 .cistern.missed>b { background:#902514 }
-/* The four miss lanterns hang from the town roof. PLACEHOLDER: CSS lanterns
-   until the roof art carries its own lanterns, lit and unlit. */
-.lamps { position:absolute; z-index:3; left:50%; top:7%; translate:-50% 0; display:flex; gap:clamp(5px,2.2cqw,12px); pointer-events:none }
-.lamps i {
-  position:relative; width:clamp(8px,2.6cqw,13px); aspect-ratio:.72; border-radius:40% 40% 45% 45%;
-  background:linear-gradient(90deg,#1c2324,#3a3f3c 50%,#1c2324); border:1px solid #8a6538; box-shadow:inset 0 1px 2px #000
+/* The four paper lanterns share a hanging rail drawn on the town roofs. */
+.lamps {
+  position:absolute; z-index:3; left:50%; top:6%; translate:-50% 0;
+  display:flex; justify-content:space-between; width:55%; height:30%; pointer-events:none;
 }
-.lamps i:before { content:''; position:absolute; left:15%; right:15%; top:-3px; height:2px; background:#4a2c17; border-radius:1px }
-.lamps .on { background:radial-gradient(#fff1b8,#ff6a2b 55%,#c12a12); border-color:#ffce89; box-shadow:0 0 7px #ff6b16 }
+.lamps i { height:100%; aspect-ratio:5/8; background:url(pieces/lanterns.svg) left / 200% 100% no-repeat }
+.lamps .on { background-position:right; filter:drop-shadow(0 0 3px #ff8132) }
 [data-map=streams] .cistern>b { font-size:clamp(11px,3.15cqw,15px); gap:3px; padding:2px 3px }
-[data-map=streams] .lamps { gap:clamp(3px,1.4cqw,8px) }
-[data-map=streams] .lamps i { width:clamp(7px,2cqw,10px) }
+[data-map=streams] .lamps { width:69% }
+[data-map=confluence] .cistern:first-child .lamps { width:83% }
 
 /* The dial and feed orders. */
 .dam,.bin {
@@ -187,7 +196,7 @@
 }
 .dam {
   left:0; width:100%; bottom:100%; padding:2px 10px 5px; height:var(--rail);
-  background:linear-gradient(#113638,#174849); border-bottom:2px solid #e9c07b;
+  background:var(--enamel); border-bottom:2px solid #e9c07b;
 }
 .dam>b { position:relative; pointer-events:none; font-family:var(--text); letter-spacing:.02em }
 .dial { display:flex; gap:6px; align-items:end; position:absolute; inset:0 2% 5px; touch-action:none; cursor:ew-resize }
@@ -200,14 +209,14 @@
   border-radius:18px; box-shadow:inset 0 3px 5px #000d,0 1px #fff3;
 }
 .pips { position:absolute; inset:3px; display:flex; gap:3px }
-.pips i { flex:1; border-radius:2px; background:linear-gradient(#b1ece4,#3fb2b8 46%,#1e898f); box-shadow:inset 0 1px #fffb,inset 0 -3px #001f3244 }
+.pips i { flex:1; border-radius:2px; background:url(pieces/tide.svg) center/34px,linear-gradient(#69d7c8,#08758a); box-shadow:inset 0 1px #fffb,inset 0 -3px #001f3244 }
 .pips i:first-child { border-radius:12px 2px 2px 12px }
 .pips i:last-child { border-radius:2px 12px 12px 2px }
-.pips i.west { background:linear-gradient(#ffe4a6,#f2a953 46%,#b1572d) }
+.pips i.west { background:url(pieces/tide.svg) center/34px,linear-gradient(#ffd782,#cd6324) }
 .lever,.was { position:absolute; top:-3px; bottom:-3px; width:8px; margin-left:-4px; border-radius:3px; background:linear-gradient(90deg,#75471e,#ffe1a2,#985621); border:1px solid #4e2e13; box-shadow:0 2px 4px #000c }
 .lever:after {
   content:''; position:absolute; left:50%; top:50%; translate:-50% -50%; width:17px; height:17px;
-  border:2px solid #6d3b19; border-radius:50%; background:radial-gradient(circle at 40% 30%,#fff9ce,#ffd274 42%,#b36123 66%);
+  border:2px solid #6d3b19; border-radius:50%; background:url(pieces/coin.svg) center/cover;
   box-shadow:inset 0 0 0 2px #ffe89a,0 2px 3px #0008;
 }
 .was { background:#fff8 }
@@ -244,32 +253,34 @@
   [data-map=confluence] .cistern>b { padding-inline:5px; gap:4px }
 }
 
-/* Route arrows and goods waiting at crossings. */
-.bridge,.routes { position:absolute; inset:31.4% 0 auto; height:3.1% }
-.cross,.routes svg { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 1px 1px #170d05) drop-shadow(0 0 1px #240b01); overflow:visible }
-.cross path,.routes svg>path { stroke:currentColor; stroke-width:2.8; fill:none; stroke-linecap:round }
-.cross .head,.routes marker path { fill:currentColor; stroke:none }
-.wool,.way0 { color:#ffbf60 }
-.flax,.way1 { color:#87fff7 }
-.way2 { color:#ffebaa; stroke-dasharray:5 3 }
-.cross .empty { opacity:.72; stroke-dasharray:5 6 }
-.bridge .load { position:absolute; top:0; display:flex; translate:-50% -5%; filter:drop-shadow(0 2px 1px #211309) }
+/* The crossing and lock are physical stops. Only the overlays draw arrows. */
+.bridge,.routes { position:absolute; inset:31.4% 0 auto; height:2.45% }
+.bridge:before {
+  content:''; position:absolute; inset:0 19% 0;
+  background:url(pieces/bridge.svg) center / 100% 100% no-repeat;
+  filter:drop-shadow(0 2px 2px #091b27aa);
+}
+.bridge .load { position:absolute; top:50%; display:flex; translate:-50% -50%; font-size:clamp(10px,1.9cqh,15px); filter:drop-shadow(0 2px 1px #211309) }
 .bridge .load .bundle+.bundle { margin-left:-6px }
-.routes { inset:31.4% 4% auto; display:grid; height:3.1% }
-.routes svg { height:80%; top:12% }
-.loads { display:flex; justify-content:space-between; padding-inline:4%; position:relative; align-self:start }
-.cargo,.buffer { font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:2px 5px }
-.cargo,.buffer { display:inline-flex; align-items:center; gap:4px }
-.buffer { position:absolute; justify-self:center; align-self:end; background:#57351f }
-/* Bales disappear into the yard and bolts emerge from behind the mill.
-   Keep both faces above the travelling cargo, including during a stall. */
+.routes { display:grid }
+.buffer {
+  position:absolute; justify-self:center; align-self:center;
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:1px 5px;
+  border-radius:3px; box-shadow:var(--trim),-5px 0 #9d582e,5px 0 #9d582e;
+}
+.buffer .sack { width:1.24em; height:1.24em }
+@container (height<710px) {
+  .stage>.tag,.landing { padding-block:.15em }
+  .buffer { font-size:11px; box-shadow:0 1px 1px #29100e }
+}
 /* The mill race reads full at the head the wheel needs. The bales waiting
    for the mill sit on its roof, one count per fibre. */
 .race.stalled .n-head { color:#ffc2a8 }
 .yard {
   position:absolute; z-index:121; left:var(--glass); top:14%; translate:-50% -50%;
   display:flex; align-items:center; gap:4px; padding:1px 5px; white-space:nowrap;
-  background:#57351f; border:1px solid var(--rim); box-shadow:var(--trim); border-radius:5px;
+  background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim); border-radius:5px;
   color:#fff5d6; font:700 clamp(11px,min(3.2cqw,1.9cqh),15px)/1 var(--display); text-shadow:0 1px 2px #140701cc;
 }
 .yard>span { display:inline-flex; align-items:center; gap:1px }
@@ -277,8 +288,7 @@
 .yard i { width:1.3em; height:1.3em }
 .yard .none i { opacity:.35 }
 .yard .lost { color:#ffad94; padding-left:2px }
-[data-map=streams] .routes { inset:32.4% 1% auto; height:3.7% }
-[data-map=streams] .loads { padding:0; justify-content:space-around }
+[data-map=streams] .routes { inset:32.4% 1% auto; height:3.1% }
 
 /* A separate fixed casting and spinning handwheel. */
 .actions { pointer-events:none; --size:clamp(50px,min(20cqw,9.6cqh),96px) }
@@ -300,13 +310,13 @@
 .wheel,.mount,.mount span { display:block; width:var(--size); height:var(--size); flex:none }
 .wheel {
   position:relative; border-radius:50%;
-  background:radial-gradient(circle,#8d4922 20%,#0d302e 21%,#184b47 31%,#132e2d 49%,#ac642c 50%,#ffdc8a 56%,#62331a 62%,transparent 63%);
+  background:radial-gradient(circle,#432225 25%,#105560 26%,#062234 41%,#da8b40 42%,#4e2526 46%,#134953 47% 55%,#0c202b 56% 60%,#e7ab55 61% 63%,#261d29 64% 66%,transparent 67%);
   filter:drop-shadow(0 3px 3px #301809b0);
 }
 .mount { pointer-events:none; filter:drop-shadow(0 2px 0 #653918) drop-shadow(0 3px 2px #140902d9) }
 .mount span { background:var(--rotor) center/contain no-repeat }
 #signText {
-  width:100%; background:linear-gradient(#d85629,#a02a15);
+  width:100%; background:url(pieces/tide.svg),linear-gradient(#d74e26,#972418);
   box-shadow:var(--trim), inset 0 0 0 2px #9e2e11,inset 0 0 0 3px #ffbf72;
   height:4.1cqh; font-size:clamp(12px,min(3.65cqw,1.97cqh),18px); white-space:nowrap;
 }
@@ -314,7 +324,7 @@
 #sign:hover { outline:none; filter:brightness(1.12) }
 #filed {
   position:absolute; bottom:0; height:3.6%; left:0; right:0; text-align:center;
-  display:grid; place-items:center; background:#0e3031e6;
+  display:grid; place-items:center; background:var(--lacquer);
   color:#ffebba; font:600 clamp(12px,3.45cqw,16px)/1 var(--text); text-shadow:0 1px 1px black;
 }
 [data-map=confluence] .cistern:first-child>b { left:4px; translate:0 }
@@ -356,23 +366,19 @@
 
 /* Optional flow overlays. A light wash keeps the arrows readable over the
    painting. The overlay hides while a release plays. */
-.flows { position:absolute; inset:0; z-index:150; pointer-events:none; background:#00101470 }
+.flows { position:absolute; inset:0; z-index:150; pointer-events:none; background:#06162a80 }
 .flows svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
-.flows svg>path { fill:none; stroke-width:3; stroke-linecap:round; filter:drop-shadow(0 1px 1px #000c) }
+.flows svg>path { fill:none; stroke-width:2.5; stroke-linecap:round; filter:drop-shadow(0 1px 1px #041620) }
 .flows-water { --flow:#86ecff }
 .flows-goods { --flow:#ffd27a }
 .flows svg>path,.flows marker path { stroke:var(--flow) }
 .flows marker path { fill:var(--flow); stroke:none }
 .flow-label {
   position:absolute; translate:-50% -50%; display:inline-flex; align-items:center; gap:2px;
-  padding:1px 6px; border:1px solid var(--flow); border-radius:10px; background:#0c2b2ef0;
+  padding:1px 4px; border:1px solid var(--flow); border-radius:4px 9px; background:#0a2632; box-shadow:0 1px 3px #0009;
   color:#fffbe7; font:700 clamp(12px,min(3.4cqw,1.9cqh),16px)/1.2 var(--display);
 }
-.flow-label .n-head { font-size:inherit }
-.flow-label i { width:1.45em; height:1.45em; background:url(pieces/goods.webp) 0 0/400% 200% no-repeat }
-.flow-label .bundle { background-position:66.667% 0 }
-.flow-label .cloth { background-position:100% 0 }
-.flow-label .sack { background-position:33.333% 100% }
-.flow-label .flour { background-position:66.667% 100% }
-.flow-label .bread { background-position:100% 100% }
+#valley .flow-label .n-head { font-size:inherit }
+.flow-label i { width:1.4em; height:1.4em }
+
 .playing .flows { display:none }

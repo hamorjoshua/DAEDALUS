@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 250" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="brick" x2=".1" y2="1">
+      <stop stop-color="#c55027"/><stop offset="1" stop-color="#3a2325"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#174a58"/><stop offset="1" stop-color="#5ed8c8"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#301c27" stroke-width="5" stroke-linejoin="round">
+    <path fill="url(#brick)" d="M20 44H210V235H20Z"/>
+    <path fill="url(#water)" d="M13 221L34 178L37 85H193L197 178L217 221Z"/>
+    <path fill="#a5572d" d="M13 48L49 10H179L217 48L206 66H24Z"/>
+    <path fill="#f5be69" d="M18 65H212V79H18ZM11 214H219L211 230H19Z"/>
+    <path fill="#b65626" d="M8 61H35V208L13 226ZM222 61H195V208L217 226Z"/>
+    <path stroke="#ffcd70" d="M14 68L18 194M216 68L212 194M23 55H207"/>
+    <circle cx="115" cy="155" r="69" fill="#0a212f"/>
+  </g>
+  <path fill="#d7fff4" d="M7 232L29 230L21 212L41 226L43 199L62 228L80 216Q106 243 173 220L183 198L186 225L210 207L202 227L228 234Q147 250 7 232Z"/>
+  <path stroke="#36a2af" stroke-width="5" d="M40 237H94M111 245H196"/>
+</svg>

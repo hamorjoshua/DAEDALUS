@@ -57,12 +57,12 @@ html:has(#intro[open]) { overflow:hidden }
 #atlas img {
   display:block; width:100%; height:clamp(58px,min(20cqw,13svh),122px);
   border-radius:7px 7px 0 0; object-fit:cover;
-  object-position:center 4%;
+  object-position:center top;
 }
 #atlas span {
   display:grid; place-items:center; text-wrap:balance;
   min-height:2.8em; padding:3px 1px; border-radius:0 0 7px 7px;
-  background:linear-gradient(#184442,#0b2d2f); border-top:1px solid var(--rim);
+  background:url(pieces/tide.svg),linear-gradient(#154f4c,#0b2d2f); border-top:1px solid var(--rim);
 }
 #atlas [aria-pressed=true] {
   --rim:#ffe4a0;
@@ -96,7 +96,7 @@ html:has(#intro[open]) { overflow:hidden }
 #intro .primary {
   position:relative; width:min(86%,390px); min-height:clamp(48px,12.5cqw,70px);
   margin:0 7%; border:2px solid #ffe19e; padding:5px 2em; border-radius:8px;
-  background:linear-gradient(#d95d31,#aa3116 90%); color:#fff6dd;
+  background:url(pieces/tide.svg),linear-gradient(#dd552d,#a22c19 90%); color:#fff6dd;
   box-shadow:0 4px 0 #733516,0 6px 11px #001e1fc9,inset 0 0 0 3px #99371d,inset 0 0 0 4px #ffd881a6;
   font:700 clamp(16px,4.6cqw,24px) var(--display);
   text-shadow:0 2px 2px #6f1e0f;
