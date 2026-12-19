@@ -117,7 +117,8 @@ function valley(s,days){
     const t=towns[i],bake=bakeOf(t);
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
-      <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span> <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
+      <span class="lamps" role="img" aria-label="${s.miss[i]} consecutive misses">${lamps}</span>
+      <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span></b>
       <div class="readout">
         <div class="tank" role="img" aria-label="${t.head+bake} head delivered${bake?`, ${bake} baked, ${t.head} left`:''}, ${t.headNeeded} needed"><div class="well">
           <div class="level" style="height:${townHeight(t.head,i)}"></div>

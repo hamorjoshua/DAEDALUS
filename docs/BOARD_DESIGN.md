@@ -74,14 +74,17 @@ Show the water in the order the rules use it, so every number that arrives adds 
 | Produce | The upper release moves through the correct crossing, yard or lock. Water and wares follow their own routes. Advance each date with its delivery. |
 | Reset | Replenish the upper stage. The final animated frame matches the next interactive board without a jump, flash or duplicate count. |
 
+**Next iteration: the hand-off between animation and static art must be imperceptible.** Today a moving token, a draining or filling glass, or a changing count can still pop, shift or flicker where the animation hands back to the static board, at the start of a release and at its end. Moving tokens must land exactly on the resting icon's position, size and style; glasses must finish at the static level; counts must already read their resting value when the animation layer is removed. A player should not be able to tell where the animation stops and the board begins.
+
 At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms and reaches the towns at 2,000 ms in a 4,800 ms release. Preserve the arrival dependency at every speed. Keep half speed, instant play, reduced motion, tap or Escape to skip, and immediate Undo. A skipped release commits exactly once.
 
 ## Board and demand
 
-- Space the board as five blocks with equal gaps: the gates, the three rows and the wheel. A row block runs from its day caption to the foot of its buildings. On a 390 × 844 phone the gaps are about 72 painting units (79 on the Three Streams, whose buildings and gate panel differ). The middle row sits halfway between the sheds and the towns, so the gap above it matches the gap above Delivery.
+- Space the board as five blocks with equal gaps: the gates, the three rows and the wheel. A row block runs from its day caption to the foot of its buildings; the town row runs to the foot of the tallies below them. On a 390 × 844 phone the gaps are about 55 painting units (66 on the Three Streams, whose buildings and gate panel differ). The middle row sits halfway between the sheds and the towns, so the gap above it matches the gap above Delivery.
 - Hang every day caption the same distance above its row: centred 32 painting units above the roofs (`--caption` in atlas.css). Keep the bale gates, the Streams gate panel, the Falls bridge and the Streams lock sign clear of the caption rather than moving a caption for them.
 - Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Mark West's additional day on Three Streams.
-- Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps. Keep the split, gate, feed and storage actions discoverable.
+- Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps.
+- Hang each town's four miss lanterns from its roof, one lit per consecutive miss, and put the town tally (name and served count) on a plaque below the building. *Art needed in the next update:* the lanterns are CSS placeholders. The town roof art must carry four lanterns of its own, with lit and unlit states, for each valley. Keep the split, gate, feed and storage actions discoverable.
 - Keep all town demand calendars together below the entire board, signing controls and ledger, off the initial play screen. **Demand** beside the day counter jumps there. **Back to board** returns to play. Keep today's row at the bottom, highlight shortages and slide the rows together inside stationary frames.
 - Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. Keep the landscape visible around the controls.
 
