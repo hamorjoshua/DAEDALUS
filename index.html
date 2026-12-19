@@ -40,17 +40,28 @@
         <div class="line" id="clock"><b id="day"></b><b id="cash"></b></div>
         <div id="draft">
           <div id="valley"></div>
-          <div id="filed"><span id="orderText"></span></div>
+          <div class="console">
+            <div class="actions">
+              <button id="undo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v2"/></svg>
+                Undo
+              </button>
+              <button id="sign">
+                <span class="wheel" aria-hidden="true"><i class="mount"><span></span></i></span>
+                <span id="signText">Sign release</span>
+              </button>
+              <button id="holdOrder" data-order="-">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+                Hold
+              </button>
+            </div>
+            <div id="filed"><span id="orderText"></span></div>
+          </div>
         </div>
         <div id="towns"></div>
       </div>
       <div class="desk">
         <div id="release">
-          <div class="actions">
-            <button id="undo">Undo</button>
-            <button id="holdOrder" data-order="-">Hold</button>
-            <button id="sign" class="primary"><span id="signText">Sign release</span></button>
-          </div>
           <p id="warning" role="alert"></p>
           <div id="tanks"></div>
           <details data-wide><summary>Service and delivery ledger</summary>

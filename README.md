@@ -10,7 +10,7 @@ Choose a valley on the title screen. The **Campaign** menu starts a new game wit
 | [The Confluence](http://localhost:3000/?map=confluence) | Pair bales at a shared dye works and divide water between the hamlet and mill. |
 | [The Three Streams](http://localhost:3000/?map=streams) | Route grain clockwise and allow one extra day for the West lock. |
 
-Compare a release with holding the filed settings. The ledger’s four-day service track assumes you hold after today. Each gauge shows the head available against that town's need. Tap the bronze valve between the cisterns or press **Sign release** to file the order. **Undo** returns to the previous decision. The campaign lives in the tab.
+Compare a release with holding the filed settings. The ledger’s four-day service track assumes you hold after today. Each gauge shows the head available against that town's need. Follow the pipes down from the cisterns to the bronze wheel. Tap the wheel or its **Sign release** label to file the order. **Undo** returns to the previous decision. **Hold** restores the filed settings for this turn. The campaign lives in the tab.
 
 [Title screen](docs/title-screen.jpg) · [Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Day one with two wool and one flax
 

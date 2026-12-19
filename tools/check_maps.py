@@ -35,18 +35,30 @@ def check(browser, url):
         page.goto(url + '?map=' + name)
         page.select_option('.tip-settings select', 'off')
         page.click('#intro .primary')
-        expect(page.locator('.wheel')).to_be_visible()
-        for width in (320, 1280, 390):
-            page.set_viewport_size({'width': width, 'height': 844})
+        expect(page.locator('.actions #sign .wheel')).to_be_visible()
+        page.evaluate('document.fonts.ready')
+        for width, height in ((320, 690), (1280, 900), (390, 844)):
+            page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
-            assert page.locator('.wheel').evaluate("""wheel => {
-                const rect = wheel.getBoundingClientRect();
-                return rect.width >= 44 && rect.height >= 44 &&
-                    [...document.querySelectorAll('.tank')].every(tank => {
-                        const t=tank.getBoundingClientRect();
-                        return t.top>=rect.bottom || t.bottom<=rect.top || t.right<=rect.left || t.left>=rect.right;
+            # The valve is centered below the map. The pipe inlets on the SVG
+            # sit at the same fractions of the panel width as the tank centers.
+            assert page.locator('.console').evaluate("""panel => {
+                const base = panel.getBoundingClientRect();
+                const wheel = panel.querySelector('.wheel').getBoundingClientRect();
+                const pipe = getComputedStyle(panel, '::before');
+                const inlet = base.bottom - parseFloat(pipe.bottom) - parseFloat(pipe.height);
+                const tanks = [...document.querySelectorAll('.cistern .tank')];
+                const x = tanks.length === 3 ? [.185, .5, .815] : [.25, .75];
+                return wheel.width >= 44 && wheel.height >= 44 &&
+                    Math.abs(wheel.left + wheel.width / 2 - base.left - base.width / 2) < 1 &&
+                    wheel.top + wheel.height / 2 > base.top &&
+                    panel.querySelector('#signText').getBoundingClientRect().bottom <= innerHeight &&
+                    tanks.length === x.length && tanks.every((tank, i) => {
+                        const t = tank.getBoundingClientRect();
+                        return t.bottom <= base.top && t.top < inlet && inlet < t.bottom &&
+                            Math.abs(t.left + t.width / 2 - base.left - x[i] * base.width) < 2;
                     });
-            }""")
+            }"""), (name, width, height)
         plan = page.evaluate("""async name => {
             const {scenario} = await import('./tools/balance/game.mjs');
             const {verifiedPlan} = await import('./tools/balance/verify.mjs');
@@ -59,7 +71,7 @@ def check(browser, url):
         for page, plan in games.items():
             expect(page.locator('#day')).to_contain_text(f'Day {turn+1} /')
             choose(page, plan[turn])
-            page.click('.wheel')
+            page.click('#signText' if turn % 2 else '.wheel')
             expect(page.locator('#skip')).to_be_visible()
             assert page.locator('.mount span').evaluate('n => n.getAnimations().length === 1')
         for page in games:

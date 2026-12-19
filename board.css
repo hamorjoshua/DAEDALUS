@@ -22,7 +22,7 @@ body {
   font:15px/1.35 var(--text); font-variant-numeric:lining-nums tabular-nums;
 }
 main { margin:auto; background:var(--paper); max-width:560px; box-shadow:0 6px 40px #0006 }
-header,.line,.actions { display:flex; align-items:center; justify-content:space-between; gap:6px }
+header,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
 header { background:var(--night); padding:3px 8px; color:var(--paper) }
 header button { border-color:transparent; padding:4px 6px; background:none; color:inherit; font:700 14px var(--display) }
 #cover { display:flex; align-items:center; gap:7px; font-size:clamp(16px,4.9vw,21px); text-align:left }
@@ -39,9 +39,7 @@ button:disabled { cursor:default; opacity:.56 }
 button:enabled:active { filter:brightness(.88) }
 @media (hover:hover) { button:enabled:hover { filter:brightness(1.09); outline:2px solid var(--gold); outline-offset:-3px } }
 :focus-visible { outline:3px solid #09acfa!important; outline-offset:-3px; z-index:4 }
-.actions { padding:8px }
 .primary { background:var(--accent); color:white; border-color:#0004; font:700 18px var(--display); padding:9px 12px }
-.actions .primary { flex:1; min-height:49px }
 details { border-top:1px solid var(--edge); padding:0 12px; font-size:14px }
 details[open] { padding-bottom:10px }
 summary { padding:13px 0 9px; font:700 16px var(--display) }
@@ -75,13 +73,12 @@ td,th { padding:5px 1px; border-bottom:1px solid var(--edge) }
 @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important } }
 :root { --night:#0b302f; --paper:#fff5d9; --accent:#9d371b }
 body { min-height:100dvh; background:radial-gradient(ellipse at top,#28514a,#081f1f) fixed }
-#clock,#filed,.actions { background:var(--night); color:var(--paper) }
-#clock { color:#ffe3a0; padding:4px 12px 8px; font:bold 16px var(--display) }
+#clock { background:var(--night); color:#ffe3a0; padding:4px 12px 8px; font:bold 16px var(--display) }
 #cash:before { content:''; display:inline-block; width:12px; height:12px; border-radius:100%; margin-right:4px; background:#f6b84b; border:2px ridge #ffe39a }
 #valley {
   background:#3f766b url(falls.webp) center/100% 100% no-repeat;
   padding:12px 3% 9px; display:flex; flex-direction:column; justify-content:space-between;
-  height:clamp(570px,148vw,750px); font-size:13px; text-align:center;
+  font-size:13px; text-align:center;
 }
 .dam,.tag,.bin b,.plaque {
   background:linear-gradient(#204b43,#0b332fe8); color:#fff5df; border:1px solid #ffc370;
@@ -125,12 +122,7 @@ body { min-height:100dvh; background:radial-gradient(ellipse at top,#28514a,#081
 .store { display:flex; align-items:center; min-height:44px; justify-content:space-around; font-size:12px }
 meter { width:30% }
 .cistern button[aria-pressed=true] { background:#723013; color:white }
-#filed { text-align:center; padding:6px 2px; font-size:clamp(12px,3.3vw,15px); color:#ffd591; border-top:2px solid #b57c4b }
-.actions { gap:5px; padding-top:2px }
-.actions button { color:var(--paper); background:#275049; border-color:#68998e }
-#holdOrder[aria-pressed=true] { color:#ffd98d; border-color:#ffd98d }
-#sign { background:linear-gradient(#b34921,#882812); border:2px solid #fbba68; border-radius:28px; font-size:clamp(14px,4.3vw,18px); box-shadow:inset 0 -3px #652c18 }
-#sign:before,.bolt,.bundle { display:inline-block; content:''; vertical-align:middle; margin-right:6px; background:url(wheel.svg) center/contain no-repeat; width:27px; height:27px }
+.bolt,.bundle { display:inline-block; content:''; vertical-align:middle; margin-right:6px; background:url(wheel.svg) center/contain no-repeat; width:27px; height:27px }
 .bolt,.bundle { background:url(goods.svg) right/200% auto; width:32px; height:32px }
 #towns:not(:empty),#forecast { display:flex; justify-content:space-evenly; text-align:center; padding:9px 3px; font-size:12px }
 #forecast b { display:block; font:700 18px var(--display) }
@@ -161,22 +153,18 @@ meter { width:30% }
   main { max-width:1050px }
   .play { display:grid; grid-template-columns:55% 1fr }
   .desk { min-width:0 }
-  .actions { padding:13px }
-  #valley { height:clamp(630px,82vh,800px) }
   #calendar { padding:20px }
   #forecast { font-size:14px }
   #forecast b { font-size:22px }
 }
-.bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,#sign:before,.bolt,.bundle {
+.bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,.bolt,.bundle {
   content:''; display:inline-block; width:24px; height:24px; margin:-5px 4px -4px 0; vertical-align:middle;
   background:url(mill.webp) 0 0/300% 300% no-repeat;
 }
 .bin:nth-child(2) b:before { background-position:50% 0 }
 .mill b:before,.bundle { background-position:100% 0 }
 .loom b:before,.cistern .goods b:before,.bolt { background-position:0 50% }
-#sign:before { background-position:100% 50%; width:32px; height:32px }
 @media(max-width:360px) {
-  #sign { padding-inline:4px }
   .mill b:before,.loom b:before { width:18px; height:18px }
 }
 .plaque { padding-bottom:10px }
@@ -215,7 +203,7 @@ meter { width:30% }
 .plain .lamps .on { background:#fa5721 }
 .plain .tank { background:#164749; border:2px solid #875a2c }
 .plain .bridge .bundle { background:#dfc284; border:2px solid #70451f }
-#valley { height:auto; min-height:clamp(612px,146vw,760px); gap:4px; padding:9px 3% 12px }
+#valley { gap:4px; padding:9px 3% 12px }
 .stage { position:relative; display:flex; flex-direction:column; justify-content:center }
 .stage .tag { align-self:center; font-size:14px; margin:0 0 -7px; z-index:1 }
 .tag .date { display:inline-block; min-width:2ch; text-align:left }
@@ -237,7 +225,6 @@ meter { width:30% }
 .tank .ghost { left:0; width:100%; opacity:.7; border-top:2px dotted white }
 .cistern button,.store { backdrop-filter:blur(3px); font:bold 15px var(--display) }
 .stage:last-child .tag { margin:0 0 3px }
-@media(min-width:880px){ #valley { min-height:clamp(680px,81vh,860px) } .cistern .tank { min-height:90px } }
 .tank .future { border-color:#fff081; transform:translateY(-1px) }
 .tank .ghost { border-top-color:#bbfcff; width:90%; left:5%; transform:translateY(1px) }
 .playing .future,.playing .ghost { opacity:0 }
@@ -249,7 +236,6 @@ body::before { content:''; position:fixed; z-index:9; inset:0 0 auto; height:env
 header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 @media (display-mode: standalone) and (max-width: 760px) and (orientation: portrait) {
   body::before { height:calc(env(safe-area-inset-top) + 12px) }
-  header { padding-top:calc(env(safe-area-inset-top) + 28px) }
 }
 
 /* The split dial: one lever across today's carriers. It stops at 2 and 4 west, the only legal splits. */
@@ -297,14 +283,11 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 /* The count and its goods are separate: a number, then the icon and word. */
 .goods { display:flex; align-items:center; gap:4px; margin-top:-7px; z-index:1; position:relative }
 .plaque .goods b { margin:0 }
-/* Each town shows what it was delivered: head in the tank, cloth beside it, then its need. */
+/* The delivery count stays centered in its tank. */
 .cistern .tank .n-head { position:absolute; top:50%; left:50%; translate:-50% -50%; z-index:2 }
 .readout>div.goods { background:none; box-shadow:none; padding:0; margin:0; gap:4px; white-space:nowrap }
 .cistern .goods b { display:inline-flex; align-items:center; background:#fff2cde8; color:#321e12; border-radius:3px; box-shadow:0 1px 3px #240b0477; padding:2px 5px; font:bold 14px var(--display) }
-.needs { background:#fff0cfdd; border-radius:3px; padding:2px; margin-bottom:3px; font-size:clamp(10px,3vw,12px); font-weight:bold }
-.needs .short { color:#b3261e }
-/* Delivery: tank, then cloth below it, leaving the wheel between the towns clear. */
-.cistern .readout { flex-direction:column; align-items:center; gap:3px }
+.cistern .readout { flex-direction:column-reverse; align-items:center; gap:0; padding:0; margin-top:3px }
 .cistern .tank { width:55% }
 .needs .days { --rows:3; --row-height:calc(1.3em + 1px); line-height:1.3 }
 .needs .days>div { border-top:1px dashed #b5895a88 }
@@ -315,8 +298,7 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 #tanks button[aria-pressed=true] { background:#723013; color:white }
 /* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
 #skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
-/* The cloth tucks onto the tank, as at the looms; the schedule is a separate card below. */
-.cistern .readout { gap:0; margin-top:2px }
-.cistern .readout>div.goods { margin-top:-9px; position:relative; z-index:1 }
-.needs { margin-top:9px; background:#2b1a10d9; color:#ffe9c2; border:1px solid #b5895a; padding:3px 4px }
+/* The cloth count sits against the tank. */
+.cistern .readout>div.goods { margin-bottom:-9px; position:relative; z-index:1 }
+.needs { font-size:clamp(10px,3vw,12px); font-weight:bold; border-radius:0 0 4px 4px; background:#2b1a10d9; color:#ffe9c2; border:1px solid #b5895a; padding:3px 4px }
 .needs .short { color:#ff8f7d }

@@ -30,7 +30,9 @@ Both new maps passed all 1,281,280 Standard seeds each. In the 480-seed sample f
 
 ## Artwork and playback
 
-Each map uses a 1024 × 1536 painting. The bronze valve body and pipes are separate from the scenery and the rotating handwheel. The middle tank on The Three Streams sits above the other two. Towns drain completely before incoming water arrives. The valve, **Sign release** and keyboard activation use the same playback and settlement path.
+Each map uses a 1024 × 1536 painting. Each town’s schedule sits above its cistern. Copper pipes connect the tanks to a bronze valve on the panel between **Undo** and **Hold**. The Three Streams has a third pipe from the middle cistern.
+
+The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. The handwheel turns on a fixed valve body, then the cisterns drain completely and stay empty until the next water arrives.
 
 <details>
 <summary>Original design draft · December 18, 2026</summary>

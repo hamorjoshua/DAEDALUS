@@ -101,6 +101,7 @@ function valley(s,days){
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span> <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
+      <div class="needs"><div class="days">${schedule(days,i)}</div></div>
       <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} ${map.output} delivered">
         <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
@@ -108,10 +109,8 @@ function valley(s,days){
         </div><span class="n-head">${t.head}</span></div>
         <div class="goods" aria-hidden="true"><span class="n-count">${t.goods}</span><b>${map.output}</b></div>
       </div>
-      <div class="needs"><div class="days">${schedule(days,i)}</div></div>
     </section>`;
   }
-  const wheel=`<div class="manifold"><button class="wheel" aria-label="Turn the wheel to sign release ${day}"><i class="mount" aria-hidden="true"><span></span></i></button></div>`;
   el('valley').innerHTML=`
     <section class="dam"><b><span class="total">${total}</span> carriers today · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
@@ -127,7 +126,7 @@ function valley(s,days){
       ${map.yard?worksView(next):''}</div>
     <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
-      <div class="banks">${banks(cistern)}${wheel}</div></div>`;
+      <div class="banks">${banks(cistern)}</div></div>`;
 }
 // The crossing arrows leave from the base of each shed vessel, under its bale count,
 // and keep their heads where the bridge drew them.
@@ -211,7 +210,6 @@ function showDay(state,day){
   }).join('');
   el('undo').disabled=day===1;
   el('draft').hidden=el('release').hidden=done;
-  el('sign').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':tier[0].toUpperCase()+tier.slice(1)+(verdict(state,tier).win?' won.':' missed.')):'';
   if(!done&&map.inputs)el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
   return done;
@@ -271,8 +269,6 @@ el('tanks').onclick=e=>{const btn=e.target.closest('button');if(btn)choose(btn.d
 el('valley').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
-  // The valve wheel signs the release, like the Sign button.
-  if(btn.classList.contains('wheel'))return el('sign').click();
   const key=btn.dataset.key;
   choose(btn.dataset.order);
   el('valley').querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
@@ -316,9 +312,9 @@ el('sign').onclick=()=>{
   const result=step(prev,move,day,board);
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
-  play(el('valley'),({fly,animate,at})=>{
+  play(el('draft'),({fly,animate,at})=>{
     // Rotate the wheel within its tilted mount. A full turn ends at the idle pose.
-    animate(el('valley').querySelector('.wheel span'),[
+    animate(el('sign').querySelector('.mount span'),[
       {transform:'rotate(0turn)'},{transform:'rotate(1turn)'}
     ],950,0,'none');
     const all=selector=>[...document.querySelectorAll(selector)];
