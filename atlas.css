@@ -96,18 +96,19 @@
   background:radial-gradient(circle at 48% 80%,#bbfffe,#2fccea 46%,#14779e);
   box-shadow:0 1px 3px #052d3a;
 }
-.vessel>.n-head,.tank>.n-head,.vessel>.n-used {
+.vessel>.n-head,.tank>.n-head,.vessel>.n-used,.tank>.n-used {
   position:absolute; z-index:1; left:50%; top:50%; translate:-50% -50%;
 }
 /* Keep the head centered above the cost, which sits on the lower brass lip. */
-.vessel>.n-head { top:42% }
-.vessel>.n-used {
+.vessel>.n-head,[data-map=streams] .tank>.n-head { top:42% }
+.vessel>.n-used,.tank>.n-used {
   top:100%; padding:1px .35em; border:1px solid #ffce88; border-radius:1em;
   background:linear-gradient(#c5391f,#8b1e0b); color:#fff7e3;
   box-shadow:0 1px 2px #3d170c; text-shadow:0 1px 1px #481307;
   font-size:clamp(11px,min(3.4cqw,1.8cqh),16px);
 }
 .n-used[data-none] { visibility:hidden }
+.lock-head { font-size:inherit }
 .goods { display:flex; align-items:center; justify-content:center; left:var(--bay) }
 .parcel { display:inline-flex; align-items:center; justify-content:center; gap:3px; position:relative; white-space:nowrap }
 .parcel[data-empty] b { opacity:.36; filter:saturate(.45) }

@@ -30,6 +30,12 @@ At the Confluence, both banks' water meets at the dye works and divides between 
 - **Waiting bales.** A small strip on the Mill's roof, in place of a label, counts the bales waiting to be paired: a cream wool bale for West and a golden flax bale for East, each with its count. It has no "Yard" label. When the yard overflows, the lost bales show as a red loss, like the costs on the upper glass. Bales fly into the strip from the sheds above. Cloth leaves it for the Market bay down the open lane beside the Mill glass.
 - No route row runs between the sheds and the dye works, and there is no separate mill panel. Avoid slash readings such as "0 / 0" or "5/3". Where a glass has a fixed need, show it full at that need. Show stock as icons in slots.
 
+### The Three Streams lock and bakeries
+
+- No cargo signs run between the granaries and the mills. They showed sacks the mill row had already ground, and the flow overlay now shows the routes. Only the lock sign remains, because it holds stock for a day.
+- The lock sign shows the West mill water and the East sacks it holds. West's granary water flies into that count, and the lock's previous water and sacks fly out of it to the West mill.
+- Each mill passes on its whole remaining head to its town. The town glass shows that amount with a red bake cost of one head per loaf. The level and the need mark use what is left after baking. No number changes in flight.
+
 ## Art direction
 
 Give each valley the atmosphere of a hand-painted fantasy film. Carry its light and perspective across the landscape, stonework, weathered timber and bronze. Let small details move with the air, from petals above the falls to fireflies over the wheat.
@@ -38,7 +44,7 @@ Give each valley the atmosphere of a hand-painted fantasy film. Carry its light 
 | --- | --- | --- |
 | The Two Falls | Alpine daylight, waterfalls and a bridge | Bales cross to the opposite loom. Water stays on its bank. |
 | The Confluence | Autumn sunset, a river town and a shared dye works | Bales meet in the yard. Both banks' water divides between the water-only Hamlet and the Market. The mill race shows whether the mill runs, and the Market receives cloth. |
-| The Three Streams | Moonlit wheat terraces, warm windows and windmills | Three routes run clockwise. The East-to-West lock adds a day. Keep grinding and baking distinct. |
+| The Three Streams | Moonlit wheat terraces, warm windows and windmills | Three routes run clockwise. The East-to-West lock adds a day and shows both what it holds: West's mill water and the East sacks. Keep grinding and baking distinct. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
 
 Keep the building, glass rim and dry bay aligned as the board scales. Render water, goods, live values and interaction targets independently. Keep numbers and labels out of the paintings.
 

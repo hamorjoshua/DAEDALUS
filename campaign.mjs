@@ -8,7 +8,7 @@ import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
 import {showFlows,flowToggle} from './overlay.mjs';
-import {gateButtons,routeView,raceView,advanceRoutes,parcel,fibre,tenths,hamletNeed} from './routes.mjs';
+import {gateButtons,routeView,raceView,advanceRoutes,parcel,fibre,tenths,hamletNeed,bakeOf} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
@@ -111,15 +111,17 @@ function valley(s,days){
     return `<span class="load ${map.banks[i].toLowerCase()} ${n?'':'empty'}">${bundles(n)}</span>`;
   }
   function cistern(i){
-    const t=towns[i];
+    // The glass shows the head arriving. On the Three Streams baking costs one head
+    // per loaf, so the level and the need mark use what is left after baking.
+    const t=towns[i],bake=bakeOf(t);
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span> <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
       <div class="readout">
-        <div class="tank" role="img" aria-label="${t.head} head delivered, ${t.headNeeded} needed"><div class="well">
+        <div class="tank" role="img" aria-label="${t.head+bake} head delivered${bake?`, ${bake} baked, ${t.head} left`:''}, ${t.headNeeded} needed"><div class="well">
           <div class="level" style="height:${townHeight(t.head,i)}"></div>
           <i class="need" style="bottom:${townHeight(t.headNeeded,i)}"></i>
-        </div><span class="n-head">${t.head}</span></div>
+        </div><span class="n-head">${t.head+bake}</span>${streams?`<span class="n-used" ${bake?'':'data-none'}>−${bake}</span>`:''}</div>
         ${map.towns[i].goods?storage(t.goods,map.output):''}
       </div>
     </section>`;

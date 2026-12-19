@@ -43,8 +43,8 @@ function flows(s,draft){
     // in the lock with the East sacks. Sacks pass one step clockwise.
     for(const {from,to,delay} of map.routes){
       if(delay){
-        water(glass('upper',to),'.buffer .lock',upper[to].head);
-        water('.buffer .lock',glass('weaving',to),next.lock.head);
+        water(glass('upper',to),'.buffer .lock-head',upper[to].head);
+        water('.buffer .lock-head',glass('weaving',to),next.lock.head);
         goods(bay('upper',from),'.buffer .sack',upper[from].sacks,'sack');
         goods('.buffer .sack',bay('weaving',to),next.lock.sacks,'sack');
       }else{
@@ -57,7 +57,7 @@ function flows(s,draft){
   // Middle row down to the towns.
   next.middle.forEach((p,i)=>{
     if(!p)return;
-    water(glass('weaving',i),town(i,'.well'),p.head-(p.flour??0));
+    water(glass('weaving',i),town(i,'.well'),p.head);
     if(map.towns[i].goods)goods(bay('weaving',i),town(i,'.goods'),p.cloth,map.id==='streams'?'flour':'cloth');
   });
   return list;

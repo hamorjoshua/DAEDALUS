@@ -14,8 +14,10 @@ const load=packet=>packet.sacks??packet.bales;
 // A glass with a fixed need reads full at that need: the Hamlet at its two head,
 // the mill race at the head the wheel needs. Heights are in tenths of the glass.
 export const hamletNeed=map.yard?map.towns[0].head:0;
+// On the Three Streams each loaf costs one more head as it is baked in town.
+export const bakeOf=town=>map.id==='streams'?town.goods:0;
 export const tenths=(n,need)=>need?Math.min(10,n*10/need):n;
-const reserve=state=>map.yard?state.yard.join(' / '):state.lock.sacks;
+const reserve=state=>state.lock.sacks;
 
 // Bales take their bank's fibre: cream wool from the West, golden flax from the East.
 export const fibre=i=>map.fibres?' '+map.fibres[i].toLowerCase():'';
@@ -27,18 +29,12 @@ export function parcel(unit,n,kind=''){
 export function routeView(state,next){
   // At the confluence the bales go straight into the dye works yard in the row below.
   if(map.yard)return '';
-  const loads=map.banks.map((name,i)=>{
-    const n=load(state.upper[i]);
-    return `<span class="cargo" role="img" aria-label="${name}, ${n} ${map.product}${n===1?'':'s'}">
-      ${name} <i class="${icons[map.product]}"></i><span>${n}</span></span>`;
-  }).join('');
-  const note=map.yard?`Yard · <i class="bundle"></i><span class="reserve">${reserve(next)}</span>`:
-    `<span class="lock">Lock +1 day ·</span><i class="sack"></i><span class="reserve">${reserve(next)}</span> → West`;
-  const label=map.yard?`Bales in yard, West ${next.yard[0]}, East ${next.yard[1]}`:
-    `Lock to West, one extra day, ${next.lock.sacks} sacks and ${next.lock.head} head`;
-  // The flow overlay draws where each load goes. The row keeps the loads and the lock.
-  return `<div class="routes">
-    <div class="loads">${loads}</div><span class="buffer" role="img" aria-label="${label}" title="${label}">${note}</span></div>`;
+  // The lock holds West's mill water with the East sacks for one extra day.
+  // The flow overlay shows the routes, so the row keeps only the lock.
+  const note=`<span class="lock">Lock +1 day ·</span><span class="n-head lock-head">${next.lock.head}</span>`+
+    `<i class="sack"></i><span class="reserve">${reserve(next)}</span> → West`;
+  const label=`Lock to West, one extra day, ${next.lock.sacks} sacks and ${next.lock.head} head`;
+  return `<div class="routes"><span class="buffer" role="img" aria-label="${label}" title="${label}">${note}</span></div>`;
 }
 
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
@@ -87,7 +83,7 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   const all=selector=>[...document.querySelectorAll('#valley '+selector)];
   const mills=all('.mill'),looms=all('.loom'),towns=all('.cistern');
   const race=all('.race')[0],yard=all('.yard')[0],buffer=all('.buffer')[0],fresh=ahead?.state;
-  const lockWater=all('.buffer .lock')[0],lockGoods=all('.buffer .sack')[0];
+  const lockWater=all('.buffer .lock-head')[0],lockGoods=all('.buffer .sack')[0];
   const head=node=>node.querySelector('.n-head');
   const goods=node=>node.querySelector('.parcel');
   const pool=node=>node.querySelector('.stream');
@@ -155,7 +151,14 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
       fade(goods(loom),departure);
       continue;
     }
-    water(head(loom),head(town),next.head,departure,arrival-departure);
+    // The whole head leaves the mill. Baking is shown at the town as a red cost.
+    const bake=bakeOf(next),cost=town.querySelector('.n-used');
+    water(head(loom),head(town),next.head+bake,departure,arrival-departure);
+    if(cost){
+      fade(cost,150);
+      at(arrival,()=>show(cost,'−'+bake));
+      animate(cost,[{opacity:0},{opacity:1}],400,arrival,'none');
+    }
     if(!goods(loom))continue;
     carry(goods(loom),goods(town),goods(loom).dataset.unit,next.goods,departure,arrival-departure);
     at(arrival,()=>show(goods(town),next.goods));
@@ -219,7 +222,6 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const update=(node,value)=>{
       if(node.textContent!==String(value))change([node],3500,()=>node.textContent=value);
     };
-    all('.cargo span').forEach((node,i)=>update(node,load(after.upper[i])));
     const count=buffer.querySelector('.reserve');
     if(lockWater){
       // The two halves of the lock sign are separate landing points. Clear
