@@ -17,9 +17,11 @@ export const hamletNeed=map.yard?map.towns[0].head:0;
 export const tenths=(n,need)=>need?Math.min(10,n*10/need):n;
 const reserve=state=>map.yard?state.yard.join(' / '):state.lock.sacks;
 
-export function parcel(unit,n){
+// Bales take their bank's fibre: cream wool from the West, golden flax from the East.
+export const fibre=i=>map.inputs?' '+map.inputs[i].toLowerCase():'';
+export function parcel(unit,n,kind=''){
   return `<span class="parcel" data-unit="${unit}" ${n?'':'data-empty'}>
-    <b class="${icons[unit]}"></b><span class="n-count">${n}</span></span>`;
+    <b class="${icons[unit]}${kind}"></b><span class="n-count">${n}</span></span>`;
 }
 
 export function routeView(state,next){
@@ -86,7 +88,7 @@ function yardLabel({yard,waiting,works}){
 // One slot per bank for an unpaired bale, then any stalled bolts. A spoiled
 // batch shows as a red loss, like the costs on the upper glass.
 function yardSlots({yard,waiting,works}){
-  const slots=yard.map(n=>`<i class="bundle slot" ${n?'':'data-empty'}></i>`).join('');
+  const slots=yard.map((n,i)=>`<i class="bundle${fibre(i)} slot" ${n?'':'data-empty'}></i>`).join('');
   const held=waiting?`<span class="held"><i class="dyed"></i>${waiting}</span>`:'';
   const spoiled=works.spoiled?`<span class="spoiled"><i class="dyed"></i>−${works.spoiled}</span>`:'';
   return slots+held+spoiled;
@@ -142,7 +144,9 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const sample=from.matches('.parcel')?from:goods(mills[0]);
     const token=sample.cloneNode(true);
     token.dataset.unit=unit;
-    token.querySelector('b').className=icons[unit];
+    // A token keeps its fibre while it stays the same item.
+    const icon=token.querySelector('b');
+    if(!icon.classList.contains(icons[unit]))icon.className=icons[unit];
     token.style.fontSize=getComputedStyle(sample).fontSize;
     token.style.gap=getComputedStyle(sample).gap;
     show(token,n);

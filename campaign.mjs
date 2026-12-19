@@ -7,7 +7,7 @@ import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
-import {gateButtons,routeView,raceView,yardView,advanceRoutes,aimRoutes,parcel,tenths,hamletNeed} from './routes.mjs';
+import {gateButtons,routeView,raceView,yardView,advanceRoutes,aimRoutes,parcel,fibre,tenths,hamletNeed} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
@@ -42,10 +42,10 @@ const height=n=>Math.min(98,n*10)+'%';
 const townHeight=(n,i)=>i===0&&hamletNeed?tenths(n,hamletNeed)*10+'%':height(n);
 
 // A bay stays in place even at zero. Only the icon and quantity move.
-function storage(n,unit){
+function storage(n,unit,kind=''){
   const label=n+' '+unit+((unit==='bale'||unit==='sack')&&n!==1?'s':'');
   return `<div class="goods" role="img" aria-label="${label}" title="${label}">
-    ${parcel(unit,n)}</div>`;
+    ${parcel(unit,n,kind)}</div>`;
 }
 function stock(i,n){
   const label=map.inputs[i]+' in reserve: '+n+' of 4';
@@ -92,7 +92,7 @@ function valley(s,days){
         <div class="pool" aria-hidden="true"><span class="stream" style="height:${tenths(initial,kind==='loom'&&i===0?hamletNeed:0)*10}%"></span></div>
         <span class="n-used" ${used>0?'':'data-none'} aria-label="${used} head used">−${used}</span>
       </div>
-      ${waterOnly?'':storage(goods,unit)}</div>`;
+      ${waterOnly?'':storage(goods,unit,kind==='mill'&&unit==='bale'?fibre(i):'')}</div>`;
   }
   function mill(i){
     const u=next.upper[i];
