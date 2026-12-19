@@ -152,6 +152,16 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
     fly(from,to,token,start,duration,via);
   }
+  // A head count that flies without emptying its source: water passing a checkpoint.
+  function pour(from,to,n,start,duration){
+    if(!n)return;
+    const token=from.cloneNode(false);
+    token.textContent=n;
+    token.style.fontSize=getComputedStyle(from).fontSize;
+    token.style.opacity='';
+    token.removeAttribute('data-none');
+    fly(from,to,token,start,duration);
+  }
   function water(from,to,n,start,duration){
     const original=from.matches('.n-head')?from:to;
     const token=original.cloneNode(false);
@@ -196,28 +206,47 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     if(delay)carry(lockGoods,goods(looms[to]),'sack',after.lock.sacks,2100,1050);
   }
   if(race){
-    // The mill race refills with the paired water, then the finished bolts
-    // leave for the Market as cloth. Stalled bolts stay in the yard.
-    const vessel=race.querySelector('.vessel'),was=parseFloat(pool(race).style.height)/10;
-    fade(head(race),2100,350);
-    fill(pool(race),was,0,2100,600);
-    if(fresh){
-      const next=fresh.works.race,label=raceLabel(fresh);
-      fill(pool(race),0,tenths(next,map.headAtLeast),2950,450);
-      at(2950,()=>{
-        show(head(race),next);
-        race.classList.toggle('stalled',!fresh.works.running);
-        vessel.setAttribute('aria-label',label);
-        vessel.title=label;
-      });
-      animate(head(race),[{opacity:0},{opacity:1}],400,2950,'none');
-      change([yard],2950,()=>{
-        yard.innerHTML='<span>Yard</span>'+yardSlots(fresh);
-        yard.setAttribute('aria-label',yardLabel(fresh));
-        yard.title=yardLabel(fresh);
-      },.35,320);
-      carry(yard,goods(looms[1]),'cloth',fresh.middle[1].cloth,3000,450);
-    }
+    // The race drains with the rest of the middle row as yesterday's water leaves for the towns.
+    fade(head(race),departure,300);
+    fill(pool(race),parseFloat(pool(race).style.height)/10,0,departure,900);
+  }
+  if(race&&fresh){
+    // Follow the water in order: the Hamlet's share at the West fork, then the
+    // mill race, then everything rejoining below the mill for the Market.
+    const [west,east]=after.upper,[hamlet,market]=looms,need=map.headAtLeast;
+    const share=fresh.middle[0].head,spare=west.head-share,weir=Math.min(1,spare),bypass=spare-weir;
+    const inflow=east.head+weir,wheel=fresh.works.race,wash=inflow-wheel;
+    const label=raceLabel(fresh);
+    // 1 · West water forks: the Hamlet share, one head over the weir. East water joins the race.
+    pour(head(mills[0]),head(hamlet),share,2100,650);
+    pour(head(mills[0]),head(race),weir,2100,650);
+    pour(head(mills[1]),head(race),east.head,2100,650);
+    at(2750,()=>{
+      show(head(hamlet),share);
+      show(head(race),inflow);
+    });
+    fill(pool(hamlet),0,tenths(share,hamletNeed),2750,350);
+    fill(pool(race),0,tenths(inflow,need),2750,350);
+    // 2 · The wash leaves the race before the wheel. The West bypass goes around the mill.
+    pour(head(race),head(market),wash,2950,650);
+    pour(head(mills[0]),head(market),bypass,2950,650);
+    at(2950,()=>{
+      show(head(race),wheel);
+      race.classList.toggle('stalled',!fresh.works.running);
+      race.querySelector('.vessel').setAttribute('aria-label',label);
+      race.querySelector('.vessel').title=label;
+    });
+    fill(pool(race),tenths(inflow,need),tenths(wheel,need),2950,300);
+    // 3 · The wheel water rejoins below the mill. The Market receives all three.
+    pour(head(race),head(market),wheel,3100,500);
+    at(3600,()=>show(head(market),fresh.middle[1].head));
+    fill(pool(market),0,fresh.middle[1].head,3600,350);
+    change([yard],2950,()=>{
+      yard.innerHTML='<span>Yard</span>'+yardSlots(fresh);
+      yard.setAttribute('aria-label',yardLabel(fresh));
+      yard.title=yardLabel(fresh);
+    },.35,320);
+    carry(yard,goods(market),'cloth',fresh.middle[1].cloth,3000,450);
   }
   if(buffer&&fresh){
     // Keep the route signs and their arrows mounted. Only the quantities change.
@@ -247,8 +276,11 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const cost=packet.flour??(map.yard?0:packet.cloth);
     const incoming=packet.head+cost;
     if(delayed)water(head(mill),lockWater,upper.head,2340,1110);
-    water(delayed?lockWater:head(mill),head(loom),incoming,2100,1050);
-    fill(pool(loom),0,tenths(incoming,i===0?hamletNeed:0),3150,450);
+    if(race)at(2100,()=>head(mill).style.opacity='0');
+    else{
+      water(delayed?lockWater:head(mill),head(loom),incoming,2100,1050);
+      fill(pool(loom),0,incoming,3150,450);
+    }
     at(3450,()=>{
       show(goods(loom),packet.cloth);
       show(loom.querySelector('.n-used'),'−'+cost);

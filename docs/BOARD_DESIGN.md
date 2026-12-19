@@ -51,7 +51,13 @@ Keep the building, glass rim and dry bay aligned as the board scales. Render wat
 
 Use the same icon, type, scale and contrast at rest and in motion so players can follow a quantity from its source to its destination. The frames stay fixed. No temporary box appears behind a moving count.
 
-At the Confluence, keep the Mill facade and the yard fixed in size and position through every mill state. Only the yard dims briefly while its slots change. Bales from both sheds fly into the yard. The mill race drains, then refills to the new reading as the bales arrive. Finished cloth flies from the yard down to the Market bay without crossing any glass.
+At the Confluence, keep the Mill facade and the yard fixed in size and position through every mill state. Only the yard dims briefly while its slots change. Bales from both sheds fly into the yard. Finished cloth flies from the yard down to the Market bay without crossing any glass. The middle glasses, the Mill included, drain as yesterday's water leaves for the towns.
+
+Show the water in the order the rules use it, so every number that arrives adds up from numbers that left:
+
+1. West's water forks. The Hamlet share flies to the Hamlet glass and one head crosses the weir to the Mill. East's water flies to the Mill. The Mill briefly shows everything that entered the race.
+2. Two head leave the Mill for washing, and the Mill settles on the wheel water. West's remaining head bypasses the mill.
+3. The wheel water rejoins the wash and the West bypass. All three fly to the Market, which then shows their total. The Mill keeps its reading, because the race uses no water.
 
 | Phase | What the player sees |
 | --- | --- |
