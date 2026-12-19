@@ -96,7 +96,7 @@ function valley(s,days){
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
-      <i class="arrivalGate"></i><div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
+      <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
         <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
@@ -408,13 +408,11 @@ el('sign').onclick=()=>{
     }
     for(const bank of [0,1]){
       const mill=all('.mill')[bank], loom=all('.loom')[bank], far=all('.loom')[1-bank];
-      const town=all('.cistern')[bank], tank=town.querySelector('.tank');
+      const town=all('.cistern')[bank];
       const part=(node,cls)=>node.querySelector('.'+cls);
       const cut=today.towns[bank], next=ahead?.towns[bank];
 
       // 1 · Today's delivery lands. 0–900
-      if(prev.middle[bank].head)glide(town.querySelector('.arrivalGate'),tank,'<i class="droplet"></i>',0,600);
-      animate(town.querySelector('.arrivalGate'),[{scale:'1 0'},{scale:'1 1',offset:.28},{scale:'1 0'}],700);
       animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
       at(800,()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
