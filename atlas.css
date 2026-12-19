@@ -245,28 +245,27 @@
 .buffer { position:absolute; justify-self:center; align-self:end; background:#57351f }
 /* Bales disappear into the yard and bolts emerge from behind the mill.
    Keep both faces above the travelling cargo, including during a stall. */
-/* The mill race reads full at the head the wheel needs. The yard hangs
-   above the dye works ribbon: one slot per bank, then held or spoiled bolts. */
+/* The mill race reads full at the head the wheel needs. The bales waiting
+   for the mill sit at its foot, one count per fibre. */
 .race.stalled .n-head { color:#ffc2a8 }
-/* With no route row above it, the dye works ribbon hangs in the open gap
-   and the mill takes a label on its own roof. */
 [data-map=confluence] .weaving>.tag { top:calc((var(--top) - 32) * var(--y)) }
+[data-map=confluence] .landing { top:calc(1120 * var(--y)) }
 .race>b {
   position:absolute; top:14%; left:50%; translate:-50% -50%; z-index:2; padding:2px 8px;
   background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim); border-radius:5px;
   color:#fff5d6; text-shadow:0 1px 2px #140701cc; font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
 .yard {
-  position:absolute; z-index:121; left:50%; top:calc((var(--top) - 108) * var(--y)); translate:-50% -50%;
-  display:flex; align-items:center; gap:2px; padding:1px 5px; white-space:nowrap;
+  position:absolute; z-index:121; left:var(--glass); top:102%; translate:-50% -50%;
+  display:flex; align-items:center; gap:4px; padding:1px 5px; white-space:nowrap;
   background:#57351f; border:1px solid var(--rim); box-shadow:var(--trim); border-radius:5px;
   color:#fff5d6; font:700 clamp(11px,min(3.2cqw,1.9cqh),15px)/1 var(--display); text-shadow:0 1px 2px #140701cc;
 }
+.yard>span { display:inline-flex; align-items:center; gap:1px }
+.yard>span+span { padding-left:4px; border-left:1px solid #a87a4b }
 .yard i { width:1.3em; height:1.3em }
-.yard>span:first-child { padding-right:2px }
-.yard .slot[data-empty] { opacity:.3; filter:grayscale(1) }
-.yard :is(.held,.spoiled) { display:inline-flex; align-items:center; padding-left:3px; border-left:1px solid #a87a4b }
-.yard .spoiled { color:#ffad94 }
+.yard .none i { opacity:.35 }
+.yard .lost { color:#ffad94; padding-left:2px }
 [data-map=streams] .routes { inset:34.5% 1% auto; height:9.8% }
 [data-map=streams] .loads { padding:0; justify-content:space-around }
 

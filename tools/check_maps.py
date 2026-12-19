@@ -33,7 +33,7 @@ def check_mill(page):
     expect(race).to_be_visible()
     expect(yard).to_be_visible()
     expect(race).not_to_have_class('race plaque stalled')
-    expect(page.locator('.works, .routes')).to_have_count(0)
+    expect(page.locator('.works, .routes, .dyed')).to_have_count(0)
     baseline = page.evaluate("""() => {
         window.millFrame = () => {
             const mill = document.querySelector('.race'), yard = document.querySelector('.yard');
@@ -47,27 +47,27 @@ def check_mill(page):
         return millFrame();
     }""")
     assert baseline['opacity'] == '1'
-    # The mill race glass sits between the Hamlet and the Market, each
-    # glass apart from the others, with the yard above the dye works ribbon.
+    # The mill race glass sits between the Hamlet and the Market, with the
+    # waiting bales below the mill glass and above the delivery ribbon.
     assert page.evaluate("""() => {
         const rect = s => document.querySelector(s).getBoundingClientRect();
         const glass = [...document.querySelectorAll('.weaving .pool')].map(n => n.getBoundingClientRect());
         return glass.length === 3 && glass[0].right < glass[1].left && glass[1].right < glass[2].left &&
-            rect('.yard').bottom <= rect('.weaving .tag').top && rect('.yard').top >= rect('.upper .n-used').bottom;
+            rect('.yard').top >= glass[1].bottom && rect('.yard').bottom <= rect('.delivery .landing').top;
     }""")
 
-    # Exercise the extra spoiled stock, then rewind for the full replay.
+    # A stall leaves the bales waiting, a second stall overflows the yard, then the mill restarts.
     page.emulate_media(reduced_motion='reduce')
-    for move, stalled, spoiled in [('s4', True, False), ('-', True, True), ('s3', False, False)]:
+    for move, stalled, waiting in [('s4', True, '2 wool, 1 flax'), ('-', True, '3 wool, 1 wool lost, 2 flax'),
+                                   ('s3', False, '3 wool, 2 flax')]:
         choose(page, move)
         page.click('#sign')
-        label = page.locator('.race .vessel')
-        expect(label).to_have_attribute('aria-label', re.compile('stalled, 1 bolt held' if stalled else 'running'))
+        expect(page.locator('.race .vessel')).to_have_attribute(
+            'aria-label', re.compile('stalled' if stalled else 'running'))
         assert ('stalled' in race.get_attribute('class')) == stalled
-        expect(yard.locator('.held')).to_have_count(1 if stalled else 0)
-        expect(yard.locator('.spoiled')).to_have_count(1 if spoiled else 0)
+        expect(yard).to_have_attribute('aria-label', 'Bales waiting at the mill: ' + waiting)
         frame = page.evaluate('millFrame()')
-        assert frame == baseline, (move, stalled, spoiled, baseline, frame)
+        assert frame == baseline, (move, stalled, baseline, frame)
     for _ in range(3):
         page.click('#undo')
     page.emulate_media(reduced_motion='no-preference')

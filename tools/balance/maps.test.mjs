@@ -8,34 +8,41 @@ import {replay} from './search.mjs';
 
 const works=scenario(0,'confluence'),ring=scenario(0,'streams');
 
-test('a pair needs both bales, the yard holds one of each and loses overflow',()=>{
+test('a pair needs both bales and the yard keeps up to three of each',()=>{
   const s=initial(works);
   s.upper[0].bales=2;
   s.upper[1].bales=0;
   const a=period(s,'-',1,works);
   assert.equal(a.works.bolts,0);
-  assert.deepEqual(a.yard,[1,0]);
+  assert.deepEqual(a.yard,[2,0]);
   assert.deepEqual(s.yard,[0,0]);
   a.upper[0].bales=1;
   a.upper[1].bales=2;
   const b=period(a,'-',2,works);
   assert.equal(b.middle[1].cloth,2);
-  assert.deepEqual(b.yard,[0,0]);
+  assert.deepEqual(b.yard,[1,0]);
+  b.yard=[3,0];
+  b.upper[0].bales=2;
+  b.upper[1].bales=0;
+  const c=period(b,'-',3,works);
+  assert.deepEqual(c.yard,[3,0]);
+  assert.deepEqual(c.works.lost,[2,0]);
 });
 
-test('idle mill holds bolts for just one day and bypasses return downstream',()=>{
+test('a stalled mill pairs nothing, the bales wait and bypasses return downstream',()=>{
   const z={...works,supply:[5,5,6,6]};
   const a=period(initial(z),'-',1,z);
   const b=period(a,'-',2,z);
-  assert.deepEqual(b.works,{bolts:1,race:2,running:false,spoiled:0});
-  assert.equal(b.waiting,1);
+  assert.deepEqual(b.works,{bolts:0,race:2,running:false,lost:[0,0]});
+  assert.deepEqual(b.yard,[2,1]);
   assert.equal(b.middle[1].cloth,0);
   assert.deepEqual(b.middle.map(p=>p.head),[2,5]);
   const c=period(b,'-',3,z);
-  assert.equal(c.works.spoiled,1);
+  assert.deepEqual(c.yard,[3,2]);
+  assert.deepEqual(c.works.lost,[1,0]);
   const d=period(c,'-',4,z);
-  assert.equal(d.middle[1].cloth,3);
-  assert.equal(d.waiting,0);
+  assert.equal(d.middle[1].cloth,2);
+  assert.deepEqual(d.yard,[3,2]);
 });
 
 test('the gate conserves supply and the lock delays only the West route',()=>{

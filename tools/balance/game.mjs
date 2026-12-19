@@ -50,10 +50,7 @@ export function initial(z) {
     upper:map.banks.map(()=>({carriers:3,head:5,bales:1})),
     middle:map.towns.map(t=>({head:t.head,cloth:t.goods}))};
   if(z?.map)s.map=z.map;
-  if(map.yard){
-    s.yard=zeros();
-    s.waiting=0;
-  }
+  if(map.yard)s.yard=zeros();
   if(map.id==='streams'){
     s.upper=map.banks.map(()=>({carriers:2,head:6,sacks:1}));
     s.lock={carriers:2,head:6,sacks:1};
@@ -86,18 +83,18 @@ function release(map,s,total) {
 
 function dye(map,prev,s){
   const stock=map.routes.map(({from})=>prev.upper[from].bales+prev.yard[from]);
-  const bolts=Math.min(2,...stock);
-  s.yard=stock.map(n=>Math.min(map.yard,n-bolts));
   const [west,east]=prev.upper;
   const hamlet=west.carriers-1;
   // One head at most crosses the west weir. Two take the wash channel.
   // All bypass water rejoins the mill tailrace before the market.
   const race=Math.max(0,east.head+Math.min(1,west.head-hamlet)-2);
   const running=race>=map.headAtLeast;
-  const cloth=running?bolts+prev.waiting:0;
-  s.waiting=running?0:bolts;
-  s.works={bolts,race,running,spoiled:running?0:prev.waiting};
-  return [{head:hamlet,cloth:0},{head:west.head+east.head-hamlet,cloth}];
+  // A running mill pairs and finishes up to two bolts. A stalled mill pairs
+  // nothing, so the bales wait in the yard, which holds a few of each.
+  const bolts=running?Math.min(2,...stock):0;
+  s.yard=stock.map(n=>Math.min(map.yard,n-bolts));
+  s.works={bolts,race,running,lost:stock.map((n,i)=>n-bolts-s.yard[i])};
+  return [{head:hamlet,cloth:0},{head:west.head+east.head-hamlet,cloth:bolts}];
 }
 
 function processGoods(map,prev,s){

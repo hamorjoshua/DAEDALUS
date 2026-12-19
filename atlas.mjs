@@ -16,8 +16,8 @@ const copy={
 const instructions={
   confluence:[
     'Each carrier brings two head. Each shed makes up to two bales at one head each. The ferry leaves room for just one bale on banks with one or two carriers. Unused fibre stays in stock, up to four.',
-    'One wool and one flax make a bolt, up to two per day. The yard keeps one unpaired bale of each kind. Extra bales are lost.',
-    'The hamlet gets one head per West carrier after the first. The rest reaches the market. At most one spare West head joins the East stream above the mill. Two head bypass the wheel for washing. The mill needs three at the wheel to finish all bolts. Stalled bolts wait one day, then spoil.',
+    'When the mill runs, it pairs one wool with one flax into cloth, up to two a day. Bales that are not paired wait at the mill, up to three of each. Extra bales are lost.',
+    'The hamlet gets one head per West carrier after the first. The rest reaches the market. At most one spare West head joins the East stream above the mill. Two head bypass the wheel for washing. The mill needs three at the wheel to run. A stalled mill pairs nothing, so the bales wait.',
     'On a five-carrier day, try two West to run the mill or three West to supply the hamlet. Save surplus water in a tank on peak days.'
   ],
   streams:[

@@ -76,26 +76,22 @@ export function aimRoutes(){
 }
 
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
-function raceLabel({works,waiting}){
-  const status=works.running?'mill running':`mill stalled, ${plural(waiting,'bolt')} held`;
-  return `Mill race ${works.race} head, needs ${map.headAtLeast}, ${status}`+
-    (works.spoiled?`, ${plural(works.spoiled,'bolt')} spoiled`:'');
+function raceLabel({works}){
+  return `Mill race ${works.race} head, needs ${map.headAtLeast}, mill ${works.running?'running':'stalled'}`;
 }
-function yardLabel({yard,waiting,works}){
-  return `Yard: ${map.banks.map((name,i)=>`${name} ${plural(yard[i],'bale')}`).join(', ')}`+
-    (waiting?`, ${plural(waiting,'bolt')} held`:'')+(works.spoiled?`, ${plural(works.spoiled,'bolt')} spoiled`:'');
+function yardLabel({yard,works}){
+  return 'Bales waiting at the mill: '+map.fibres.map((name,i)=>`${yard[i]} ${name.toLowerCase()}`+
+    (works.lost[i]?`, ${works.lost[i]} ${name.toLowerCase()} lost`:'')).join(', ');
 }
-// One slot per bank for an unpaired bale, then any stalled bolts. A spoiled
-// batch shows as a red loss, like the costs on the upper glass.
-function yardSlots({yard,waiting,works}){
-  const slots=yard.map((n,i)=>`<i class="bundle${fibre(i)} slot" ${n?'':'data-empty'}></i>`).join('');
-  const held=waiting?`<span class="held"><i class="dyed"></i>${waiting}</span>`:'';
-  const spoiled=works.spoiled?`<span class="spoiled"><i class="dyed"></i>−${works.spoiled}</span>`:'';
-  return slots+held+spoiled;
+// The bales waiting at the mill: a count of each fibre, with a red loss when the yard overflows.
+function yardSlots({yard,works}){
+  return yard.map((n,i)=>`<span class="${n?'':'none'}"><i class="bundle${fibre(i)}"></i>${n}${
+    works.lost[i]?`<b class="lost">−${works.lost[i]}</b>`:''}</span>`).join('');
 }
 
 // The mill race is the water that turns the wheel: East's head plus at most
-// one spare West head, less two for washing. The red mark is the head the mill needs.
+// one spare West head, less two for washing. The glass reads full at the
+// head the mill needs. Bales wait at its foot until a running mill pairs them.
 export function raceView(state){
   const {race,running}=state.works;
   return `<div class="race plaque ${running?'':'stalled'}"><b aria-hidden="true">Mill</b>
@@ -103,12 +99,8 @@ export function raceView(state){
       <span class="n-head">${race}</span>
       <div class="pool" aria-hidden="true"><span class="stream" style="height:${tenths(race,map.headAtLeast)*10}%"></span></div>
     </div>
+    <div class="yard" role="img" aria-label="${yardLabel(state)}" title="${yardLabel(state)}">${yardSlots(state)}</div>
   </div>`;
-}
-// Bales from both sheds land in the yard. Finished cloth leaves it for the Market.
-export function yardView(state){
-  return `<div class="yard" role="img" aria-label="${yardLabel(state)}" title="${yardLabel(state)}">
-    <span>Yard</span>${yardSlots(state)}</div>`;
 }
 
 function show(node,value){
@@ -138,6 +130,9 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   // crossing the river, and finish crossing before descending into the next bay.
   const top=Math.max(...all('.mill .pool').map(n=>n.getBoundingClientRect().bottom));
   const bottom=Math.min(...all('.loom .pool').map(n=>n.getBoundingClientRect().top));
+  // Goods for the yard at the foot of the mill travel down the open lane
+  // beside the mill glass, never across it.
+  const lane=yard&&(race.getBoundingClientRect().right+looms[1].getBoundingClientRect().left)/2;
   function carry(from,to,unit,n,start,duration){
     if(from.matches('.parcel'))at(start,()=>from.style.opacity='0');
     if(!n)return;
@@ -153,7 +148,9 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
     const via=[],pad=sample.getBoundingClientRect().height/2+2;
     if(from.closest('.mill'))via.push([a.left+a.width/2,top+pad]);
-    if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
+    if(to===yard)via.push([lane,top+pad],[lane,b.top+b.height/2]);
+    if(from===yard)via.push([lane,a.top+a.height/2]);
+    else if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
     fly(from,to,token,start,duration,via);
   }
   // A head count that flies without emptying its source: water passing a checkpoint.
@@ -246,7 +243,7 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     at(3600,()=>show(head(market),fresh.middle[1].head));
     fill(pool(market),0,fresh.middle[1].head,3600,350);
     change([yard],2950,()=>{
-      yard.innerHTML='<span>Yard</span>'+yardSlots(fresh);
+      yard.innerHTML=yardSlots(fresh);
       yard.setAttribute('aria-label',yardLabel(fresh));
       yard.title=yardLabel(fresh);
     },.35,320);

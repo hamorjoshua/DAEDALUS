@@ -7,7 +7,7 @@ import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
-import {gateButtons,routeView,raceView,yardView,advanceRoutes,aimRoutes,parcel,fibre,tenths,hamletNeed} from './routes.mjs';
+import {gateButtons,routeView,raceView,advanceRoutes,aimRoutes,parcel,fibre,tenths,hamletNeed} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
@@ -136,7 +136,7 @@ function valley(s,days){
         <path class="wool ${s.upper[0].bales?'':'empty'}" d="M46 8 L166 58" marker-end="url(#woolHead)"/>
         <path class="flax ${s.upper[1].bales?'':'empty'}" d="M154 8 L34 58" marker-end="url(#flaxHead)"/>
       </svg>${banks(crossing)}</div>`}
-    <div class="stage weaving">${caption(map.middle,day+1)}${map.yard?yardView(next):''}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
+    <div class="stage weaving">${caption(map.middle,day+1)}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
     <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
       <div class="banks">${banks(cistern)}</div></div>`;

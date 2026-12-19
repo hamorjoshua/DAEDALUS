@@ -13,7 +13,7 @@ export const maps={
     towns:[town('West',3,1,2,1),town('East',3,1,0,3)]},
   confluence:{...textile,id:'confluence',name:'The Confluence',middle:'Dye works',
     inputs:['Wool','Flax'],fibres:['Wool','Flax'],
-    routes:[{from:0,to:0},{from:1,to:0}],yard:1,headAtLeast:3,spoilsAfter:1,
+    routes:[{from:0,to:0},{from:1,to:0}],yard:3,headAtLeast:3,
     towns:[town('Hamlet',2,0),town('Market',5,1,0)],
     targets:{...levels,distinction:[25,13]}},
   streams:{id:'streams',name:'The Three Streams',banks:['West','Middle','East'],
