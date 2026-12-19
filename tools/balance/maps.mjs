@@ -20,6 +20,7 @@ export const maps={
     split:[0,1,2],initialSplit:0,water:3,upper:'Granaries',product:'sack',
     middle:'Mills',output:'bread',tail:3,
     routes:[{from:0,to:1},{from:1,to:2},{from:2,to:0,delay:1}],
+    reverse:[{from:0,to:2,delay:1},{from:2,to:1},{from:1,to:0}],
     towns:[town('West',2,1,2,1),town('Middle',2,1,0,3),town('East',2,1,1,0)],
     targets:{...levels,distinction:[24,41]}}
 };

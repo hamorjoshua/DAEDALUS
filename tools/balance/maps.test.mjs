@@ -97,3 +97,32 @@ test('West sees the gate change on the fourth forecast day',()=>{
   assert.deepEqual(west(short),[2,4,4,1]);
   assert.deepEqual(west(full),[2,4,4,2]);
 });
+
+test('optional Three Streams rules: a committed gate and a reversible lock',()=>{
+  const saved={...maps.streams};
+  Object.assign(maps.streams,{commit:3,reversible:true,lockCommit:3});
+  try{
+    let s=initial(ring);
+    s=period(s,'s1',1,ring);
+    // The gate holds for three releases, counting the one that changed it.
+    assert(!orders(s).some(m=>m[0]==='s'));
+    s=period(s,'-',2,ring);
+    assert(!orders(s).some(m=>m[0]==='s'));
+    s=period(s,'-',3,ring);
+    assert(orders(s).includes('s0'));
+    // Reversing the lock: the packet already in it still reaches West, so West
+    // grinds two days' water while East's water now waits in the lock.
+    const before=s;
+    s=period(s,'r',4,ring);
+    assert.equal(s.ccw,true);
+    assert.equal(s.lock.to,2);
+    assert.equal(s.middle[2],undefined);
+    const p=before.upper,l=before.lock;
+    const carriers=p[0].carriers+l.carriers,sacks=p[1].sacks+l.sacks,flour=Math.min(carriers,sacks);
+    assert.deepEqual(s.middle[0],{flour,head:p[0].head+l.head-flour,cloth:flour});
+    assert(!orders(s).includes('r'));
+  }finally{
+    for(const k of ['commit','reversible','lockCommit'])delete maps.streams[k];
+    Object.assign(maps.streams,saved);
+  }
+});

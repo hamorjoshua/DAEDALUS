@@ -53,13 +53,16 @@ export function initial(z) {
   if(map.yard)s.yard=zeros();
   if(map.id==='streams'){
     s.upper=map.banks.map(()=>({carriers:2,head:6,sacks:1}));
-    s.lock={carriers:2,head:6,sacks:1};
+    s.lock={carriers:2,head:6,sacks:1,to:0};
   }
   return s;
 }
 export function orders(s) {
   const map=mapFor(s),xs=['-'];
-  for(const a of map.split)if(a!==s.split)xs.push('s'+a);
+  // Optional Three Streams rules: a gate change, and a lock reversal, can
+  // commit for several releases before they can be changed again.
+  if(!(s.gateWait>0))for(const a of map.split)if(a!==s.split)xs.push('s'+a);
+  if(map.reversible&&!(s.lockWait>0))xs.push('r');
   if(map.inputs)for(const b of feeds)if(b!==s.feed)xs.push('f'+b);
   for(let i=0;i<map.towns.length;i++)if(!s.capacity[i]&&s.cash>=3)xs.push('EFG'[i]);
   return xs;
@@ -100,28 +103,52 @@ function dye(map,prev,s){
 function processGoods(map,prev,s){
   if(map.yard)return dye(map,prev,s);
   const packets=[];
-  for(const {from,to,delay} of map.routes){
-    const water=prev.upper[to], goods=prev.upper[from];
-    if(map.output==='cloth'){
+  if(map.output==='cloth'){
+    for(const {from,to} of map.routes){
+      const water=prev.upper[to], goods=prev.upper[from];
       const cloth=Math.min(water.carriers,2,goods.bales);
       packets[to]={head:water.head-cloth,cloth};
-    }else{
-      // Hold the associated mill water with the East sacks in the lock.
-      const packet=water&&{...water,sacks:goods.sacks};
-      if(delay)s.lock=packet;
-      const due=delay?prev.lock:packet;
-      if(!due)continue;
-      const flour=Math.min(due.carriers,due.sacks);
-      packets[to]={flour,head:due.head-flour,cloth:flour};
     }
+    return packets;
   }
+  // Sacks pass clockwise, or counterclockwise once the lock is reversed.
+  // A packet in the lock keeps its destination when the lock turns, so on
+  // the turn one mill grinds two days' water and the other grinds nothing.
+  const due=[];
+  const add=(to,p)=>{
+    const q=due[to];
+    due[to]=q?{carriers:q.carriers+p.carriers,head:q.head+p.head,sacks:q.sacks+p.sacks}:p;
+  };
+  for(const {from,to,delay} of s.ccw?map.reverse:map.routes){
+    const water=prev.upper[to], goods=prev.upper[from];
+    // Hold the receiving mill's water with the far bank's sacks in the lock.
+    const packet=water&&{carriers:water.carriers,head:water.head,sacks:goods.sacks};
+    if(delay){
+      s.lock=packet&&{...packet,to};
+      if(prev.lock)add(prev.lock.to??to,prev.lock);
+    }else if(packet)add(to,packet);
+  }
+  due.forEach((p,to)=>{
+    if(!p)return;
+    const flour=Math.min(p.carriers,p.sacks);
+    packets[to]={flour,head:p.head-flour,cloth:flour};
+  });
   return packets;
 }
 
 export function period(prev,m,t,z,observe) {
   const map=mapFor(prev),s={...prev,upper:[],middle:[]};
   for(const a of ['capacity','stored','served','miss','raw'])s[a]=prev[a].slice();
-  if(m[0]==='s')s.split=+m[1];
+  if(prev.gateWait)s.gateWait=prev.gateWait-1;
+  if(prev.lockWait)s.lockWait=prev.lockWait-1;
+  if(m[0]==='s'){
+    s.split=+m[1];
+    if(map.commit)s.gateWait=map.commit-1;
+  }
+  if(m==='r'){
+    s.ccw=!prev.ccw;
+    if(map.lockCommit)s.lockWait=map.lockCommit-1;
+  }
   if(m[0]==='f')s.feed=m.slice(1);
   const tank='EFG'.indexOf(m);
   if(tank>=0){
@@ -131,6 +158,7 @@ export function period(prev,m,t,z,observe) {
   if(t<=horizon)s.upper=release(map,s,z.supply[t-1]);
   if(t<horizon+map.tail)s.middle=processGoods(map,prev,s);
   for(let i=0;i<prev.middle.length;i++){
+    if(!prev.middle[i])continue;
     const town=map.towns[i],{head,cloth:items,flour=0}=prev.middle[i];
     // Bread spends its second head in the bakery on delivery day.
     const usable=head-flour+s.stored[i];
