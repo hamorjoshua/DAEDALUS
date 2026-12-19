@@ -9,6 +9,7 @@ import {search} from './search.mjs';
 Object.assign(maps.streams,{threeWay:true,reversible:true});
 if(process.env.GRIND)maps.streams.grind=+process.env.GRIND;
 if(process.env.TOWNHEAD)maps.streams.towns=maps.streams.towns.map(t=>({...t,head:+process.env.TOWNHEAD}));
+if(process.env.BONUS)maps.streams.headBonusAt=+process.env.BONUS;
 if(process.env.WATER)maps.streams.water=+process.env.WATER;
 if(process.env.DIST)maps.streams.targets={...maps.streams.targets,distinction:process.env.DIST.split(',').map(Number)};
 const n=+(process.env.N??480),width=+(process.env.W??8);
@@ -32,5 +33,5 @@ for(let i=0;i<n;i++){
   if(found({level:'distinction',allow:(_,m)=>m!=='r'}))count.distinctionNoFlip++;
 }
 const per=k=>+(used[k]/used.plans).toFixed(2);
-console.log(JSON.stringify({dist:maps.streams.targets.distinction,n,width,...count,
+console.log(JSON.stringify({env:{GRIND:process.env.GRIND,TOWNHEAD:process.env.TOWNHEAD,BONUS:process.env.BONUS},dist:maps.streams.targets.distinction,n,width,...count,
   perStandardPlan:{splits:per('splits'),feeds:per('feeds'),flips:per('flips')}}));

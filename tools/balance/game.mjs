@@ -194,7 +194,7 @@ export function period(prev,m,t,z,observe) {
     const usable=head-flour+s.stored[i];
     const offset=[z.phase??0,z.phaseF??z.phase??0,((z.phase??0)+(z.phaseF??0))%4][i];
     const need=town.goods+ +(s.served[i]>=6 && t%4===(town.goodsDay+offset)%4);
-    const water=town.head+ +(s.served[i]>=12 && t%4===(town.headDay+offset)%4);
+    const water=town.head+ +(s.served[i]>=(map.headBonusAt??12) && t%4===(town.headDay+offset)%4);
     s.stored[i]=Math.max(0,Math.min(s.capacity[i],usable-water));
     if(items>=need && usable>=water){
       s.served[i]++;
