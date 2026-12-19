@@ -14,7 +14,8 @@ const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
 const guide=createTips(falls?'DAEDALUS':'DAEDALUS.'+map.id,falls?hintsFor(tier):mapHints);
 installAtlas(start);
-document.querySelector('#draft .actions').insertAdjacentHTML('beforeend',flowToggle());
+// The overlay switches sit below the board with the tanks, off the initial play screen.
+document.getElementById('tanks').insertAdjacentHTML('afterend',flowToggle());
 const el=id=>document.getElementById(id);
 const names=map.towns.map((_,i)=>'EFG'[i]);
 const townLabel=i=>falls?names[i]:map.towns[i].name.slice(0,3);

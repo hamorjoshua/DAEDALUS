@@ -86,7 +86,7 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 
 ## Flow overlays
 
-The **Water** button above Undo and the **Goods** button above Hold each turn on an overlay. Tap the active one again to hide it. Only one shows at a time, and the choice is saved on the device. The board carries no fixed route arrows. The overlays replace them.
+The **Water flow** and **Goods flow** buttons sit below the board, beside the tank upgrades, so they stay off the play screen. Each turns on an overlay. Tap the active one again to hide it. Only one shows at a time, and the choice is saved on the device. The board carries no fixed route arrows. The overlays replace them.
 
 - **Water overlay.** Arrows show where each glass's water goes on the next release, each labelled with its head count. On the Confluence they follow the West fork to the Hamlet, the weir into the Mill, the West bypass, and the Mill water on to the Market. On the Three Streams, West's mill water goes through the lock.
 - **Goods overlay.** Arrows show where each shed's bales or sacks go, and where the middle row's cloth or flour goes, each with its icon and quantity. That covers the Two Falls crossing, the Confluence waiting bales and the Three Streams lock.

@@ -364,13 +364,3 @@
 .flow-label .flour { background-position:66.667% 100% }
 .flow-label .bread { background-position:100% 100% }
 .playing .flows { display:none }
-/* Water sits above Undo and Goods above Hold, clear of the wheel. */
-.actions .flow-toggle { position:absolute; inset:auto 3.5% calc(11.8% + 6px); display:flex; justify-content:space-between }
-#draft .actions .flow-toggle button { pointer-events:auto }
-#draft .actions .flow-toggle button {
-  position:static; width:auto; height:auto; min-height:32px; padding:2px 9px 2px 6px; gap:3px;
-  font-size:clamp(12px,3.4cqw,15px); box-shadow:var(--trim);
-}
-#draft .actions .flow-toggle button[aria-pressed=true] { background:linear-gradient(#2f7f86,#14494e); border-color:#bff6ff }
-.flow-toggle .n-head { font-size:inherit }
-.flow-toggle i { width:1.3em; height:1.3em }

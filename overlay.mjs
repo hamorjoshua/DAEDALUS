@@ -119,7 +119,7 @@ export function showFlows(state,draft){
 
 export function flowToggle(){
   return `<div class="flow-toggle" role="group" aria-label="Flow overlay">${kinds.map(k=>
-    `<button data-flow="${k}" aria-pressed="${k===shown}">${k==='water'?'<span class="n-head"></span>Water':'<i class="bundle"></i>Goods'}</button>`).join('')}</div>`;
+    `<button data-flow="${k}" aria-pressed="${k===shown}">${k==='water'?'<span class="n-head"></span>Water flow':'<i class="bundle"></i>Goods flow'}</button>`).join('')}</div>`;
 }
 
 document.addEventListener('click',e=>{
