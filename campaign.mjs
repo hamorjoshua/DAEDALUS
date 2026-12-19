@@ -7,12 +7,14 @@ import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
-import {gateButtons,routeView,raceView,advanceRoutes,aimRoutes,parcel,fibre,tenths,hamletNeed} from './routes.mjs';
+import {showFlows,flowToggle} from './overlay.mjs';
+import {gateButtons,routeView,raceView,advanceRoutes,parcel,fibre,tenths,hamletNeed} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
 const guide=createTips(falls?'DAEDALUS':'DAEDALUS.'+map.id,falls?hintsFor(tier):mapHints);
 installAtlas(start);
+document.querySelector('#draft .actions').insertAdjacentHTML('beforeend',flowToggle());
 const el=id=>document.getElementById(id);
 const names=map.towns.map((_,i)=>'EFG'[i]);
 const townLabel=i=>falls?names[i]:map.towns[i].name.slice(0,3);
@@ -129,32 +131,20 @@ function valley(s,days){
     <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
     <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
-    ${!falls?routeView(s,next):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">
-      <svg class="cross" viewBox="0 0 200 64" aria-hidden="true">
-        <defs>${['wool','flax'].map(k=>`<marker id="${k}Head" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">
-          <path class="${k} head" d="M0 0 4 2 0 4z"/></marker>`).join('')}</defs>
-        <path class="wool ${s.upper[0].bales?'':'empty'}" d="M46 8 L166 58" marker-end="url(#woolHead)"/>
-        <path class="flax ${s.upper[1].bales?'':'empty'}" d="M154 8 L34 58" marker-end="url(#flaxHead)"/>
-      </svg>${banks(crossing)}</div>`}
+    ${!falls?routeView(s,next):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">${banks(crossing)}</div>`}
     <div class="stage weaving">${caption(map.middle,day+1)}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
     <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
       <div class="banks">${banks(cistern)}</div></div>`;
 }
-// Aim across the open space between the painted banks.
+// Bales on the bridge sit beneath the shed they left. The flow overlay shows where they go.
 function aimCross(){
-  const svg=document.querySelector('.bridge .cross');
-  if(!svg)return aimRoutes();
-  const box=svg.getBoundingClientRect();
-  const looms=document.querySelectorAll('.loom .goods');
-  svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+  const bridge=document.querySelector('.bridge');
+  if(!bridge)return;
+  const box=bridge.getBoundingClientRect();
   document.querySelectorAll('.mill .goods').forEach((bay,i)=>{
-    const p=bay.getBoundingClientRect(), dest=looms[1-i].getBoundingClientRect();
-    const tail=[p.left+p.width/2-box.left,box.height*.15];
-    const head=[dest.left+dest.width/2-box.left,box.height*.87];
-    document.querySelectorAll('.bridge .load')[i].style.left=tail[0]+'px';
-    svg.querySelector(':scope>path.'+(i?'flax':'wool'))
-      .setAttribute('d',`M${tail} L${head}`);
+    const p=bay.getBoundingClientRect();
+    document.querySelectorAll('.bridge .load')[i].style.left=p.left+p.width/2-box.left+'px';
   });
 }
 addEventListener('resize',aimCross);
@@ -165,6 +155,7 @@ function preview(){
   guide.update({turn:day,state,towns:draft[0].towns});
   valley(state,draft);
   aimCross();
+  showFlows(state,draft);
   showOrder(state,move,draft,hold);
 }
 function showOrder(state,move,draft,hold){

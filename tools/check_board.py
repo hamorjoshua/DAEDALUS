@@ -133,7 +133,7 @@ def check(page):
     click('[data-key="1-0"]')
     sign()
     expect(page.locator('.dial .pips i')).to_have_count(7)
-    expect(page.locator('.cross > path.flax')).to_have_class("flax empty")
+    expect(page.locator('.bridge .load.east')).to_have_class("load east empty")
 
 
 READY, SIGN = ".pool", "#sign"

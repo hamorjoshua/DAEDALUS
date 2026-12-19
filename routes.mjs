@@ -27,12 +27,6 @@ export function parcel(unit,n,kind=''){
 export function routeView(state,next){
   // At the confluence the bales go straight into the dye works yard in the row below.
   if(map.yard)return '';
-  const paths=map.routes.map(({from,delay})=>{
-    const path=`<path class="way${from}" marker-end="url(#tip${from})"/>`;
-    return delay?path+path:path;
-  });
-  const markers=map.routes.map(({from})=>`<marker id="tip${from}" viewBox="0 0 6 6" refX="5" refY="3"
-    markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" class="way${from}"/></marker>`);
   const loads=map.banks.map((name,i)=>{
     const n=load(state.upper[i]);
     return `<span class="cargo" role="img" aria-label="${name}, ${n} ${map.product}${n===1?'':'s'}">
@@ -42,37 +36,9 @@ export function routeView(state,next){
     `<span class="lock">Lock +1 day ·</span><i class="sack"></i><span class="reserve">${reserve(next)}</span> → West`;
   const label=map.yard?`Bales in yard, West ${next.yard[0]}, East ${next.yard[1]}`:
     `Lock to West, one extra day, ${next.lock.sacks} sacks and ${next.lock.head} head`;
-  return `<div class="routes"><svg aria-hidden="true" viewBox="0 0 300 52" preserveAspectRatio="none">
-    <defs>${markers.join('')}</defs>${paths.join('')}</svg>
+  // The flow overlay draws where each load goes. The row keeps the loads and the lock.
+  return `<div class="routes">
     <div class="loads">${loads}</div><span class="buffer" role="img" aria-label="${label}" title="${label}">${note}</span></div>`;
-}
-
-// End arrows just outside the painted labels. The lock interrupts the ring
-// between East and West, so that route has a leg on each side of its label.
-export function aimRoutes(){
-  const svg=document.querySelector('.routes svg');
-  if(!svg)return;
-  const frame=svg.getBoundingClientRect();
-  const edges=node=>{
-    const box=node.getBoundingClientRect(),left=box.left-frame.left,top=box.top-frame.top;
-    return {left,right:left+box.width,top,bottom:top+box.height,x:left+box.width/2,y:top+box.height/2};
-  };
-  const stops=Array.from(document.querySelectorAll('.cargo'),edges);
-  const buffer=edges(document.querySelector('.buffer'));
-  svg.setAttribute('viewBox',`0 0 ${frame.width} ${frame.height}`);
-  for(const {from,to,delay} of map.routes){
-    const [arrow,exit]=svg.querySelectorAll(':scope>path.way'+from);
-    const a=stops[from],b=stops[to];
-    if(map.yard){
-      const x=from?a.left-4:a.right+4,end=from?buffer.right-8:buffer.left+8;
-      arrow.setAttribute('d',`M${x} ${a.y} Q${(x+end)/2} ${a.y} ${end} ${buffer.top-6}`);
-    }else if(delay){
-      arrow.setAttribute('d',`M${a.x} ${a.bottom+5} Q${a.x} ${buffer.y} ${buffer.right+6} ${buffer.y}`);
-      exit.setAttribute('d',`M${buffer.left-4} ${buffer.y} Q${b.x} ${buffer.y} ${b.x} ${b.bottom+7}`);
-    }else{
-      arrow.setAttribute('d',`M${a.right+4} ${a.y} L${b.left-6} ${b.y}`);
-    }
-  }
 }
 
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
@@ -287,10 +253,9 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     });
     const crossing=all('.bridge .load')[i];
     if(crossing){
-      const arrow=all('.cross > path')[i],empty=!upper.bales;
+      const empty=!upper.bales;
       fade(crossing,1950,250);
       at(3500,()=>{
-        arrow.classList.toggle('empty',empty);
         crossing.innerHTML='<i class="bundle"></i>'.repeat(upper.bales);
         crossing.classList.toggle('empty',empty);
         crossing.style.opacity='';

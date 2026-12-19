@@ -77,14 +77,14 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 - Keep all town demand calendars together below the entire board, signing controls and ledger, off the initial play screen. **Demand** beside the day counter jumps there. **Back to board** returns to play. Keep today's row at the bottom, highlight shortages and slide the rows together inside stationary frames.
 - Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. Keep the landscape visible around the controls.
 
-## Planned: flow overlays
+## Flow overlays
 
-*Not built yet.* Add two optional overlays that the player can turn on to see where everything goes. Each draws arrows over the board between the places it connects.
+The **Water** and **Goods** buttons above Undo each turn on an overlay. Tap the active one again to hide it. Only one shows at a time, and the choice is saved on the device. The board carries no fixed route arrows. The overlays replace them.
 
-- **Water overlay.** Shows each glass's water and where it flows next: from the upper glasses down the banks, and on the Confluence through the West fork to the Hamlet, over the weir and the wash channel past the Mill, and back together to the Market. Label each arrow with its head count.
-- **Goods overlay.** Shows dry goods: fibre into the sheds, bales across the bridge, into the yard or through the lock, then cloth and bread to the towns. Label each arrow with its quantity.
-
-Show one overlay at a time, so water and goods arrows never mix. The overlays explain the board and never change play. They should match the release animation, which moves the same quantities along the same routes.
+- **Water overlay.** Arrows show where each glass's water goes on the next release, each labelled with its head count. On the Confluence they follow the West fork to the Hamlet, the weir into the Mill, the West bypass, and the Mill water on to the Market. On the Three Streams, West's mill water goes through the lock.
+- **Goods overlay.** Arrows show where each shed's bales or sacks go, and where the middle row's cloth or flour goes, each with its icon and quantity. That covers the Two Falls crossing, the Confluence waiting bales and the Three Streams lock.
+- Every arrow shows what the next Sign moves. So a middle glass can show today's contents leaving for the towns while its incoming arrows add up to the new contents. Arrows use the same quantities as the release animation, and zero flows are left out. A light wash dims the painting under the arrows. The overlay hides while a release plays and redraws for each new order.
+- *To refine:* the overlay styling and label placement are first versions.
 
 ## Implementation and review
 
