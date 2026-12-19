@@ -53,7 +53,8 @@ export function initial(z) {
   if(map.yard)s.yard=zeros();
   if(map.id==='streams'){
     s.upper=map.banks.map(()=>({carriers:2,head:6,sacks:1}));
-    s.lock={carriers:2,head:6,sacks:1,to:0};
+    s.lock={carriers:2,head:6,sacks:1,to:map.startCcw?2:0};
+    if(map.startCcw)s.ccw=true;
   }
   return s;
 }
