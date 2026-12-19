@@ -32,10 +32,14 @@
   box-shadow:inset 0 0 20px #36260f35;
 }
 .stage { --caption:32 }
-.upper { --top:300 }
-/* The middle row sits halfway between the sheds and the towns, so both gaps match. */
-.weaving { --top:732 }
-.delivery { --top:1164 }
+.upper { --top:324 }
+/* The gates, the three rows and the wheel are spaced with equal gaps. Each row
+   block runs from its caption to the foot of its buildings. */
+.weaving { --top:709 }
+.delivery { --top:1094 }
+[data-map=streams] .upper { --top:350 }
+[data-map=streams] .weaving { --top:727 }
+[data-map=streams] .delivery { --top:1104 }
 .stage .banks>* {
   --w:404; --cx:202; --h:250;
   /* Coordinates of the brass reveal and timber bay within each facade. */
@@ -199,7 +203,7 @@
   box-shadow:inset 0 0 0 2px #ffe89a,0 2px 3px #0008;
 }
 .was { background:#fff8 }
-.bins { position:absolute; inset:auto 0 87%; display:flex; justify-content:space-between; padding:0 2.5% }
+.bins { position:absolute; inset:auto 0 89.3%; display:flex; justify-content:space-between; padding:0 2.5% }
 .bin {
   position:relative; width:max(144px,40%); padding:3px;
   border-radius:12px 12px 6px 6px;
@@ -218,7 +222,7 @@
   box-shadow:inset 0 0 0 2px #832812,inset 0 2px 5px #3007;
 }
 .bin:last-child button[aria-pressed=true] { background:linear-gradient(#248a8c,#065960); box-shadow:inset 0 0 0 2px #0a4343 }
-[data-map=streams] .dam { width:88%; left:6%; bottom:87%; height:auto; padding:4px 6px; border-radius:9px }
+[data-map=streams] .dam { width:88%; left:6%; bottom:88.1%; height:auto; padding:4px 6px; border-radius:9px }
 .gates { flex-wrap:wrap; margin-top:3px; gap:3px }
 .gates strong { padding-left:.3em; font-size:1.25em }
 .gates small { width:100%; font:600 clamp(12px,3.4cqw,15px) var(--text) }
@@ -233,7 +237,7 @@
 }
 
 /* Route arrows and goods waiting at crossings. */
-.bridge,.routes { position:absolute; inset:31% 0 auto; height:5.5% }
+.bridge,.routes { position:absolute; inset:32.4% 0 auto; height:4% }
 .cross,.routes svg { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 1px 1px #170d05) drop-shadow(0 0 1px #240b01); overflow:visible }
 .cross path,.routes svg>path { stroke:currentColor; stroke-width:2.8; fill:none; stroke-linecap:round }
 .cross .head,.routes marker path { fill:currentColor; stroke:none }
@@ -243,7 +247,7 @@
 .cross .empty { opacity:.72; stroke-dasharray:5 6 }
 .bridge .load { position:absolute; top:0; display:flex; translate:-50% -5%; filter:drop-shadow(0 2px 1px #211309) }
 .bridge .load .bundle+.bundle { margin-left:-6px }
-.routes { inset:31% 4% auto; display:grid; height:5.5% }
+.routes { inset:32.4% 4% auto; display:grid; height:4% }
 .routes svg { height:80%; top:12% }
 .loads { display:flex; justify-content:space-between; padding-inline:4%; position:relative; align-self:start }
 .cargo,.buffer { font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:2px 5px }
@@ -265,7 +269,7 @@
 .yard i { width:1.3em; height:1.3em }
 .yard .none i { opacity:.35 }
 .yard .lost { color:#ffad94; padding-left:2px }
-[data-map=streams] .routes { inset:30.3% 1% auto; height:5.8% }
+[data-map=streams] .routes { inset:33.1% 1% auto; height:4.4% }
 [data-map=streams] .loads { padding:0; justify-content:space-around }
 
 /* A separate fixed casting and spinning handwheel. */

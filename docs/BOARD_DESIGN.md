@@ -78,7 +78,7 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 
 ## Board and demand
 
-- Start the sheds high, just below the bale gates, so the sky leaves no dead band. Space the three rows evenly. The middle row sits halfway between the sheds and the towns, so the gap above it matches the gap above Delivery.
+- Space the board as five blocks with equal gaps: the gates, the three rows and the wheel. A row block runs from its day caption to the foot of its buildings. On a 390 × 844 phone the gaps are about 72 painting units (79 on the Three Streams, whose buildings and gate panel differ). The middle row sits halfway between the sheds and the towns, so the gap above it matches the gap above Delivery.
 - Hang every day caption the same distance above its row: centred 32 painting units above the roofs (`--caption` in atlas.css). Keep the bale gates, the Streams gate panel, the Falls bridge and the Streams lock sign clear of the caption rather than moving a caption for them.
 - Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Mark West's additional day on Three Streams.
 - Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps. Keep the split, gate, feed and storage actions discoverable.
