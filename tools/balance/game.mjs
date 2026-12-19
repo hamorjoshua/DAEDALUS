@@ -3,6 +3,8 @@ export const rulesVersion=4, catalogSize=1281280;
 export const targets=Object.freeze(maps.falls.targets);
 export const game='DAEDALUS', horizon=24, checkpoint=6;
 const feeds=['22','21','12','11','20','02'];
+const pairs=[[1,1],[1,2],[2,1],[1,3],[3,1],[2,2]];
+const grain=Array.from({length:27},(_,i)=>[i/9|0,(i/3|0)%3,i%3].join(''));
 const original=Array.from({length:24},(_,i)=>[4,8,10,12,14,16,18,22].includes(i+1)
   ?7:[9,15,19,20,23,24].includes(i+1)?5:6);
 // Select 6 of the 15 non-peak dates after day one by combination rank.
@@ -55,6 +57,11 @@ export function initial(z) {
     s.upper=map.banks.map(()=>({carriers:2,head:6,sacks:1}));
     s.lock={carriers:2,head:6,sacks:1,to:map.startCcw?2:0};
     if(map.startCcw)s.ccw=true;
+    // Redesign: Middle takes the rest of a 2-and-2 split; every granary takes two grain.
+    if(map.threeWay){
+      s.split='122';
+      s.feed='222';
+    }
   }
   return s;
 }
@@ -62,17 +69,33 @@ export function orders(s) {
   const map=mapFor(s),xs=['-'];
   // Optional Three Streams rules: a gate change, and a lock reversal, can
   // commit for several releases before they can be changed again.
-  if(!(s.gateWait>0))for(const a of map.split)if(a!==s.split)xs.push('s'+a);
+  if(map.threeWay){
+    // Set two banks' carriers and name the bank that takes the rest.
+    for(let o=0;o<3;o++)for(const [a,b] of pairs)if(o+a+b!==s.split)xs.push('w'+o+a+b);
+    for(const f of grain)if(f!==s.feed)xs.push('f'+f);
+  }else if(!(s.gateWait>0))for(const a of map.split)if(a!==s.split)xs.push('s'+a);
   if(map.reversible&&!(s.lockWait>0))xs.push('r');
-  if(map.inputs)for(const b of feeds)if(b!==s.feed)xs.push('f'+b);
+  if(map.inputs&&!map.threeWay)for(const b of feeds)if(b!==s.feed)xs.push('f'+b);
   for(let i=0;i<map.towns.length;i++)if(!s.capacity[i]&&s.cash>=3)xs.push('EFG'[i]);
   return xs;
 }
 export function normalize(s,m) {
-  return m==='s'+s.split || m==='f'+s.feed ? '-' : m;
+  return m==='s'+s.split || m==='w'+s.split || m==='f'+s.feed ? '-' : m;
 }
 
 function release(map,s,total) {
+  if(map.threeWay){
+    // The named bank takes whatever the other two leave. Filling a sack costs a head.
+    const over=+s.split[0],set=[+s.split[1],+s.split[2]];
+    const shares=map.banks.map((_,i)=>i===over?0:set.shift());
+    shares[over]=total-shares.reduce((a,b)=>a+b,0);
+    return shares.map((carriers,i)=>{
+      const available=Math.min(4,s.raw[i]+Number(s.feed[i]));
+      const sacks=Math.min(carriers,2,available);
+      s.raw[i]=available-sacks;
+      return {carriers,head:map.water*carriers-sacks,sacks};
+    });
+  }
   return allocation(map,total,s.split).map((carriers,i)=>{
     const head=map.water*carriers;
     if(!map.inputs)return {carriers,head,sacks:Math.min(2,carriers)};
@@ -136,7 +159,9 @@ function processGoods(map,prev,s){
   // While releases continue, a mill that receives nothing still delivers
   // nothing to its town, which counts as a missed day.
   if(prev.upper.length)for(let i=0;i<map.banks.length;i++)due[i]??={flour:0,head:0};
-  due.forEach(({flour,head},to)=>packets[to]={flour,head:head-flour,cloth:flour});
+  // In the redesign the sack was paid for at the granary, so grinding is free.
+  const grind=map.threeWay?map.grind??0:1;
+  due.forEach(({flour,head},to)=>packets[to]={flour,head:head-grind*flour,cloth:flour});
   return packets;
 }
 
@@ -153,6 +178,7 @@ export function period(prev,m,t,z,observe) {
     s.ccw=!prev.ccw;
     if(map.lockCommit)s.lockWait=map.lockCommit-1;
   }
+  if(m[0]==='w')s.split=m.slice(1);
   if(m[0]==='f')s.feed=m.slice(1);
   const tank='EFG'.indexOf(m);
   if(tank>=0){
