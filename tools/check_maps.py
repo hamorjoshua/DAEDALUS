@@ -37,19 +37,21 @@ def check(browser, url):
         page.click('#intro .primary')
         expect(page.locator('.actions #sign .wheel')).to_be_visible()
         page.evaluate('document.fonts.ready')
-        # Centers of the spindles and the openings in the three paintings.
-        hub, columns, rows = {
-            'falls': (1549, [201, 683], [486, 931, 1249]),
-            'confluence': (1577, [198, 686], [484, 912, 1282]),
-            'streams': (1510, [162, 444, 724], [458, 906, 1193])
+        # Center of each vessel and top of its glass in painting coordinates.
+        columns = {
+            'falls': [[119, 768]] * 3,
+            'confluence': [[119, 768], [167, 768], [167, 768]],
+            'streams': [[87, 383, 679]] * 3
         }[name]
+        rows = [477, 912, 1263] if name == 'streams' else [482, 917, 1268]
         wheel = 'wheel-three' if name == 'streams' else 'wheel'
         expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
-        expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.webp")')
+        expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.svg")')
+        expect(page.locator('.goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
         for width, height in ((320, 667), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
-            assert page.evaluate("""([hub, columns, rows]) => {
+            assert page.evaluate(r"""([columns, rows]) => {
                 const rect = s => document.querySelector(s).getBoundingClientRect();
                 const art = rect('#valley'), wheel = rect('.wheel');
                 const x = n => art.left + n * art.width / 887;
@@ -57,22 +59,36 @@ def check(browser, url):
                 const openings = [...document.querySelectorAll('.pool,.well')];
                 return wheel.width >= 44 && wheel.height >= 44 &&
                     Math.abs(wheel.left + wheel.width / 2 - x(443.5)) < 1 &&
-                    Math.abs(wheel.top + wheel.height / 2 - y(hub)) < 1 &&
+                    Math.abs(wheel.top + wheel.height / 2 - y(1506)) < 1 &&
                     rect('#signText').bottom <= rect('#filed').top &&
                     rect('#filed').bottom <= innerHeight &&
                     rect('#demand-calendar').top >= rect('.play').bottom &&
                     rect('.buffer,.bridge').bottom <= rect('.weaving .tag').top &&
                     rect('.bins,.gates').bottom <= rect('.upper .tag').top &&
-                    openings.length === columns.length * rows.length &&
+                    [...document.querySelectorAll('.n-used:not([data-none])')].every(node => {
+                        const cost = node.getBoundingClientRect();
+                        const head = node.parentElement.querySelector('.n-head').getBoundingClientRect();
+                        const rim = node.parentElement.getBoundingClientRect().bottom;
+                        return head.bottom <= cost.top &&
+                            Math.abs(cost.left + cost.width / 2 - head.left - head.width / 2) < 1 &&
+                            Math.abs(cost.top + cost.height / 2 - rim) < 1;
+                    }) &&
+                    [...document.querySelectorAll('.goods')].every(node => {
+                        const stock = node.querySelector('.parcel').getBoundingClientRect();
+                        const glass = node.parentElement.querySelector('.well,.pool').getBoundingClientRect();
+                        return (glass.right < stock.left || stock.right < glass.left) &&
+                            node.hasAttribute('aria-label') && /^\d+$/.test(node.innerText.trim());
+                    }) &&
+                    openings.length === columns.flat().length &&
                     openings.every((opening, i) => {
                         const b = opening.getBoundingClientRect();
-                        return Math.abs(b.left + b.width / 2 - x(columns[i % columns.length])) < 1 &&
-                            Math.abs(b.top - y(rows[Math.floor(i / columns.length)])) < 1;
+                        return Math.abs(b.left + b.width / 2 - x(columns.flat()[i])) < 1 &&
+                            Math.abs(b.top - y(rows[Math.floor(i / columns[0].length)])) < 1;
                     });
-            }""", [hub, columns, rows]), (name, width, height)
+            }""", [columns, rows]), (name, width, height)
         page.click('#clock a')
         expect(page.locator('#requirements')).to_be_in_viewport()
-        expect(page.locator('#requirements .needs')).to_have_count(len(columns))
+        expect(page.locator('#requirements .needs')).to_have_count(len(columns[0]))
         page.click('#demand-calendar a')
         expect(page.locator('#cover')).to_be_in_viewport()
         plan = page.evaluate("""async name => {
@@ -87,12 +103,35 @@ def check(browser, url):
         for page, plan in games.items():
             expect(page.locator('#day')).to_contain_text(f'Day {turn+1} /')
             choose(page, plan[turn])
+            if turn == 0:
+                # Watch a whole release, including the turns into and out of the lock.
+                page.evaluate("""() => {
+                    window.motionErrors = [];
+                    const bounds = node => node.getBoundingClientRect();
+                    const glass = [...document.querySelectorAll('.pool,.well')].map(bounds);
+                    function checkFrame() {
+                        for (const item of document.querySelectorAll('.flying .parcel, .flying .n-head')) {
+                            if (getComputedStyle(item.parentElement).opacity === '0') continue;
+                            if (getComputedStyle(item).backgroundColor !== 'rgba(0, 0, 0, 0)')
+                                motionErrors.push('Box behind moving count');
+                            if (!item.matches('.parcel')) continue;
+                            const b = bounds(item);
+                            if (glass.some(g => b.left < g.right && b.right > g.left &&
+                                               b.top < g.bottom && b.bottom > g.top))
+                                motionErrors.push('Dry goods crossed glass');
+                        }
+                        if (document.querySelector('.playing')) requestAnimationFrame(checkFrame);
+                    }
+                    document.querySelector('#sign').addEventListener('click', checkFrame, {once:true});
+                }""")
             page.click('#signText' if turn % 2 else '.wheel')
             expect(page.locator('#skip')).to_be_visible()
             assert page.locator('.mount span').evaluate('n => n.getAnimations().length === 1')
         for page in games:
             expect(page.locator('#skip')).to_be_hidden(timeout=8000)
             expect(page.locator('.flying, main[inert], .playing')).to_have_count(0)
+            if turn == 0:
+                assert not page.evaluate('motionErrors'), page.evaluate('motionErrors')
         assert not errors, errors
         print(f'Completed release {turn+1} on all maps', flush=True)
     for page in games:

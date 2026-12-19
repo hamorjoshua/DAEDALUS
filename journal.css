@@ -1,0 +1,227 @@
+/* The open release book sits in front of the same valley as the board. */
+:root {
+  --pine:#113d3e;
+  --teal:#276359;
+  --seal:#a93923;
+  --leaf:#fbf2da;
+  --line:#bfaa7b;
+  --journal: url(pieces/paper-grain.svg), linear-gradient(105deg,#f4e3bd,#fffae7 57%,#f8ebcd);
+  --hills:url(pieces/journal-landscape.svg);
+}
+body { background:transparent; --landscape:url(falls.webp) }
+body[data-map=confluence] { --landscape:url(confluence.webp) }
+body[data-map=streams] { --landscape:url(streams.webp) }
+@media (min-width:371px) {
+  body::after {
+    content:''; position:fixed; z-index:-1; pointer-events:none; inset:-20px;
+    background:linear-gradient(#07343e40,#062424b3),var(--landscape) center 22% / cover;
+    filter:blur(10px);
+  }
+}
+main { background:var(--leaf); box-shadow:0 0 0 1px #d9b97288,0 8px 60px #001c22a8 }
+:where(.desk,#demand-calendar,#setup,#term-note,#tip-note,.tip-log) {
+  --ink:#203933; --paper:var(--leaf); --accent:var(--seal);
+  --edge:var(--line); color:var(--ink);
+}
+
+/* The map name opens the title screen. Keep the two status rows at 76px in total. */
+header {
+  height:calc(44px + var(--inset)); padding:var(--inset) 10px 0;
+  background:linear-gradient(100deg,#154844,#112f32); color:#fff5d9;
+  box-shadow:inset 0 -1px #d9b37266;
+}
+header button { padding:0 4px; display:flex; align-items:center; gap:8px; border:0; background:none; font:700 14px var(--display) }
+#cover { font-size:clamp(16px,4.9vw,21px); scroll-margin-top:var(--inset) }
+#cover img { width:48px; height:34px; filter:drop-shadow(0 1px 1px #092524) }
+.filigree {
+  flex:1; display:grid; place-items:center; height:1px;
+  background:linear-gradient(90deg,transparent,#cfa968,transparent);
+}
+.filigree:before { content:''; width:5px; height:5px; margin-top:-2px; rotate:45deg; background:#f7cf85 }
+#settings { color:#ffdf9c }
+#settings::after,summary::after,#clock a::after,#demand-calendar a::after {
+  content:''; display:block; width:7px; height:7px; border:solid currentColor;
+  border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg);
+}
+#clock { height:32px; padding:0 13px; color:#ffe4af; background:#0f3336; font:650 clamp(12px,3.5vw,15px)/1 var(--text) }
+#clock a,#demand-calendar a {
+  color:#fff5d9; display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; padding-inline:4px; font-weight:700; text-decoration:none;
+}
+#clock a::after { color:#eaba74; width:6px; height:6px }
+#cash:before {
+  content:''; display:inline-block; vertical-align:-1px; width:.87em; height:.87em; margin-right:4px;
+  border-radius:100%; background:radial-gradient(circle,#ffe68f 38%,#cd7d34 43% 54%,#ffe58d 61%);
+  box-shadow:0 1px #ad6934;
+}
+#demand-calendar a::after,details[open]>summary::after { transform:translateY(2px) rotate(225deg) }
+@media(max-width:380px) {
+  header { gap:2px; padding-inline:5px }
+  #cover { gap:4px }
+  #cover img { width:39px }
+  #settings { font-size:13px }
+  #clock { padding-inline:7px; gap:1px }
+  #clock a { gap:5px }
+}
+
+/* Folding pages, trimmed with a small painted landscape. */
+.desk,#demand-calendar,.tip-log { background:var(--journal); --margin:clamp(12px,3.6vw,25px) }
+.desk { box-shadow:inset 6px 0 15px -9px #593b1d99; min-width:0 }
+@media (min-width:880px) and (min-height:860px) {
+  .desk { border-left:2px solid #a87a4a; display:flex; flex-direction:column }
+  .desk:has([data-wide][open]):not(:has(#release[hidden]))::after {
+    content:''; display:block; flex:1 1 0; margin-top:auto;
+    background:var(--hills) right bottom / contain no-repeat; opacity:.68;
+  }
+  #release details[open] summary { background-image:none }
+}
+details { border-top:1px solid #aa8d5f88; padding:0 var(--margin); font-size:15px; line-height:1.45 }
+details[open] { padding-bottom:12px }
+summary {
+  list-style:none; padding:0 2px; display:flex; gap:10px; align-items:center;
+  font:700 16px/1.2 var(--display); color:var(--pine);
+}
+summary::-webkit-details-marker { display:none }
+summary::before {
+  content:''; flex:none; width:8px; height:8px; transform:rotate(45deg);
+  background:var(--seal); outline:1px solid #ba8a52; outline-offset:2px;
+}
+summary::after { margin-left:auto; color:var(--teal) }
+#rules p,.tip-log p { margin:.4em 0 1em }
+#rules p::first-letter { font:700 1.16em/1 var(--display); color:var(--seal) }
+.tip-log>details { margin-left:4px; padding-inline:12px; border-left:2px solid #be9764; border-top-style:dashed }
+.tip-log>details summary { font-size:15px }
+.tip-log>details summary::before { display:none }
+
+#tanks { gap:8px; padding:13px var(--margin); display:flex }
+#tanks>* {
+  flex:1; min-width:44px; min-height:44px; padding:5px 3px;
+  border:1px solid #54776a; border-radius:5px;
+  box-shadow:0 2px #c7ad7b, inset 0 0 0 2px #ffedc726;
+  color:var(--leaf); background:var(--teal); font:700 14px/1.25 var(--display);
+}
+#tanks button:disabled,#tanks .store {
+  opacity:1; background:#f3e6ca8c; color:#765b38;
+  border-color:#b89d70; box-shadow:inset 0 0 0 2px #fff9e685;
+}
+#tanks button[aria-pressed=true] { background:var(--seal); border-color:#82301a }
+#tanks .store { display:flex; align-items:center; justify-content:space-evenly; font-size:13px }
+meter { width:26% }
+[data-map=streams] #tanks>* { font-size:13px; flex-wrap:wrap }
+
+/* Forecast and entries move in the engine's fixed-height frames. */
+#release details { position:relative }
+#release summary {
+  min-height:56px; font-size:clamp(19px,4vw,22px);
+  background:var(--hills) right 22px bottom / min(34%,140px) auto no-repeat;
+}
+#release summary::before { outline:none; width:4px; height:27px; transform:none; background:var(--seal) }
+#release table { border-collapse:collapse; width:100%; text-align:center; font-size:clamp(13px,3.6vw,15px) }
+#release table,#release thead { display:block }
+#release tr { display:table; table-layout:fixed; width:100% }
+#release th,#release td { padding:0 1px; border-bottom:1px solid #b598643d }
+#release thead { color:#fff3d9; background:var(--pine); border-radius:4px 4px 0 0 }
+#release thead th { padding-block:5px; font-size:.95em; font-weight:650; letter-spacing:.025em }
+#release tbody th { color:var(--pine) }
+#calendar .days { --rows:4; --row-height:clamp(23px,3.15svh,32px) }
+#deliveries .days { --rows:8; --row-height:clamp(23px,3.4svh,34px) }
+[data-map=streams] #deliveries .days { --rows:12; --row-height:clamp(22px,2.6svh,30px) }
+#calendar .days:has(.due) {
+  background:linear-gradient(90deg,var(--seal) 3px,#e8ad494d 3px) left var(--row-height) / 100% var(--row-height) no-repeat;
+}
+#deliveries .shaded { background:#ba955520 }
+#deliveries tbody td:last-child { color:var(--teal); font-weight:700 }
+#forecast {
+  display:flex; text-align:center; justify-content:space-evenly; margin:14px 0 0;
+  padding:9px 0 6px; color:var(--pine); background:#7395861a; border-block:1px solid #63806b80;
+  font:600 clamp(12px,3.4vw,14px)/1.2 var(--text);
+}
+#forecast>div { flex:1 }
+#forecast>div+div { border-left:1px solid #63806b70 }
+#forecast b { display:block; margin-top:3px; font:700 clamp(20px,5vw,25px)/1.12 var(--display) }
+#forecast .comparison { display:block; min-height:1lh; color:#8c381e }
+#hold { margin:9px 0 13px; line-height:1.32; font-size:14px; min-height:2lh }
+#hold b { color:var(--seal) }
+#warning { margin:0; background:#9c341f; color:#fff5d9; padding:9px var(--margin); overflow:hidden }
+#finish:not(:empty),#error:not(:empty) { margin:0; padding:24px var(--margin,16px) 10px; font:700 23px/1.2 var(--display) }
+.season-actions {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+  margin:9px 6px 26px;
+}
+.season-actions:has(#reopen[hidden]) { display:none }
+#reopen { color:var(--pine); font:600 16px var(--text); border-color:#ab8f5a }
+.play:has(#draft[hidden]) { display:block }
+#draft[hidden]+#towns {
+  background:linear-gradient(transparent 33%,#0b292cde 72%,#0b292c),var(--landscape) center 5% / cover;
+  padding-top:clamp(154px,29svh,320px);
+}
+.desk:has(#release[hidden]) { display:grid; text-align:center; border:none }
+#rules { text-align:left }
+#towns:not(:empty) {
+  padding:18px 5px; display:flex; justify-content:space-evenly; text-align:center;
+  color:#fff5d9; background:var(--pine); font-size:14px;
+}
+#towns div { padding-inline:4px }
+#towns b { display:block; color:#ffdf9c; font:700 16px/1.5 var(--display) }
+
+/* The calendar stays below both the painting and the book. */
+#demand-calendar { padding:12px var(--margin) 0; border-top:4px double #a47943; scroll-margin-top:var(--inset) }
+#demand-title { font-size:clamp(18px,5vw,23px); color:var(--pine) }
+#demand-calendar a { color:var(--seal); font-size:14px }
+#demand-calendar p { margin:0 0 13px; line-height:1.5 }
+#demand-calendar details { padding-inline:0 }
+#requirements { display:flex; gap:7px; margin:0 0 16px }
+.needs { flex:1; border:1px solid var(--line); border-radius:5px; overflow:hidden; text-align:center; background:#fffbed77 }
+.needs b { display:block; background:var(--pine); color:#fff7df; padding:7px 3px; font:700 14px/1.2 var(--display) }
+.needs .days { --rows:3; --row-height:2.2em; font:600 clamp(11px,3.4vw,15px)/2.2 var(--text) }
+.needs .days>div { border-top:1px dashed #a5865377 }
+.needs .days>div:last-child { background:#f4d9a0; font-weight:700 }
+[data-map=streams] .needs .days { --rows:4; font-size:clamp(11px,3.1vw,15px) }
+.short { color:#ac2c14; font-weight:800; text-decoration:underline; text-decoration-thickness:1px }
+#supply { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-bottom:14px; text-align:center }
+@media (min-width:880px) {
+  #supply { grid-template-columns:repeat(12,1fr) }
+}
+#supply span { background:#f7eccdaa; border:1px solid var(--line); padding:4px 0; font-weight:700; border-radius:3px }
+#supply small { display:block; font-weight:500 }
+#supply [aria-current] { color:white; background:var(--pine) }
+
+/* Campaign permit and the notes pinned to the board. */
+#setup,#tip-note section,#term-note {
+  background:var(--journal); color:var(--ink); border:1px solid #bc9657;
+  box-shadow:inset 0 0 0 4px #f9eccd, inset 0 0 0 5px #c5a26d;
+}
+#setup { padding:18px clamp(18px,6vw,32px) 22px }
+#setup .line { align-items:start; background:var(--hills) right bottom / 80% auto no-repeat; height:97px; border-bottom:2px solid var(--teal) }
+#setup h2 { color:var(--pine); font-size:clamp(20px,6vw,25px); margin:9px 0 }
+#close {
+  width:44px; background:none; border:0; display:grid; place-content:center;
+  padding:0; margin:0 -9px 0 0; color:var(--pine);
+}
+#close::before,#close::after {
+  content:''; grid-area:1/1; width:20px; height:2px; background:currentColor; transform:rotate(45deg);
+}
+#close::after { transform:rotate(-45deg) }
+#deal { margin-top:18px; display:grid; gap:12px; color:var(--pine) }
+#deal label { display:grid; align-items:center; grid-template-columns:26% minmax(0,1fr); font-weight:700 }
+#deal select { width:100% }
+#deal :is(input,select) { font:600 16px/1.25 var(--text); padding:8px 10px; border-radius:4px; background:#fffbed; border-color:#b59760 }
+#objective { margin:2px 0; font:16px/1.4 var(--text) }
+#start,#again,#tip-note .ack {
+  color:#fff8e1; background:linear-gradient(#bd4d2c,#98311c);
+  border:1px solid #872e19; box-shadow:inset 0 0 0 2px #f8c97f8c,0 2px 0 #6b2d1a;
+  font:700 16px var(--display); padding:7px 16px;
+}
+#tip-note .off { color:var(--pine); border-color:#9e8859; font:600 16px var(--text) }
+#tip-note small { color:var(--seal); font:700 12px/1 var(--text); letter-spacing:.18em }
+#tip-note h2,#term-note b { color:var(--pine) }
+#tip-note p { font-size:16px }
+#term-note { padding:14px 16px 15px; font-size:15px; filter:drop-shadow(0 4px 9px #00151759) }
+@media (max-width:360px) {
+  #again,#reopen { padding-inline:8px; font-size:15px }
+}
+@media (hover:hover) {
+  #settings:hover,#cover:hover,summary:hover,#close:hover,#clock a:hover,#demand-calendar a:hover {
+    background-color:#e2b46022; outline:none;
+  }
+}

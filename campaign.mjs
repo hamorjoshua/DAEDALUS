@@ -7,7 +7,7 @@ import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
-import {gateButtons,routeView,worksView,advanceRoutes} from './routes.mjs';
+import {gateButtons,routeView,worksView,advanceRoutes,aimRoutes,parcel} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
@@ -35,10 +35,20 @@ const deliveryRows=({day,towns})=>towns.map((t,i)=>`<tr class="${day%2?'shaded':
   <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
   <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`).join('');
 const bundles=n=>'<i class="bundle"></i>'.repeat(n);
-const baleLabel=n=>n===1?'bale':'bales';
 const carriers=(total,split)=>Array.from({length:total},(_,k)=>`<i class="${k<split?'west':'east'}"></i>`).join('');
 const boundary=(k,total)=>100*k/total+'%';
 const height=n=>Math.min(98,n*10)+'%';
+
+// A bay stays in place even at zero. Only the icon and quantity move.
+function storage(n,unit){
+  const label=n+' '+unit+((unit==='bale'||unit==='sack')&&n!==1?'s':'');
+  return `<div class="goods" role="img" aria-label="${label}" title="${label}">
+    ${parcel(unit,n)}</div>`;
+}
+function stock(i,n){
+  const label=map.inputs[i]+' in reserve: '+n+' of 4';
+  return `<b role="img" aria-label="${label}" title="${label}">${n}/4</b>`;
+}
 
 // A single vertical slice through time. Each row belongs to a different release.
 function valley(s,days){
@@ -65,22 +75,22 @@ function valley(s,days){
       return `<button data-key="${i}-${n}" data-order="f${feed.join('')}" aria-pressed="${+next.feed[i]===n}"
         aria-label="${name} ${n}, sets ${feed[0]} wool and ${feed[1]} flax">${n}</button>`;
     }).join('');
-    return `<div class="bin"><b>${name}</b><div>${buttons}</div></div>`;
+    return `<div class="bin" role="group" aria-label="${name} input">${stock(i,s.raw[i])}<div>${buttons}</div></div>`;
   }
   // Both banks share a scale. A five-carrier eastern release can start at ten.
   function pool(kind,i,goods,head,initial,unit){
-    // The vessel shows the water arriving; the red badge beside it is what the bales or cloth
+    // The vessel shows the water arriving; the red badge on its lower rim is what the bales or cloth
     // take, so the water passed on is vessel minus badge. Every number is always present,
     // so the Sign animation has somewhere to land.
     const used=initial-head;
-    const word=unit==='bale'?baleLabel(goods):unit==='sack'&&goods!==1?'sacks':unit;
+    const waterOnly=kind==='loom'&&!map.towns[i].goods;
     return `<div class="${kind} plaque ${map.banks[i].toLowerCase()}">
       <div class="vessel">
         <span class="n-head" aria-label="${initial} head arriving">${initial}</span>
         <div class="pool" aria-hidden="true"><span class="stream" style="height:${initial*10}%"></span></div>
         <span class="n-used" ${used>0?'':'data-none'} aria-label="${used} head used">−${used}</span>
       </div>
-      <div class="goods"><span class="n-count" aria-label="${goods}">${goods}</span><b>${word}</b></div></div>`;
+      ${waterOnly?'':storage(goods,unit)}</div>`;
   }
   function mill(i){
     const u=next.upper[i];
@@ -101,12 +111,12 @@ function valley(s,days){
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span> <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
-      <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} ${map.output} delivered">
-        <div class="tank" aria-hidden="true"><div class="well">
+      <div class="readout">
+        <div class="tank" role="img" aria-label="${t.head} head delivered, ${t.headNeeded} needed"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
         </div><span class="n-head">${t.head}</span></div>
-        <div class="goods" aria-hidden="true"><span class="n-count">${t.goods}</span><b>${map.output}</b></div>
+        ${map.towns[i].goods?storage(t.goods,map.output):''}
       </div>
     </section>`;
   }
@@ -117,7 +127,7 @@ function valley(s,days){
     <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
     <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
-    ${!falls?routeView(s):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
+    ${!falls?routeView(s,next):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
       <svg class="cross" viewBox="0 0 200 64" aria-hidden="true">
         <defs>${['wool','flax'].map(k=>`<marker id="${k}Head" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">
           <path class="${k} head" d="M0 0 4 2 0 4z"/></marker>`).join('')}</defs>
@@ -133,14 +143,15 @@ function valley(s,days){
 // Aim across the open space between the painted banks.
 function aimCross(){
   const svg=document.querySelector('.bridge .cross');
-  if(!svg)return;
+  if(!svg)return aimRoutes();
   const box=svg.getBoundingClientRect();
-  const looms=document.querySelectorAll('.loom .pool');
+  const looms=document.querySelectorAll('.loom .goods');
   svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
-  document.querySelectorAll('.mill .pool').forEach((pool,i)=>{
-    const p=pool.getBoundingClientRect(), dest=looms[1-i].getBoundingClientRect();
+  document.querySelectorAll('.mill .goods').forEach((bay,i)=>{
+    const p=bay.getBoundingClientRect(), dest=looms[1-i].getBoundingClientRect();
     const tail=[p.left+p.width/2-box.left,box.height*.15];
     const head=[dest.left+dest.width/2-box.left,box.height*.87];
+    document.querySelectorAll('.bridge .load')[i].style.left=tail[0]+'px';
     svg.querySelector(':scope>path.'+(i?'flax':'wool'))
       .setAttribute('d',`M${tail} L${head}`);
   });
@@ -189,7 +200,9 @@ function showOrder(state,move,draft,hold){
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
   const {split,feed}=draft[0].state;
   const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':map.towns[names.indexOf(move)].name+' tank · 3 funds';
-  el('orderText').textContent=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:`${choice} · ${split} west · ${feed[0]} wool · ${feed[1]} flax`;
+  const input=i=>`<i class="fibre ${map.inputs[i].toLowerCase()}" role="img" aria-label="${map.inputs[i]}"></i> ${feed[i]}`;
+  el('orderText').innerHTML=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:
+    `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
   el('signText').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
 
@@ -316,40 +329,11 @@ el('sign').onclick=()=>{
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('draft'),({fly,animate,at})=>{
-    // Rotate the handwheel around the spindle painted into the valley.
+    // Rotate the handwheel while its circular mount stays still.
     animate(el('sign').querySelector('.mount span'),[
       {transform:'rotate(0turn)'},{transform:'rotate(1turn)'}
     ],950,0,'none');
     const all=selector=>[...document.querySelectorAll(selector)];
-    const set=(node,text)=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';};
-    // A solid copy travels with no fading: the original vanishes as it leaves, and the
-    // destination takes its value as it lands. Water carries its new value from the start;
-    // cloth and its water cost change, if they change, only on arrival.
-    const travel=(from,to,cls,text,time,length,arrive=text)=>{
-      if(!from||!to)return;
-      fly(from,to,`<span class="${cls}">${text}</span>`,time,length);
-      const piece=document.body.lastElementChild;
-      piece.getAnimations().forEach(a=>a.cancel());
-      piece.style.opacity='0';
-      const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
-      const dx=b.x+b.width/2-a.x-a.width/2, dy=b.y+b.height/2-a.y-a.height/2;
-      at(time,()=>{piece.style.opacity='';from.style.opacity='0';});
-      animate(piece,[{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`}],length,time);
-      at(time+length,()=>{set(to,String(arrive));piece.remove();});
-    };
-    // Icons glide without fading and shrink into where they land.
-    const glide=(from,to,html,time,length)=>{
-      if(!from||!to)return;
-      fly(from,to,html,time,length);
-      const piece=document.body.lastElementChild;
-      piece.getAnimations().forEach(a=>a.cancel());
-      piece.style.opacity='0';
-      const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
-      const move=`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px)`;
-      at(time,()=>{piece.style.opacity='';});
-      animate(piece,[{transform:'translate(0,0)'},{transform:move,offset:.85},{transform:move+' scale(.2)'}],length,time);
-      at(time+length,()=>piece.remove());
-    };
     // Swap labels at the dimmest point, keeping their painted backgrounds in place.
     const change=(nodes,time,update,low=0,length=500)=>{
       for(const node of nodes)
@@ -363,7 +347,7 @@ el('sign').onclick=()=>{
       for(const row of frame.children)
         animate(row,[{transform:'translateY(0)'},{transform:`translateY(${100*rows}%)`}],650,time);
     };
-    // Fade without a forwards fill, so a later set() can show the node again.
+    // Release the animation after the fade so the next count can reappear.
     const fade=(node,time,length=600)=>{
       if(!node)return;
       animate(node,[{opacity:getComputedStyle(node).opacity},{opacity:0}],length,time,'none');
@@ -381,6 +365,9 @@ el('sign').onclick=()=>{
         if(streams)document.querySelector('.delayed').textContent=ahead.day+3;
       });
 
+      all('.bin b').forEach((label,i)=>{
+        if(prev.raw[i]!==after.raw[i])change([label],4000,()=>label.outerHTML=stock(i,after.raw[i]));
+      });
       const total=board.supply[day], split=after.split;
       fade(document.querySelector('.dial .was'),3700,300);
       if(streams){
@@ -421,9 +408,8 @@ el('sign').onclick=()=>{
       // The final score replaces the whole board, including its layout.
       change([document.querySelector('main')],4250,()=>showDay(result,day+1),0,900);
     }
-    if(!falls)advanceRoutes({after,ahead,fly,animate,at,change,fade,fill});
+    advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,fill,departure,arrival});
     for(const bank of map.banks.keys()){
-      const loom=all('.loom')[bank];
       const town=all('.cistern')[bank];
       const part=(node,cls)=>node.querySelector('.'+cls);
       const level=part(town,'level'), next=tomorrow?.towns[bank];
@@ -438,20 +424,8 @@ el('sign').onclick=()=>{
       const marker=town.querySelector('.need');
       fade(marker,0,250);
 
-      // 2 · The looms' water and cloth flow down to the towns. 900–2000
-      const loomCloth=part(loom,'n-count').textContent;
-      if(next){
-        travel(part(loom,'n-head'),part(town,'n-head'),'n-head',next.head,departure,arrival-departure);
-        if(map.towns[bank].goods)
-          travel(part(loom,'n-count'),part(town,'n-count'),'n-count',loomCloth,departure,arrival-departure,next.goods);
-        animate(level,[{height:'0%'},{height:height(next.head)}],600,arrival);
-      }else{
-        fade(part(loom,'n-head'),departure);
-        fade(part(loom,'n-count'),departure);
-      }
-      fade(part(loom,'n-used'),departure);
-      fade(part(town,'n-count'),departure,800);
-      fill(part(loom,'stream'),parseFloat(part(loom,'stream').style.height)/10,0,departure,900);
+      // Refill only when the delivery reaches the town, even at half speed.
+      if(next)animate(level,[{height:'0%'},{height:height(next.head)}],600,arrival);
       if(ahead){
         const need=all('#requirements .days')[bank];
         const incoming=coming[map.tail];
@@ -462,48 +436,6 @@ el('sign').onclick=()=>{
           marker.style.bottom=height(next.headNeeded);
         });
         animate(marker,[{opacity:0},{opacity:1}],400,arrival);
-      }
-
-      if(!falls)continue;
-      // 3 · Shed water leaves net of its bales and arrives at its own loom;
-      //     bales and the loom's water cost cross the bridge. 2100–3500
-      const mill=all('.mill')[bank],far=all('.loom')[map.routes[bank].to];
-      const upper=after.upper[bank];
-      travel(part(mill,'n-head'),part(loom,'n-head'),'n-head',upper.head,2100,1100);
-      fill(part(mill,'stream'),2*upper.carriers,0,2100,900);
-      fill(part(loom,'stream'),0,upper.head,2600,700);
-      const crossing=all('.bridge .load')[bank];
-      for(let i=0;i<prev.upper[bank].bales;i++)glide(crossing,far,bundles(1),2150+90*i,1000);
-      at(2150,()=>crossing.style.opacity='0');
-      const cloth=ahead?ahead.state.middle[1-bank].cloth:upper.bales;
-      travel(part(mill,'n-count'),part(far,'n-count'),'n-count',upper.bales,2200,1300,cloth);
-      if(upper.bales)travel(part(mill,'n-used'),part(far,'n-used'),'n-used','−'+upper.bales,2200,1300,'−'+cloth);
-      else at(3500,()=>set(part(far,'n-used'),'−0'));
-
-      // 4 · Restock the crossing, then refill the sheds. 3500–4600
-      if(ahead){
-        const arrow=all('.cross > path')[bank];
-        const empty=upper.bales===0;
-        if(arrow.classList.contains('empty')!==empty)
-          change([arrow],3500,()=>arrow.classList.toggle('empty',empty));
-        at(3500,()=>{
-          crossing.innerHTML=bundles(upper.bales);
-          crossing.classList.toggle('empty',empty);
-        });
-        animate(crossing,[{opacity:0},{opacity:1}],500,3500);
-        const fresh=ahead.state.upper[bank];
-        const label=mill.querySelector('.goods b'), word=baleLabel(fresh.bales);
-        if(label.textContent!==word)change([label],4000,()=>label.textContent=word);
-        fill(part(mill,'stream'),0,2*fresh.carriers,3900,600);
-        // The new shed numbers fade in as the water fills.
-        const appear=(node,text)=>{
-          at(4000,()=>{set(node,text);node.style.opacity='0';});
-          animate(node,[{opacity:0},{opacity:1}],600,4000,'none');
-          at(4020,()=>{node.style.opacity='';});
-        };
-        appear(part(mill,'n-head'),String(2*fresh.carriers));
-        appear(part(mill,'n-used'),'−'+fresh.bales);
-        appear(part(mill,'n-count'),String(fresh.bales));
       }
     }
   },()=>{

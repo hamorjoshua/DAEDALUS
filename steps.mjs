@@ -1,4 +1,4 @@
-// Vendored identically in the five standalone games. Times are in normal-speed ms.
+// Times are in normal-speed ms.
 const speedKey='board-motion';
 const speed=document.createElement('label');
 speed.className='pace';
@@ -49,21 +49,26 @@ export function play(board,stage,resolve,duration=1000){
     if(!node)return;
     animations.push(node.animate(frames,{duration:duration*pace,delay:delay*pace,fill,easing:'ease-in-out'}));
   }
-  function fly(start,target,html,delay,duration){
-    if(!start||!target)return;
-    const a=start.getBoundingClientRect(),b=target.getBoundingClientRect();
+  // Anchor actors to the board so scrolling during playback cannot separate
+  // a parcel from its route. Waypoints are measured in the same viewport.
+  function fly(start,target,token,delay,duration,via=[]){
+    const center=node=>{
+      const r=node.getBoundingClientRect();
+      return [r.left+r.width/2,r.top+r.height/2];
+    };
+    const [x,y]=center(start),frame=board.getBoundingClientRect();
     const piece=document.createElement('div');
     piece.className='flying';
-    piece.innerHTML=html;
     piece.setAttribute('aria-hidden','true');
-    document.body.append(piece);
+    piece.append(token);
+    Object.assign(piece.style,{position:'absolute',display:'flex',width:'max-content',
+      left:x-frame.left+'px',top:y-frame.top+'px',translate:'-50% -50%',opacity:'0'});
+    board.append(piece);
     actors.push(piece);
-    piece.style.left=a.x+(a.width-piece.offsetWidth)/2+'px';
-    piece.style.top=a.y+(a.height-piece.offsetHeight)/2+'px';
-    const x=b.x-a.x+(b.width-a.width)/2,y=b.y-a.y+(b.height-a.height)/2;
-    const to='translate('+x+'px,'+y+'px)';
-    animate(piece,[{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.12},
-      {opacity:1,transform:to,offset:.92},{opacity:0,transform:to}],duration,delay,'both');
+    const path=[[x,y],...via,center(target)].map(([u,v])=>({transform:`translate(${u-x}px,${v-y}px)`}));
+    animate(piece,path,duration,delay);
+    at(delay,()=>piece.style.opacity='');
+    at(delay+duration,()=>piece.remove());
   }
   board.scrollIntoView({block:'nearest',behavior:'instant'});
   board.classList.add('playing');

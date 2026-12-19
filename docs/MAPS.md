@@ -1,6 +1,6 @@
 # Daedalus maps
 
-[Board design spec](BOARD_DESIGN.md) covers the approved art direction, pending shed redesign and release animations.
+[Board design spec](BOARD_DESIGN.md) covers the painted valleys, separate dry sheds and release animations.
 
 All three maps are playable from the title screen and the Campaign menu. Each uses the same seeded calendar, 24 release decisions, one order per turn, and a forecast based on holding tomorrow. Each deal must pass a Standard win replay before it opens. The selected target determines the final result. Four consecutive misses in any town end the campaign immediately.
 
@@ -32,13 +32,11 @@ Both new maps passed all 1,281,280 Standard seeds each. In the 480-seed sample f
 
 ## Artwork and playback
 
-Each valley is one 887 × 1774 painting, from the skyline down to the sign-off wheel. The cistern walls, brass rims, pipes and valve housing share the same light and perspective. The Three Streams has a three-way junction and its own three-spoke wheel. The Two Falls and The Confluence have two pipes and a five-spoke wheel.
-
-The water, inventory and rotating handwheel line up with openings in the painting. The coordinates in [atlas.css](../atlas.css) use the painting’s original pixel dimensions. When replacing a painting, check the window edges and spindle centers at phone and desktop sizes with [check_maps.py](../tools/check_maps.py).
+Each board combines an 887 × 1774 landscape with painted buildings. Water and its cost appear in the glass. Dry goods travel between sheds, with an icon and quantity in each bay. The Hamlet receives water only. See [The Two Falls](portrait-board.png), [The Confluence](confluence.jpg) and [The Three Streams](streams.jpg).
 
 Choose **Demand** beside the day counter to see all town calendars below the board. The bottom row is today. Red figures indicate a forecast shortage. **Back to board** returns to the controls.
 
-The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. The handwheel turns on a fixed valve body, then the cisterns drain completely and stay empty until the next water arrives.
+The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. Only the wheel turns on its fixed round mount. The cisterns drain completely and stay empty until the next water arrives.
 
 <details>
 <summary>Original design draft · December 18, 2026</summary>

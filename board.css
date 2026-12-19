@@ -20,17 +20,11 @@
 * { box-sizing:border-box }
 [hidden],p:empty { display:none!important }
 body {
-  margin:0; min-height:100dvh; color:var(--ink); background:radial-gradient(ellipse at top,#294744,#151f20 75%) fixed;
+  margin:0; min-height:100dvh; color:var(--ink);
   font:15px/1.35 var(--text); font-variant-numeric:lining-nums tabular-nums;
 }
-main { margin:auto; background:var(--paper); width:min(100%,clamp(370px,52svh,520px)); box-shadow:0 6px 40px #0006 }
+main { margin:auto; width:min(100%,clamp(370px,52svh,520px)) }
 header,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
-header { background:var(--night); height:calc(47px + var(--inset)); padding:var(--inset) 8px 0; color:var(--paper) }
-header button { border-color:transparent; padding:4px 6px; background:none; color:inherit; font:700 14px var(--display) }
-#cover { display:flex; align-items:center; gap:7px; font-size:clamp(16px,4.9vw,21px); text-align:left }
-#cover img { width:27px; filter:drop-shadow(0 2px 1px #0007) }
-header button:last-child { color:var(--gold); margin-left:auto }
-header button:last-child:after { content:' ⌄' }
 h1,h2,h3,p { margin:.55em 0 }
 h2,h3 { font:700 1.3em/1.1 var(--display) }
 button,input,select,summary { min-height:44px; min-width:44px; font:inherit; color:inherit; touch-action:manipulation }
@@ -42,106 +36,30 @@ button:enabled:active { filter:brightness(.88) }
 @media (hover:hover) { button:enabled:hover { filter:brightness(1.09); outline:2px solid var(--gold); outline-offset:-3px } }
 :focus-visible { outline:3px solid #09acfa!important; outline-offset:-3px; z-index:4 }
 .primary { background:var(--accent); color:white; border-color:#0004; font:700 18px var(--display); padding:9px 12px }
-details { border-top:1px solid var(--edge); padding:0 12px; font-size:14px }
-details[open] { padding-bottom:10px }
-summary { padding:13px 0 9px; font:700 16px var(--display) }
 dialog { max-height:90dvh; width:min(94vw,440px); border:1px solid var(--edge); background:var(--paper); color:var(--ink); padding:16px; border-radius:8px }
 dialog::backdrop { background:color-mix(in srgb,var(--night) 78%,transparent); backdrop-filter:blur(5px) }
 dialog button { margin:3px 0 }
 dialog>button,dialog section>button { width:100% }
-#intro { padding:0; text-align:center; width:min(92vw,540px); color:var(--paper); background:var(--night); border:1px solid var(--gold) }
-#intro p { padding:0 6%; margin:10px auto; font-size:16px; line-height:1.35 }
-#intro button { margin:0 0 24px; width:78%; border:1px solid var(--gold); background:var(--gold); color:var(--night); min-height:52px }
-.painting {
-  display:flex; flex-direction:column; justify-content:flex-end; padding:0 10px;
-}
-#intro .tip { font-size:14px; color:var(--gold) }
-.painting span { letter-spacing:.34em; font:bold 14px Arial; color:var(--gold); text-shadow:0 1px 4px black }
-.painting h1 { font:700 clamp(25px,7.4vw,46px)/1 var(--display); margin:10px auto 0; text-shadow:0 2px 8px #0009 }
 #skip { position:fixed; z-index:200; bottom:8%; left:50%; transform:translateX(-50%); color:white; background:var(--night); border-color:var(--gold) }
 .flying { position:fixed; pointer-events:none; z-index:120; margin:0; filter:drop-shadow(0 3px 3px #0006) }
 .dragging { pointer-events:none; position:fixed; z-index:150; transform:translate(-50%,-75%); background:var(--night); color:var(--gold); padding:6px 12px; border-radius:4px }
 .drop { outline:3px solid #ffd05d!important; outline-offset:-3px }
-table { width:100%; border-collapse:collapse; text-align:center; font-size:13px }
-td,th { padding:5px 1px; border-bottom:1px solid var(--edge) }
-#finish:not(:empty),#reopen { margin:12px; font-weight:bold }
-@media (max-width:365px) {
-  header { padding-inline:3px; gap:0 }
-  #cover { gap:4px }
-  #cover img { width:22px }
-  header button:last-child { font-size:13px }
-}
 @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important } }
-#cash:before { content:''; display:inline-block; width:9px; height:9px; border-radius:100%; margin-right:4px; vertical-align:middle; background:#f6b84b; border:2px ridge #ffe39a }
-#towns:not(:empty),#forecast { display:flex; justify-content:space-evenly; text-align:center; padding:9px 3px; font-size:12px }
-#forecast b { display:block; font:700 18px var(--display) }
-/* Reserve the comparison line so clearing a draft doesn't lift the ledger. */
-#forecast .comparison { display:block; min-height:1lh }
-#hold { min-height:2lh; padding-inline:6px }
-#calendar { padding:5px 12px 0 }
 /* Only the dated rows move. Hold the headings and the frame still, even at season's end. */
 .days { display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; height:calc(var(--rows) * var(--row-height)) }
 .days>* { flex:none; height:var(--row-height); white-space:nowrap }
-#calendar .days { --rows:4; --row-height:1.65em }
-#deliveries .days { --rows:8; --row-height:2.15em }
-#release table,#release thead { display:block }
-#release tr { display:table; table-layout:fixed; width:100% }
-#release tbody :is(th,td) { padding:0 1px }
-/* The marker stays on the sheds' slot as day labels pass through it. */
-#calendar .days:has(.due) {
-  background:linear-gradient(90deg,var(--night) 4px,#0b302f20 4px) left var(--row-height) / 33.333% var(--row-height) no-repeat;
-}
 .peg:after { content:'✓'; color:#086259; font-weight:bold }
 .peg.red:after { content:'×'; color:#a63314 }
-#warning { background:#a63314; color:white; padding:9px; overflow:hidden }
-#supply { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; text-align:center }
-#supply small { display:block }
-#supply [aria-current] { background:var(--night); color:white }
 @media (min-width:880px) {
   main { width:min(100%,calc(490px + 51svh),1020px) }
   .play { display:grid; grid-template-columns:clamp(370px,51svh,530px) minmax(0,1fr) }
-  .desk { min-width:0; border-left:3px ridge #ae8044 }
-  #calendar { padding:20px }
-  #forecast { font-size:14px }
-  #forecast b { font-size:22px }
-  #deliveries { margin-top:15px }
-  #deliveries table { font-size:14px }
-  #deliveries thead,#deliveries .shaded { background:#ddc59655 }
 }
-#intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
-#intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
 /* Carry the header colour into the iOS status area, with no rubber-band pull past the top or bottom of the page. */
 html { background:var(--night) }
 html, body { overscroll-behavior:none }
 body::before { content:''; position:fixed; z-index:9; inset:0 0 auto; height:env(safe-area-inset-top); background:var(--night); pointer-events:none }
-#tanks { display:flex; gap:6px; padding:6px 8px 2px }
-#tanks>* { flex:1; min-height:44px; background:#ffedc6; border:1px solid #ae7b4a; color:#653519; border-radius:4px; font:bold 15px var(--display) }
-#tanks .store { display:flex; align-items:center; justify-content:space-evenly; font-size:13px }
-#tanks button[aria-pressed=true] { background:#723013; color:white }
 /* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
 #skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
 
-#clock {
-  background:var(--night); height:29px; padding:0 12px 5px; color:var(--gold); font:700 clamp(12px,3.4vw,15px) var(--text);
-}
-#clock a { color:#faefd7; text-decoration:none; padding:5px 0; font-weight:600 }
 .board { background:var(--night); min-width:0 }
-#towns:not(:empty) { font-size:15px; color:var(--paper) }
-#calendar .miss { color:#932d10 }
-.desk,#demand-calendar { background:linear-gradient(105deg,#dac09244,transparent 40%,#fff3),var(--paper) }
-#demand-calendar { border-top:3px ridge #b5894e; padding:10px 12px max(20px,env(safe-area-inset-bottom)) }
-#demand-calendar a { color:var(--accent); padding-block:10px; font-weight:700 }
-#requirements { display:flex; gap:6px; margin:4px 0 14px }
-.needs { flex:1; background:#fffaf1; border:1px solid var(--edge); text-align:center; overflow:hidden; border-radius:5px }
-.needs b { display:block; background:var(--night); color:var(--gold); padding:4px; font:700 14px var(--display) }
-.needs .days { --rows:3; --row-height:2em; font-size:clamp(11px,3.4vw,15px); line-height:1.95; font-weight:600 }
-.needs .days>div { border-top:1px dashed #bc9855aa }
-.needs .days>div:last-child { background:#f2dbab; font-weight:700 }
-.short { color:#a62d0a; font-weight:800 }
-[data-map=streams] .needs .days { --rows:4; font-size:clamp(11px,3.1vw,15px) }
-[data-map=streams] #deliveries .days { --rows:12 }
-[data-map=streams] #calendar .days { background:none }
-[data-map=streams] #tanks>* { font-size:13px; flex-wrap:wrap }
-meter { width:26% }
-#atlas,#deal,.painting,.tip-settings button { font-family:var(--display) }
-@media(max-width:360px){ #clock { padding-inline:7px; gap:3px } }
+#deal { font-family:var(--display) }

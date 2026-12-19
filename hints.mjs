@@ -11,8 +11,8 @@ export function hintsFor(level){
   // Teaching order: the goal first, then one idea per tip. Three opening tips
   // run before the first move; after that the game shows at most one a turn.
   return [
-    opening('goal','Your goal',`Supply two towns with cloth and water. Serve each ${services} times across 26 deliveries and finish with ${funds} funds. Four misses in a row loses.`,'#clock'),
-    opening('valley','Down the valley','Water and wool go in at the top and reach the towns two days later. Today’s choice arrives on day 3.','#valley'),
+    opening('goal','Your goal',`Supply two towns with cloth and water. Serve each ${services} times across 26 deliveries and finish with ${funds} funds. Four consecutive misses end the season.`,'#clock'),
+    opening('valley','Down the valley','Look for water behind glass and goods under the roof beside it. Today’s order starts at the top and reaches town on day 3.','#valley'),
     opening('sign','One change a day','Each day, change one setting at the top, or hold. Settings stay until you change them. Then sign.','#sign'),
     tip('towns','What towns need','Each town needs 1 cloth and 3 head of water every day. The gauge shows what will arrive.',
       '.cistern',s=>s.turn>=2),
@@ -20,7 +20,7 @@ export function hintsFor(level){
       s=>cistern(missed(s))+' .lamps',s=>missed(s)>=0),
     tip('sluice','The carriers','Drag the lever to split today’s carriers between the banks. Each carrier brings 2 head of water down its bank.',
       '.dial',s=>s.turn>=3),
-    tip('feed','Wool and flax','Each raw unit becomes a bale, up to 2 per bank. Every bale uses up 1 head of water on the way.',
+    tip('feed','Wool and flax','Choose wool on the left and flax on the right. The count above each row shows reserves. Making a bale costs 1 head of water.',
       '.bins',s=>s.turn>=4),
     tip('crossing','The crossing','Bales cross the bridge to the other bank’s loom. Weaving each cloth uses another head of water.',
       '.bridge',s=>s.turn>=5),

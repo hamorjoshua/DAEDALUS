@@ -16,30 +16,34 @@
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="tips.css">
 <link rel="stylesheet" href="terms.css">
+<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="cover.css">
 </head>
 <body>
 <main>
   <header>
-    <button id="cover" aria-label="Title screen"><img alt="" src="pieces/wheel.webp"><span id="mapName">The Two Falls</span></button>
+    <button id="cover" aria-label="Title screen"><img alt="" src="pieces/crest.svg"><span id="mapName">The Two Falls</span></button>
+    <div class="filigree" aria-hidden="true"></div>
     <button id="settings" aria-haspopup="dialog">Campaign</button>
   </header>
   <dialog id="setup" aria-label="Campaign">
-    <div class="line"><h2>Release orders</h2><button id="close">Close</button></div>
-    <p id="objective"></p>
+    <div class="line"><h2>New campaign</h2><button id="close" type="button" aria-label="Close campaign settings"></button></div>
     <form id="deal">
       <label>Map <select id="mapChoice"></select></label>
       <label>Target <select id="level"><option value="lesson">Lesson</option><option value="standard">Standard</option><option value="distinction">Distinction</option></select></label>
       <label>Seed <input id="seed" type="number" min="0" max="1281279" value="0" required></label>
-      <button id="start" disabled>New campaign</button>
+      <p id="objective" aria-live="polite"></p>
+      <button id="start" disabled>Start campaign</button>
     </form>
   </dialog>
   <p id="error" role="alert">Checking campaign…</p>
   <section id="desk" hidden>
     <div class="play">
       <div class="board">
-        <div class="line" id="clock"><b id="day"></b><a href="#demand-calendar">Demand ↓</a><b id="cash"></b></div>
+        <div class="line" id="clock"><b id="day"></b><a href="#demand-calendar">Demand</a><b id="cash"></b></div>
         <div id="draft">
           <div id="valley"></div>
+          <div class="breeze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="actions">
             <button id="undo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v2"/></svg>
@@ -62,14 +66,17 @@
         <div id="release">
           <p id="warning" role="alert"></p>
           <div id="tanks"></div>
-          <details data-wide><summary>Service and delivery ledger</summary>
+          <details data-wide><summary>Delivery ledger</summary>
             <div id="calendar"></div>
             <div id="forecast"></div>
             <p id="hold"></p><div id="deliveries"></div>
           </details>
         </div>
         <p id="finish" role="status"></p>
-        <button id="reopen" hidden>Undo last release</button>
+        <div class="season-actions">
+          <button id="again" aria-haspopup="dialog">New campaign</button>
+          <button id="reopen" hidden>Undo last release</button>
+        </div>
         <details id="rules"><summary>How releases travel</summary>
           <p>Change just one setting per release. Tap wool and flax to adjust the feed together. Zero on one side requires two on the other. The handle sets the split. Changing a different setting replaces the draft. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
           <p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
@@ -78,7 +85,8 @@
       </div>
     </div>
     <section id="demand-calendar" aria-labelledby="demand-title">
-      <div class="line"><h2 id="demand-title">Town demand</h2><a href="#cover">Back to board ↑</a></div>
+      <div class="line"><h2 id="demand-title">Town demand</h2><a href="#cover">Back to board</a></div>
+      <p>Today is at the bottom. Red numbers show shortages.</p>
       <div id="requirements"></div>
       <details><summary>Supply and demand calendar</summary>
         <div id="supply"></div><p id="demand"></p>
@@ -87,11 +95,24 @@
   </section>
 </main>
 <dialog id="intro" aria-labelledby="bookTitle">
-  <div class="painting"><span>DAEDALUS</span><h1 id="bookTitle">The Two Falls</h1></div>
-  <div id="atlas" role="group" aria-label="Choose a map"></div>
-  <p id="overview"></p>
-  <p class="tip"></p>
-  <button class="primary" autofocus>Open the sluice</button>
+  <div class="breeze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="valley-cover">
+    <h1 id="bookTitle">
+      <img class="insignia" src="pieces/crest.svg" alt="">
+      <img src="pieces/daedalus.svg" alt="Daedalus">
+    </h1>
+    <section aria-labelledby="valley-label">
+      <h2 id="valley-label">Choose a valley</h2>
+      <div id="atlas" role="group" aria-labelledby="valley-label"></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="overview"></p>
+        <p class="tip"></p>
+      </div>
+      <div class="embark">
+        <button class="primary" autofocus>Open the sluice</button>
+      </div>
+    </section>
+  </div>
 </dialog>
 <button id="skip" hidden>Skip animation</button>
 <script type="module" src="campaign.mjs"></script>

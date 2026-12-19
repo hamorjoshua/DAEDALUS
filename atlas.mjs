@@ -36,7 +36,6 @@ export function installAtlas(start){
   document.body.dataset.map=map.id;
   document.title=map.name+' · Daedalus';
   byId('mapName').textContent=map.name;
-  if(map.id==='streams')byId('cover').querySelector('img').src='pieces/wheel-three.webp';
   const seed=Number(params.get('seed'));
   if(Number.isInteger(seed)&&seed>=0&&seed<catalogSize)byId('seed').value=seed;
   const setup=byId('mapChoice'),tiers=byId('level');
@@ -46,7 +45,7 @@ export function installAtlas(start){
     byId('objective').textContent=`Serve every town ${days} times and finish with ${cash} funds. Four straight misses in any town end the season.`;
   }
   setup.onchange=tiers.onchange=describe;
-  byId('settings').onclick=()=>{
+  byId('again').onclick=byId('settings').onclick=()=>{
     setup.value=map.id;
     tiers.value=level;
     describe();
@@ -78,14 +77,25 @@ export function installAtlas(start){
     }
   }catch{ /* The per-map preference still works without session storage. */ }
   const open=intro.querySelector('.primary');
-  menu.innerHTML=Object.values(maps).map((m,i)=>`<button type="button" data-id="${m.id}"><small>0${i+1}</small>${m.name}</button>`).join('');
+  menu.innerHTML=Object.values(maps).map(m=>`
+    <button type="button" data-id="${m.id}">
+      <img src="${m.id}.webp" alt="">
+      <span>${m.name}</span>
+    </button>`).join('');
+  const replay=intro.querySelector('.tip-settings button');
+  replay.title=replay.textContent;
+  // Keep the title menu's tab order in step with the visible controls.
+  open.after(intro.querySelector('.pace'),intro.querySelector('.tip-settings'));
+  const summary={
+    falls:'Send bales across the bridge to weave cloth on the opposite bank.',
+    confluence:'Pair bales at the dye works while keeping water flowing to the hamlet.',
+    streams:'Send grain around three mills and plan for a day’s delay at the lock.'
+  };
   function select(m){
     for(const b of menu.children)b.setAttribute('aria-pressed',b.dataset.id===m.id);
     const [days,cash]=m.targets[level];
-    byId('bookTitle').textContent=m.name;
-    intro.querySelector('.painting').style.setProperty('--scene',`url(${m.id}.webp)`);
-    byId('overview').textContent=copy[m.id][1];
-    intro.querySelector('.tip').textContent=`Serve each town ${days} times and save ${cash} funds. Four straight misses end the season.`;
+    byId('overview').textContent=summary[m.id];
+    intro.querySelector('.tip').textContent=`Serve each town ${days} times and save ${cash} funds.`;
     open.textContent=m===map?'Open the sluice':'Start '+m.name;
     open.onclick=()=>m===map?intro.close():navigate(m.id,level);
   }

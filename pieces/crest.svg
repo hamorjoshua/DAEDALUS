@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 216 86">
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#fffbd9"/><stop offset=".33" stop-color="#ffdb83"/><stop offset=".67" stop-color="#e8a44d"/><stop offset="1" stop-color="#ffdf86"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".4" y2="1">
+      <stop stop-color="#d3fff3"/><stop offset=".3" stop-color="#60d7c9"/><stop offset=".69" stop-color="#1487a5"/><stop offset="1" stop-color="#094b6c"/>
+    </linearGradient>
+    <g id="wing">
+      <path d="M91 39C65 14 37 28 2 10Q10 29 35 31C59 33 72 31 89 45ZM86 50C62 30 39 42 19 33C33 56 66 42 86 55ZM83 59C72 52 56 54 40 52Q49 64 67 62Q78 61 85 64ZM85 68Q78 65 64 67Q77 78 89 72Z"/>
+      <path d="M85 33Q69 11 48 17Q66 20 85 33Z"/>
+    </g>
+  </defs>
+  <g fill="url(#brass)" stroke="#452d20" stroke-linejoin="round" stroke-width="1.5">
+    <use xlink:href="#wing"/>
+    <use xlink:href="#wing" transform="translate(216) scale(-1 1)"/>
+    <path d="M108 2C106 19 81 36 81 55A27 27 0 0 0 135 55C135 36 110 19 108 2Z"/>
+    <path fill="url(#water)" d="M108 18C103 28 87 42 87 55A21 21 0 0 0 129 55C129 42 113 28 108 18Z"/>
+  </g>
+  <path fill="#effff7" d="M108 30Q109 48 121 49Q109 50 108 64Q107 50 95 49Q107 48 108 30ZM92 57Q102 76 123 62Q105 83 92 57Z"/>
+</svg>

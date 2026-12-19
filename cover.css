@@ -1,0 +1,185 @@
+/* Full-screen title painting. Keep the keeper and the falls in frame as
+   the valley menu moves from the left bank to the foot of the picture. */
+html:has(#intro[open]) { overflow:hidden }
+#intro {
+  --cream:#fff5d9;
+  --honey:#ffdf9c;
+  --teal:#0c292c;
+  --gap:clamp(10px,2.5svh,29px);
+  --art:url(cover.webp);
+  width:100%; height:100dvh; max-width:none; max-height:none;
+  margin:0; padding:0; border:0; border-radius:0; overflow:auto;
+  background:var(--teal);
+  color:var(--cream); text-align:center; text-shadow:0 2px 5px #001614;
+}
+#intro::backdrop { background:var(--teal); backdrop-filter:none }
+#intro::before {
+  content:''; position:fixed; inset:0;
+  background:
+    linear-gradient(90deg,#081e21e6 0%,#0b282cd1 21%,#0b282cae 35%,#0b282c00 57%),
+    var(--art) 76% center / cover no-repeat;
+  pointer-events:none;
+}
+.valley-cover {
+  --size:max(290px,min(39vw,calc(240px + 27svh),560px));
+  width:var(--size); margin-left:max(5vw,calc(21vw - var(--size)/2),env(safe-area-inset-left));
+  min-height:100%; position:relative; container-type:inline-size;
+  padding:calc(20px + var(--inset)) 0 calc(10px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; justify-content:center;
+  gap:clamp(28px,6svh,72px);
+}
+#bookTitle { margin:0; filter:drop-shadow(0 4px 7px #001a1bcc) }
+#bookTitle img { width:100%; display:block; margin:auto }
+#bookTitle .insignia { width:34%; margin-bottom:1% }
+#valley-label {
+  display:flex; align-items:center; justify-content:center; gap:4%;
+  color:var(--honey); text-transform:uppercase;
+  font:700 clamp(12px,3.4cqw,18px)/1.3 var(--text);
+  margin:0; letter-spacing:.23em;
+}
+#valley-label:before,#valley-label:after {
+  content:''; flex:1; height:9px; background:linear-gradient(90deg,#ffdf9c20,var(--honey));
+  clip-path:polygon(0 45%,calc(100% - 8px) 40%,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,calc(100% - 8px) 60%,0 55%);
+}
+#valley-label:after { transform:rotate(180deg) }
+#atlas { display:flex; margin:var(--gap) 0; gap:3.5%; width:100% }
+#atlas button {
+  --rim:#f1cf92a8;
+  position:relative;
+  flex:1; min-width:0; margin:0; padding:0; isolation:isolate;
+  border:1px solid var(--rim); border-radius:8px;
+  background:#0b2d2f; color:var(--cream);
+  font:700 clamp(12px,3.15cqw,18px)/1.16 var(--display);
+  text-shadow:0 1px 4px #001618;
+  box-shadow:0 4px 6px #00181670;
+  transition:transform .18s ease-out;
+}
+#atlas img {
+  display:block; width:100%; height:clamp(58px,min(20cqw,13svh),122px);
+  border-radius:7px 7px 0 0; object-fit:cover;
+  object-position:center 4%;
+}
+#atlas span {
+  display:grid; place-items:center; text-wrap:balance;
+  min-height:2.8em; padding:3px 1px; border-radius:0 0 7px 7px;
+  background:linear-gradient(#184442,#0b2d2f); border-top:1px solid var(--rim);
+}
+#atlas [aria-pressed=true] {
+  --rim:#ffe4a0;
+  transform:translateY(-3px);
+  box-shadow:0 0 0 2px #ffc76c,0 5px 9px #042020a6;
+}
+#atlas [aria-pressed=true] span {
+  background:linear-gradient(#fff4c8,#efbb69); color:#342316; text-shadow:none;
+}
+#atlas [aria-pressed=true]::after {
+  content:''; position:absolute; width:15px; height:15px; left:50%; top:-1px;
+  translate:-50% -50%; rotate:45deg; border:2px solid #ffdd8d;
+  box-shadow:0 1px 3px #432d0b; background:#d24b26;
+}
+#atlas [aria-pressed=true]::before {
+  content:''; position:absolute; width:12px; height:12px; left:50%; top:-1px;
+  translate:-50% -50%; z-index:1; background:var(--cream);
+  clip-path:polygon(50% 0%,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);
+}
+#intro p {
+  text-wrap:balance; margin:0 auto; padding:0;
+  font:500 clamp(15px,4.2cqw,21px)/1.35 var(--text);
+  text-shadow:0 1px 4px #001614,0 2px 8px #001614;
+}
+#intro #overview { min-height:2.7em }
+#intro .tip { margin-top:5px; color:var(--honey); font-size:clamp(14px,3.75cqw,19px) }
+.embark {
+  margin-top:var(--gap); display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:center; gap:calc(var(--gap)*.55) 5%;
+}
+#intro .primary {
+  position:relative; width:min(86%,390px); min-height:clamp(48px,12.5cqw,70px);
+  margin:0 7%; border:2px solid #ffe19e; padding:5px 2em; border-radius:8px;
+  background:linear-gradient(#d95d31,#aa3116 90%); color:#fff6dd;
+  box-shadow:0 4px 0 #733516,0 6px 11px #001e1fc9,inset 0 0 0 3px #99371d,inset 0 0 0 4px #ffd881a6;
+  font:700 clamp(16px,4.6cqw,24px) var(--display);
+  text-shadow:0 2px 2px #6f1e0f;
+}
+#intro .primary::before,#intro .primary::after {
+  content:''; position:absolute; top:50%; left:7%; translate:-50% -50%;
+  height:.7em; width:.7em; background:#ffdf96;
+  clip-path:polygon(0% 50%,35% 36%,50% 0%,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%);
+}
+#intro .primary::after { left:93% }
+#intro .primary:focus-visible { outline:2px solid var(--cream)!important; outline-offset:-6px }
+#intro button:enabled:hover { filter:brightness(1.12); outline:none }
+#intro .pace,#intro .tip-settings {
+  display:flex; align-items:center;
+  margin:0; gap:8px; font:600 clamp(14px,3.6cqw,18px) var(--text);
+  color:var(--cream); white-space:nowrap;
+}
+#intro .tip-settings label { display:flex; align-items:center; gap:8px }
+#intro .tip-settings select,#intro .pace select {
+  margin:0; padding:0; min-height:44px;
+  background:transparent; color:var(--honey); border:0;
+  cursor:pointer; font-weight:700; text-shadow:0 1px 4px #001614;
+  field-sizing:content;
+}
+#intro option { color:var(--cream); background:var(--teal) }
+#intro .tip-settings button {
+  font-size:0; width:44px; height:44px; margin:0; color:transparent;
+  border:none; background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffdf9c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M3 4V10H9M4 10A8.3 8.3 0 1 1 6 18'/%3E%3C/svg%3E") center/22px no-repeat;
+}
+@media (max-aspect-ratio:1/1) {
+  #intro::before {
+    background:
+      linear-gradient(#082727aa,transparent 20%,transparent 43%,#0c292caf 56%,#0c292c 66%),
+      var(--art) 83% 0 / auto max(66dvh,56.3vw) no-repeat;
+  }
+  .valley-cover {
+    --size:min(90vw,500px);
+    justify-content:space-between; margin:auto;
+    gap:18px; padding-top:calc(10px + var(--inset));
+  }
+  #bookTitle { width:min(82%,47svh); margin-inline:auto }
+  #intro .primary { width:92%; margin:0 4% }
+}
+@media (max-aspect-ratio:1/1) and (max-height:680px) {
+  #intro { --gap:12px }
+  #intro::before {
+    background:
+      linear-gradient(#082727a6,transparent 20%,transparent 40%,#0c292caf 53%,#0c292c 61%),
+      var(--art) 83% 0 / auto max(61dvh,56.3vw) no-repeat;
+  }
+}
+@media (orientation:landscape) and (max-width:850px) {
+  #intro::before { background:linear-gradient(90deg,#081e21e6 0%,#0b282caf 45%,transparent 65%),var(--art) 72% center/cover no-repeat }
+}
+@container (max-width:375px) {
+  #intro .primary { padding-inline:1.8em }
+  #atlas span { min-height:2.9em }
+  #intro .pace,#intro .tip-settings,#intro .tip-settings label { gap:4px }
+  .embark { column-gap:3% }
+}
+@media (max-height:610px) {
+  .valley-cover { gap:16px }
+  #intro { --gap:13px }
+  #bookTitle { width:75%; margin-inline:auto }
+  #bookTitle .insignia { width:26% }
+  #atlas img { height:52px }
+}
+
+/* Compact landscape phones keep the controls grouped at the left. */
+@media (orientation:landscape) and (max-height:500px) {
+  #intro { --gap:9px }
+  .valley-cover { --size:clamp(290px,45vw,390px); gap:8px; padding-block:6px }
+  #bookTitle { width:min(69%,60svh); margin-inline:auto }
+  #bookTitle .insignia { width:23% }
+  #atlas img { height:clamp(34px,12svh,55px) }
+  #atlas button { font-size:12px }
+  #intro p { font-size:14px; line-height:1.15 }
+  #intro #overview { min-height:2.3em }
+  #intro .tip { margin-top:2px; font-size:13px }
+  #intro .primary { min-height:44px }
+  #intro .pace,#intro .tip-settings,#intro .tip-settings label { gap:3px }
+}
+@media (orientation:landscape) and (max-height:360px) {
+  #bookTitle .insignia { display:none }
+  #intro { --gap:7px }
+}

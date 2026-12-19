@@ -2,26 +2,26 @@
 
 **Applies to The Two Falls, The Confluence and The Three Streams.** Use this document for board art, layout and motion decisions. [Maps](MAPS.md) describes the rules, routes and balance. Its original design draft is historical.
 
-## Where to resume
+## Current design
 
-The [merged baseline](https://github.com/hamorjoshua/DAEDALUS/commit/c97f9fe4c7edd1d3a4c9078b1319406502f49163) has the three painted valleys, working valves, timed cistern drainage and demand calendars below play. The [portrait](portrait-board.png) and [wide](wide-board.jpg) screenshots show that baseline.
+**All three valleys now use the redesigned board.** The winged water emblem links the illustrated cover to the game. Each bank has a painted timber shed for its dry goods and quantities. Water costs sit beneath the head counts. The signing wheel sits on a fixed round mount with no connecting pipes.
 
-**The next pass is still to build.** Give dry goods their own painted sheds beside the water vessels. Show the item icon and quantity without printing its resource name on the board. Remove the rounded box that flashes around moving values. The existing screenshots still show goods inside the glass and do not represent the target layout.
+[Cover](title-screen.jpg) · [The Two Falls on phone](portrait-board.png) · [Desktop ledger](wide-board.jpg) · [The Confluence](confluence.jpg) · [The Three Streams](streams.jpg)
 
 ## Water and goods
 
 Each bank should be readable as a small working site. A player should be able to point to where water is stored and where goods are kept, even with every number hidden.
 
-- Pair each vessel that handles goods with a recognizable little shed beside it. Give the shed a roof, structural supports, an open dry bay and a floor where the goods sit. Match the adjacent building's perspective, material, light and shadows. A narrow floating badge or shelf alone does not convey a building.
-- Keep water, its droplet and head count, water cost and demand marks in the glass. Keep every dry item and its quantity outside the glass, including during transport. A water-only destination such as the Hamlet stays water-only.
+- Pair each vessel that handles goods with a recognizable little shed beside it. Give the shed a roof, structural supports, an open dry bay and a floor where the goods sit. Match the adjacent building's perspective, material, light and shadows. Keep the dry bay recognizable even when it is empty.
+- Center the droplet and incoming head count in the glass. Center the red production cost directly beneath them on the lower glass rim. Hide zero costs. Use red ticks for town demand. Keep every dry item and its quantity outside the glass, including during transport. A water-only destination such as the Hamlet stays water-only.
 - Put bales in the upper sheds, cloth in the loom and delivery sheds, and bolts at the dye works. Apply the same distinction to sacks, flour and bread on Three Streams. Preserve the yard, lock and any waiting or spoiled stock.
 - Use the painted resource icon with a legible quantity. Omit visible resource words such as “bales” and “cloth” wherever the icon identifies the item, including input selectors. Keep stage and town names, dates, costs, service counts, miss lamps and action labels. Keep full resource names in accessible labels, glossary help and explanatory text.
 - The shed remains in place at zero. Show a clear zero without implying stock is present. A fixed identifying icon can stay on the building. Keep the quantity anchored as it changes.
-- Allow enough room for the shed in the composition. Keep each bank's water and goods together, preserve a clear view of the river, and leave the pipes and route arrows legible. Recompose the painting if needed. Exact shed dimensions and placement are open.
+- Keep each bank's water and goods together. Leave the river and route arrows visible between stages.
 
 ## Art direction
 
-Build each valley as one continuous, richly painted landscape. Use visible brushwork, natural depth, textured stone, weathered timber, aged bronze and lighting specific to that place. Avoid flat vector scenery, pasted-on fixtures, obvious seams and separate layers that change perspective. Rework old details freely to make the gameplay clearer.
+Give each valley the atmosphere of a hand-painted fantasy film. Carry its light and perspective across the landscape, stonework, weathered timber and bronze. Let small details move with the air, from petals above the falls to fireflies over the wheat.
 
 | Valley | Visual identity | Gameplay the art must explain |
 | --- | --- | --- |
@@ -29,18 +29,17 @@ Build each valley as one continuous, richly painted landscape. Use visible brush
 | The Confluence | Autumn sunset, a river town and a shared dye works | Bales meet in the yard. Show mill operation, the water-only Hamlet and the Market receiving cloth. |
 | The Three Streams | Moonlit wheat terraces, warm windows and windmills | Three routes run clockwise. The East-to-West lock adds a day. Keep grinding and baking distinct. |
 
-Paint the fixed architecture together, including vessel rims, sheds, pipe sockets, runs, junctions and the valve housing. Keep the moving handwheel, water, goods, live values and interaction targets independent. Static paintings should contain no baked-in numbers, labels or rotating wheel. Moving parts must look seated in the painting at every size.
+Keep the building, glass rim and dry bay aligned as the board scales. Render water, goods, live values and interaction targets independently. Keep numbers and labels out of the paintings.
 
-## Wheel and pipework
+## Signing wheel
 
-- Center the low bronze signing wheel between **Undo** and **Hold**, with **Sign release** directly beneath it. The rim and caption share one button. Support tap, click, Enter and Space.
-- Follow every outlet from its cistern to the valve. Seat each fitting flush against the actual wall plane. Match its angle, curvature, thickness, contact shadow and highlights to the wall. Keep the whole connection visible, with no gaps, floating flanges or disconnected ends.
-- The two-bank maps have two pipes and a five-spoke wheel. Three Streams has a purpose-built three-way junction and its own three-spoke wheel. All three pipes must visibly enter the assembly. Never append a third pipe to two-pipe artwork.
-- Rotate only the handwheel about the painted spindle. The housing, pipes and tank walls stay still. The wheel returns to its resting orientation after one turn.
+- Center the bronze wheel between **Undo** and **Hold**, with **Sign release** directly beneath it. The wheel and caption share one button. Support tap, click, Enter and Space.
+- Leave the landscape open below the town cisterns on every map. No connecting pipes, outlet fittings or junctions run to the wheel.
+- Rotate only the handwheel on a fixed round mount. Use five spokes for The Two Falls and The Confluence, three for The Three Streams. One turn returns the wheel to its resting orientation.
 
 ## Release animation
 
-The player should be able to follow each quantity from its source to its destination. Keep the same icon, type, scale and contrast at rest and in motion. **No squircle should appear or disappear when a value starts or stops moving.** Remove the temporary rounded backing on travelling numbers. Keep permanent frames fixed while the contents change.
+Use the same icon, type, scale and contrast at rest and in motion so players can follow a quantity from its source to its destination. The frames stay fixed. No temporary box appears behind a moving count.
 
 | Phase | What the player sees |
 | --- | --- |
@@ -50,7 +49,7 @@ The player should be able to follow each quantity from its source to its destina
 | Produce | The upper release moves through the correct crossing, yard or lock. Water and wares follow their own routes. Advance each date with its delivery. |
 | Reset | Replenish the upper stage. The final animated frame matches the next interactive board without a jump, flash or duplicate count. |
 
-The baseline drains from 150 to 750 ms, sends the next head at 900 ms and begins refilling on arrival at 2,000 ms in a normal 4,800 ms release. Preserve the arrival dependency at every speed. Keep half speed, instant play, reduced motion, tap or Escape to skip, and immediate Undo. A skipped release commits exactly once.
+At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms and reaches the towns at 2,000 ms in a 4,800 ms release. Preserve the arrival dependency at every speed. Keep half speed, instant play, reduced motion, tap or Escape to skip, and immediate Undo. A skipped release commits exactly once.
 
 ## Board and demand
 
@@ -61,8 +60,8 @@ The baseline drains from 150 to 750 ms, sends the next head at 900 ms and begins
 
 ## Implementation and review
 
-Start in [atlas.css](../atlas.css) for painted openings and alignment, [campaign.mjs](../campaign.mjs) for vessels, goods and release motion, and [routes.mjs](../routes.mjs) for the yard and lock. The current paintings are 887 × 1774. If they change, remeasure openings and spindles against the new paintings and update [the map checks](../tools/check_maps.py). Keep each moving item anchored to the correct shed or vessel.
+[atlas.css](../atlas.css) positions the buildings, glass openings, dry bays and wheel in the 887 × 1774 landscape. [campaign.mjs](../campaign.mjs) draws the board and advances each release. [routes.mjs](../routes.mjs) handles cargo, the yard and the lock. The [cover](../cover.css) and [journal](../journal.css) have their own styles.
 
-Before accepting the next pass, review all three boards at 320 × 667, 390 × 844 and desktop width. Check zero and multiple goods, long dates, an empty cistern, a missed delivery and the delayed West route. Watch a release at half speed and pause at departure, mid-flight and arrival. Verify that no dry item crosses the glass, no temporary box flashes, and no fixture shifts. Confirm keyboard play, skip, reduced motion, Undo and both calendar links.
+Review all three boards at 320 × 667, 390 × 844 and desktop width. Check empty and full sheds, long dates, water costs, a missed delivery and the delayed West route. Watch a half-speed release at departure, mid-flight and arrival. Check for dry goods crossing glass, temporary boxes and shifting fixtures. Confirm keyboard play, skip, reduced motion, Undo and both calendar links.
 
-Run `npm test`, `npm run build`, `python -B tools/check_board.py` and `python -B tools/check_maps.py`. Refresh the board screenshots and compare one full release across all three maps. Update the status at the top of this document when the next pass ships.
+Run `npm test`, `npm run build`, `python -B tools/check_board.py` and `python -B tools/check_maps.py`. Update the [map checks](../tools/check_maps.py) and board screenshots when the geometry changes.

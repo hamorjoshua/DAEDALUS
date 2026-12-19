@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-120 -120 240 240" width="240" height="240" stroke-linejoin="round" stroke-linecap="round">
+  <title>Five-spoke sluice wheel</title>
+  <defs>
+    <linearGradient id="gold" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffed9c"/><stop offset=".22" stop-color="#faba55"/>
+      <stop offset=".45" stop-color="#b45b22"/><stop offset=".66" stop-color="#f5aa48"/>
+      <stop offset=".85" stop-color="#ffdf7b"/><stop offset="1" stop-color="#a75322"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#b36d2c"/><stop offset=".25" stop-color="#ffe58c"/>
+      <stop offset=".4" stop-color="#ffce5a"/><stop offset=".55" stop-color="#f7ac36"/>
+      <stop offset=".8" stop-color="#b25b22"/><stop offset="1" stop-color="#814324"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".35" cy=".28" r=".7">
+      <stop stop-color="#b2ffeb"/><stop offset=".38" stop-color="#47d7c9"/>
+      <stop offset=".72" stop-color="#08928d"/><stop offset="1" stop-color="#19555b"/>
+    </radialGradient>
+    <g id="spoke">
+      <path fill="url(#brass)" stroke="#44271c" stroke-width="4.5" d="M-20-91C-6-77-6-59-17-36h34Q1-70 20-91Z"/>
+      <path fill="#8f481c" d="M-3-47q-2-15 4-27 4 11 2 27l-3 4z"/>
+      <path fill="#ffffbf" d="M-7-54q2-20-6-29l6 2q5 12 0 27m-4 10 2-6 1 3Z"/>
+      <path fill="#763719" d="M-14-87 16-88l-5 13Q4-82-9-78Z"/>
+      <path fill="#26766b" d="M-12-86q8 1 14 5l-9-1-2 3z"/>
+      <path fill="url(#brass)" stroke="#5b3019" stroke-width="2.8" d="M-15-45Q0-51 15-45l2 7h-34z"/>
+    </g>
+    <g id="clasp">
+      <path fill="url(#brass)" stroke="#44271c" stroke-width="4" d="M-16-115Q0-118 16-115L13-88Q0-72-13-88Z"/>
+      <path fill="#fff5b0" d="M-12-114 9-115l-18 4-4 6Z"/>
+      <path fill="#1b695d" d="M-10-91 0-86l9-3-2 3-7 3-6-3z"/>
+      <circle cy="-100" r="8.3" fill="#b2642d" stroke="#552a19" stroke-width="3"/>
+      <circle cy="-101.6" r="6.5" fill="#ffe389"/>
+      <path d="M-4-98l8-7" stroke="#844923" stroke-width="3.5"/>
+    </g>
+  </defs>
+  <!-- The wheel turns about the origin. Open cut-outs reveal the fixed housing. -->
+  <use xlink:href="#spoke" transform="rotate(0)"/>
+  <use xlink:href="#spoke" transform="rotate(72)"/>
+  <use xlink:href="#spoke" transform="rotate(144)"/>
+  <use xlink:href="#spoke" transform="rotate(216)"/>
+  <use xlink:href="#spoke" transform="rotate(288)"/>
+  <g fill="none">
+    <circle r="98" stroke="#39221c" stroke-width="34"/>
+    <circle r="98" stroke="#874325" stroke-width="25"/>
+    <circle r="99" stroke="url(#gold)" stroke-width="22"/>
+    <circle r="99" stroke="#76351d" stroke-width="13"/>
+    <circle r="99" stroke="#c64324" stroke-width="8.5"/>
+    <path stroke="#ff8c3d" stroke-width="4" d="M-95-35A101 101 0 0 1 52-87M60-81Q73-72 80-61M-68 71Q-54 85-33 92"/>
+    <path stroke="#ffe6a6" stroke-width="3" d="M-92-41Q-87-52-79-62M-73-69l2-2M24-98l12 4"/>
+    <path stroke="#fff6b8" stroke-width="4" d="M-105-21A107 107 0 0 1-44-98M-37-100l6-2M43 79Q61 69 66 61"/>
+    <path stroke="#76351d" stroke-width="2.5" d="m-51-91-1 8M85-49l7-2M89 24l7 12M-26 90l2 6M-83 49l-4 1"/>
+  </g>
+  <use xlink:href="#clasp" transform="rotate(0)"/>
+  <use xlink:href="#clasp" transform="rotate(72)"/>
+  <use xlink:href="#clasp" transform="rotate(144)"/>
+  <use xlink:href="#clasp" transform="rotate(216)"/>
+  <use xlink:href="#clasp" transform="rotate(288)"/>
+  <!-- Raised central cap with polished water glass. -->
+  <circle r="43" fill="#8b4424" stroke="#39221c" stroke-width="5"/>
+  <circle cy="-1.5" r="39" fill="url(#gold)"/>
+  <path fill="none" stroke="#fff9bf" stroke-width="4" d="M-36-8Q-31-31-12-36"/>
+  <circle r="32.5" fill="#145d58" stroke="#74391d" stroke-width="3"/>
+  <circle r="28.5" fill="none" stroke="#ffd575" stroke-width="4" stroke-dasharray="1 13.91"/>
+  <circle r="23.5" fill="#ffd056" stroke="#49291d" stroke-width="3"/>
+  <circle r="18.5" fill="url(#glass)" stroke="#49291d" stroke-width="3"/>
+  <path fill="#59dfcb" d="M-10 10Q2 20 14 5 10 6 5 6L4 9Q0 12-10 10Z"/>
+  <ellipse rx="6.5" ry="3.5" cy="-11" transform="rotate(-42)" fill="#fffde6"/>
+  <circle cx="2" cy="-11.5" r="2.2" fill="#fffde6"/>
+</svg>

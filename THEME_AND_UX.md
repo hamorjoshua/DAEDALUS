@@ -1,15 +1,23 @@
-# The Two Falls · Valley
+# Daedalus · Reading the valley
 
-Three releases occupy the valley at the same time. The upper sheds show the pending release due two days from now. The looms cross the preceding release’s bales to make tomorrow’s cloth. The lower cisterns receive today’s delivery. Water levels and droplet counts show head arriving before work. Subtract the red badge to see how much head continues downstream. Both banks share a ten-head scale because five carriers can go east. The bridge carries the previous release’s bales across the river. On signing, the cisterns drain completely and stay empty until the next head arrives from the looms. Bales cross and new water enters at the sheds.
+Choose a valley on the [illustrated cover](docs/title-screen.jpg). The winged water emblem beside the valley name returns to the cover, where you can change playback speed and tips. **Campaign** opens the map, target and seed settings.
 
-Choose a west split by tapping or sliding between the three positions. Tap the input counts to change wool and flax together. Zero on one side forces two on the other. Storage is a separate order costing three funds. Only one order can be filed at once. Hold restores the filed settings.
+## Follow a release
 
-Red ticks on each cistern mark how much water the town needs. Choose **Demand** next to the day counter to check upcoming water and cloth requirements below the board. Read the lamps for consecutive misses. Check the delivery ledger for exact head, cloth, service and exports. It stops at a terminal loss. Signing day 24 settles days 25 and 26 automatically.
+Read the board from top to bottom. The upper row previews the order you are preparing. The middle row shows processing and the lower cisterns show today’s delivery. The date ribbons track each release. On The Three Streams the West route takes an extra day through the lock.
 
-## Check the channel
+- **Water** stays in the glass. The droplet shows arriving head. Subtract the red cost centered on the lower rim beneath the count to see how much water continues downstream.
+- **Goods** sit in the neighboring dry shed. The painted icon identifies the item and the number shows stock. A dim icon with zero marks an empty bay. Arrows show where goods travel.
+- **Towns** have red ticks for water demand and lamps for consecutive misses. **Demand** opens every town’s calendar below the board and ledger. Today is at the bottom. **Back to board** returns to the controls.
 
-On seed zero choose two wool and one flax. Today’s delivery should stay unchanged and both towns should be served on day three. Sign, undo and compare with moving the split instead.
+Tap the wheel or **Sign release** to file one order. The wheel turns on a fixed round mount, leaving the river visible below the cisterns. Each cistern drains fully and begins refilling when water reaches it. **Undo** restores the previous decision. **Hold** restores the filed settings.
+
+## Try The Two Falls
+
+On seed zero, leave the split at three west. Choose two wool on the left and one flax on the right. The counts above the selectors show raw stock out of four. Today’s delivery stays unchanged and the ledger forecasts service for both towns on day three. Sign, undo and compare with moving the split instead. Buying storage for three funds uses the day’s order.
 
 ## Controls and access
 
-Use the title to reopen the illustrated cover. The opening screen appears once per tab. Buttons accept Enter or Space, with a minimum 44 × 44 CSS pixel target. Tap anywhere, press Escape or use Skip to finish a turn immediately. On the cover, choose normal, half speed or instant playback. The five games share this preference when served from the same origin and browser storage is available. Reduced motion always bypasses playback. Undo acts immediately. Artwork is served from this checkout. The game draws live labels, legal choices and forecasts over the illustrations.
+Tap or drag the split handle, or focus it and use the arrow keys. Buttons accept Enter or Space and have a minimum 44 × 44 CSS pixel target. Resource names remain available in accessible labels. On The Two Falls, select an underlined word to open its glossary note.
+
+Choose Normal, Half speed or Instant on the cover. Tap anywhere or press Escape to skip a release. Reduced motion bypasses playback. The [board spec](docs/BOARD_DESIGN.md) covers artwork and motion. [Map rules](docs/MAPS.md) explain production and timing.
