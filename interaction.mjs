@@ -1,10 +1,4 @@
 const intro=document.querySelector('#intro');
-// Load motion-only tokens before the first turn, with a flat fallback.
-for(const asset of ['mill',...'bale bridge cistern lamp sign water'.split(' ').map(name=>'pieces/'+name)]){
-  const art=new Image();
-  art.onerror=()=>document.documentElement.classList.add('plain');
-  art.src='./'+asset+'.webp';
-}
 const home=document.querySelector('#cover');
 home.onclick=()=>intro.showModal();
 intro.querySelector('.primary').onclick=()=>intro.close();

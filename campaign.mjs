@@ -101,7 +101,6 @@ function valley(s,days){
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span> <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
-      <div class="needs"><div class="days">${schedule(days,i)}</div></div>
       <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} ${map.output} delivered">
         <div class="tank" aria-hidden="true"><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
@@ -111,10 +110,13 @@ function valley(s,days){
       </div>
     </section>`;
   }
+  el('requirements').innerHTML=banks(i=>`<section class="needs">
+    <b>${map.towns[i].name}</b><div class="days">${schedule(days,i)}</div>
+  </section>`);
   el('valley').innerHTML=`
-    <section class="dam"><b><span class="total">${total}</span> carriers today · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
+    <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
-    <div class="stage">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
+    <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
     ${!falls?routeView(s):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
       <svg class="cross" viewBox="0 0 200 64" aria-hidden="true">
         <defs>${['wool','flax'].map(k=>`<marker id="${k}Head" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">
@@ -128,19 +130,19 @@ function valley(s,days){
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
       <div class="banks">${banks(cistern)}</div></div>`;
 }
-// The crossing arrows leave from the base of each shed vessel, under its bale count,
-// and keep their heads where the bridge drew them.
+// Aim across the open space between the painted banks.
 function aimCross(){
   const svg=document.querySelector('.bridge .cross');
   if(!svg)return;
-  const box=svg.getBoundingClientRect(), k=Math.min(box.width/200,box.height/64);
-  const x0=(box.width-200*k)/2, y0=(box.height-64*k)/2;
+  const box=svg.getBoundingClientRect();
+  const looms=document.querySelectorAll('.loom .pool');
   svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
   document.querySelectorAll('.mill .pool').forEach((pool,i)=>{
-    const p=pool.getBoundingClientRect(), [hx,hy]=i?[34,58]:[166,58];
-    const tail=[p.left+p.width/2-box.left,p.bottom-box.top-4].map(n=>n.toFixed(1));
+    const p=pool.getBoundingClientRect(), dest=looms[1-i].getBoundingClientRect();
+    const tail=[p.left+p.width/2-box.left,box.height*.15];
+    const head=[dest.left+dest.width/2-box.left,box.height*.87];
     svg.querySelector(':scope>path.'+(i?'flax':'wool'))
-      .setAttribute('d',`M${tail} L${(x0+hx*k).toFixed(1)} ${(y0+hy*k).toFixed(1)}`);
+      .setAttribute('d',`M${tail} L${head}`);
   });
 }
 addEventListener('resize',aimCross);
@@ -209,7 +211,8 @@ function showDay(state,day){
       (t.headDay!=null?'After twelve, add one head on day '+date(t.headDay)+'. ':'');
   }).join('');
   el('undo').disabled=day===1;
-  el('draft').hidden=el('release').hidden=done;
+  el('draft').hidden=el('release').hidden=el('demand-calendar').hidden=done;
+  el('clock').querySelector('a').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':tier[0].toUpperCase()+tier.slice(1)+(verdict(state,tier).win?' won.':' missed.')):'';
   if(!done&&map.inputs)el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
   return done;
@@ -313,7 +316,7 @@ el('sign').onclick=()=>{
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('draft'),({fly,animate,at})=>{
-    // Rotate the wheel within its tilted mount. A full turn ends at the idle pose.
+    // Rotate the handwheel around the spindle painted into the valley.
     animate(el('sign').querySelector('.mount span'),[
       {transform:'rotate(0turn)'},{transform:'rotate(1turn)'}
     ],950,0,'none');
@@ -450,7 +453,7 @@ el('sign').onclick=()=>{
       fade(part(town,'n-count'),departure,800);
       fill(part(loom,'stream'),parseFloat(part(loom,'stream').style.height)/10,0,departure,900);
       if(ahead){
-        const need=town.querySelector('.needs .days');
+        const need=all('#requirements .days')[bank];
         const incoming=coming[map.tail];
         slideDays(need,incoming?.towns[bank] && needRow(incoming,bank),1650);
         at(2350,()=>need.innerHTML=schedule(coming,bank));

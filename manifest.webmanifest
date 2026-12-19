@@ -1,11 +1,11 @@
 {
-  "name": "The Two Falls",
+  "name": "Daedalus · Three valleys",
   "short_name": "DAEDALUS",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#0b302f",
-  "background_color": "#0b302f",
+  "theme_color": "#0c292c",
+  "background_color": "#0c292c",
   "icons": [
     {
       "src": "./icon-192.png",

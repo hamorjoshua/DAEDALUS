@@ -5,7 +5,7 @@ const cistern=i=>'.cistern:nth-child('+(i+1)+')';
 const short=s=>s.towns.findIndex(t=>t.goods && t.head<t.headNeeded && t.head+t.goods>=t.headNeeded);
 const tank=s=>s.towns.findIndex((t,i)=>!s.state.capacity[i] && (s.state.cash>=3 || t.head>t.headNeeded));
 const missed=s=>s.state.miss.findIndex(n=>n>=2);
-const calendar='#demand-tab';
+const calendar='#demand-title';
 export function hintsFor(level){
   const [services,funds]=targets[level];
   // Teaching order: the goal first, then one idea per tip. Three opening tips
@@ -29,7 +29,7 @@ export function hintsFor(level){
     tip('funds','Spare cloth sells','Cloth beyond what a town needs earns 1 fund each, even on a day it misses.',
       '#cash',s=>s.state.gross>0),
     tip('tank','Storage tanks','For 3 funds a town can store 2 spare head of water for a dry day.',
-      s=>cistern(tank(s))+' button',s=>s.turn>1 && tank(s)>=0),
+      s=>'#tanks button[data-order="'+'EF'[tank(s)]+'"]',s=>s.turn>1 && tank(s)>=0),
     tip('cloth','Demand grows','After six services, a town needs 2 cloth one day in every four. The calendar shows which days.',
       calendar,s=>Math.max(...s.state.served)>=5),
     tip('head','More water','After twelve services, a town needs 4 head of water on its listed days. Check the calendar.',

@@ -1,198 +1,235 @@
 /* Map picker and cover */
-#intro .painting { background:linear-gradient(transparent 25%,var(--night)),var(--scene) center 25%/cover; height:clamp(120px,28dvh,272px) }
-#intro h1 { font-size:clamp(25px,7.4vw,46px) }
+#intro .painting { background:linear-gradient(transparent 25%,var(--night)),var(--scene) center top/100% auto; height:clamp(128px,24dvh,245px) }
 #atlas { display:flex; margin:12px 4%; gap:5px }
 #atlas button { flex:1; width:auto; margin:0; padding:5px 2px; color:#ffe9bd; background:#061e1c80; font:700 clamp(11px,3vw,14px)/1.25 var(--display); border-color:#dba96277 }
 #atlas button small { display:block; margin-bottom:3px; letter-spacing:.2em }
 #atlas button[aria-pressed=true] { background:var(--gold); color:var(--night); box-shadow:inset 0 0 0 2px #ffdc99 }
-#intro p { margin:10px auto; padding:0 6%; line-height:1.35 }
 #deal { display:grid; gap:12px }
 #deal label { display:grid; grid-template-columns:26% 1fr; align-items:center }
 #deal select { width:100% }
-#clock { font-size:clamp(13px,3.6vw,16px) }
-/* Leave the space below the cisterns for the outlet bends. Let the map grow
-   to fill the screen above the controls, even when the order takes two lines. */
+
+/* The paintings are 887 × 1774. Measure every animated opening from the
+   same origin as the painting, including after a resize or a split change. */
 #draft {
-  display:flex; flex-direction:column; container-type:inline-size;
-  min-height:min(960px,100svh - var(--masthead,90px) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  --tank-height:clamp(50px,min(15cqw,7svh),80px);
-  --sill-height:calc(.27 * var(--tank-height));
-  --drop:clamp(17px,2.5svh,27px);
+  position:relative; container-type:size; isolation:isolate;
+  height:clamp(590px,calc(100svh - var(--mast) - env(safe-area-inset-bottom)),1040px);
+  color:#fff3d8; background:var(--night);
+  --painting:url(falls.webp); --rotor:url(pieces/wheel.webp); --hub:1549;
+  --brass:linear-gradient(125deg,#6e3715,#f7c777 18%,#ffedb5 30%,#8d5426 52%,#eeb663 75%,#753819);
+  --wood:linear-gradient(#583219,#301810);
+  --enamel:linear-gradient(#20484a,#0c2c30 68%,#0a2024);
+  --trim:inset 0 0 0 1px #301c0c, inset 0 2px 2px #fff3b333,0 2px 0 #31190c,0 4px 7px #190a0399;
 }
-#valley { flex:auto; padding-bottom:var(--drop) }
-[data-map=confluence] #valley { background-image:url(confluence.webp) }
-[data-map=streams] #valley { background-image:url(streams.webp) }
-.landing { display:flex; justify-content:center; align-items:center; margin-bottom:5px }
-.landing .tag { margin:0 }
-/* Set the dates above the tanks so the outlets meet the pipes below. */
-.delivery .banks { align-items:flex-end }
-.delivery .cistern>b { border-radius:4px 4px 0 0 }
-#valley .delivery .tank { min-height:var(--tank-height) }
+[data-map=confluence] #draft { --painting:url(confluence.webp); --hub:1577; --enamel:linear-gradient(#682f28,#3e1a1d) }
+[data-map=streams] #draft { --painting:url(streams.webp); --rotor:url(pieces/wheel-three.webp); --hub:1510; --enamel:linear-gradient(#293c62,#101e3e) }
+#valley,.actions {
+  --rail:clamp(52px,7.4cqh,68px);
+  --x:calc(100cqw / 887); --y:calc((100cqh - var(--rail)) / 1774);
+  position:absolute; inset:var(--rail) 0 0; text-align:center;
+}
+[data-map=streams] :is(#valley,.actions) { --rail:0px }
+#valley { background:var(--painting) center/100% 100% no-repeat }
+.upper { --top:486; --h:128 }
+.weaving { --top:931; --h:126 }
+.delivery { --top:1249; --h:128 }
+[data-map=confluence] .upper { --top:484; --h:117 }
+[data-map=confluence] .weaving { --top:912; --h:118 }
+[data-map=confluence] .delivery { --top:1282; --h:118 }
+[data-map=streams] .upper { --top:458; --h:122 }
+[data-map=streams] .weaving { --top:906; --h:122 }
+[data-map=streams] .delivery { --top:1193; --h:124 }
+.stage .banks>* {
+  --w:242; --cx:201;
+  position:absolute; left:calc(var(--cx) * var(--x)); translate:-50% 0;
+  width:calc(var(--w) * var(--x)); height:calc(var(--h) * var(--y)); top:calc(var(--top) * var(--y));
+}
+.stage .banks>:last-child { --cx:683 }
+[data-map=confluence] .stage .banks>:first-child { --cx:198 }
+[data-map=confluence] .stage .banks>:last-child { --cx:686 }
+[data-map=streams] .stage .banks>* { --w:182; --cx:162 }
+[data-map=streams] .stage .banks>:nth-child(2) { --cx:444 }
+[data-map=streams] .stage .banks>:last-child { --cx:724 }
 
-.routes { position:relative; height:clamp(52px,7svh,84px); margin:auto 0; display:grid; align-items:center }
-.routes svg { position:absolute; width:100%; height:100%; filter:drop-shadow(0 2px 1px #2c190a) }
-.routes svg>path { stroke:currentColor; stroke-width:4; fill:none }
-.routes marker path { fill:currentColor }
-.way0 { color:#ff9e4c }
-.way1 { color:#64e3e7 }
-.way2 { color:#ffdc69; stroke-dasharray:5 3 }
-.loads { display:flex; position:absolute; top:2px; width:100%; justify-content:space-around }
-.cargo,.buffer,.baking,.works { color:#ffefc8; background:#123932f5; border:1px solid #f5c471; padding:3px 6px; border-radius:6px; font:bold clamp(11px,3vw,14px) var(--display); box-shadow:0 2px 4px #0007 }
-.buffer { position:relative; justify-self:center; align-self:end; color:#ffe7b5; background:#512d18 }
-.works { position:absolute; left:50%; top:60%; translate:-50% -50%; display:grid; padding:4px; min-width:26%; color:#f7efcd }
-.works.stopped { background:#882d20 }
-.works b:before,.sack,.dyed { display:inline-block; content:''; width:21px; height:21px; margin-right:2px; vertical-align:middle; background:url(pieces/trade.svg) 100% 0/400% 100% }
-.sack { background-position:0 0 }
+/* Water sits inside the painted brass reveal. Nothing is drawn across its rim. */
+.vessel,.readout,.pool,.well,.tank { position:absolute; inset:0 }
+.well,.pool { border-radius:8% / 15%; overflow:hidden }
+.well:after,.pool:after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg,#fff1 6%,transparent 6.5% 13%,#fff1 13.5% 16%,transparent 17%);
+  box-shadow:inset 0 2px 7px #00101dcc,inset 0 -6px 9px #03232470; border-radius:inherit;
+}
+.level,.stream { position:absolute; left:0; width:100%; bottom:0; overflow:hidden }
+.level:before,.stream:before {
+  content:''; position:absolute; inset:0 -16%; background:#057994 url(pieces/water.webp) center top/100% 100%;
+  box-shadow:inset 0 1px 1px #abfff3; animation:current 4.8s ease-in-out infinite alternate;
+}
+.stage .banks>:last-child :is(.level,.stream):before { animation-delay:-3.2s }
+.weaving .stream:before { animation-direction:alternate-reverse }
+@keyframes current { from { transform:translateX(-8%) } to { transform:translateX(8%) } }
+.need { position:absolute; bottom:0; inset-inline:0; height:2px; background:linear-gradient(90deg,#ff6537 18%,transparent 18% 82%,#ff6537 82%); filter:drop-shadow(0 1px 1px #401300) }
+.n-head,.n-used,.n-count { display:inline-flex; align-items:center; justify-content:center; font:700 18px/1 var(--display); color:#fff9de; text-shadow:0 1px 3px #00191a,0 1px 5px #00191a }
+.n-head:before {
+  content:''; width:.52em; height:.52em; margin-right:.34em; transform:rotate(45deg);
+  border-radius:1px 65% 65%; border:1px solid #c5fffe;
+  background:radial-gradient(circle at 48% 80%,#bbfffe,#2fccea 46%,#14779e);
+  box-shadow:0 1px 4px #052d3a;
+}
+.n-used { background:#9c311b; color:#fff0cf; border:1px solid #f79467; border-radius:40%; padding:2px 4px; font-size:14px }
+.n-used[data-none] { visibility:hidden }
+.vessel>.n-head,.tank>.n-head,.vessel>.n-used {
+  position:absolute; z-index:1; left:50%; top:29%; translate:-50% -50%;
+}
+.vessel>.n-head,.tank>.n-head { font-size:clamp(16px,min(5cqw,2.7cqh),25px) }
+.vessel>.n-used { left:83%; font-size:clamp(11px,3.35cqw,16px) }
+.goods {
+  position:absolute; left:0; right:0; top:50%; bottom:0; z-index:1;
+  display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap;
+  background:linear-gradient(transparent,#000e15a8 45%); border-radius:0 0 8% 8%;
+  color:#fff4d4; font:700 clamp(12px,min(3.55cqw,1.95cqh),16px)/1 var(--display);
+  text-shadow:0 1px 1px #000,0 1px 4px #000;
+}
+.n-count { font-size:1.2em }
+.goods b,.bin b { display:inline-flex; align-items:center; gap:4px }
 [data-map=confluence] :is(.delivery,.weaving) .banks>:first-child .goods { visibility:hidden }
-[data-map=confluence] .routes { margin:0 }
-[data-map=confluence] .loads { justify-content:space-between; padding-inline:5% }
-[data-map=confluence] .buffer { align-self:center }
-[data-map=confluence] .weaving .tag { margin-bottom:0 }
-.gates { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px }
-.gates small { grid-column:1/-1; font:12px var(--text) }
-.gates button { padding:4px; font:700 13px var(--display); color:#45270e; background:linear-gradient(#fff0bf,#eba35a) }
-.gates [aria-pressed=true] { background:#91311a; color:white; border:2px solid #ffd079 }
-.gates strong { display:block; font-size:20px }
-[data-map=streams] .dam { width:96% }
-[data-map=streams] .banks { gap:3px }
-[data-map=streams] :is(.plaque,.cistern) { width:33%; min-width:0 }
-[data-map=streams] .goods { gap:2px }
-[data-map=streams] .goods b { font-size:12px; padding:3px }
-[data-map=streams] .goods b:before { background:url(pieces/trade.svg) 0 0/400% 100%; width:20px; height:20px; margin-right:1px }
-[data-map=streams] .loom .goods b:before { background-position:33.333% 0 }
-[data-map=streams] .cistern .goods b:before { background-position:66.667% 0 }
-[data-map=streams] #valley .n-used { right:-6px; left:auto; top:18%; font-size:11px; line-height:1; min-width:18px }
-[data-map=streams] .cistern>b { flex-wrap:wrap; font-size:12px }
-[data-map=streams] .lamps { display:flex; justify-content:center; width:100% }
-[data-map=streams] .lamps i { height:14px; width:11px }
-[data-map=streams] .landing { gap:6px; margin-bottom:3px }
-[data-map=streams] .landing .tag { padding:6px 9px; font-size:12px; text-wrap:balance }
-[data-map=streams] .needs .days { --rows:4; font-size:clamp(10px,2.8vw,12px) }
-[data-map=streams] .cistern .tank { width:72% }
-[data-map=streams] #deliveries .days { --rows:12 }
-[data-map=streams] #calendar .days { background:none }
-[data-map=streams] #tanks>* { font-size:12px; flex-wrap:wrap }
-[data-map=streams] .routes { margin:0 }
-[data-map=confluence] .weaving .banks { align-items:flex-start }
-[data-map=streams] .weaving .tag { margin-bottom:0 }
-[data-map=streams] .gates small { font-size:clamp(10px,2.8vw,12px) }
+[data-map=streams] .goods { gap:2px; font-size:clamp(11px,3.1cqw,15px) }
+[data-map=streams] .vessel>.n-used { left:84%; padding-inline:2px }
+[data-map=streams] .vessel>.n-head { left:42% }
 
-/* Keep the wheel and release label in view on shorter boards. */
-.pool { height:clamp(40px,5.5svh,71px) }
-.bridge { height:clamp(50px,7.5svh,80px) }
-@media (max-height:940px) {
-  header { padding-block:calc(env(safe-area-inset-top) + 4px) 1px }
-  #clock { padding-block:2px 6px }
-  #draft { --masthead:78px }
-  #valley { gap:3px; padding-top:6px }
+/* Painted inventory, two rows of four goods. */
+.bundle,.sack,.dyed,.bin b:before,.goods b:before,.works b:before {
+  content:''; display:inline-block; flex:none; width:1.48em; height:1.48em;
+  background:url(pieces/goods.webp) 0 0/400% 200% no-repeat; vertical-align:middle;
 }
-@media (max-height:820px), (max-width:360px), (display-mode:standalone) and (max-width:760px) and (max-height:900px) {
-  .stage .tag { font-size:12px }
-  #intro .painting { height:19dvh }
-  #intro p { font-size:14px }
-  #valley { gap:2px; padding-top:4px }
-  .pool { height:40px }
-  .bridge { height:54px }
-  .routes { height:47px }
-  .dam { padding:3px 6px }
-  .dial .track { height:32px }
-  [data-map=streams] .needs .days { --row-height:1.2em; line-height:1.2 }
-  [data-map=streams] .gates button { padding:1px }
-  [data-map=streams] .gates small { margin:-2px 0 }
-  [data-map=streams] .gates strong { display:inline; font-size:15px }
+.bin:last-child b:before { background-position:33.333% 0 }
+.bundle,.mill b:before { background-position:66.667% 0 }
+.loom b:before,.cistern .goods b:before { background-position:100% 0 }
+.works b:before,.dyed { background-position:0 100% }
+.sack,[data-map=streams] .mill b:before { background-position:33.333% 100% }
+[data-map=streams] .loom b:before { background-position:66.667% 100% }
+[data-map=streams] .cistern .goods b:before { background-position:100% 100% }
+.flying .bundle,.flying .sack,.flying .dyed { width:28px; height:28px }
+.flying .n-count,.flying .n-head { background:#092d33; padding:4px 7px; border:1px solid #ffe9b1; border-radius:12px }
+
+/* Dates and town plates */
+.tag,.landing,.works,.cargo,.buffer,.cistern>b {
+  background:var(--enamel) padding-box,var(--brass) border-box; border:1.5px solid transparent;
+  color:#ffebbd; box-shadow:var(--trim); border-radius:6px; text-shadow:0 1px 2px #140701cc;
+  font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
-@media (max-height:780px) {
-  header { padding-block:env(safe-area-inset-top) 0 }
-  #clock { padding-block:0 4px }
-  #draft { --masthead:68px; --drop:15px; --tank-height:46px }
-  .pool { height:34px }
-  .bridge { height:44px; margin-top:0 }
-  .routes { height:42px }
-  .stage .tag { padding-block:3px }
-  .stage .landing { margin:0 }
-  .delivery .needs { padding-block:1px }
+.stage>.tag,.landing { position:absolute; left:50%; top:calc((var(--top) - 66) * var(--y)); translate:-50% -50%; padding:3px 12px; white-space:nowrap }
+.upper>.tag { top:calc((var(--top) - 48) * var(--y)) }
+.landing { top:calc((var(--top) - 150) * var(--y)); display:flex; gap:12px }
+.landing .tag { background:none; border:none; box-shadow:none }
+[data-map=streams] .landing { top:calc(1066 * var(--y)); font-size:clamp(11px,3.1cqw,15px); padding:3px 8px }
+.cistern>b {
+  position:absolute; display:flex; justify-content:center; align-items:center; gap:6px; bottom:calc(100% + 4px);
+  left:50%; translate:-50%; width:max-content; padding:3px 7px; white-space:nowrap;
 }
-@media (display-mode:standalone) and (max-width:760px) and (orientation:portrait) {
-  header { padding-top:calc(env(safe-area-inset-top) + 28px) }
-  #draft { --masthead:108px }
+.cistern.missed>b { background:linear-gradient(#a43c24,#692116) padding-box,var(--brass) border-box }
+.lamps { display:flex; gap:2px }
+.lamps i { width:clamp(6px,1.95cqw,10px); aspect-ratio:1; border-radius:50%; background:#142021; border:1px solid #ca9e5d; box-shadow:inset 0 1px 2px #000 }
+.lamps .on { background:#ff4a28; border-color:#ffce89; box-shadow:0 0 5px #ff6b16 }
+[data-map=streams] .cistern>b { font-size:clamp(11px,3.15cqw,15px); gap:3px; padding:2px 3px }
+[data-map=streams] .lamps { gap:1px }
+[data-map=streams] .lamps i { width:clamp(5px,1.4cqw,8px) }
+
+/* The distributor is one lever with three legal stops. Keep the
+   hit areas for the feed and gate orders at least 44 CSS pixels. */
+.dam,.bin {
+  position:absolute; background:var(--enamel) padding-box,var(--brass) border-box;
+  border:2px solid transparent; border-radius:9px; box-shadow:var(--trim);
+  font:700 clamp(13px,3.65cqw,18px)/1.15 var(--display); color:#ffefcf;
+}
+.dam { left:0; width:100%; bottom:100%; padding:0 10px 5px; height:var(--rail); border-radius:0; border-width:0 0 2px; background:linear-gradient(var(--night),#123337) padding-box,var(--brass) border-box }
+.dam>b { position:relative; z-index:1 }
+.dial { display:flex; gap:6px; align-items:end; position:absolute; inset:0 4% 5px; touch-action:none; cursor:ew-resize }
+.dial .side { width:16%; font-size:.76em; text-transform:uppercase; letter-spacing:.05em }
+.dial .side b { display:block; font-size:1.8em; line-height:1 }
+.dial .track { height:clamp(22px,3.25cqh,34px); flex:1; position:relative; background:#142124; border:1px solid #a5763d; border-radius:5px; box-shadow:inset 0 3px 5px #000d }
+.pips { position:absolute; inset:3px; display:flex; gap:3px }
+.pips i { flex:1; border-radius:3px; background:linear-gradient(#aff5ed,#36aeb2 46%,#157087); box-shadow:inset 0 1px #fff7,inset 0 -3px #001f3244 }
+.pips i.west { background:linear-gradient(#ffe4a6,#e5943a 46%,#a04d1b) }
+.lever,.was { position:absolute; top:-4px; bottom:-4px; width:8px; margin-left:-4px; border-radius:3px; background:linear-gradient(90deg,#75471e,#ffe1a2,#985621); border:1px solid #4e2e13; box-shadow:0 2px 4px #000c }
+.lever:after { content:''; position:absolute; left:50%; top:50%; translate:-50% -50%; width:15px; height:15px; border:2px solid #6d3b19; border-radius:50%; background:radial-gradient(circle at 40% 30%,#fff9ce,#df9e4d 50%,#784015 75%); box-shadow:0 2px 3px #0006 }
+.was { background:#fff8 }
+.bins { position:absolute; inset:auto 0 78.2%; display:flex; justify-content:space-between; padding:0 2.5% }
+.bin { position:relative; width:max(144px,40%); text-align:center; padding:2px; background:var(--wood) padding-box,var(--brass) border-box }
+.bin:last-child { background:var(--enamel) padding-box,var(--brass) border-box }
+.bin b { line-height:1; padding-bottom:2px }
+.bin>div,.gates { display:flex; gap:2px }
+.bin button,.gates button {
+  flex:1; border:1px solid #593311; background:linear-gradient(#fff2ce,#e6b975);
+  color:#421d09; font-weight:bold; padding:0; box-shadow:inset 0 1px #fffc,inset 0 -3px #81412255;
+}
+.bin button { font-size:1.32em }
+.bin button[aria-pressed=true],.gates button[aria-pressed=true] {
+  border-color:#ffe4a4; color:white; background:linear-gradient(#c75423,#852808);
+  box-shadow:inset 0 2px 3px #3007,inset 0 0 0 2px #71270b;
+}
+.bin:last-child button[aria-pressed=true] { background:linear-gradient(#108b93,#064854); box-shadow:inset 0 0 0 2px #0a3339 }
+[data-map=streams] .dam { width:91%; left:4.5%; bottom:79.7%; height:auto; padding:3px 6px; border:2px solid transparent; border-radius:8px; background:var(--enamel) padding-box,var(--brass) border-box }
+.gates { flex-wrap:wrap; margin-top:2px; gap:3px }
+.gates strong { padding-left:.3em; font-size:1.25em }
+.gates small { width:100%; font:600 clamp(12px,3.4cqw,15px) var(--text) }
+@container (height<710px) {
+  .bin b { font-size:12px }
+  .dam { font-size:13px }
+  .cistern>b { padding-block:2px }
 }
 
-/* The control deck and the valley share a width even beside the desktop ledger. */
-.console {
-  --valve-gap:5px;
-  --valve-height:clamp(48px,min(15cqw,7.2svh),74px);
-  --wheel-width:clamp(62px,min(20cqw,9.6svh),100px);
-  --trim:linear-gradient(#431f0e,#e3a156 23%,#ffdd95 36%,#ab622e 55%,#57311d 82%,#2e1611);
-  position:relative; color:var(--paper); isolation:isolate;
-  background:
-    var(--trim) top/100% 7px no-repeat,
-    var(--trim) bottom/100% 5px no-repeat,
-    radial-gradient(ellipse at 50% 0,#497168 0,transparent 65%),
-    repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 3px),
-    linear-gradient(#173e39,#092522);
-  box-shadow:inset 0 12px 16px #001714bd;
+/* The moving goods follow the same crossings at each size. */
+.bridge,.routes { position:absolute; inset:35.5% 0 auto; height:10.6% }
+.cross,.routes svg { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 2px 2px #170d05); overflow:visible }
+.cross path,.routes svg>path { stroke:currentColor; stroke-width:2.8; fill:none; stroke-linecap:round }
+.cross .head,.routes marker path { fill:currentColor; stroke:none }
+.wool,.way0 { color:#ffba65 }
+.flax,.way1 { color:#97e9ee }
+.way2 { color:#ffe8a2; stroke-dasharray:5 3 }
+.cross .empty { opacity:.72; stroke-dasharray:5 6 }
+.bridge .load { position:absolute; top:0; left:22.7%; display:flex; translate:-50% -5%; filter:drop-shadow(0 2px 1px #211309) }
+.bridge .load.east { left:77% }
+.bridge .load .bundle+.bundle { margin-left:-6px }
+.routes { inset:34.8% 6% auto; display:grid; height:9.3% }
+[data-map=confluence] .routes svg { height:78% }
+.loads { display:flex; justify-content:space-between; padding-inline:4%; position:relative; align-self:start }
+.cargo,.buffer,.works { font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:2px 5px }
+.buffer { position:absolute; justify-self:center; align-self:end; background:var(--wood) padding-box,var(--brass) border-box }
+.works { position:absolute; left:50%; translate:-50% -50%; top:54.8%; display:grid; padding:3px; width:23% }
+.works.stopped { background:#852915 }
+[data-map=streams] .routes { inset:33.5% 2% auto; height:10.2% }
+[data-map=streams] .loads { padding:0; justify-content:space-around }
+
+/* The bronze rim turns on the painted spindle. Its caption is part of
+   the same native button, including during keyboard play. */
+.actions { pointer-events:none; --size:clamp(50px,min(20cqw,9.5cqh),96px) }
+.actions button { pointer-events:auto; position:absolute; padding:0; color:var(--paper); font:700 clamp(14px,4cqw,18px)/1.1 var(--display); text-shadow:0 1px 2px #331607 }
+.actions button:not(#sign),#signText {
+  display:flex; align-items:center; justify-content:center; gap:4px; border:2px solid transparent;
+  border-radius:7px; box-shadow:var(--trim); background:var(--enamel) padding-box,var(--brass) border-box;
 }
-/* One casting from the curved tank walls down to the wheel pedestal.
-   The two renders share a footprint and each includes its own pipework. */
-.console:before {
-  content:""; position:absolute; inset-inline:0; pointer-events:none;
-  top:calc(-1 * (var(--drop) + var(--sill-height)));
-  bottom:calc(100% - var(--valve-gap) - var(--valve-height));
-  background:url(pieces/valve-body.webp) center/100% 100% no-repeat;
-  filter:drop-shadow(0 2px 1px #240803bb);
-}
-[data-map=streams] .console:before { background-image:url(pieces/valve-three.webp) }
-.actions {
-  display:grid; grid-template-columns:26% 42% 26%; justify-content:space-evenly;
-  align-items:end; position:relative; padding-top:var(--valve-gap);
-}
-.actions button { font:700 clamp(14px,4cqw,18px) var(--display); color:var(--paper) }
-.actions button:not(#sign) {
-  position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:6px;
-  padding:6px 3px; min-height:46px; margin-bottom:4px; border:2px solid transparent; border-radius:9px;
-  background:linear-gradient(#2c5d56,#123934) padding-box,
-    linear-gradient(135deg,#ffeab0,#a96935 38%,#fac782 58%,#7b4019) border-box;
-  box-shadow:inset 0 0 0 2px #102924,inset 0 3px 1px #acc1a278,0 3px 0 #351c0d,0 5px 5px #0007;
-  text-shadow:0 1px 2px #0008;
-}
-.actions svg { width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; color:#ffd692 }
-.actions #holdOrder[aria-pressed=true] {
-  background:linear-gradient(#102e29,#19463e) padding-box,linear-gradient(#ffe1a1,#d49541) border-box;
-  color:#ffdc8f; box-shadow:inset 0 3px 5px #051512,0 1px #8ea79866;
-}
+.actions button:not(#sign) { width:24%; top:calc(var(--hub) * var(--y)); translate:0 -18%; height:6% }
+#holdOrder { right:4% }
+#undo { left:4% }
+.actions button:disabled { opacity:.72; filter:saturate(.5) }
+.actions svg { width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; color:#ffd88c }
+.actions #holdOrder[aria-pressed=true] { color:#ffe3a3; box-shadow:inset 0 4px 7px #110f06,0 1px 2px #ffd892 }
 #sign {
-  display:grid; justify-items:center; grid-template-rows:var(--valve-height) auto;
-  border:0; padding:0; background:none; position:relative;
+  width:44%; left:28%; top:calc(var(--hub) * var(--y) - var(--size)/2); bottom:3.55%;
+  background:none; border:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
 }
+.wheel,.mount,.mount span { display:block; width:var(--size); height:var(--size); flex:none }
+.mount { pointer-events:none; filter:drop-shadow(0 2px 0 #653918) drop-shadow(0 3px 2px #140902d9) }
+.mount span { background:var(--rotor) center/contain no-repeat }
 #signText {
-  background:linear-gradient(#bc5023,#7b2513); color:#fff5d8; padding:5px 2px;
-  border:2px solid #eeb772; border-radius:6px; width:100%; position:relative;
-  box-shadow:inset 0 0 0 1px #6a2712,0 3px #421d10,0 4px 5px #001b16;
-  text-shadow:0 1px 2px #4b1008; line-height:1.15;
+  width:100%; background:linear-gradient(#c85b23,#84240b) padding-box,var(--brass) border-box;
+  height:4.1cqh; font-size:clamp(12px,min(3.65cqw,1.97cqh),18px); min-height:0; color:#fff5da; white-space:nowrap;
 }
-.wheel {
-  display:block; position:relative; margin-top:calc(-.12 * var(--valve-height));
-  width:var(--wheel-width); height:max(44px,calc(.72 * var(--wheel-width)));
-}
-.wheel .mount {
-  position:absolute; width:100%; aspect-ratio:1; top:50%; left:0; translate:0 -50%;
-  transform:scaleY(.54); pointer-events:none;
-  filter:drop-shadow(0 2px 0 #83421e) drop-shadow(0 2px 0 #48210b) drop-shadow(0 2px 1px #251307aa);
-}
-.wheel span { display:block; width:100%; height:100%; background:url(pieces/handwheel.svg) center/contain no-repeat }
-[data-map=streams] .wheel { margin-top:0 }
-[data-map=streams] .wheel span { background-image:url(pieces/handwheel-three.svg) }
-.wheel:after {
-  content:""; position:absolute; top:43%; left:50%; translate:-50% -50%;
-  width:19%; aspect-ratio:1.3; border-radius:50%; border:1px solid #673711;
-  background:radial-gradient(ellipse at 65% 25%,#fff7ce 4%,#e5aa5a 19%,#9d4f16 50%,#60270d 63%,#ffe694 72%,#703511);
-  box-shadow:0 2px 0 #49220a;
-}
-#sign:hover { outline:none }
-#sign:hover #signText { border-color:#ffe6ae }
-#sign:active .wheel { translate:0 2px }
+#sign:active .wheel { translate:0 1px }
+#sign:hover { outline:none; filter:brightness(1.12) }
 #filed {
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  padding:7px 3% 8px; color:#ffe5ad; font-size:clamp(12px,3.35cqw,15px); text-align:center;
+  position:absolute; bottom:0; height:3.15%; left:0; right:0; text-align:center;
+  display:grid; place-items:center; background:linear-gradient(#080f11c9,#101515f5);
+  color:#ffebba; font:600 clamp(12px,3.45cqw,16px)/1 var(--text); text-shadow:0 1px 1px black;
 }
-#filed:before,#filed:after { content:""; flex:1; height:1px; background:#bb9055a8; box-shadow:0 1px #061713 }
+[data-map=confluence] .actions { --size:clamp(44px,min(17cqw,7.23cqh),88px) }
+[data-map=streams] .actions { --size:clamp(52px,min(21cqw,10.6cqh),100px) }

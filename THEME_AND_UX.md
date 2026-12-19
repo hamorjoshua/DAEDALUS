@@ -1,10 +1,10 @@
 # The Two Falls · Valley
 
-Three releases occupy the valley at the same time. The upper sheds show the pending release due two days from now. The looms cross the preceding release’s bales to make tomorrow’s cloth. The lower cisterns receive today’s delivery. The dashed marks on the pools show head before work. The painted water shows what remains after work. Both banks share a ten-head scale because five carriers can go east. The bridge carries the previous release’s bales across the river. On signing, the cisterns drain completely and stay empty until the next head arrives from the looms. Bales cross and new water enters at the sheds.
+Three releases occupy the valley at the same time. The upper sheds show the pending release due two days from now. The looms cross the preceding release’s bales to make tomorrow’s cloth. The lower cisterns receive today’s delivery. Water levels and droplet counts show head arriving before work. Subtract the red badge to see how much head continues downstream. Both banks share a ten-head scale because five carriers can go east. The bridge carries the previous release’s bales across the river. On signing, the cisterns drain completely and stay empty until the next head arrives from the looms. Bales cross and new water enters at the sheds.
 
 Choose a west split by tapping or sliding between the three positions. Tap the input counts to change wool and flax together. Zero on one side forces two on the other. Storage is a separate order costing three funds. Only one order can be filed at once. Hold restores the filed settings.
 
-The red line marks need, the dashed line shows the new release’s arrival, and a pale dotted line shows the same day under Hold. Read the lamps for consecutive misses. Check the delivery ledger for exact head, cloth, service and exports. It stops at a terminal loss. Signing day 24 settles days 25 and 26 automatically.
+Red ticks on each cistern mark how much water the town needs. Choose **Demand** next to the day counter to check upcoming water and cloth requirements below the board. Read the lamps for consecutive misses. Check the delivery ledger for exact head, cloth, service and exports. It stops at a terminal loss. Signing day 24 settles days 25 and 26 automatically.
 
 ## Check the channel
 

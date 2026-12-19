@@ -26,9 +26,9 @@ The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including th
 
 ## Board playback
 
-The town schedules and ledger show today at the bottom. When you sign, each day slides down one place. The new forecast date enters at the top, and the two towns move together in the delivery table.
+Use **Demand** beside the day counter to jump to the town schedules below the board and ledger. **Back to board** returns to the controls. The town schedules and ledger show today at the bottom. When you sign, each day slides down one place. The new forecast date enters at the top, and the towns move together in the delivery table.
 
-Open the title screen to choose Normal, Half speed or Instant. Tap anywhere during a turn or press Escape to skip. The system’s reduced motion setting takes precedence. The games share the preference on the same origin. Each standalone checkout includes the shared step runner in `steps.mjs` and text-free artwork in `pieces/`.
+Open the title screen to choose Normal, Half speed or Instant. Tap anywhere during a turn or press Escape to skip. The system’s reduced motion setting takes precedence. The games share the preference on the same origin. Each standalone checkout includes the shared step runner in `steps.mjs` and the animated artwork in `pieces/`. Each valley painting includes its pipework and valve housing.
 
 Run `python tools/check_board.py` with Python Playwright and Chromium installed to check the board at phone and desktop widths, signing, interruptions and reduced motion. The check serves this checkout on a temporary loopback port and uses an isolated browser session.
 

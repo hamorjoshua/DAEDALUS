@@ -37,38 +37,44 @@ def check(browser, url):
         page.click('#intro .primary')
         expect(page.locator('.actions #sign .wheel')).to_be_visible()
         page.evaluate('document.fonts.ready')
-        # The three-bank junction and wheel have their own artwork.
-        body, wheel = page.locator('.console').evaluate("""panel => [
-            getComputedStyle(panel, '::before').backgroundImage,
-            getComputedStyle(panel.querySelector('.mount span')).backgroundImage
-        ]""")
-        if name == 'streams':
-            assert 'valve-three.webp' in body and 'handwheel-three.svg' in wheel
-        else:
-            assert 'valve-body.webp' in body and 'handwheel.svg' in wheel
-        for width, height in ((320, 690), (1280, 900), (390, 844)):
+        # Centers of the spindles and the openings in the three paintings.
+        hub, columns, rows = {
+            'falls': (1549, [201, 683], [486, 931, 1249]),
+            'confluence': (1577, [198, 686], [484, 912, 1282]),
+            'streams': (1510, [162, 444, 724], [458, 906, 1193])
+        }[name]
+        wheel = 'wheel-three' if name == 'streams' else 'wheel'
+        expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
+        expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.webp")')
+        for width, height in ((320, 667), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
-            # Each render starts at the stone sill directly below the water.
-            # Keep the mounts centered on their respective tank walls.
-            assert page.locator('.console').evaluate("""panel => {
-                const base = panel.getBoundingClientRect();
-                const wheel = panel.querySelector('.wheel').getBoundingClientRect();
-                const pipe = getComputedStyle(panel, '::before');
-                const sill = base.top + parseFloat(pipe.top);
-                const tanks = [...document.querySelectorAll('.cistern .tank')];
-                const x = tanks.length === 3 ? [.185, .5, .815] : [.25, .75];
+            assert page.evaluate("""([hub, columns, rows]) => {
+                const rect = s => document.querySelector(s).getBoundingClientRect();
+                const art = rect('#valley'), wheel = rect('.wheel');
+                const x = n => art.left + n * art.width / 887;
+                const y = n => art.top + n * art.height / 1774;
+                const openings = [...document.querySelectorAll('.pool,.well')];
                 return wheel.width >= 44 && wheel.height >= 44 &&
-                    Math.abs(wheel.left + wheel.width / 2 - base.left - base.width / 2) < 1 &&
-                    wheel.top + wheel.height / 2 > base.top &&
-                    panel.querySelector('#signText').getBoundingClientRect().bottom <= innerHeight &&
-                    tanks.length === x.length && tanks.every((tank, i) => {
-                        const t = tank.getBoundingClientRect();
-                        const water = tank.querySelector('.well').getBoundingClientRect();
-                        return t.bottom <= base.top && Math.abs(sill - water.bottom) < 1 &&
-                            Math.abs(t.left + t.width / 2 - base.left - x[i] * base.width) < 2;
+                    Math.abs(wheel.left + wheel.width / 2 - x(443.5)) < 1 &&
+                    Math.abs(wheel.top + wheel.height / 2 - y(hub)) < 1 &&
+                    rect('#signText').bottom <= rect('#filed').top &&
+                    rect('#filed').bottom <= innerHeight &&
+                    rect('#demand-calendar').top >= rect('.play').bottom &&
+                    rect('.buffer,.bridge').bottom <= rect('.weaving .tag').top &&
+                    rect('.bins,.gates').bottom <= rect('.upper .tag').top &&
+                    openings.length === columns.length * rows.length &&
+                    openings.every((opening, i) => {
+                        const b = opening.getBoundingClientRect();
+                        return Math.abs(b.left + b.width / 2 - x(columns[i % columns.length])) < 1 &&
+                            Math.abs(b.top - y(rows[Math.floor(i / columns.length)])) < 1;
                     });
-            }"""), (name, width, height)
+            }""", [hub, columns, rows]), (name, width, height)
+        page.click('#clock a')
+        expect(page.locator('#requirements')).to_be_in_viewport()
+        expect(page.locator('#requirements .needs')).to_have_count(len(columns))
+        page.click('#demand-calendar a')
+        expect(page.locator('#cover')).to_be_in_viewport()
         plan = page.evaluate("""async name => {
             const {scenario} = await import('./tools/balance/game.mjs');
             const {verifiedPlan} = await import('./tools/balance/verify.mjs');

@@ -16,7 +16,7 @@ export function routeView(state){
     return `<path d="${d}" class="way${from}" marker-end="url(#tip${from})"/>`;
   });
   const markers=map.routes.map(({from})=>`<marker id="tip${from}" refX="5" refY="3"
-    markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6Z" class="way${from}"/></marker>`);
+    markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" class="way${from}"/></marker>`);
   const loads=map.banks.map((name,i)=>`<span class="cargo">${name} ${state.upper[i].sacks??state.upper[i].bales}</span>`).join('');
   const note=map.yard?`Yard · ${state.yard.join(' / ')}`:`Lock +1 day · ${state.lock.sacks} → West`;
   return `<div class="routes"><svg aria-hidden="true" viewBox="0 0 300 52" preserveAspectRatio="none">

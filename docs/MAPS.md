@@ -4,7 +4,7 @@ All three maps are playable from the title screen and the Campaign menu. Each us
 
 ## Playing the three valleys
 
-**The Two Falls** keeps the [original rules](../DESIGN.md) and the same demand clocks, orders, service targets and settlement. The rebuilt painting and separate valve use the same controls as the other maps.
+**The Two Falls** keeps the [original rules](../DESIGN.md) and the same demand clocks, orders, service targets and settlement. Water flows from the alpine sheds, past the crossing and looms, to the two towns.
 
 **The Confluence** pairs one bale from each bank to make a bolt. The yard keeps up to one unmatched bale on each side. Each bank has room for one bale on one or two carriers, two on three or more. Fibre still costs one head per bale and unused fibre remains in raw stock up to four. The ferry makes a 4/2 split less productive than 3/3.
 
@@ -30,7 +30,11 @@ Both new maps passed all 1,281,280 Standard seeds each. In the 480-seed sample f
 
 ## Artwork and playback
 
-Each map uses a 1024 × 1536 painting. Each town’s schedule sits above its cistern. Curved bronze plates anchor the outlets to the stone below the waterline. On The Two Falls and The Confluence, two copper pipes feed the valve between **Undo** and **Hold**. The Three Streams has its own three-spoke wheel and valve assembly. All three pipes meet at a single junction above that wheel.
+Each valley is one 887 × 1774 painting, from the skyline down to the sign-off wheel. The cistern walls, brass rims, pipes and valve housing share the same light and perspective. The Three Streams has a three-way junction and its own three-spoke wheel. The Two Falls and The Confluence have two pipes and a five-spoke wheel.
+
+The water, inventory and rotating handwheel line up with openings in the painting. The coordinates in [atlas.css](../atlas.css) use the painting’s original pixel dimensions. When replacing a painting, check the window edges and spindle centers at phone and desktop sizes with [check_maps.py](../tools/check_maps.py).
+
+Choose **Demand** beside the day counter to see all town calendars below the board. The bottom row is today. Red figures indicate a forecast shortage. **Back to board** returns to the controls.
 
 The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. The handwheel turns on a fixed valve body, then the cisterns drain completely and stay empty until the next water arrives.
 

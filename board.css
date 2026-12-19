@@ -4,29 +4,31 @@
   font-weight:700;
   font-display:swap;
 }
+@font-face {
+  font-family:'Source Sans'; src:url(fonts/sourcesans3.woff2) format('woff2');
+  font-weight:200 900; font-display:swap;
+}
 :root {
   --display:'Bitter',Georgia,serif;
-  --text:'Trebuchet MS',system-ui,sans-serif;
-  --ink:#26352c;
-  --paper:#ebe5d2;
-  --edge:#b29b78;
-  --accent:#914223;
-  --night:#13221e;
-  --desk:#324338;
-  --gold:#ffcd83;
+  --text:'Source Sans',system-ui,sans-serif; --paper:#fff3d5; --ink:#342216;
+  --night:#0c292c; --gold:#ffdc99; --accent:#984321; --edge:#cdae75;
+  --inset:env(safe-area-inset-top,0px); --mast:calc(76px + var(--inset));
+}
+@media (display-mode:standalone) and (orientation:portrait) {
+  :root { --inset:calc(env(safe-area-inset-top,0px) + 12px) }
 }
 * { box-sizing:border-box }
 [hidden],p:empty { display:none!important }
 body {
-  margin:0; color:var(--ink); background:var(--night);
+  margin:0; min-height:100dvh; color:var(--ink); background:radial-gradient(ellipse at top,#294744,#151f20 75%) fixed;
   font:15px/1.35 var(--text); font-variant-numeric:lining-nums tabular-nums;
 }
-main { margin:auto; background:var(--paper); max-width:560px; box-shadow:0 6px 40px #0006 }
+main { margin:auto; background:var(--paper); width:min(100%,clamp(370px,52svh,520px)); box-shadow:0 6px 40px #0006 }
 header,.line { display:flex; align-items:center; justify-content:space-between; gap:6px }
-header { background:var(--night); padding:3px 8px; color:var(--paper) }
+header { background:var(--night); height:calc(47px + var(--inset)); padding:var(--inset) 8px 0; color:var(--paper) }
 header button { border-color:transparent; padding:4px 6px; background:none; color:inherit; font:700 14px var(--display) }
 #cover { display:flex; align-items:center; gap:7px; font-size:clamp(16px,4.9vw,21px); text-align:left }
-#cover img { width:27px }
+#cover img { width:27px; filter:drop-shadow(0 2px 1px #0007) }
 header button:last-child { color:var(--gold); margin-left:auto }
 header button:last-child:after { content:' ⌄' }
 h1,h2,h3,p { margin:.55em 0 }
@@ -48,15 +50,14 @@ dialog::backdrop { background:color-mix(in srgb,var(--night) 78%,transparent); b
 dialog button { margin:3px 0 }
 dialog>button,dialog section>button { width:100% }
 #intro { padding:0; text-align:center; width:min(92vw,540px); color:var(--paper); background:var(--night); border:1px solid var(--gold) }
-#intro p { padding:0 8%; margin:15px 0; font-size:16px; line-height:1.5 }
+#intro p { padding:0 6%; margin:10px auto; font-size:16px; line-height:1.35 }
 #intro button { margin:0 0 24px; width:78%; border:1px solid var(--gold); background:var(--gold); color:var(--night); min-height:52px }
 .painting {
-  background:linear-gradient(transparent 35%,var(--night)),url(scene.webp) 73% center/cover;
-  height:clamp(138px,34vh,340px); display:flex; flex-direction:column; justify-content:flex-end; padding:0 10px;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:0 10px;
 }
 #intro .tip { font-size:14px; color:var(--gold) }
 .painting span { letter-spacing:.34em; font:bold 14px Arial; color:var(--gold); text-shadow:0 1px 4px black }
-.painting h1 { font:700 clamp(34px,9vw,52px)/1 var(--display); margin:10px auto 0; text-shadow:0 2px 8px #0009 }
+.painting h1 { font:700 clamp(25px,7.4vw,46px)/1 var(--display); margin:10px auto 0; text-shadow:0 2px 8px #0009 }
 #skip { position:fixed; z-index:200; bottom:8%; left:50%; transform:translateX(-50%); color:white; background:var(--night); border-color:var(--gold) }
 .flying { position:fixed; pointer-events:none; z-index:120; margin:0; filter:drop-shadow(0 3px 3px #0006) }
 .dragging { pointer-events:none; position:fixed; z-index:150; transform:translate(-50%,-75%); background:var(--night); color:var(--gold); padding:6px 12px; border-radius:4px }
@@ -71,64 +72,12 @@ td,th { padding:5px 1px; border-bottom:1px solid var(--edge) }
   header button:last-child { font-size:13px }
 }
 @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important } }
-:root { --night:#0b302f; --paper:#fff5d9; --accent:#9d371b }
-body { min-height:100dvh; background:radial-gradient(ellipse at top,#28514a,#081f1f) fixed }
-#clock { background:var(--night); color:#ffe3a0; padding:4px 12px 8px; font:bold 16px var(--display) }
-#cash:before { content:''; display:inline-block; width:12px; height:12px; border-radius:100%; margin-right:4px; background:#f6b84b; border:2px ridge #ffe39a }
-#valley {
-  background:#3f766b url(falls.webp) center/100% 100% no-repeat;
-  padding:12px 3% 9px; display:flex; flex-direction:column; justify-content:space-between;
-  font-size:13px; text-align:center;
-}
-.dam,.tag,.bin b,.plaque {
-  background:linear-gradient(#204b43,#0b332fe8); color:#fff5df; border:1px solid #ffc370;
-  box-shadow:0 2px 0 #401908,0 3px 7px #0007; border-radius:5px;
-}
-.dam { margin:0 auto; padding:4px 7px 6px; font:bold 14px var(--display) }
-.bin>div { display:flex; background:#542b17; border-radius:6px; padding:2px; gap:1px; margin-top:4px }
-.bin button { padding:0; flex:1; font:bold 18px var(--display); color:#391e10; border:1px solid #522812; background:linear-gradient(#ffe6a3,#d89651); box-shadow:inset 0 -3px #81412288 }
-.bin button[aria-pressed=true] { background:radial-gradient(circle at 50% 30%,#d3602d,#82210e 70%); color:white; border:2px solid #ffdd8f; box-shadow:0 1px 4px black; border-radius:50% }
-.bin:nth-child(2) button[aria-pressed=true] { background:radial-gradient(#0a7082,#083848) }
-.banks { display:flex; justify-content:space-between; align-items:center }
-.bin { width:42%; min-width:140px }
-.bin b,.tag { display:inline-block; font:700 14px var(--display); padding:4px 11px }
-.bin b { padding:3px 12px 9px; margin-bottom:-10px; background:#853316 }
-.bin:nth-child(2) b { background:#0a4956 }
-.tag { margin-bottom:5px; padding:3px 13px; background:#542a15; color:#ffe6b1; font-size:13px; border-radius:18px }
-.plaque { width:39%; padding:5px 1px 8px; position:relative; font-weight:600; font-size:clamp(11px,3.2vw,14px) }
-.plaque b { display:block; font:bold 14px var(--display); margin-bottom:2px }
-.stream { position:absolute; overflow:hidden }
-.stream:after { content:''; display:block; height:100% }
-.cistern {
-  background:linear-gradient(#ffefd3,#f1cc8e); border:2px solid #754226; border-radius:7px;
-  box-shadow:inset 0 0 0 2px #ffeaac,0 3px 0 #4b2717; padding:5px 5px 3px; width:46%;
-}
-.cistern b { display:flex; align-items:center; justify-content:space-around; font:700 clamp(12px,3.5vw,16px) var(--display) }
-.lamps { display:flex; gap:2px }
-.lamps i { width:9px; height:9px; border-radius:50%; background:#573f2c; box-shadow:inset 0 1px 3px black,0 1px #fff }
-.lamps .on { background:#ff4109; box-shadow:0 0 4px #ff5100,inset 0 2px #ffb951 }
-.readout { display:flex; justify-content:center; gap:7%; text-align:left; padding:4px 0 2px; line-height:1.25; font-weight:600 }
-.readout span,.readout strong { display:block }
-.readout strong { color:#076453; font:bold 15px var(--display) }
-.missed strong { color:#a02410 }
-.tank { border:3px ridge #c68c4b; background:linear-gradient(90deg,#253936,#487069,#253936); width:30%; min-height:54px; position:relative; border-radius:4px 4px 11px 11px; overflow:hidden }
-.level,.tank i { position:absolute; width:100%; bottom:0; left:0 }
-.level { background:linear-gradient(90deg,#00859d,#53dbe1,#068caa); box-shadow:inset 0 2px #cefaff; transform-origin:bottom }
-.tank .need { height:2px; background:#ff793f }
-.tank .future { border-top:2px dashed #ffe775 }
-.tank .ghost { width:7px; border-top:3px solid white }
-.arrival { font-size:12px; font-weight:bold; margin-bottom:3px }
-.cistern button,.store { width:100%; background:#ffedc6; border-color:#ae7b4a; color:#653519; padding:0 3px }
-.store { display:flex; align-items:center; min-height:44px; justify-content:space-around; font-size:12px }
-meter { width:30% }
-.cistern button[aria-pressed=true] { background:#723013; color:white }
-.bolt,.bundle { display:inline-block; content:''; vertical-align:middle; margin-right:6px; background:url(wheel.svg) center/contain no-repeat; width:27px; height:27px }
-.bolt,.bundle { background:url(goods.svg) right/200% auto; width:32px; height:32px }
+#cash:before { content:''; display:inline-block; width:9px; height:9px; border-radius:100%; margin-right:4px; vertical-align:middle; background:#f6b84b; border:2px ridge #ffe39a }
 #towns:not(:empty),#forecast { display:flex; justify-content:space-evenly; text-align:center; padding:9px 3px; font-size:12px }
 #forecast b { display:block; font:700 18px var(--display) }
 /* Reserve the comparison line so clearing a draft doesn't lift the ledger. */
 #forecast .comparison { display:block; min-height:1lh }
-#hold { min-height:2lh }
+#hold { min-height:2lh; padding-inline:6px }
 #calendar { padding:5px 12px 0 }
 /* Only the dated rows move. Hold the headings and the frame still, even at season's end. */
 .days { display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; height:calc(var(--rows) * var(--row-height)) }
@@ -148,157 +97,51 @@ meter { width:30% }
 #supply { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; text-align:center }
 #supply small { display:block }
 #supply [aria-current] { background:var(--night); color:white }
-#deal { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
 @media (min-width:880px) {
-  main { max-width:1050px }
-  .play { display:grid; grid-template-columns:55% 1fr }
-  .desk { min-width:0 }
+  main { width:min(100%,calc(490px + 51svh),1020px) }
+  .play { display:grid; grid-template-columns:clamp(370px,51svh,530px) minmax(0,1fr) }
+  .desk { min-width:0; border-left:3px ridge #ae8044 }
   #calendar { padding:20px }
   #forecast { font-size:14px }
   #forecast b { font-size:22px }
-}
-.bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,.bolt,.bundle {
-  content:''; display:inline-block; width:24px; height:24px; margin:-5px 4px -4px 0; vertical-align:middle;
-  background:url(mill.webp) 0 0/300% 300% no-repeat;
-}
-.bin:nth-child(2) b:before { background-position:50% 0 }
-.mill b:before,.bundle { background-position:100% 0 }
-.loom b:before,.cistern .goods b:before,.bolt { background-position:0 50% }
-@media(max-width:360px) {
-  .mill b:before,.loom b:before { width:18px; height:18px }
-}
-.plaque { padding-bottom:10px }
-.dam b:before,.cistern button:before {
-  content:''; display:inline-block; width:24px; height:24px; vertical-align:middle;
-  margin:-4px 4px -2px 0; background:url(mill.webp) 50% 100%/300% 300% no-repeat;
-}
-.cistern button:before { background-position:0 100% }
-.plain .dam b:before,.plain .cistern button:before { width:0 }
-.plain .bundle,.plain .bolt { background:url(goods.svg) 100% 0/200% 100% }
-#towns:not(:empty) { font-size:15px }
-#calendar .miss { color:#932d10 }
-@media(min-width:880px) {
   #deliveries { margin-top:15px }
   #deliveries table { font-size:14px }
   #deliveries thead,#deliveries .shaded { background:#ddc59655 }
 }
-#valley { position:relative; isolation:isolate }
-.rack i { display:inline-block; width:12px; height:14px; background:url(mill.webp) 0 50%/300% 300%; vertical-align:middle; margin-left:-2px }
-@media(max-width:390px) { .rack i { display:none } }
 #intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
 #intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
-#skip { bottom:12px }
-.flying { line-height:1 }
-.tag { background:transparent url(pieces/sign.webp) center/100% 100% no-repeat; border:0; box-shadow:none; color:#ffedd1; padding:6px 22px; border-radius:0; text-shadow:0 1px 2px #351907 }
-.bridge { width:53%; height:42px; position:relative; margin:auto; display:flex; align-items:center; justify-content:space-around; background:url(pieces/bridge.webp) center/100% 100% no-repeat }
-.bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
-.bridge>span { display:flex; filter:drop-shadow(0 2px 2px #160e06); margin-top:-7px }
-.tank { background:transparent url(pieces/cistern.webp) center/100% 100% no-repeat; border:none; border-radius:0; overflow:visible }
-.tank .well { position:absolute; inset:14% 16% var(--sill-height); overflow:hidden; border-radius:16px 16px 3px 3px }
-.lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
-.lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
-.level,.stream:after { background:#007598 url(pieces/water.webp) center/100% 100%; opacity:.95 }
-.plain .tag,.plain .bridge { background:#683316; border:1px solid #aa7139 }
-.plain .lamps i { background:#6e4532 }
-.plain .lamps .on { background:#fa5721 }
-.plain .tank { background:#164749; border:2px solid #875a2c }
-.plain .bridge .bundle { background:#dfc284; border:2px solid #70451f }
-#valley { gap:4px; padding:9px 3% 12px }
-.stage { position:relative; display:flex; flex-direction:column; justify-content:center }
-.stage .tag { align-self:center; font-size:14px; margin:0 0 -7px; z-index:1 }
-.tag .date { display:inline-block; min-width:2ch; text-align:left }
-.plaque { width:36%; padding:0; background:none; border:none; box-shadow:none; text-align:center; display:flex; flex-direction:column; align-items:center }
-.plaque b,.plaque small,.arrival,.cistern>b,.readout>div+div { background:#fff2cde8; color:#321e12; border-radius:3px; box-shadow:0 1px 3px #240b0477; padding:2px 5px }
-.plaque b { z-index:1; margin:-7px 0 0; line-height:1.35 }
-.plaque small { font-size:clamp(11px,3.15vw,14px); font-weight:700; margin-top:-2px; padding-top:0 }
-.pool { width:82%; height:clamp(49px,10vw,71px); position:relative; background:#0a313399; border-radius:50% 50% 20% 20% / 10% 10% 24% 24%; overflow:hidden; box-shadow:0 0 0 1px #fed88699,inset 0 1px 4px #041317 }
-.pool .stream { bottom:0; width:100%; left:0; border:0; border-radius:0; background:transparent }
-.pool .stream:after { width:100%; box-shadow:inset 0 1px #ceffff }
-.bridge { margin:-8px auto -4px; height:clamp(32px,7vw,54px) }
-.cistern { background:none; border:none; box-shadow:none; padding:0; width:47% }
-.cistern>b { padding:1px 3px }
-.cistern .tank { min-height:68px; width:45% }
-.readout { gap:1%; align-items:center }
-.readout>div+div { font-size:clamp(11px,3vw,14px); padding:3px; white-space:nowrap }
-.arrival,.store { background:#fff0cfdd; padding:2px; font-size:12px }
-.tank .future { filter:drop-shadow(0 1px #164144) }
-.tank .ghost { left:0; width:100%; opacity:.7; border-top:2px dotted white }
-.cistern button,.store { backdrop-filter:blur(3px); font:bold 15px var(--display) }
-.stage:last-child .tag { margin:0 0 3px }
-.tank .future { border-color:#fff081; transform:translateY(-1px) }
-.tank .ghost { border-top-color:#bbfcff; width:90%; left:5%; transform:translateY(1px) }
-.playing .future,.playing .ghost { opacity:0 }
-
 /* Carry the header colour into the iOS status area, with no rubber-band pull past the top or bottom of the page. */
 html { background:var(--night) }
 html, body { overscroll-behavior:none }
 body::before { content:''; position:fixed; z-index:9; inset:0 0 auto; height:env(safe-area-inset-top); background:var(--night); pointer-events:none }
-header { padding-top:calc(env(safe-area-inset-top) + 10px) }
-@media (display-mode: standalone) and (max-width: 760px) and (orientation: portrait) {
-  body::before { height:calc(env(safe-area-inset-top) + 12px) }
-}
-
-/* The split dial: one lever across today's carriers. It stops at 2 and 4 west, the only legal splits. */
-.dial { display:flex; align-items:center; gap:8px; margin-top:5px; touch-action:none; cursor:ew-resize; border-radius:6px; outline-offset:3px }
-.dial .side { display:grid; min-width:38px; font:bold 11px var(--display); letter-spacing:.04em; text-transform:uppercase; opacity:.9 }
-.dial .side b { font-size:22px; line-height:1 }
-.dial .track { position:relative; flex:1; min-width:170px; height:38px; border-radius:7px; background:#542b17; box-shadow:inset 0 2px 5px #0009 }
-.dial .pips { position:absolute; inset:5px 0; display:flex }
-.dial .pips i { flex:1; margin:0 2px; border-radius:4px; box-shadow:inset 0 -3px #0004 }
-.dial .pips .west { background:linear-gradient(#ffd27a,#d3602d) }
-.dial .pips .east { background:linear-gradient(#9fe3ea,#0a7082) }
-.dam .dial b:before { content:none }
-.dial .lever,.dial .was { position:absolute; top:-6px; bottom:-6px; width:8px; margin-left:-4px; border-radius:4px }
-.dial .lever { background:linear-gradient(90deg,#fff3cf,#c48a3c); border:2px solid #391e10; box-shadow:0 2px 6px #000a; transition:left .12s ease-out }
-.dial .lever::after { content:''; position:absolute; left:50%; top:-9px; width:16px; height:16px; margin-left:-8px; border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,#fff3cf,#c48a3c 70%); border:2px solid #391e10 }
-.dial .was { background:#fff8; width:4px; margin-left:-2px }
-.dial:focus-visible { outline:2px solid #ffdd8f }
-@media (prefers-reduced-motion: reduce) { .dial .lever { transition:none } }
-
-/* The crossing: two straight arrows in an X, starting under each label, carry each bank's bales to the other bank's loom. */
-.bridge { display:block; width:100%; height:72px; margin:4px auto -2px }
-.bridge .cross { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 1px 2px #000c) }
-.bridge .cross path { fill:none; stroke-width:6; stroke-linecap:round }
-.bridge .cross .wool { stroke:#e0703a } .bridge .cross .flax { stroke:#2aa3b3 }
-.bridge .cross .head { stroke:none }
-.bridge .cross .wool.head { fill:#e0703a } .bridge .cross .flax.head { fill:#2aa3b3 }
-.bridge .cross .empty { stroke-dasharray:4 7; opacity:.7 }
-.bridge .load { position:absolute; top:0; display:flex; align-items:center; gap:2px; margin:0; filter:none }
-.bridge .load.west { left:0 } .bridge .load.east { right:0; flex-direction:row-reverse }
-.bridge .load .bundle { width:20px; height:20px }
-/* Stack the bales so two still leave room for both labels. */
-.bridge .load.west .bundle+.bundle { margin-left:-13px } .bridge .load.east .bundle+.bundle { margin-right:-13px }
-/* Head left sits in the middle of the vessel; what was used hangs beside it, toward the falls. */
-.vessel { width:82%; position:relative; display:flex; flex-direction:column; align-items:center; margin-top:4px }
-.vessel .pool { width:100% }
-.n-head { display:inline-block; min-width:22px; padding:0 5px; background:#0a3133; color:#ceffff; border:1.5px solid #8fe9f0; border-radius:11px; font:bold 15px/19px var(--display); text-align:center; box-shadow:0 1px 3px #041317aa }
-.n-used { display:inline-block; min-width:26px; padding:3px 5px; background:#b3261e; color:#fff; border-radius:9px; font:bold 14px/16px var(--display); text-align:center; box-shadow:0 1px 3px #240b0477 }
-.n-count { display:inline-block; min-width:24px; padding:2px 6px; background:#fff2cde8; color:#321e12; border-radius:9px; font:bold 16px/20px var(--display); text-align:center; box-shadow:0 1px 3px #240b0477 }
-.vessel .n-head { position:absolute; top:50%; left:50%; translate:-50% -50%; z-index:2 }
-.vessel .n-used { position:absolute; top:50%; translate:0 -50%; z-index:2 }
-.n-used[data-none] { visibility:hidden }
-.west .vessel .n-used { left:calc(100% + 4px) }
-.east .vessel .n-used { right:calc(100% + 4px) }
-/* The count and its goods are separate: a number, then the icon and word. */
-.goods { display:flex; align-items:center; gap:4px; margin-top:-7px; z-index:1; position:relative }
-.plaque .goods b { margin:0 }
-/* The delivery count stays centered in its tank. */
-.cistern .tank .n-head { position:absolute; top:50%; left:50%; translate:-50% -50%; z-index:2 }
-.readout>div.goods { background:none; box-shadow:none; padding:0; margin:0; gap:4px; white-space:nowrap }
-.cistern .goods b { display:inline-flex; align-items:center; background:#fff2cde8; color:#321e12; border-radius:3px; box-shadow:0 1px 3px #240b0477; padding:2px 5px; font:bold 14px var(--display) }
-.cistern .readout { flex-direction:column-reverse; align-items:center; gap:0; padding:0; margin-top:3px }
-.cistern .tank { width:55% }
-.needs .days { --rows:3; --row-height:calc(1.3em + 1px); line-height:1.3 }
-.needs .days>div { border-top:1px dashed #b5895a88 }
-.needs .days>div:last-child { color:#fff6df }
 #tanks { display:flex; gap:6px; padding:6px 8px 2px }
 #tanks>* { flex:1; min-height:44px; background:#ffedc6; border:1px solid #ae7b4a; color:#653519; border-radius:4px; font:bold 15px var(--display) }
-#tanks .store { display:flex; align-items:center; justify-content:space-around; font-size:13px }
+#tanks .store { display:flex; align-items:center; justify-content:space-evenly; font-size:13px }
 #tanks button[aria-pressed=true] { background:#723013; color:white }
 /* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
 #skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
-/* The cloth count sits against the tank. */
-.cistern .readout>div.goods { margin-bottom:-9px; position:relative; z-index:1 }
-.needs { font-size:clamp(10px,3vw,12px); font-weight:bold; border-radius:0 0 4px 4px; background:#2b1a10d9; color:#ffe9c2; border:1px solid #b5895a; padding:3px 4px }
-.needs .short { color:#ff8f7d }
+
+#clock {
+  background:var(--night); height:29px; padding:0 12px 5px; color:var(--gold); font:700 clamp(12px,3.4vw,15px) var(--text);
+}
+#clock a { color:#faefd7; text-decoration:none; padding:5px 0; font-weight:600 }
+.board { background:var(--night); min-width:0 }
+#towns:not(:empty) { font-size:15px; color:var(--paper) }
+#calendar .miss { color:#932d10 }
+.desk,#demand-calendar { background:linear-gradient(105deg,#dac09244,transparent 40%,#fff3),var(--paper) }
+#demand-calendar { border-top:3px ridge #b5894e; padding:10px 12px max(20px,env(safe-area-inset-bottom)) }
+#demand-calendar a { color:var(--accent); padding-block:10px; font-weight:700 }
+#requirements { display:flex; gap:6px; margin:4px 0 14px }
+.needs { flex:1; background:#fffaf1; border:1px solid var(--edge); text-align:center; overflow:hidden; border-radius:5px }
+.needs b { display:block; background:var(--night); color:var(--gold); padding:4px; font:700 14px var(--display) }
+.needs .days { --rows:3; --row-height:2em; font-size:clamp(11px,3.4vw,15px); line-height:1.95; font-weight:600 }
+.needs .days>div { border-top:1px dashed #bc9855aa }
+.needs .days>div:last-child { background:#f2dbab; font-weight:700 }
+.short { color:#a62d0a; font-weight:800 }
+[data-map=streams] .needs .days { --rows:4; font-size:clamp(11px,3.1vw,15px) }
+[data-map=streams] #deliveries .days { --rows:12 }
+[data-map=streams] #calendar .days { background:none }
+[data-map=streams] #tanks>* { font-size:13px; flex-wrap:wrap }
+meter { width:26% }
+#atlas,#deal,.painting,.tip-settings button { font-family:var(--display) }
+@media(max-width:360px){ #clock { padding-inline:7px; gap:3px } }

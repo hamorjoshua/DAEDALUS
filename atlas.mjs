@@ -36,6 +36,7 @@ export function installAtlas(start){
   document.body.dataset.map=map.id;
   document.title=map.name+' · Daedalus';
   byId('mapName').textContent=map.name;
+  if(map.id==='streams')byId('cover').querySelector('img').src='pieces/wheel-three.webp';
   const seed=Number(params.get('seed'));
   if(Number.isInteger(seed)&&seed>=0&&seed<catalogSize)byId('seed').value=seed;
   const setup=byId('mapChoice'),tiers=byId('level');
@@ -53,6 +54,7 @@ export function installAtlas(start){
   };
   function navigate(id,tier){
     const url=new URL(location.href);
+    url.hash='';
     url.search=new URLSearchParams({map:id,level:tier,seed:byId('seed').value});
     try{
       sessionStorage.setItem(location.pathname+'-entered','yes');
