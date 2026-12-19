@@ -79,6 +79,7 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 ## Board and demand
 
 - Space the three rows evenly. The middle row sits halfway between the sheds and the towns, so the gap above it matches the gap above Delivery.
+- Hang every day caption the same distance above its row: centred 32 painting units above the roofs (`--caption` in atlas.css). Keep the bale gates, the Streams gate panel, the Falls bridge and the Streams lock sign clear of the caption rather than moving a caption for them.
 - Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Mark West's additional day on Three Streams.
 - Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps. Keep the split, gate, feed and storage actions discoverable.
 - Keep all town demand calendars together below the entire board, signing controls and ledger, off the initial play screen. **Demand** beside the day counter jumps there. **Back to board** returns to play. Keep today's row at the bottom, highlight shortages and slide the rows together inside stationary frames.
