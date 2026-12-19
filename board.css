@@ -116,7 +116,7 @@ body { min-height:100dvh; background:radial-gradient(ellipse at top,#28514a,#081
 .missed strong { color:#a02410 }
 .tank { border:3px ridge #c68c4b; background:linear-gradient(90deg,#253936,#487069,#253936); width:30%; min-height:54px; position:relative; border-radius:4px 4px 11px 11px; overflow:hidden }
 .level,.tank i { position:absolute; width:100%; bottom:0; left:0 }
-.level { background:linear-gradient(90deg,#00859d,#53dbe1,#068caa); border-top:2px solid #cefaff; transform-origin:bottom }
+.level { background:linear-gradient(90deg,#00859d,#53dbe1,#068caa); box-shadow:inset 0 2px #cefaff; transform-origin:bottom }
 .tank .need { height:2px; background:#ff793f }
 .tank .future { border-top:2px dashed #ffe775 }
 .tank .ghost { width:7px; border-top:3px solid white }
@@ -209,7 +209,7 @@ meter { width:30% }
 .tank .well { position:absolute; inset:14% 16% 27%; overflow:hidden; border-radius:16px 16px 3px 3px }
 .lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
 .lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
-.level,.stream:after { background:#007598 url(pieces/water.webp) center/100% 100%; opacity:.95; box-shadow:none }
+.level,.stream:after { background:#007598 url(pieces/water.webp) center/100% 100%; opacity:.95 }
 .plain .tag,.plain .bridge { background:#683316; border:1px solid #aa7139 }
 .plain .lamps i { background:#6e4532 }
 .plain .lamps .on { background:#fa5721 }
