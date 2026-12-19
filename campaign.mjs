@@ -19,12 +19,18 @@ function raceWidths(state,forecast,bank){
     .map(head=>Math.min(95,head*12)+'%');
 }
 
-// What each town must receive on the days already in the valley (today, the looms, the sheds).
-// A need the current plan falls short of shows in red.
-const schedule=(days,i)=>days.slice(0,3).map(({day,towns})=>{
+// Like the valley, the furthest release is at the top and today's is at the bottom.
+const needRow=({day,towns},i)=>{
   const t=towns[i], short=bad=>bad?' class="short"':'';
   return `<div>Day ${day} · <span${short(t.head<t.headNeeded)}>${t.headNeeded} head</span> · <span${short(t.goods<t.goodsNeeded)}>${t.goodsNeeded} cloth</span></div>`;
-}).join('');
+};
+const schedule=(days,i)=>days.slice(0,3).reverse().map(d=>needRow(d,i)).join('');
+const serviceRow=({day,towns},due)=>`<tr><th scope="row" class="${day===due?'due':''}">Day ${day}</th>${towns.map(t=>
+  `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`
+).join('')}</tr>`;
+const deliveryRows=({day,towns})=>towns.map((t,i)=>`<tr class="${day%2?'shaded':''}"><th scope="row">${day} · ${names[i]}</th>
+  <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
+  <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`).join('');
 const bundles=n=>'<i class="bundle"></i>'.repeat(n);
 const baleLabel=n=>n===1?'bale':'bales';
 const carriers=(total,split)=>Array.from({length:total},(_,k)=>`<i class="${k<split?'west':'east'}"></i>`).join('');
@@ -35,7 +41,7 @@ const height=n=>Math.min(98,n*10)+'%';
 function valley(s,days){
   const {day,state:next,towns}=days[0];
   const banks=fn=>[0,1].map(fn).join('');
-  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
+  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="days"><span>${arrival}</span></span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
   const gate=`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
@@ -97,7 +103,7 @@ function valley(s,days){
         </div><span class="n-head">${t.head}</span></div>
         <div class="goods" aria-hidden="true"><span class="n-count">${t.goods}</span><b>cloth</b></div>
       </div>
-      <div class="needs">${schedule(days,i)}</div>
+      <div class="needs"><div class="days">${schedule(days,i)}</div></div>
     </section>`;
   }
   el('valley').innerHTML=`
@@ -152,12 +158,9 @@ function showOrder(state,move,draft,hold){
   }).join('');
   el('holdOrder').setAttribute('aria-pressed',move==='-');
   el('warning').textContent='';
-  el('calendar').innerHTML=`<table><thead><tr><th>Service</th>${draft.map(d=>
-    `<th class="${d.day===day+2?'due':''}">Day ${d.day}</th>`).join('')}</tr></thead>
-    <tbody>${['West','East'].map((name,i)=>`<tr><th>${name}</th>${draft.map(d=>{
-      const t=d.towns[i];
-      return `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`;
-    }).join('')}</tr>`).join('')}</tbody></table>`;
+  const dates=draft.slice().reverse();
+  el('calendar').innerHTML=`<table><thead><tr><th>Service</th><th>West</th><th>East</th></tr></thead>
+    <tbody class="days">${dates.map(d=>serviceRow(d,day+2)).join('')}</tbody></table>`;
   const outcome=days=>days.at(-1).lost?'campaign ends on day '+days.at(-1).day:
     days[2].towns.map((t,i)=>(i?'East':'West')+(t.served?' served':' misses')+' (+'+t.exports+' fund'+(t.exports===1?'':'s')+')').join(' · ');
   el('hold').innerHTML=`<b>If you hold ${pair([...state.feed])}</b> · ${outcome(hold)}.`;
@@ -173,11 +176,9 @@ function showOrder(state,move,draft,hold){
   };
   const labels=['Served day '+(day+2),'Funds day '+draft.at(-1).day,'Streak day '+draft.at(-1).day];
   el('forecast').innerHTML=summary(draft).map((v,i)=>
-    `<div>${labels[i]}<b>${v}</b>${comparison(i)}</div>`).join('');
-  el('deliveries').innerHTML=`<table><thead><tr><th>Day</th><th>Cloth</th><th>Head</th><th>Service</th><th>Exports</th></tr></thead><tbody>
-    ${draft.flatMap(d=>d.towns.map((t,i)=>`<tr><th>${d.day} · ${names[i]}</th>
-      <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
-      <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`)).join('')}</tbody></table>`;
+    `<div>${labels[i]}<b>${v}</b><span class="comparison">${comparison(i)}</span></div>`).join('');
+  el('deliveries').innerHTML=`<table><thead><tr><th>Day</th><th>Cloth</th><th>Head</th><th>Service</th><th>Exports</th></tr></thead>
+    <tbody class="days">${dates.map(deliveryRows).join('')}</tbody></table>`;
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
   const {split,feed}=draft[0].state;
   const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':(move==='E'?'West':'East')+' tank · 3 funds';
@@ -345,6 +346,13 @@ el('sign').onclick=()=>{
         animate(node,[{},{opacity:low,offset:.4},{opacity:low,offset:.6},{}],length,time-length/2,'none');
       at(time,update);
     };
+    // The bottom-aligned frame holds the incoming day just above its top edge.
+    // A shortened forecast simply lets the oldest day leave without adding another.
+    const slideDays=(frame,incoming,time,rows=1)=>{
+      if(incoming)frame.insertAdjacentHTML('afterbegin',incoming);
+      for(const row of frame.children)
+        animate(row,[{transform:'translateY(0)'},{transform:`translateY(${100*rows}%)`}],650,time);
+    };
     // Fade without a forwards fill, so a later set() can show the node again.
     const fade=(node,time,length=600)=>{
       if(!node)return;
@@ -354,10 +362,15 @@ el('sign').onclick=()=>{
     const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
     if(ahead){
       // Advance each date with its delivery, from the towns back up to the dam.
-      const [sheds,looms,delivery]=all('.tag .date');
-      change([delivery],2000,()=>delivery.textContent=ahead.day);
-      change([looms],3300,()=>looms.textContent=ahead.day+1);
-      change([sheds],4000,()=>sheds.textContent=ahead.day+2);
+      const [sheds,looms,delivery]=all('.tag .days');
+      const slideDate=(frame,date,time)=>{
+        const incoming=`<span>${date}</span>`;
+        slideDays(frame,incoming,time);
+        at(time+700,()=>frame.innerHTML=incoming);
+      };
+      slideDate(delivery,ahead.day,1650);
+      slideDate(looms,ahead.day+1,2950);
+      slideDate(sheds,ahead.day+2,3650);
 
       const total=board.supply[day], split=after.split;
       fade(document.querySelector('.dial .was'),3700,300);
@@ -373,14 +386,21 @@ el('sign').onclick=()=>{
       }
 
       // Preview the same Hold order render() will show. Only play's completion commits it.
-      const fields=all('#day, #signText, #warning, #calendar, #forecast, #hold, #deliveries');
+      slideDays(document.querySelector('#calendar .days'),coming[3] && serviceRow(coming[3]),3600);
+      slideDays(document.querySelector('#deliveries .days'),coming[3] && deliveryRows(coming[3]),3600,2);
+      const fields=all('#day, #signText, #warning, #forecast, #hold');
       if(after.cash!==prev.cash)fields.push(el('cash'));
       if(move!=='-')fields.push(el('orderText'));
       if(names.includes(move)||after.stored.some((n,i)=>n!==prev.stored[i]))fields.push(el('tanks'));
       if(day===1)animate(el('undo'),[{opacity:getComputedStyle(el('undo')).opacity},{opacity:1}],500,4050);
       change(fields,4300,()=>{
+        const warning=el('warning'), hadWarning=!!warning.textContent;
         showDay(after,ahead.day);
         showOrder(after,'-',coming,coming);
+        // Make space gradually when the new forecast first reaches a loss.
+        if(!hadWarning && warning.textContent)
+          animate(warning,[{height:'0px',marginBlock:'0px',paddingBlock:'0px'},
+            {height:warning.getBoundingClientRect().height+'px'}],350,0,'none');
       },.5);
     }else{
       // The final score replaces the whole board, including its layout.
@@ -412,14 +432,15 @@ el('sign').onclick=()=>{
       fade(part(town,'n-head'),900,800);
       fade(part(town,'n-count'),900,800);
       fill(part(loom,'stream'),prev.upper[bank].head,0,900,900);
-      const need=town.querySelector('.needs');
       if(next){
+        const need=town.querySelector('.needs .days');
+        slideDays(need,coming[2] && needRow(coming[2],bank),1650);
+        at(2350,()=>need.innerHTML=schedule(coming,bank));
         animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1400);
-        change([need],2000,()=>{
-          need.innerHTML=schedule(coming,bank);
+        at(2000,()=>{
           town.classList.toggle('missed',!next.served);
           marker.style.bottom=height(next.headNeeded);
-        },.5);
+        });
         animate(marker,[{opacity:0},{opacity:1}],400,2000);
       }
 
