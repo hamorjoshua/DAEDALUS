@@ -11,6 +11,10 @@ export function gateButtons(total,split){
 
 const icons={bale:'bundle',bolt:'dyed',sack:'sack',cloth:'cloth',flour:'flour',bread:'bread'};
 const load=packet=>packet.sacks??packet.bales;
+// A glass with a fixed need reads full at that need: the Hamlet at its two head,
+// the mill race at the head the wheel needs. Heights are in tenths of the glass.
+export const hamletNeed=map.yard?map.towns[0].head:0;
+export const tenths=(n,need)=>need?Math.min(10,n*10/need):n;
 const reserve=state=>map.yard?state.yard.join(' / '):state.lock.sacks;
 
 export function parcel(unit,n){
@@ -19,6 +23,8 @@ export function parcel(unit,n){
 }
 
 export function routeView(state,next){
+  // At the confluence the bales go straight into the dye works yard in the row below.
+  if(map.yard)return '';
   const paths=map.routes.map(({from,delay})=>{
     const path=`<path class="way${from}" marker-end="url(#tip${from})"/>`;
     return delay?path+path:path;
@@ -67,18 +73,40 @@ export function aimRoutes(){
   }
 }
 
-const boltLabel=n=>`${n} bolt${n===1?'':'s'}`;
-function millStatus({works,waiting}){
-  if(works.running)return 'Running';
-  return waiting+' held'+(works.spoiled?'\n'+works.spoiled+' spoiled':'');
+const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
+function raceLabel({works,waiting}){
+  const status=works.running?'mill running':`mill stalled, ${plural(waiting,'bolt')} held`;
+  return `Mill race ${works.race} head, needs ${map.headAtLeast}, ${status}`+
+    (works.spoiled?`, ${plural(works.spoiled,'bolt')} spoiled`:'');
+}
+function yardLabel({yard,waiting,works}){
+  return `Yard: ${map.banks.map((name,i)=>`${name} ${plural(yard[i],'bale')}`).join(', ')}`+
+    (waiting?`, ${plural(waiting,'bolt')} held`:'')+(works.spoiled?`, ${plural(works.spoiled,'bolt')} spoiled`:'');
+}
+// One slot per bank for an unpaired bale, then any stalled bolts. A spoiled
+// batch shows as a red loss, like the costs on the upper glass.
+function yardSlots({yard,waiting,works}){
+  const slots=yard.map(n=>`<i class="bundle slot" ${n?'':'data-empty'}></i>`).join('');
+  const held=waiting?`<span class="held"><i class="dyed"></i>${waiting}</span>`:'';
+  const spoiled=works.spoiled?`<span class="spoiled"><i class="dyed"></i>−${works.spoiled}</span>`:'';
+  return slots+held+spoiled;
 }
 
-export function worksView(state){
-  const {bolts,race}=state.works;
-  return `<section class="works">
-    <b role="img" aria-label="${boltLabel(bolts)}"><span class="bolt-count">${bolts}</span></b>
-    <span>Mill <span class="mill-race">${race}</span>/${map.headAtLeast}</span>
-    <span class="mill-status">${millStatus(state)}</span></section>`;
+// The mill race is the water that turns the wheel: East's head plus at most
+// one spare West head, less two for washing. The red mark is the head the mill needs.
+export function raceView(state){
+  const {race,running}=state.works;
+  return `<div class="race plaque ${running?'':'stalled'}"><b aria-hidden="true">Mill</b>
+    <div class="vessel" role="img" aria-label="${raceLabel(state)}" title="${raceLabel(state)}">
+      <span class="n-head">${race}</span>
+      <div class="pool" aria-hidden="true"><span class="stream" style="height:${tenths(race,map.headAtLeast)*10}%"></span></div>
+    </div>
+  </div>`;
+}
+// Bales from both sheds land in the yard. Finished cloth leaves it for the Market.
+export function yardView(state){
+  return `<div class="yard" role="img" aria-label="${yardLabel(state)}" title="${yardLabel(state)}">
+    <span>Yard</span>${yardSlots(state)}</div>`;
 }
 
 function show(node,value){
@@ -98,7 +126,7 @@ function show(node,value){
 export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,fill,departure,arrival}){
   const all=selector=>[...document.querySelectorAll('#valley '+selector)];
   const mills=all('.mill'),looms=all('.loom'),towns=all('.cistern');
-  const works=all('.works')[0],buffer=all('.buffer')[0],fresh=ahead?.state;
+  const race=all('.race')[0],yard=all('.yard')[0],buffer=all('.buffer')[0],fresh=ahead?.state;
   const lockWater=all('.buffer .lock')[0],lockGoods=all('.buffer .sack')[0];
   const head=node=>node.querySelector('.n-head');
   const goods=node=>node.querySelector('.parcel');
@@ -121,7 +149,7 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
     const via=[],pad=sample.getBoundingClientRect().height/2+2;
     if(from.closest('.mill'))via.push([a.left+a.width/2,top+pad]);
-    if(to.closest('.loom') && from!==works)via.push([b.left+b.width/2,bottom-pad]);
+    if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
     fly(from,to,token,start,duration,via);
   }
   function water(from,to,n,start,duration){
@@ -161,25 +189,35 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   // The previous lock contents leave for West before the new sacks arrive.
   for(const {from,to,delay} of map.routes){
     const upper=after.upper[from];
-    // At the confluence both banks unload at the yard above the mill.
-    const target=works?buffer:(delay?lockGoods:goods(looms[to]));
+    // At the confluence both banks unload into the dye works yard.
+    const target=yard??(delay?lockGoods:goods(looms[to]));
     const start=2100+from*120;
-    carry(goods(mills[from]),target,map.product,load(upper),start,(works?2950:3450)-start);
+    carry(goods(mills[from]),target,map.product,load(upper),start,(yard?2950:3450)-start);
     if(delay)carry(lockGoods,goods(looms[to]),'sack',after.lock.sacks,2100,1050);
   }
-  if(works&&fresh){
-    // Leave the frame, icon and fixed text fully opaque. Keep changed
-    // readings faintly visible at the midpoint so the mill never blanks.
-    const {bolts,race}=fresh.works;
-    const reading=(selector,value)=>{
-      const node=works.querySelector(selector);
-      if(node.textContent!==String(value))change([node],3000,()=>node.textContent=value,.35,320);
-    };
-    reading('.bolt-count',bolts);
-    reading('.mill-race',race);
-    reading('.mill-status',millStatus(fresh));
-    at(3000,()=>works.querySelector('b').setAttribute('aria-label',boltLabel(bolts)));
-    carry(works,goods(looms[1]),'bolt',fresh.middle[1].cloth,3000,450);
+  if(race){
+    // The mill race refills with the paired water, then the finished bolts
+    // leave for the Market as cloth. Stalled bolts stay in the yard.
+    const vessel=race.querySelector('.vessel'),was=parseFloat(pool(race).style.height)/10;
+    fade(head(race),2100,350);
+    fill(pool(race),was,0,2100,600);
+    if(fresh){
+      const next=fresh.works.race,label=raceLabel(fresh);
+      fill(pool(race),0,tenths(next,map.headAtLeast),2950,450);
+      at(2950,()=>{
+        show(head(race),next);
+        race.classList.toggle('stalled',!fresh.works.running);
+        vessel.setAttribute('aria-label',label);
+        vessel.title=label;
+      });
+      animate(head(race),[{opacity:0},{opacity:1}],400,2950,'none');
+      change([yard],2950,()=>{
+        yard.innerHTML='<span>Yard</span>'+yardSlots(fresh);
+        yard.setAttribute('aria-label',yardLabel(fresh));
+        yard.title=yardLabel(fresh);
+      },.35,320);
+      carry(yard,goods(looms[1]),'cloth',fresh.middle[1].cloth,3000,450);
+    }
   }
   if(buffer&&fresh){
     // Keep the route signs and their arrows mounted. Only the quantities change.
@@ -210,7 +248,7 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const incoming=packet.head+cost;
     if(delayed)water(head(mill),lockWater,upper.head,2340,1110);
     water(delayed?lockWater:head(mill),head(loom),incoming,2100,1050);
-    fill(pool(loom),0,incoming,3150,450);
+    fill(pool(loom),0,tenths(incoming,i===0?hamletNeed:0),3150,450);
     at(3450,()=>{
       show(goods(loom),packet.cloth);
       show(loom.querySelector('.n-used'),'−'+cost);

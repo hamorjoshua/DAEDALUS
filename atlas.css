@@ -51,8 +51,16 @@
 }
 [data-map=streams] .stage .banks>:nth-child(2) { --cx:443.5 }
 [data-map=streams] .stage .banks>:last-child { --cx:739 }
-[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child {
-  --building:url(pieces/hamlet.webp); --w:300; --cx:167; --glass:50%; --span:74%;
+/* The Hamlet only ever holds one to three head, so its facades are narrow.
+   The mill race sits between it and the Market. Both narrow facades keep the
+   painted posts and lanterns and shorten only the middle of the glass. */
+[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child,[data-map=confluence] .race {
+  --building:url(pieces/hamlet.webp); --w:230; --cx:120; --glass:50%;
+  --cap:calc(var(--h) * var(--y) * .3); --span:calc(100% - var(--h) * var(--y) * .53);
+}
+[data-map=confluence] .race { --cx:360 }
+[data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before,[data-map=confluence] .race:before {
+  background:none; border:0 solid; border-image:var(--building) 0 15% fill / 0 var(--cap) stretch;
 }
 
 /* Animated water fills the glass only. The dry bay is a separate target. */
@@ -107,14 +115,14 @@
 [data-map=streams] .parcel { gap:1px }
 
 /* Both the stationary and travelling inventory use this sprite sheet. */
-.parcel b,.sack,.dyed,.bundle,.bin b:before,.works b:before,.fibre {
+.parcel b,.sack,.dyed,.bundle,.bin b:before,.fibre {
   content:''; display:inline-block; flex:none; width:1.48em; height:1.48em;
   background:url(pieces/goods.webp) 0 0/400% 200% no-repeat; vertical-align:middle;
 }
 .bin:last-child b:before,.fibre.flax { background-position:33.333% 0 }
 .parcel .bundle,.bundle { background-position:66.667% 0 }
 .parcel .cloth { background-position:100% 0 }
-.works b:before,.dyed,.parcel .dyed { background-position:0 100% }
+.dyed,.parcel .dyed { background-position:0 100% }
 .sack,.parcel .sack { background-position:33.333% 100% }
 .parcel .flour { background-position:66.667% 100% }
 .parcel .bread { background-position:100% 100% }
@@ -123,7 +131,7 @@
 .fibre { width:1.3em; height:1.3em; vertical-align:-.3em }
 
 /* The date ribbons hang between the banks. */
-.stage>.tag,.landing,.works,.cargo,.buffer,.cistern>b,.bin,[data-map=streams] .dam {
+.stage>.tag,.landing,.cargo,.buffer,.cistern>b,.bin,[data-map=streams] .dam {
   background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim);
   color:#fff5d6; border-radius:5px; text-shadow:0 1px 2px #140701cc;
   font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
@@ -189,7 +197,7 @@
   position:relative; width:max(144px,40%); padding:3px;
   border-radius:12px 12px 6px 6px;
 }
-.bin b,.works b { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1; padding-bottom:3px }
+.bin b { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1; padding-bottom:3px }
 .bin>div,.gates { display:flex; gap:2px }
 .bin button,.gates button {
   flex:1; border:1px solid #593311; background:linear-gradient(#fff4d6,#f6d8a0);
@@ -229,19 +237,33 @@
 .routes { inset:35.35% 4% auto; display:grid; height:9.35% }
 .routes svg { height:80%; top:12% }
 .loads { display:flex; justify-content:space-between; padding-inline:4%; position:relative; align-self:start }
-.cargo,.buffer,.works { font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:2px 5px }
+.cargo,.buffer { font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:2px 5px }
 .cargo,.buffer { display:inline-flex; align-items:center; gap:4px }
 .buffer { position:absolute; justify-self:center; align-self:end; background:#57351f }
 /* Bales disappear into the yard and bolts emerge from behind the mill.
    Keep both faces above the travelling cargo, including during a stall. */
-[data-map=confluence] .buffer,.works { z-index:121 }
-.works {
-  position:absolute; left:45%; translate:-50% -50%; top:54.65%; width:19%;
-  display:grid; grid-template-rows:1.55em 1.1em 2em; align-items:center;
-  padding:1px 2px; line-height:1;
+/* The mill race reads full at the head the wheel needs. The yard hangs
+   above the dye works ribbon: one slot per bank, then held or spoiled bolts. */
+.race.stalled .n-head { color:#ffc2a8 }
+/* With no route row above it, the dye works ribbon hangs in the open gap
+   and the mill takes a label on its own roof. */
+[data-map=confluence] .weaving>.tag { top:calc((var(--top) - 32) * var(--y)) }
+.race>b {
+  position:absolute; top:14%; left:50%; translate:-50% -50%; z-index:2; padding:2px 8px;
+  background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim); border-radius:5px;
+  color:#fff5d6; text-shadow:0 1px 2px #140701cc; font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
-.works b { padding:0 }
-.mill-status { white-space:pre-line }
+.yard {
+  position:absolute; z-index:121; left:50%; top:calc((var(--top) - 108) * var(--y)); translate:-50% -50%;
+  display:flex; align-items:center; gap:2px; padding:1px 5px; white-space:nowrap;
+  background:#57351f; border:1px solid var(--rim); box-shadow:var(--trim); border-radius:5px;
+  color:#fff5d6; font:700 clamp(11px,min(3.2cqw,1.9cqh),15px)/1 var(--display); text-shadow:0 1px 2px #140701cc;
+}
+.yard i { width:1.3em; height:1.3em }
+.yard>span:first-child { padding-right:2px }
+.yard .slot[data-empty] { opacity:.3; filter:grayscale(1) }
+.yard :is(.held,.spoiled) { display:inline-flex; align-items:center; padding-left:3px; border-left:1px solid #a87a4b }
+.yard .spoiled { color:#ffad94 }
 [data-map=streams] .routes { inset:34.5% 1% auto; height:9.8% }
 [data-map=streams] .loads { padding:0; justify-content:space-around }
 
@@ -282,7 +304,7 @@
   display:grid; place-items:center; background:#0e3031e6;
   color:#ffebba; font:600 clamp(12px,3.45cqw,16px)/1 var(--text); text-shadow:0 1px 1px black;
 }
-[data-map=confluence] .cistern:first-child>b { left:61% }
+[data-map=confluence] .cistern:first-child>b { left:4px; translate:0 -50% }
 [data-map=streams] .landing { top:calc(1114 * var(--y)) }
 
 /* A few petals ride the updraft. At night the same currents carry fireflies.

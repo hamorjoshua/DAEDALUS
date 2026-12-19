@@ -9,7 +9,7 @@ Choose a valley on the title screen. The **Campaign** menu starts a new game wit
 | Map | Decision |
 | --- | --- |
 | [The Two Falls](http://localhost:3000/?map=falls) | Balance water on each bank against cloth woven from the opposite bank’s bales. |
-| [The Confluence](http://localhost:3000/?map=confluence) | Pair bales at a shared dye works and pool both banks' water and divide it between the Hamlet and the Market. |
+| [The Confluence](http://localhost:3000/?map=confluence) | Pair bales at a shared dye works, keep the mill race above its mark and divide water between the Hamlet and the Market. |
 | [The Three Streams](http://localhost:3000/?map=streams) | Route grain clockwise and allow one extra day for the West lock. |
 
 Read each bank from top to bottom. The droplet shows incoming water. Subtract the red cost centered on the lower glass rim to see how much continues downstream. Look in the adjacent dry shed for the item icon and quantity. At the towns, red ticks on each cistern mark water demand.

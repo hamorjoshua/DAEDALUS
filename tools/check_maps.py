@@ -1,5 +1,6 @@
 """Replay a full seed-zero win with normal playback on each phone board."""
 
+import re
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -28,36 +29,45 @@ def choose(page, move):
 
 def check_mill(page):
     """Seed zero stalls twice at four West, then restarts at three."""
-    mill = page.locator('.works')
-    expect(mill).to_be_visible()
-    expect(mill).to_contain_text('Running')
+    race, yard = page.locator('.race'), page.locator('.yard')
+    expect(race).to_be_visible()
+    expect(yard).to_be_visible()
+    expect(race).not_to_have_class('race plaque stalled')
+    expect(page.locator('.works, .routes')).to_have_count(0)
     baseline = page.evaluate("""() => {
         window.millFrame = () => {
-            const panel = document.querySelector('.works');
-            if (!panel) return null;
-            const style = getComputedStyle(panel), box = panel.getBoundingClientRect();
+            const mill = document.querySelector('.race'), yard = document.querySelector('.yard');
+            if (!mill) return null;
             const board = document.querySelector('#valley').getBoundingClientRect();
+            const box = mill.getBoundingClientRect(), slots = yard.getBoundingClientRect();
+            const style = getComputedStyle(mill);
             return {x: box.x - board.x, y: box.y - board.y, width: box.width, height: box.height,
-                background: [style.backgroundImage, style.backgroundColor],
-                opacity: style.opacity, visibility: style.visibility};
+                yard: [slots.top - board.y, slots.height], opacity: style.opacity, visibility: style.visibility};
         };
         return millFrame();
     }""")
     assert baseline['opacity'] == '1'
-    assert baseline['background'] != ['none', 'rgba(0, 0, 0, 0)']
+    # The mill race glass sits between the Hamlet and the Market, each
+    # glass apart from the others, with the yard above the dye works ribbon.
+    assert page.evaluate("""() => {
+        const rect = s => document.querySelector(s).getBoundingClientRect();
+        const glass = [...document.querySelectorAll('.weaving .pool')].map(n => n.getBoundingClientRect());
+        return glass.length === 3 && glass[0].right < glass[1].left && glass[1].right < glass[2].left &&
+            rect('.yard').bottom <= rect('.weaving .tag').top && rect('.yard').top >= rect('.upper .n-used').bottom;
+    }""")
 
-    # Exercise the extra line of spoiled stock, then rewind for the full replay.
+    # Exercise the extra spoiled stock, then rewind for the full replay.
     page.emulate_media(reduced_motion='reduce')
-    for move, status, spoiled in [('s4', '1 held', False), ('-', '1 held', True), ('s3', 'Running', False)]:
+    for move, stalled, spoiled in [('s4', True, False), ('-', True, True), ('s3', False, False)]:
         choose(page, move)
         page.click('#sign')
-        expect(mill).to_contain_text(status)
-        if spoiled:
-            expect(mill).to_contain_text('1 spoiled')
-        else:
-            expect(mill).not_to_contain_text('spoiled')
+        label = page.locator('.race .vessel')
+        expect(label).to_have_attribute('aria-label', re.compile('stalled, 1 bolt held' if stalled else 'running'))
+        assert ('stalled' in race.get_attribute('class')) == stalled
+        expect(yard.locator('.held')).to_have_count(1 if stalled else 0)
+        expect(yard.locator('.spoiled')).to_have_count(1 if spoiled else 0)
         frame = page.evaluate('millFrame()')
-        assert frame == baseline, (move, status, spoiled, baseline, frame)
+        assert frame == baseline, (move, stalled, spoiled, baseline, frame)
     for _ in range(3):
         page.click('#undo')
     page.emulate_media(reduced_motion='no-preference')
@@ -77,7 +87,7 @@ def check(browser, url):
         # Center of each vessel and top of its glass in painting coordinates.
         columns = {
             'falls': [[119, 768]] * 3,
-            'confluence': [[119, 768], [167, 768], [167, 768]],
+            'confluence': [[119, 768], [120, 360, 768], [120, 768]],
             'streams': [[87, 383, 679]] * 3
         }[name]
         rows = [477, 912, 1263] if name == 'streams' else [482, 917, 1268]
@@ -100,7 +110,7 @@ def check(browser, url):
                     rect('#signText').bottom <= rect('#filed').top &&
                     rect('#filed').bottom <= innerHeight &&
                     rect('#demand-calendar').top >= rect('.play').bottom &&
-                    rect('.buffer,.bridge').bottom <= rect('.weaving .tag').top &&
+                    (!document.querySelector('.buffer,.bridge') || rect('.buffer,.bridge').bottom <= rect('.weaving .tag').top) &&
                     rect('.bins,.gates').bottom <= rect('.upper .tag').top &&
                     [...document.querySelectorAll('.n-used:not([data-none])')].every(node => {
                         const cost = node.getBoundingClientRect();
@@ -119,13 +129,14 @@ def check(browser, url):
                     openings.length === columns.flat().length &&
                     openings.every((opening, i) => {
                         const b = opening.getBoundingClientRect();
+                        const row = columns.findIndex((_, r) => i < columns.slice(0, r + 1).flat().length);
                         return Math.abs(b.left + b.width / 2 - x(columns.flat()[i])) < 1 &&
-                            Math.abs(b.top - y(rows[Math.floor(i / columns[0].length)])) < 1;
+                            Math.abs(b.top - y(rows[row])) < 1;
                     });
             }""", [columns, rows]), (name, width, height)
         page.click('#clock a')
         expect(page.locator('#requirements')).to_be_in_viewport()
-        expect(page.locator('#requirements .needs')).to_have_count(len(columns[0]))
+        expect(page.locator('#requirements .needs')).to_have_count(len(columns[-1]))
         page.click('#demand-calendar a')
         expect(page.locator('#cover')).to_be_in_viewport()
         if name == 'confluence':

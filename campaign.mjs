@@ -7,7 +7,7 @@ import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
-import {gateButtons,routeView,worksView,advanceRoutes,aimRoutes,parcel} from './routes.mjs';
+import {gateButtons,routeView,raceView,yardView,advanceRoutes,aimRoutes,parcel,tenths,hamletNeed} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
@@ -38,6 +38,8 @@ const bundles=n=>'<i class="bundle"></i>'.repeat(n);
 const carriers=(total,split)=>Array.from({length:total},(_,k)=>`<i class="${k<split?'west':'east'}"></i>`).join('');
 const boundary=(k,total)=>100*k/total+'%';
 const height=n=>Math.min(98,n*10)+'%';
+// The Hamlet cistern reads full at its need of two head.
+const townHeight=(n,i)=>i===0&&hamletNeed?tenths(n,hamletNeed)*10+'%':height(n);
 
 // A bay stays in place even at zero. Only the icon and quantity move.
 function storage(n,unit){
@@ -87,7 +89,7 @@ function valley(s,days){
     return `<div class="${kind} plaque ${map.banks[i].toLowerCase()}">
       <div class="vessel">
         <span class="n-head" aria-label="${initial} head arriving">${initial}</span>
-        <div class="pool" aria-hidden="true"><span class="stream" style="height:${initial*10}%"></span></div>
+        <div class="pool" aria-hidden="true"><span class="stream" style="height:${tenths(initial,kind==='loom'&&i===0?hamletNeed:0)*10}%"></span></div>
         <span class="n-used" ${used>0?'':'data-none'} aria-label="${used} head used">−${used}</span>
       </div>
       ${waterOnly?'':storage(goods,unit)}</div>`;
@@ -113,8 +115,8 @@ function valley(s,days){
       <b><span>${map.towns[i].name}</span> <span><span class="served">${s.served[i]}</span>/${goal}</span> <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
       <div class="readout">
         <div class="tank" role="img" aria-label="${t.head} head delivered, ${t.headNeeded} needed"><div class="well">
-          <div class="level" style="height:${height(t.head)}"></div>
-          <i class="need" style="bottom:${height(t.headNeeded)}"></i>
+          <div class="level" style="height:${townHeight(t.head,i)}"></div>
+          <i class="need" style="bottom:${townHeight(t.headNeeded,i)}"></i>
         </div><span class="n-head">${t.head}</span></div>
         ${map.towns[i].goods?storage(t.goods,map.output):''}
       </div>
@@ -134,8 +136,7 @@ function valley(s,days){
         <path class="wool ${s.upper[0].bales?'':'empty'}" d="M46 8 L166 58" marker-end="url(#woolHead)"/>
         <path class="flax ${s.upper[1].bales?'':'empty'}" d="M154 8 L34 58" marker-end="url(#flaxHead)"/>
       </svg>${banks(crossing)}</div>`}
-    <div class="stage weaving">${caption(map.middle,day+1)}<div class="banks">${banks(loom)}</div>
-      ${map.yard?worksView(next):''}</div>
+    <div class="stage weaving">${caption(map.middle,day+1)}${map.yard?yardView(next):''}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
     <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
       <div class="banks">${banks(cistern)}</div></div>`;
@@ -425,7 +426,7 @@ el('sign').onclick=()=>{
       fade(marker,0,250);
 
       // Refill only when the delivery reaches the town, even at half speed.
-      if(next)animate(level,[{height:'0%'},{height:height(next.head)}],600,arrival);
+      if(next)animate(level,[{height:'0%'},{height:townHeight(next.head,bank)}],600,arrival);
       if(ahead){
         const need=all('#requirements .days')[bank];
         const incoming=coming[map.tail];
@@ -433,7 +434,7 @@ el('sign').onclick=()=>{
         at(2350,()=>need.innerHTML=schedule(coming,bank));
         at(arrival,()=>{
           town.classList.toggle('missed',!next.served);
-          marker.style.bottom=height(next.headNeeded);
+          marker.style.bottom=townHeight(next.headNeeded,bank);
         });
         animate(marker,[{opacity:0},{opacity:1}],400,arrival);
       }
