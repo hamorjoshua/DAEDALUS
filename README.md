@@ -8,7 +8,7 @@ Use the **Campaign** menu to choose a verified seed from 0 to 1281279. Compare a
 
 ## Rules and checks
 
-[Rules 4](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md)
+[Rules 4](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md) · [New maps (plan)](docs/MAPS.md)
 
 Use Node.js 20 or newer. Run `npm test` for the rules and fixtures, then `npm run balance` for the three checks. No package installation is needed.
 
