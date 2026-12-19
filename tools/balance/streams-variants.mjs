@@ -5,7 +5,7 @@ import {catalogSize,scenario} from './game.mjs';
 import {verifiedPlan} from './verify.mjs';
 import {search} from './search.mjs';
 
-const [commit=0,reversible=0,lockCommit=0]=process.argv.slice(2).map(Number);
+const [commit=0,reversible=0,lockCommit=0,width=8]=process.argv.slice(2).map(Number);
 Object.assign(maps.streams,{commit,reversible:!!reversible,lockCommit});
 let standard=0,distinction=0,fixedGate=0,noFlip=0,noFlipDistinction=0,flipsUsed=0,gateChanges=0,plans=0;
 for(let i=0;i<480;i++){
@@ -17,13 +17,13 @@ for(let i=0;i<480;i++){
     flipsUsed+=plan.filter(m=>m==='r').length;
     gateChanges+=plan.filter(m=>m[0]==='s').length;
   }
-  if(search(z,8,{level:'distinction'}).found)distinction++;
-  if(search(z,8,{allow:(_,m)=>m[0]!=='s'}).found)fixedGate++;
+  if(search(z,width,{level:'distinction'}).found)distinction++;
+  if(search(z,width,{allow:(_,m)=>m[0]!=='s'}).found)fixedGate++;
   if(reversible){
-    if(search(z,8,{allow:(_,m)=>m!=='r'}).found)noFlip++;
-    if(search(z,8,{level:'distinction',allow:(_,m)=>m!=='r'}).found)noFlipDistinction++;
+    if(search(z,width,{allow:(_,m)=>m!=='r'}).found)noFlip++;
+    if(search(z,width,{level:'distinction',allow:(_,m)=>m!=='r'}).found)noFlipDistinction++;
   }
 }
-console.log(JSON.stringify({commit,reversible,lockCommit,standard,distinction,fixedGate,
+console.log(JSON.stringify({width,commit,reversible,lockCommit,standard,distinction,fixedGate,
   noFlip:reversible?noFlip:'-',noFlipDistinction:reversible?noFlipDistinction:'-',
   perWinningPlan:{flips:+(flipsUsed/plans).toFixed(2),gateChanges:+(gateChanges/plans).toFixed(2)}}));

@@ -128,6 +128,9 @@ function processGoods(map,prev,s){
       if(prev.lock)add(prev.lock.to??to,prev.lock);
     }else if(packet)add(to,packet);
   }
+  // While releases continue, a mill that receives nothing still delivers
+  // nothing to its town, which counts as a missed day.
+  if(prev.upper.length)for(let i=0;i<map.banks.length;i++)due[i]??={carriers:0,head:0,sacks:0};
   due.forEach((p,to)=>{
     if(!p)return;
     const flour=Math.min(p.carriers,p.sacks);
