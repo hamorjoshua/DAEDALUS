@@ -48,12 +48,12 @@ def check_mill(page):
     }""")
     assert baseline['opacity'] == '1'
     # The mill race glass sits between the Hamlet and the Market, with the
-    # waiting bales below the mill glass and above the delivery ribbon.
+    # waiting bales on the mill roof, below the dye works ribbon.
     assert page.evaluate("""() => {
         const rect = s => document.querySelector(s).getBoundingClientRect();
         const glass = [...document.querySelectorAll('.weaving .pool')].map(n => n.getBoundingClientRect());
         return glass.length === 3 && glass[0].right < glass[1].left && glass[1].right < glass[2].left &&
-            rect('.yard').top >= glass[1].bottom && rect('.yard').bottom <= rect('.delivery .landing').top;
+            rect('.yard').bottom <= glass[1].top && rect('.yard').top >= rect('.weaving .tag').bottom;
     }""")
 
     # A stall leaves the bales waiting, a second stall overflows the yard, then the mill restarts.

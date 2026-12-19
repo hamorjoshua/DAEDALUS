@@ -91,10 +91,10 @@ function yardSlots({yard,works}){
 
 // The mill race is the water that turns the wheel: East's head plus at most
 // one spare West head, less two for washing. The glass reads full at the
-// head the mill needs. Bales wait at its foot until a running mill pairs them.
+// head the mill needs. The bales waiting for it sit on its roof, where a label would go.
 export function raceView(state){
   const {race,running}=state.works;
-  return `<div class="race plaque ${running?'':'stalled'}"><b aria-hidden="true">Mill</b>
+  return `<div class="race plaque ${running?'':'stalled'}">
     <div class="vessel" role="img" aria-label="${raceLabel(state)}" title="${raceLabel(state)}">
       <span class="n-head">${race}</span>
       <div class="pool" aria-hidden="true"><span class="stream" style="height:${tenths(race,map.headAtLeast)*10}%"></span></div>
@@ -130,7 +130,7 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   // crossing the river, and finish crossing before descending into the next bay.
   const top=Math.max(...all('.mill .pool').map(n=>n.getBoundingClientRect().bottom));
   const bottom=Math.min(...all('.loom .pool').map(n=>n.getBoundingClientRect().top));
-  // Goods for the yard at the foot of the mill travel down the open lane
+  // Cloth leaving the waiting bales on the mill roof takes the open lane
   // beside the mill glass, never across it.
   const lane=yard&&(race.getBoundingClientRect().right+looms[1].getBoundingClientRect().left)/2;
   function carry(from,to,unit,n,start,duration){
@@ -148,7 +148,6 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
     const via=[],pad=sample.getBoundingClientRect().height/2+2;
     if(from.closest('.mill'))via.push([a.left+a.width/2,top+pad]);
-    if(to===yard)via.push([lane,top+pad],[lane,b.top+b.height/2]);
     if(from===yard)via.push([lane,a.top+a.height/2]);
     else if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
     fly(from,to,token,start,duration,via);
