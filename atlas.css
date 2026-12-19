@@ -5,18 +5,18 @@
   position:relative; container-type:size; isolation:isolate;
   height:clamp(590px,calc(100svh - var(--mast) - env(safe-area-inset-bottom)),1040px);
   color:#fff3d8; background:var(--night);
-  --painting:url(falls.webp); --first:0;
+  --painting:url(falls.webp); --houses:url(pieces/alpine.webp);
   --rotor:url(pieces/wheel.svg); --hub:1506;
   --lacquer:#092d36; --light:#176166; --rim:#ffda89;
   --enamel:url(pieces/tide.svg),linear-gradient(var(--light),var(--lacquer) 85%);
   --trim:0 0 0 1px #492e1a,0 2px 0 #452313,0 4px 6px #20160773;
 }
 [data-map=confluence] #draft {
-  --painting:url(confluence.webp); --first:3;
+  --painting:url(confluence.webp); --houses:url(pieces/autumn.webp);
   --lacquer:#461c28; --light:#993b20;
 }
 [data-map=streams] #draft {
-  --painting:url(streams.webp); --first:6;
+  --painting:url(streams.webp); --houses:url(pieces/night.webp);
   --rotor:url(pieces/wheel-three.svg); --lacquer:#101c38; --light:#25457f;
 }
 #valley,.actions {
@@ -46,15 +46,15 @@
 .stage .banks>* {
   --w:404; --cx:202; --h:250;
   /* Coordinates of the brass reveal and timber bay within each facade. */
-  --glass:29.5%; --bay:70.5%; --sill:41.6%; --depth:41%; --span:33.5%;
+  --glass:29.5%; --bay:70.5%; --sill:45%; --depth:38%; --span:32%;
   position:absolute; left:calc(var(--cx) * var(--x)); translate:-50% 0;
   width:calc(var(--w) * var(--x)); height:calc(var(--h) * var(--y)); top:calc(var(--top) * var(--y));
 }
 .stage .banks>:last-child { --cx:685; --glass:70.5%; --bay:29.5%; --facing:-1 }
 .stage .banks>*:before {
   content:''; position:absolute; inset:0;
-  /* Nine cells with one roof design for each stage in each valley. */
-  background:url(pieces/riverhouses.svg) center calc((var(--first) + var(--row)) * 12.5%) / 100% 900% no-repeat;
+  /* Each painting has three frames, one per stage from sheds to towns. */
+  background:var(--houses) center calc(var(--row) * 50%) / 100% 300% no-repeat;
   transform:scaleX(var(--facing,1)); filter:drop-shadow(0 2px 2px #261403ad);
 }
 [data-map=streams] .stage .banks>* {
@@ -65,16 +65,16 @@
 /* The Hamlet and fullery have one opening each. The fullery paddles
    turn around the glass, leaving the race and its count stationary. */
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child,[data-map=confluence] .race {
-  --w:230; --cx:120; --glass:50%; --span:44.5%;
+  --w:230; --cx:120; --glass:50%; --span:40%;
 }
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before {
-  background:url(pieces/hamlet.svg) center / 100% 100% no-repeat;
+  top:4%; bottom:-2%; background:url(pieces/hamlet.webp) center / 100% 100% no-repeat;
 }
-[data-map=confluence] .race { --cx:360 }
-[data-map=confluence] .race:before { background:url(pieces/fullery.svg) center / 100% 100% no-repeat }
+[data-map=confluence] .race { --cx:360; --span:44.5% }
+[data-map=confluence] .race:before { background:url(pieces/fullery.webp) center / 100% 100% no-repeat }
 .race .vessel:before {
   content:''; position:absolute; top:50%; left:50%; translate:-50% -50%;
-  width:190%; aspect-ratio:1; background:url(pieces/mill-wheel.svg) center / contain no-repeat;
+  width:196%; aspect-ratio:1; background:url(pieces/mill-wheel.webp) center / contain no-repeat;
 }
 .race .vessel .pool { border-radius:50% }
 .race .vessel>.n-head { top:50% }
@@ -90,7 +90,7 @@
   position:absolute; left:var(--glass); width:var(--span); top:var(--sill);
   height:var(--depth); translate:-50% 0;
 }
-.well,.pool { border-radius:14% / 22%; overflow:hidden }
+.well,.pool { border-radius:16% / 21%; overflow:hidden }
 .well:after,.pool:after {
   content:''; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(117deg,#d8fff42e 10%,transparent 11% 15%,#fff2 16% 19%,transparent 20%);
@@ -179,12 +179,12 @@
   left:50%; translate:-50% 0; width:max-content; padding:3px 8px; white-space:nowrap;
 }
 .cistern.missed>b { background:#902514 }
-/* The four paper lanterns share a hanging rail drawn on the town roofs. */
+/* Four oil lamps hang from each town roof, with one painting per state. */
 .lamps {
-  position:absolute; z-index:3; left:50%; top:6%; translate:-50% 0;
+  position:absolute; z-index:3; left:50%; top:10%; translate:-50% 0;
   display:flex; justify-content:space-between; width:55%; height:30%; pointer-events:none;
 }
-.lamps i { height:100%; aspect-ratio:5/8; background:url(pieces/lanterns.svg) left / 200% 100% no-repeat }
+.lamps i { height:100%; aspect-ratio:5/8; background:url(pieces/lanterns.webp) left / 200% 100% no-repeat; filter:drop-shadow(0 1px 1px #180c0a) }
 .lamps .on { background-position:right; filter:drop-shadow(0 0 3px #ff8132) }
 [data-map=streams] .cistern>b { font-size:clamp(11px,3.15cqw,15px); gap:3px; padding:2px 3px }
 [data-map=streams] .lamps { width:69% }
@@ -257,7 +257,7 @@
 .bridge,.routes { position:absolute; inset:31.4% 0 auto; height:2.45% }
 .bridge:before {
   content:''; position:absolute; inset:0 19% 0;
-  background:url(pieces/bridge.svg) center / 100% 100% no-repeat;
+  background:url(pieces/bridge.webp) center / 100% 100% no-repeat;
   filter:drop-shadow(0 2px 2px #091b27aa);
 }
 .bridge .load { position:absolute; top:50%; display:flex; translate:-50% -50%; font-size:clamp(10px,1.9cqh,15px); filter:drop-shadow(0 2px 1px #211309) }

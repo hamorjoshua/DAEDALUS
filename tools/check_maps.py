@@ -105,7 +105,8 @@ def check(browser, url):
             'confluence': [[119, 768], [120, 360, 768], [120, 768]],
             'streams': [[87, 383, 679]] * 3
         }[name]
-        rows = [436, 800, 1164] if name == 'streams' else [411, 779, 1147]
+        # The glass starts 45% down the new painted buildings.
+        rows = [444, 808, 1172] if name == 'streams' else [419.5, 787.5, 1155.5]
         wheel = 'wheel-three' if name == 'streams' else 'wheel'
         expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
         expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.svg")')
