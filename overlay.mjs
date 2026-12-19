@@ -31,7 +31,7 @@ function flows(s,draft){
     water(glass('upper',0),glass('weaving',1),spare-weir);
     water(glass('upper',1),'.race .pool',east.head);
     water('.race .pool',glass('weaving',1),inflow);
-    upper.forEach((p,i)=>goods(bay('upper',i),'.yard',p.bales,'bale'+fibre(i)));
+    upper.forEach((p,i)=>goods(bay('upper',i),['.yard>span',i],p.bales,'bale'+fibre(i)));
     goods('.yard',bay('weaving',1),fresh.middle[1].cloth,'cloth');
   }else if(fresh&&map.id==='falls'){
     upper.forEach((p,i)=>{

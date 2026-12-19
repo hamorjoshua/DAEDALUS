@@ -168,8 +168,8 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   // The previous lock contents leave for West before the new sacks arrive.
   for(const {from,to,delay} of map.routes){
     const upper=after.upper[from];
-    // At the confluence both banks unload into the dye works yard.
-    const target=yard??(delay?lockGoods:goods(looms[to]));
+    // At the confluence each bank's bales fly into their own fibre's slot on the mill roof.
+    const target=yard?yard.children[from]:delay?lockGoods:goods(looms[to]);
     const start=2100+from*120;
     carry(goods(mills[from]),target,map.product,load(upper),start,(yard?2950:3450)-start);
     if(delay)carry(lockGoods,goods(looms[to]),'sack',after.lock.sacks,2100,1050);
