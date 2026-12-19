@@ -130,9 +130,8 @@ meter { width:30% }
 .actions button { color:var(--paper); background:#275049; border-color:#68998e }
 #holdOrder[aria-pressed=true] { color:#ffd98d; border-color:#ffd98d }
 #sign { background:linear-gradient(#b34921,#882812); border:2px solid #fbba68; border-radius:28px; font-size:clamp(14px,4.3vw,18px); box-shadow:inset 0 -3px #652c18 }
-#sign:before,.bolt,.bundle,.droplet { display:inline-block; content:''; vertical-align:middle; margin-right:6px; background:url(wheel.svg) center/contain no-repeat; width:27px; height:27px }
-.bolt,.bundle,.droplet { background:url(goods.svg) right/200% auto; width:32px; height:32px }
-.droplet { background-position:left }
+#sign:before,.bolt,.bundle { display:inline-block; content:''; vertical-align:middle; margin-right:6px; background:url(wheel.svg) center/contain no-repeat; width:27px; height:27px }
+.bolt,.bundle { background:url(goods.svg) right/200% auto; width:32px; height:32px }
 #towns:not(:empty),#forecast { display:flex; justify-content:space-evenly; text-align:center; padding:9px 3px; font-size:12px }
 #forecast b { display:block; font:700 18px var(--display) }
 /* Reserve the comparison line so clearing a draft doesn't lift the ledger. */
@@ -168,14 +167,13 @@ meter { width:30% }
   #forecast { font-size:14px }
   #forecast b { font-size:22px }
 }
-.bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,#sign:before,.bolt,.bundle,.droplet {
+.bin b:before,.mill b:before,.loom b:before,.cistern .goods b:before,#sign:before,.bolt,.bundle {
   content:''; display:inline-block; width:24px; height:24px; margin:-5px 4px -4px 0; vertical-align:middle;
   background:url(mill.webp) 0 0/300% 300% no-repeat;
 }
 .bin:nth-child(2) b:before { background-position:50% 0 }
 .mill b:before,.bundle { background-position:100% 0 }
 .loom b:before,.cistern .goods b:before,.bolt { background-position:0 50% }
-.droplet { background-position:50% 50% }
 #sign:before { background-position:100% 50%; width:32px; height:32px }
 @media(max-width:360px) {
   #sign { padding-inline:4px }
@@ -188,8 +186,7 @@ meter { width:30% }
 }
 .cistern button:before { background-position:0 100% }
 .plain .dam b:before,.plain .cistern button:before { width:0 }
-.plain .bundle,.plain .bolt,.plain .droplet { background:url(goods.svg) 100% 0/200% 100% }
-.plain .droplet { background-position:0 0 }
+.plain .bundle,.plain .bolt { background:url(goods.svg) 100% 0/200% 100% }
 #towns:not(:empty) { font-size:15px }
 #calendar .miss { color:#932d10 }
 @media(min-width:880px) {
@@ -209,7 +206,6 @@ meter { width:30% }
 .bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
 .bridge>span { display:flex; filter:drop-shadow(0 2px 2px #160e06); margin-top:-7px }
 .tank { background:transparent url(pieces/cistern.webp) center/100% 100% no-repeat; border:none; border-radius:0; overflow:visible }
-.tank .inlet { position:absolute; left:0; top:10px }
 .tank .well { position:absolute; inset:14% 16% 27%; overflow:hidden; border-radius:16px 16px 3px 3px }
 .lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
 .lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
