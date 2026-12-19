@@ -291,7 +291,7 @@ el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
 // Signing moves every number one row down the valley, in the order the water runs:
 // looms deliver to the towns, bales cross to the far looms, then the dam fills the sheds.
 el('sign').onclick=()=>{
-  const prev=history.at(-1), day=history.length, [today]=production(prev,move,day,board);
+  const prev=history.at(-1), day=history.length, [today,tomorrow]=production(prev,move,day,board);
   const after=today.state;
   const result=step(prev,move,day,board);
   let coming=null,ahead=null;
@@ -353,10 +353,11 @@ el('sign').onclick=()=>{
       at(time+50,()=>{node.style.opacity='0';});
     };
     const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
+    const departure=900, arrival=2000;
     if(ahead){
       // Advance each date with its delivery, from the towns back up to the dam.
       const [sheds,looms,delivery]=all('.tag .date');
-      at(2000,()=>delivery.textContent=ahead.day);
+      at(arrival,()=>delivery.textContent=ahead.day);
       at(3300,()=>looms.textContent=ahead.day+1);
       at(4000,()=>sheds.textContent=ahead.day+2);
 
@@ -398,10 +399,11 @@ el('sign').onclick=()=>{
       const mill=all('.mill')[bank], loom=all('.loom')[bank], far=all('.loom')[1-bank];
       const town=all('.cistern')[bank];
       const part=(node,cls)=>node.querySelector('.'+cls);
-      const cut=today.towns[bank], next=ahead?.towns[bank];
+      const level=part(town,'level'), next=tomorrow?.towns[bank];
 
-      // 1 · Today's delivery lands. 0–900
-      animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
+      // 1 · The towns use today's delivery. Leave the cisterns empty until the next head lands.
+      animate(level,[{height:level.style.height},{height:'0%'}],600,150);
+      fade(part(town,'n-head'),150);
       at(800,()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
         town.querySelector('.served').textContent=after.served[bank];
@@ -411,23 +413,26 @@ el('sign').onclick=()=>{
 
       // 2 · The looms' water and cloth flow down to the towns. 900–2000
       const loomCloth=part(loom,'n-count').textContent;
-      travel(part(loom,'n-head'),part(town,'n-head'),'n-head',next?next.head:part(loom,'n-head').textContent,900,1100);
-      travel(part(loom,'n-count'),part(town,'n-count'),'n-count',loomCloth,900,1100,next?next.goods:loomCloth);
-      fade(part(loom,'n-used'),900);
-      // Yesterday's delivered numbers fade out while today's come down.
-      fade(part(town,'n-head'),900,800);
-      fade(part(town,'n-count'),900,800);
-      fill(part(loom,'stream'),prev.upper[bank].head,0,900,900);
       if(next){
+        travel(part(loom,'n-head'),part(town,'n-head'),'n-head',next.head,departure,arrival-departure);
+        travel(part(loom,'n-count'),part(town,'n-count'),'n-count',loomCloth,departure,arrival-departure,next.goods);
+        animate(level,[{height:'0%'},{height:height(next.head)}],600,arrival);
+      }else{
+        fade(part(loom,'n-head'),departure);
+        fade(part(loom,'n-count'),departure);
+      }
+      fade(part(loom,'n-used'),departure);
+      fade(part(town,'n-count'),departure,800);
+      fill(part(loom,'stream'),prev.upper[bank].head,0,departure,900);
+      if(ahead){
         const need=town.querySelector('.needs .days');
         slideDays(need,coming[2] && needRow(coming[2],bank),1650);
         at(2350,()=>need.innerHTML=schedule(coming,bank));
-        animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1400);
-        at(2000,()=>{
+        at(arrival,()=>{
           town.classList.toggle('missed',!next.served);
           marker.style.bottom=height(next.headNeeded);
         });
-        animate(marker,[{opacity:0},{opacity:1}],400,2000);
+        animate(marker,[{opacity:0},{opacity:1}],400,arrival);
       }
 
       // 3 · Shed water leaves net of its bales and arrives at its own loom;

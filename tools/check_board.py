@@ -65,6 +65,15 @@ def check(page):
                 assert page.locator('.tag').evaluate_all(
                     "tags => tags.every(tag => !tag.getAnimations({subtree:true}).length)"
                 )
+                # Both tanks must still be dry as the incoming head approaches the towns.
+                page.wait_for_function("""() => {
+                    const flight = document.querySelector('.flying .n-head').parentElement.getAnimations()[0];
+                    return flight.effect.getComputedTiming().progress >= 0.8;
+                }""", timeout=3000)
+                assert page.locator('.tank').evaluate_all("""tanks => tanks.every(tank =>
+                    tank.querySelector('.level').getBoundingClientRect().height === 0 &&
+                    getComputedStyle(tank.querySelector('.n-head')).opacity === '0'
+                )""")
                 # Mid-slide the outgoing date straddles the frame's lower edge.
                 for selector in (".needs .days", "#calendar .days, #deliveries .days"):
                     if page.locator(selector).first.is_visible():

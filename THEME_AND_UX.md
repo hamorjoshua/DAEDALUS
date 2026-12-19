@@ -1,6 +1,6 @@
 # The Two Falls · Valley
 
-Three releases occupy the valley at the same time. The upper sheds show the pending release due two days from now. The looms cross the preceding release’s bales to make tomorrow’s cloth. The lower cisterns receive today’s delivery. The dashed marks on the pools show head before work. The painted water shows what remains after work. Both banks share a ten-head scale because five carriers can go east. The bridge carries the previous release’s bales across the river. On signing, the cisterns fill first, cloth descends, bales cross and new water enters at the sheds.
+Three releases occupy the valley at the same time. The upper sheds show the pending release due two days from now. The looms cross the preceding release’s bales to make tomorrow’s cloth. The lower cisterns receive today’s delivery. The dashed marks on the pools show head before work. The painted water shows what remains after work. Both banks share a ten-head scale because five carriers can go east. The bridge carries the previous release’s bales across the river. On signing, the cisterns drain completely and stay empty until the next head arrives from the looms. Bales cross and new water enters at the sheds.
 
 Choose a west split by tapping or sliding between the three positions. Tap the input counts to change wool and flax together. Zero on one side forces two on the other. Storage is a separate order costing three funds. Only one order can be filed at once. Hold restores the filed settings.
 
