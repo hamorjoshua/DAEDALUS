@@ -18,10 +18,10 @@ def check(page):
     note = page.locator("#tip-note")
     expect(note).to_be_hidden()
     page.locator("#intro .primary").click()
-    expect(note).to_have_attribute("data-tip", "valley", timeout=30000)
+    expect(note).to_have_attribute("data-tip", "goal", timeout=30000)
     expect(page.locator(".tip-focus")).to_be_visible()
     note.locator(".ack").click()
-    expect(note).to_have_attribute("data-tip", "sluice")
+    expect(note).to_have_attribute("data-tip", "valley")
     note.locator(".off").click()
     expect(page.locator(".tip-notice")).to_contain_text("Tips off")
     expect(page.locator(".tip-log details")).to_have_count(2)
@@ -29,14 +29,14 @@ def check(page):
     page.locator("#cover").click()
     expect(page.locator(".tip-settings select")).to_have_value("off")
     page.locator(".tip-settings button").click()
-    expect(note).to_have_attribute("data-tip", "valley", timeout=30000)
+    expect(note).to_have_attribute("data-tip", "goal", timeout=30000)
     expect(page.locator(".tip-log details")).to_have_count(0)
-    for name in ('valley', 'sluice', 'feed', 'towns', 'sign'):
+    for name in ('goal', 'valley', 'sign'):
         expect(note).to_have_attribute("data-tip", name)
         expect(page.locator(".tip-focus")).to_be_visible()
         note.locator(".ack").click()
     expect(note).to_be_hidden()
-    expect(page.locator(".tip-log details")).to_have_count(5)
+    expect(page.locator(".tip-log details")).to_have_count(3)
     page.click('#cover')
     page.select_option('.tip-settings select', 'off')
     page.click('#intro .primary')
@@ -60,22 +60,50 @@ def check(page):
                 page.keyboard.press("Escape")
             elif mode == "reduce":
                 page.emulate_media(reduced_motion="reduce")
-            expect(skip).to_be_hidden(timeout=3500 if mode == "normal" else 600)
+            if mode == "normal":
+                # Compare the last visible playback frame with the newly rendered board.
+                page.evaluate("""() => {
+                    window.boardFrame = () => Array.from(document.querySelectorAll(
+                        '#day, #cash, .dam, .lever, .tag, .load, .need, .needs, .goods, .stream, .level, #filed, #sign'
+                    ), node => {
+                        const box = node.getBoundingClientRect();
+                        return [node.textContent, node.childElementCount, getComputedStyle(node).opacity,
+                                box.x, box.y, box.width, box.height];
+                    });
+                    function sample() {
+                        if (!document.querySelector('.playing')) return;
+                        window.lastFrame = boardFrame();
+                        requestAnimationFrame(sample);
+                    }
+                    sample();
+                }""")
+            expect(skip).to_be_hidden(timeout=6500 if mode == "normal" else 600)
+            if mode == "normal":
+                assert page.evaluate("lastFrame") == page.evaluate("boardFrame()")
         expect(page.locator("main[inert], .playing, .flying")).to_have_count(0)
 
     click = page.click
     click('[data-key="1-1"]')
     expect(page.locator('.bridge .bundle')).to_have_count(2)
-    expect(page.locator('.tank .ghost')).to_have_count(2)
-    expect(page.locator('.arrival').first).to_contain_text('Day 3')
+    expect(page.locator('.tank .need')).to_have_count(2)
+    expect(page.locator('.needs').first).to_contain_text('Day 3')
     sign(cue='.flying .bundle')
     expect(page.locator('.bridge .bundle')).to_have_count(3)
     click('#undo')
     expect(page.locator('#day')).to_contain_text('Day 1 /')
-    click('[data-key="s2"]')
+    page.locator('.dial').press('ArrowLeft')
+    expect(page.locator('.dial')).to_have_attribute('aria-valuenow', '2')
     for mode in ("tap", "escape", "reduce", "instant"):
         sign(mode)
     expect(page.locator('#day')).to_contain_text("Day 5 /")
+    page.emulate_media(reduced_motion="no-preference")
+    page.set_viewport_size({"width": 1280, "height": 900})
+    click('#undo')
+    click('#undo')
+    click('[data-key="1-0"]')
+    sign()
+    expect(page.locator('.dial .pips i')).to_have_count(7)
+    expect(page.locator('.cross > path.flax')).to_have_class("flax empty")
 
 
 READY, SIGN = ".pool", "#sign"

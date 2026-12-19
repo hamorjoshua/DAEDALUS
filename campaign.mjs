@@ -25,20 +25,25 @@ const schedule=(days,i)=>days.slice(0,3).map(({day,towns})=>{
   const t=towns[i], short=bad=>bad?' class="short"':'';
   return `<div>Day ${day} · <span${short(t.head<t.headNeeded)}>${t.headNeeded} head</span> · <span${short(t.goods<t.goodsNeeded)}>${t.goodsNeeded} cloth</span></div>`;
 }).join('');
+const bundles=n=>'<i class="bundle"></i>'.repeat(n);
+const baleLabel=n=>n===1?'bale':'bales';
+const carriers=(total,split)=>Array.from({length:total},(_,k)=>`<i class="${k<split?'west':'east'}"></i>`).join('');
+const boundary=(k,total)=>100*k/total+'%';
+const height=n=>Math.min(98,n*10)+'%';
+
 // A single vertical slice through time. Each row belongs to a different release.
-function valley(s,days,hold){
-  const {day,state:next,towns}=days[0], legal=orders(s);
+function valley(s,days){
+  const {day,state:next,towns}=days[0];
   const banks=fn=>[0,1].map(fn).join('');
-  const caption=(text,arrival)=>`<b class="tag">${text} · day ${arrival}</b>`;
+  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
-  const total=board.supply[day-1], at=k=>100*k/total+'%';
-  const pips=Array.from({length:total},(_,k)=>`<i class="${k<next.split?'west':'east'}"></i>`).join('');
+  const total=board.supply[day-1];
   const gate=`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
       aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
       aria-valuetext="${next.split} west, ${total-next.split} east">
     <span class="side">West<b>${next.split}</b></span>
-    <span class="track"><span class="pips">${pips}</span>${next.split!==s.split?`<i class="was" style="left:${at(s.split)}" aria-hidden="true"></i>`:''}
-      <i class="lever" style="left:${at(next.split)}" aria-hidden="true"></i></span>
+    <span class="track"><span class="pips">${carriers(total,next.split)}</span>${next.split!==s.split?`<i class="was" style="left:${boundary(s.split,total)}" aria-hidden="true"></i>`:''}
+      <i class="lever" style="left:${boundary(next.split,total)}" aria-hidden="true"></i></span>
     <span class="side">East<b>${total-next.split}</b></span></div>`;
   function hopper(i){
     const name=i?'Flax':'Wool';
@@ -58,7 +63,7 @@ function valley(s,days,hold){
     // take, so the water passed on is vessel minus badge. Every number is always present,
     // so the Sign animation has somewhere to land.
     const used=initial-head;
-    const word=unit==='cloth'?'cloth':goods===1?'bale':'bales';
+    const word=unit==='cloth'?'cloth':baleLabel(goods);
     return `<div class="${kind} plaque ${i?'east':'west'}">
       <div class="vessel">
         <span class="n-head" aria-label="${initial} head arriving">${initial}</span>
@@ -78,11 +83,10 @@ function valley(s,days,hold){
   function crossing(i){
     // Bales made yesterday cross today: west wool feeds the east loom, east flax the west loom.
     const n=s.upper[i].bales;
-    return `<span class="load ${i?'east':'west'} ${n?'':'empty'}">${'<i class="bundle"></i>'.repeat(n)}</span>`;
+    return `<span class="load ${i?'east':'west'} ${n?'':'empty'}">${bundles(n)}</span>`;
   }
   function cistern(i){
     const t=towns[i];
-    const height=n=>Math.min(98,n*10)+'%';
     const lamps=Array.from({length:4},(_,j)=>`<i class="${s.miss[i]>j?'on':''}"></i>`).join('');
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
@@ -96,15 +100,8 @@ function valley(s,days,hold){
       <div class="needs">${schedule(days,i)}</div>
     </section>`;
   }
-  // Tanks are bought below the board, out of the default view.
-  el('tanks').innerHTML=[0,1].map(i=>{
-    const buy=names[i], side=i?'East':'West';
-    return s.capacity[i]?`<div class="store">${side} tank <meter min="0" max="2" value="${s.stored[i]}"></meter> ${s.stored[i]}/${next.capacity[i]}</div>`:
-      `<button data-order="${buy}" aria-pressed="${move===buy}" ${legal.includes(buy)?'':'disabled'}>${side} · ${move===buy?'Buy tank':'Add tank'} · 3</button>`;
-  }).join('');
-  el('holdOrder').setAttribute('aria-pressed',move==='-');
   el('valley').innerHTML=`
-    <section class="dam"><b>${total} carriers today · drag to split</b>${gate}</section>
+    <section class="dam"><b><span class="total">${total}</span> carriers today · drag to split</b>${gate}</section>
     <div class="waterway" aria-hidden="true">${banks(i=>`<div class="race">
       ${raceWidths(s,next,i).map(width=>`<i style="width:${width}"></i>`).join('')}</div>`)}</div>
     <div class="banks bins">${banks(hopper)}</div>
@@ -141,9 +138,20 @@ function preview(){
   const day=history.length, state=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
   guide.update({turn:day,state,towns:draft[0].towns});
-  el('warning').textContent='';
-  valley(state,draft,hold);
+  valley(state,draft);
   aimCross();
+  showOrder(state,move,draft,hold);
+}
+function showOrder(state,move,draft,hold){
+  const {day}=draft[0], legal=orders(state);
+  // Tanks are bought below the board, out of the default view.
+  el('tanks').innerHTML=[0,1].map(i=>{
+    const buy=names[i], side=i?'East':'West';
+    return state.capacity[i]?`<div class="store">${side} tank <meter min="0" max="2" value="${state.stored[i]}"></meter> ${state.stored[i]}/${state.capacity[i]}</div>`:
+      `<button data-order="${buy}" aria-pressed="${move===buy}" ${legal.includes(buy)?'':'disabled'}>${side} · ${move===buy?'Buy tank':'Add tank'} · 3</button>`;
+  }).join('');
+  el('holdOrder').setAttribute('aria-pressed',move==='-');
+  el('warning').textContent='';
   el('calendar').innerHTML=`<table><thead><tr><th>Service</th>${draft.map(d=>
     `<th class="${d.day===day+2?'due':''}">Day ${d.day}</th>`).join('')}</tr></thead>
     <tbody>${['West','East'].map((name,i)=>`<tr><th>${name}</th>${draft.map(d=>{
@@ -173,12 +181,11 @@ function preview(){
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
   const {split,feed}=draft[0].state;
   const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':(move==='E'?'West':'East')+' tank · 3 funds';
-  el('filed').textContent=`${choice} · ${split} west · ${feed[0]} wool · ${feed[1]} flax`;
-  el('sign').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
+  el('orderText').textContent=`${choice} · ${split} west · ${feed[0]} wool · ${feed[1]} flax`;
+  el('signText').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
 
-function render(){
-  const state=history.at(-1), day=history.length;
+function showDay(state,day){
   const done=state.lost||day>horizon;
   el('settings').textContent='Campaign';
   el('day').textContent=done?'Final':'Day '+day+' / 24';
@@ -195,8 +202,14 @@ function render(){
   el('draft').hidden=el('release').hidden=done;
   el('sign').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':verdict(state).win?'Standard won.':'Standard missed.'):'';
+  if(!done)el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
+  return done;
+}
+
+function render(){
+  const state=history.at(-1), day=history.length;
+  const done=showDay(state,day);
   if(done)return guide.update({turn:day,done});
-  el('demand').textContent+=' Raw wool / flax · '+pair(state.raw)+'.';
   move='-';
 
   preview();
@@ -286,14 +299,16 @@ el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
 el('sign').onclick=()=>{
   const prev=history.at(-1), day=history.length, [today]=production(prev,move,day,board);
   const after=today.state;
+  const result=step(prev,move,day,board);
   let coming=null,ahead=null;
   if(!after.lost&&day<horizon)[ahead]=coming=production(after,'-',day+1,board);
   play(el('valley'),({fly,animate,at})=>{
-    // The 17 painted frames cover one spoke interval, ending in the resting pose.
+    // Reach the last spoke pose before fading it into the painting.
     animate(el('valley').querySelector('.wheel span'),[
       {backgroundPosition:'0% 0',opacity:1,easing:'steps(16, end)'},
-      {backgroundPosition:'100% 0',opacity:1}
-    ],850,0,'none');
+      {backgroundPosition:'100% 0',opacity:1,offset:.97},
+      {backgroundPosition:'100% 0',opacity:0}
+    ],950,0,'none');
     const all=selector=>[...document.querySelectorAll(selector)];
     const set=(node,text)=>{node.textContent=text;node.toggleAttribute('data-none',text==='−0');node.style.opacity='';};
     // A solid copy travels with no fading: the original vanishes as it leaves, and the
@@ -324,7 +339,12 @@ el('sign').onclick=()=>{
       animate(piece,[{transform:'translate(0,0)'},{transform:move,offset:.85},{transform:move+' scale(.2)'}],length,time);
       at(time+length,()=>piece.remove());
     };
-    const vanish=(node,time)=>node&&at(time,()=>{node.style.opacity='0';});
+    // Swap labels at the dimmest point, keeping their painted backgrounds in place.
+    const change=(nodes,time,update,low=0,length=500)=>{
+      for(const node of nodes)
+        animate(node,[{},{opacity:low,offset:.4},{opacity:low,offset:.6},{}],length,time-length/2,'none');
+      at(time,update);
+    };
     // Fade without a forwards fill, so a later set() can show the node again.
     const fade=(node,time,length=600)=>{
       if(!node)return;
@@ -332,7 +352,40 @@ el('sign').onclick=()=>{
       at(time+50,()=>{node.style.opacity='0';});
     };
     const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
-    const height=n=>Math.min(98,n*10)+'%';
+    if(ahead){
+      // Advance each date with its delivery, from the towns back up to the dam.
+      const [sheds,looms,delivery]=all('.tag .date');
+      change([delivery],2000,()=>delivery.textContent=ahead.day);
+      change([looms],3300,()=>looms.textContent=ahead.day+1);
+      change([sheds],4000,()=>sheds.textContent=ahead.day+2);
+
+      const total=board.supply[day], split=after.split;
+      fade(document.querySelector('.dial .was'),3700,300);
+      if(total!==board.supply[day-1]){
+        const count=document.querySelector('.dam .total'), east=document.querySelector('.dial .side:last-child b');
+        const pips=document.querySelector('.dial .pips'), lever=document.querySelector('.dial .lever');
+        change([count,east,pips],4000,()=>{
+          count.textContent=total;
+          east.textContent=total-split;
+          pips.innerHTML=carriers(total,split);
+        });
+        animate(lever,[{left:lever.style.left},{left:boundary(split,total)}],500,3750);
+      }
+
+      // Preview the same Hold order render() will show. Only play's completion commits it.
+      const fields=all('#day, #signText, #warning, #calendar, #forecast, #hold, #deliveries');
+      if(after.cash!==prev.cash)fields.push(el('cash'));
+      if(move!=='-')fields.push(el('orderText'));
+      if(names.includes(move)||after.stored.some((n,i)=>n!==prev.stored[i]))fields.push(el('tanks'));
+      if(day===1)animate(el('undo'),[{opacity:getComputedStyle(el('undo')).opacity},{opacity:1}],500,4050);
+      change(fields,4300,()=>{
+        showDay(after,ahead.day);
+        showOrder(after,'-',coming,coming);
+      },.5);
+    }else{
+      // The final score replaces the whole board, including its layout.
+      change([document.querySelector('main')],4250,()=>showDay(result,day+1),0,900);
+    }
     for(const bank of [0,1]){
       const mill=all('.mill')[bank], loom=all('.loom')[bank], far=all('.loom')[1-bank];
       const town=all('.cistern')[bank], tank=town.querySelector('.tank');
@@ -347,7 +400,8 @@ el('sign').onclick=()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
         town.querySelector('.served').textContent=after.served[bank];
       });
-      vanish(town.querySelector('.need'),0);
+      const marker=town.querySelector('.need');
+      fade(marker,0,250);
 
       // 2 · The looms' water and cloth flow down to the towns. 900–2000
       const loomCloth=part(loom,'n-count').textContent;
@@ -361,7 +415,12 @@ el('sign').onclick=()=>{
       const need=town.querySelector('.needs');
       if(next){
         animate(town.querySelector('.level'),[{height:height(cut.head)},{height:height(next.head)}],600,1400);
-        at(2000,()=>{need.innerHTML=schedule(coming,bank);town.classList.toggle('missed',!next.served);});
+        change([need],2000,()=>{
+          need.innerHTML=schedule(coming,bank);
+          town.classList.toggle('missed',!next.served);
+          marker.style.bottom=height(next.headNeeded);
+        },.5);
+        animate(marker,[{opacity:0},{opacity:1}],400,2000);
       }
 
       // 3 · Shed water leaves net of its bales and arrives at its own loom;
@@ -371,16 +430,27 @@ el('sign').onclick=()=>{
       fill(part(mill,'stream'),2*upper.carriers,0,2100,900);
       fill(part(loom,'stream'),0,upper.head,2600,700);
       const crossing=all('.bridge .load')[bank];
-      for(let i=0;i<prev.upper[bank].bales;i++)glide(crossing,far,'<i class="bundle"></i>',2150+90*i,1000);
-      vanish(crossing,2150);
+      for(let i=0;i<prev.upper[bank].bales;i++)glide(crossing,far,bundles(1),2150+90*i,1000);
+      at(2150,()=>crossing.style.opacity='0');
       const cloth=ahead?ahead.state.middle[1-bank].cloth:upper.bales;
       travel(part(mill,'n-count'),part(far,'n-count'),'n-count',upper.bales,2200,1300,cloth);
       if(upper.bales)travel(part(mill,'n-used'),part(far,'n-used'),'n-used','−'+upper.bales,2200,1300,'−'+cloth);
       else at(3500,()=>set(part(far,'n-used'),'−0'));
 
-      // 4 · The dam fills the sheds for the next release. 3700–4400
+      // 4 · Restock the crossing, then refill the sheds. 3500–4600
       if(ahead){
+        const arrow=all('.cross > path')[bank];
+        const empty=upper.bales===0;
+        if(arrow.classList.contains('empty')!==empty)
+          change([arrow],3500,()=>arrow.classList.toggle('empty',empty));
+        at(3500,()=>{
+          crossing.innerHTML=bundles(upper.bales);
+          crossing.classList.toggle('empty',empty);
+        });
+        animate(crossing,[{opacity:0},{opacity:1}],500,3500);
         const fresh=ahead.state.upper[bank];
+        const label=mill.querySelector('.goods b'), word=baleLabel(fresh.bales);
+        if(label.textContent!==word)change([label],4000,()=>label.textContent=word);
         glide(document.querySelector('.dial .lever'),mill,'<i class="droplet"></i>',3700,600);
         fill(part(mill,'stream'),0,2*fresh.carriers,3900,600);
         // The new shed numbers fade in as the water fills.
@@ -404,7 +474,7 @@ el('sign').onclick=()=>{
       });
     });
   },()=>{
-    history.push(step(history.at(-1),move,history.length,board));
+    history.push(result);
     render();
   },4800);
 };
