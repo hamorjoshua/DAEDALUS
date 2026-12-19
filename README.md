@@ -1,5 +1,7 @@
 # DAEDALUS · Three valleys
 
+[Board art, layout and animation spec](docs/BOARD_DESIGN.md)
+
 Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
 Choose a valley on the title screen. The **Campaign** menu starts a new game with a map, target and verified seed from 0 to 1281279. All three maps are open from the start. A link such as `?map=streams&seed=0&level=standard` starts that deal.

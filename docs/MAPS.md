@@ -1,5 +1,7 @@
 # Daedalus maps
 
+[Board design spec](BOARD_DESIGN.md) covers the approved art direction, pending shed redesign and release animations.
+
 All three maps are playable from the title screen and the Campaign menu. Each uses the same seeded calendar, 24 release decisions, one order per turn, and a forecast based on holding tomorrow. Each deal must pass a Standard win replay before it opens. The selected target determines the final result. Four consecutive misses in any town end the campaign immediately.
 
 ## Playing the three valleys
