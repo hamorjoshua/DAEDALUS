@@ -1,6 +1,48 @@
-# Daedalus: new maps design
+# Daedalus maps
 
-Draft, December 18, 2026. A plan only: nothing here is built yet.
+All three maps are playable from the title screen and the Campaign menu. Each uses the same seeded calendar, 24 release decisions, one order per turn, and a forecast based on holding tomorrow. Each deal must pass a Standard win replay before it opens. The selected target determines the final result. Four consecutive misses in any town end the campaign immediately.
+
+## Playing the three valleys
+
+**The Two Falls** keeps the [original rules](../DESIGN.md) and the same demand clocks, orders, service targets and settlement. Water flows from the alpine sheds, past the crossing and looms, to the two towns.
+
+**The Confluence** pairs one bale from each bank to make a bolt. The yard keeps up to one unmatched bale on each side. Each bank has room for one bale on one or two carriers, two on three or more. Fibre still costs one head per bale and unused fibre remains in raw stock up to four. The ferry makes a 4/2 split less productive than 3/3.
+
+The hamlet receives one head for each West carrier after the first and needs two. All remaining head reaches the market, which needs five head and one cloth. Its cloth need rises to two on its demand day after six services. At most one spare West head can reach the mill race, where it joins East water. Two head bypass the wheel for washing. The mill needs three head in the race to finish the new bolts and any waiting bolts. A stalled mill holds new bolts for one day. A second stall spoils the earlier batch. A five-carrier release puts the player to a choice between two West to run the mill and three West to serve the hamlet.
+
+**The Three Streams** uses a three-position gate. Six carriers give two to each bank. With five, the selected bank loses one. With seven, the next bank clockwise gains one. Each carrier brings three head to cover grinding and baking. Each granary sends one sack per carrier up to two. West feeds Middle, Middle feeds East and East feeds West. Each mill can grind one sack per local carrier. Each flour costs one head to grind and a second to bake.
+
+Middle and East take delivery two days after release. The East sacks and corresponding West mill water wait one day in the lock, so West takes delivery three days after release. Only West has a delivery on day 27. Town schedules show head (H) and bread (B). Demand starts at two head and one bread and rises on each town’s four-day clock.
+
+## Targets and verification
+
+Each entry gives minimum services per town and final funds. The larger bread surplus supports a higher Distinction funds target.
+
+| Map | Lesson | Standard | Distinction |
+| --- | --- | --- | --- |
+| The Two Falls | 22 / 8 | 22 / 11 | 24 / 11 |
+| The Confluence | 22 / 8 | 22 / 11 | 25 / 13 |
+| The Three Streams | 22 / 8 | 22 / 11 | 24 / 41 |
+
+The [map definitions](../tools/balance/maps.mjs) describe the banks, stages, crossings, lock, water and town demand. The shared [engine](../tools/balance/game.mjs) handles production and delivery. The [verifier](../tools/balance/verify.mjs) tries gate rotations, then beam search, and replays each winning candidate through the ordinary rules.
+
+Both new maps passed all 1,281,280 Standard seeds each. In the 480-seed sample from `npm run balance:maps`, a width-eight beam found 13 Distinction wins on The Confluence and 101 on The Three Streams. Holding the initial gate fixed while allowing other orders yielded 136 and zero Standard wins respectively. These are search results. A search miss does not prove that no route exists.
+
+## Artwork and playback
+
+Each valley is one 887 × 1774 painting, from the skyline down to the sign-off wheel. The cistern walls, brass rims, pipes and valve housing share the same light and perspective. The Three Streams has a three-way junction and its own three-spoke wheel. The Two Falls and The Confluence have two pipes and a five-spoke wheel.
+
+The water, inventory and rotating handwheel line up with openings in the painting. The coordinates in [atlas.css](../atlas.css) use the painting’s original pixel dimensions. When replacing a painting, check the window edges and spindle centers at phone and desktop sizes with [check_maps.py](../tools/check_maps.py).
+
+Choose **Demand** beside the day counter to see all town calendars below the board. The bottom row is today. Red figures indicate a forecast shortage. **Back to board** returns to the controls.
+
+The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. The handwheel turns on a fixed valve body, then the cisterns drain completely and stay empty until the next water arrives.
+
+<details>
+<summary>Original design draft · December 18, 2026</summary>
+
+The following proposal records the starting design. The rules and choices above describe the implementation.
+
 
 ## Purpose and goals
 
@@ -166,3 +208,5 @@ Each map ships only after the balance tools pass it and a painted background exi
 - [ ] Should a daily board rotate through maps, or stay on one map?
 - [ ] Who makes the painted backgrounds: generated to match falls.webp, or commissioned?
 - [ ] Keep the textile theme on every map, or let the Three Streams be grain and bread as proposed?
+
+</details>

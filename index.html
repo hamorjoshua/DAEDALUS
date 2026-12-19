@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b302f">
+<meta name="theme-color" content="#0c292c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DAEDALUS">
@@ -13,19 +13,22 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>The Two Falls · Release orders</title>
 <link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="tips.css">
-  <link rel="stylesheet" href="terms.css">
+<link rel="stylesheet" href="terms.css">
 </head>
 <body>
 <main>
   <header>
-    <button id="cover" aria-label="Title screen"><img alt="" src="wheel.svg">The Two Falls</button>
+    <button id="cover" aria-label="Title screen"><img alt="" src="pieces/wheel.webp"><span id="mapName">The Two Falls</span></button>
     <button id="settings" aria-haspopup="dialog">Campaign</button>
   </header>
   <dialog id="setup" aria-label="Campaign">
     <div class="line"><h2>Release orders</h2><button id="close">Close</button></div>
-    <p>Serve each town on 22 of 26 days and finish with 11 funds. Four misses in a row at either town end the campaign.</p>
-    <form class="row" id="deal">
+    <p id="objective"></p>
+    <form id="deal">
+      <label>Map <select id="mapChoice"></select></label>
+      <label>Target <select id="level"><option value="lesson">Lesson</option><option value="standard">Standard</option><option value="distinction">Distinction</option></select></label>
       <label>Seed <input id="seed" type="number" min="0" max="1281279" value="0" required></label>
       <button id="start" disabled>New campaign</button>
     </form>
@@ -34,20 +37,29 @@
   <section id="desk" hidden>
     <div class="play">
       <div class="board">
-        <div class="line" id="clock"><b id="day"></b><b id="cash"></b></div>
+        <div class="line" id="clock"><b id="day"></b><a href="#demand-calendar">Demand ↓</a><b id="cash"></b></div>
         <div id="draft">
           <div id="valley"></div>
+          <div class="actions">
+            <button id="undo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v2"/></svg>
+              Undo
+            </button>
+            <button id="sign">
+              <span class="wheel" aria-hidden="true"><i class="mount"><span></span></i></span>
+              <span id="signText">Sign release</span>
+            </button>
+            <button id="holdOrder" data-order="-">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+              Hold
+            </button>
+          </div>
           <div id="filed"><span id="orderText"></span></div>
         </div>
         <div id="towns"></div>
       </div>
       <div class="desk">
         <div id="release">
-          <div class="actions">
-            <button id="undo">Undo</button>
-            <button id="holdOrder" data-order="-">Hold</button>
-            <button id="sign" class="primary"><span id="signText">Sign release</span></button>
-          </div>
           <p id="warning" role="alert"></p>
           <div id="tanks"></div>
           <details data-wide><summary>Service and delivery ledger</summary>
@@ -58,22 +70,27 @@
         </div>
         <p id="finish" role="status"></p>
         <button id="reopen" hidden>Undo last release</button>
-        <details><summary id="demand-tab">Supply and demand calendar</summary>
-          <div id="supply"></div><p id="demand"></p>
-        </details>
-        <details><summary>How releases travel</summary>
+        <details id="rules"><summary>How releases travel</summary>
           <p>Change just one setting per release. Tap wool and flax to adjust the feed together. Zero on one side requires two on the other. The handle sets the split. Changing a different setting replaces the draft. The split sets how many carriers go west to E. The remainder go east to F. Inputs list raw units for west then east. Each side stores up to four raw units before work.</p>
           <p>Each carrier begins with two head. A mill uses one head per bale and makes up to two bales, limited by raw stock and carriers. Bales cross to the opposite loom. Weaving each into cloth uses one more head there. Cloth and remaining head reach town two days after release.</p>
-          <p>The tank shows today. A dashed line shows the incoming release in two days, with a white notch for holding. Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
+          <p>The tank shows today’s delivery. The red mark shows how much water the town needs. Each town needs both cloth and head. Every extra cloth earns one fund, even on a shortage of head. Storage costs three funds and holds up to two spare head starting today. Days 25 and 26 settle automatically.</p>
         </details>
       </div>
     </div>
+    <section id="demand-calendar" aria-labelledby="demand-title">
+      <div class="line"><h2 id="demand-title">Town demand</h2><a href="#cover">Back to board ↑</a></div>
+      <div id="requirements"></div>
+      <details><summary>Supply and demand calendar</summary>
+        <div id="supply"></div><p id="demand"></p>
+      </details>
+    </section>
   </section>
 </main>
 <dialog id="intro" aria-labelledby="bookTitle">
   <div class="painting"><span>DAEDALUS</span><h1 id="bookTitle">The Two Falls</h1></div>
-  <p>Follow three releases down the valley. Serve both towns 22 times and save 11 funds. Four straight misses at either town end the season.</p>
-  <p class="tip">Set wool and flax, move the split or buy storage. The top release arrives two days later. Tap a dotted word, or press and hold a button, to see what it means.</p>
+  <div id="atlas" role="group" aria-label="Choose a map"></div>
+  <p id="overview"></p>
+  <p class="tip"></p>
   <button class="primary" autofocus>Open the sluice</button>
 </dialog>
 <button id="skip" hidden>Skip animation</button>
