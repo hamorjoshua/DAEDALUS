@@ -17,7 +17,16 @@ Each bank should be readable as a small working site. A player should be able to
 - Put bales in the upper sheds, cloth in the loom and delivery sheds, and bolts at the dye works. Apply the same distinction to sacks, flour and bread on Three Streams. Preserve the yard, lock and any waiting or spoiled stock.
 - Use the painted resource icon with a legible quantity. Omit visible resource words such as “bales” and “cloth” wherever the icon identifies the item, including input selectors. Keep stage and town names, dates, costs, service counts, miss lamps and action labels. Keep full resource names in accessible labels, glossary help and explanatory text.
 - The shed remains in place at zero. Show a clear zero without implying stock is present. A fixed identifying icon can stay on the building. Keep the quantity anchored as it changes.
-- Keep each bank's water and goods together. Leave the river and route arrows visible between stages.
+- Keep each bank's water and goods together until the water leaves its bank. Leave the river and route arrows visible between stages.
+
+### The Confluence pool
+
+At the Confluence, the two banks' water meets at the dye works. Show this as one central pool, not as a West cistern and an East cistern. A head in the pool belongs to neither bank, so a West or East glass at this stage would be misleading.
+
+- Replace the two middle cisterns with one pool cistern on the centre line, beneath the yard. It holds West head plus East head after the sheds.
+- Two outlets leave the pool. The Hamlet outlet runs left and is labelled with the Hamlet's share, one head for each West carrier after the first. The Market outlet runs right and carries the rest. Label both amounts, so the player can see the pool total split into Hamlet and Market.
+- The Hamlet stays water-only. The Market's cloth shed stays on the right, apart from the pool.
+- Show the mill race reading on the dye works panel as now. It shows whether the mill runs and does not take water out of the pool.
 
 ## Art direction
 
@@ -26,7 +35,7 @@ Give each valley the atmosphere of a hand-painted fantasy film. Carry its light 
 | Valley | Visual identity | Gameplay the art must explain |
 | --- | --- | --- |
 | The Two Falls | Alpine daylight, waterfalls and a bridge | Bales cross to the opposite loom. Water stays on its bank. |
-| The Confluence | Autumn sunset, a river town and a shared dye works | Bales meet in the yard. Show mill operation, the water-only Hamlet and the Market receiving cloth. |
+| The Confluence | Autumn sunset, a river town and a shared dye works | Bales meet in the yard and both banks' water meets in one pool. Show the pool dividing between the water-only Hamlet and the Market, the mill operation and the Market receiving cloth. |
 | The Three Streams | Moonlit wheat terraces, warm windows and windmills | Three routes run clockwise. The East-to-West lock adds a day. Keep grinding and baking distinct. |
 
 Keep the building, glass rim and dry bay aligned as the board scales. Render water, goods, live values and interaction targets independently. Keep numbers and labels out of the paintings.
@@ -41,13 +50,13 @@ Keep the building, glass rim and dry bay aligned as the board scales. Render wat
 
 Use the same icon, type, scale and contrast at rest and in motion so players can follow a quantity from its source to its destination. The frames stay fixed. No temporary box appears behind a moving count.
 
-At the Confluence, keep the dye works panel the same color, size and opacity through every mill state. Reserve space for held and spoiled stock. Only readings that change should dim briefly. Bales enter the yard above the panel and finished bolts emerge from behind it, leaving the mill readings visible.
+At the Confluence, keep the dye works panel the same color, size and opacity through every mill state. Reserve space for held and spoiled stock. Only readings that change should dim briefly. Bales enter the yard above the panel and finished bolts emerge from behind it, leaving the mill readings visible. Water from both upper glasses flows into the central pool during Produce. During Deliver, the pool drains through its two outlets: the Hamlet's share to the left and the rest to the Market.
 
 | Phase | What the player sees |
 | --- | --- |
 | Sign | The wheel turns. Today's towns consume the previous delivery. |
 | Drain | Bottom cisterns drain completely. Hide the old head count and leave the glass visibly dry, with no residual blue strip or premature refill. |
-| Deliver | Water travels from the middle vessels toward the towns. Begin filling each bottom vessel only when its incoming head arrives. A zero delivery leaves it dry. Goods travel between dry storage locations. |
+| Deliver | Water travels from the middle vessels toward the towns. At the Confluence, it leaves the single pool through the Hamlet and Market outlets. Begin filling each bottom vessel only when its incoming head arrives. A zero delivery leaves it dry. Goods travel between dry storage locations. |
 | Produce | The upper release moves through the correct crossing, yard or lock. Water and wares follow their own routes. Advance each date with its delivery. |
 | Reset | Replenish the upper stage. The final animated frame matches the next interactive board without a jump, flash or duplicate count. |
 
