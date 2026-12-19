@@ -37,16 +37,25 @@ def check(browser, url):
         page.click('#intro .primary')
         expect(page.locator('.actions #sign .wheel')).to_be_visible()
         page.evaluate('document.fonts.ready')
+        # The three-bank junction and wheel have their own artwork.
+        body, wheel = page.locator('.console').evaluate("""panel => [
+            getComputedStyle(panel, '::before').backgroundImage,
+            getComputedStyle(panel.querySelector('.mount span')).backgroundImage
+        ]""")
+        if name == 'streams':
+            assert 'valve-three.webp' in body and 'handwheel-three.svg' in wheel
+        else:
+            assert 'valve-body.webp' in body and 'handwheel.svg' in wheel
         for width, height in ((320, 690), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
-            # The valve is centered below the map. The pipe inlets on the SVG
-            # sit at the same fractions of the panel width as the tank centers.
+            # Each render starts at the stone sill directly below the water.
+            # Keep the mounts centered on their respective tank walls.
             assert page.locator('.console').evaluate("""panel => {
                 const base = panel.getBoundingClientRect();
                 const wheel = panel.querySelector('.wheel').getBoundingClientRect();
                 const pipe = getComputedStyle(panel, '::before');
-                const inlet = base.bottom - parseFloat(pipe.bottom) - parseFloat(pipe.height);
+                const sill = base.top + parseFloat(pipe.top);
                 const tanks = [...document.querySelectorAll('.cistern .tank')];
                 const x = tanks.length === 3 ? [.185, .5, .815] : [.25, .75];
                 return wheel.width >= 44 && wheel.height >= 44 &&
@@ -55,7 +64,8 @@ def check(browser, url):
                     panel.querySelector('#signText').getBoundingClientRect().bottom <= innerHeight &&
                     tanks.length === x.length && tanks.every((tank, i) => {
                         const t = tank.getBoundingClientRect();
-                        return t.bottom <= base.top && t.top < inlet && inlet < t.bottom &&
+                        const water = tank.querySelector('.well').getBoundingClientRect();
+                        return t.bottom <= base.top && Math.abs(sill - water.bottom) < 1 &&
                             Math.abs(t.left + t.width / 2 - base.left - x[i] * base.width) < 2;
                     });
             }"""), (name, width, height)

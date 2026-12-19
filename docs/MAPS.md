@@ -30,7 +30,7 @@ Both new maps passed all 1,281,280 Standard seeds each. In the 480-seed sample f
 
 ## Artwork and playback
 
-Each map uses a 1024 × 1536 painting. Each town’s schedule sits above its cistern. Copper pipes connect the tanks to a bronze valve on the panel between **Undo** and **Hold**. The Three Streams has a third pipe from the middle cistern.
+Each map uses a 1024 × 1536 painting. Each town’s schedule sits above its cistern. Curved bronze plates anchor the outlets to the stone below the waterline. On The Two Falls and The Confluence, two copper pipes feed the valve between **Undo** and **Hold**. The Three Streams has its own three-spoke wheel and valve assembly. All three pipes meet at a single junction above that wheel.
 
 The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. The handwheel turns on a fixed valve body, then the cisterns drain completely and stay empty until the next water arrives.
 

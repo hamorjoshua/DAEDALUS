@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-104 -104 208 208">
+  <defs>
+    <linearGradient id="rim" x1=".16" y1="0" x2=".92" y2="1">
+      <stop stop-color="#673215"/>
+      <stop offset=".12" stop-color="#ffdc92"/>
+      <stop offset=".25" stop-color="#be783c"/>
+      <stop offset=".49" stop-color="#81421d"/>
+      <stop offset=".71" stop-color="#d49350"/>
+      <stop offset=".87" stop-color="#ffdd9e"/>
+      <stop offset="1" stop-color="#633114"/>
+    </linearGradient>
+    <linearGradient id="arm">
+      <stop stop-color="#773916"/>
+      <stop offset=".22" stop-color="#d08c46"/>
+      <stop offset=".4" stop-color="#ffdd97"/>
+      <stop offset=".64" stop-color="#b26a2f"/>
+      <stop offset=".85" stop-color="#9c5623"/>
+      <stop offset="1" stop-color="#ffce78"/>
+    </linearGradient>
+    <g id="fork">
+      <path fill="url(#arm)" stroke="#512309" stroke-width="3" fill-rule="evenodd"
+            d="M-15 -12 Q-6 -56 -26 -90 Q0 -98 26 -90 Q6 -56 15 -12 Z
+               M-9 -83 Q0 -87 9 -83 L0 -50 Z"/>
+      <path fill="none" d="M-15 -16 Q-6 -54 -25 -89" stroke="#ffe6aa" stroke-width="2"/>
+      <circle cy="-35" r="5" fill="#703510" stroke="#ffd88b" stroke-width="2"/>
+    </g>
+  </defs>
+  <circle r="93" fill="none" stroke="#451e0d" stroke-width="20"/>
+  <circle r="93" fill="none" stroke="url(#rim)" stroke-width="15"/>
+  <circle r="99" fill="none" stroke="#ffdc9d" stroke-width="2"/>
+  <circle r="86" fill="none" stroke="#f1b868" stroke-width="2"/>
+  <use xlink:href="#fork"/>
+  <use xlink:href="#fork" transform="rotate(120)"/>
+  <use xlink:href="#fork" transform="rotate(240)"/>
+  <circle r="24" fill="url(#rim)" stroke="#4c2109" stroke-width="3"/>
+  <circle r="20" fill="#a36134" stroke="#ffc476" stroke-width="2"/>
+</svg>

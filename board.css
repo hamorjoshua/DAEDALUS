@@ -194,7 +194,7 @@ meter { width:30% }
 .bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
 .bridge>span { display:flex; filter:drop-shadow(0 2px 2px #160e06); margin-top:-7px }
 .tank { background:transparent url(pieces/cistern.webp) center/100% 100% no-repeat; border:none; border-radius:0; overflow:visible }
-.tank .well { position:absolute; inset:14% 16% 27%; overflow:hidden; border-radius:16px 16px 3px 3px }
+.tank .well { position:absolute; inset:14% 16% var(--sill-height); overflow:hidden; border-radius:16px 16px 3px 3px }
 .lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
 .lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
 .level,.stream:after { background:#007598 url(pieces/water.webp) center/100% 100%; opacity:.95 }

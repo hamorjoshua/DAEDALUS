@@ -15,6 +15,8 @@
 #draft {
   display:flex; flex-direction:column; container-type:inline-size;
   min-height:min(960px,100svh - var(--masthead,90px) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --tank-height:clamp(50px,min(15cqw,7svh),80px);
+  --sill-height:calc(.27 * var(--tank-height));
   --drop:clamp(17px,2.5svh,27px);
 }
 #valley { flex:auto; padding-bottom:var(--drop) }
@@ -23,10 +25,9 @@
 .landing { display:flex; justify-content:center; align-items:center; margin-bottom:5px }
 .landing .tag { margin:0 }
 /* Set the dates above the tanks so the outlets meet the pipes below. */
-.delivery { container-type:inline-size }
 .delivery .banks { align-items:flex-end }
 .delivery .cistern>b { border-radius:4px 4px 0 0 }
-#valley .delivery .tank { min-height:clamp(50px,min(16cqw,7svh),80px) }
+#valley .delivery .tank { min-height:var(--tank-height) }
 
 .routes { position:relative; height:clamp(52px,7svh,84px); margin:auto 0; display:grid; align-items:center }
 .routes svg { position:absolute; width:100%; height:100%; filter:drop-shadow(0 2px 1px #2c190a) }
@@ -103,13 +104,12 @@
 @media (max-height:780px) {
   header { padding-block:env(safe-area-inset-top) 0 }
   #clock { padding-block:0 4px }
-  #draft { --masthead:68px; --drop:15px }
+  #draft { --masthead:68px; --drop:15px; --tank-height:46px }
   .pool { height:34px }
   .bridge { height:44px; margin-top:0 }
   .routes { height:42px }
   .stage .tag { padding-block:3px }
   .stage .landing { margin:0 }
-  #valley .delivery .tank { min-height:46px }
   .delivery .needs { padding-block:1px }
 }
 @media (display-mode:standalone) and (max-width:760px) and (orientation:portrait) {
@@ -119,6 +119,7 @@
 
 /* The control deck and the valley share a width even beside the desktop ledger. */
 .console {
+  --valve-gap:5px;
   --valve-height:clamp(48px,min(15cqw,7.2svh),74px);
   --wheel-width:clamp(62px,min(20cqw,9.6svh),100px);
   --trim:linear-gradient(#431f0e,#e3a156 23%,#ffdd95 36%,#ab622e 55%,#57311d 82%,#2e1611);
@@ -131,16 +132,19 @@
     linear-gradient(#173e39,#092522);
   box-shadow:inset 0 12px 16px #001714bd;
 }
+/* One casting from the curved tank walls down to the wheel pedestal.
+   The two renders share a footprint and each includes its own pipework. */
 .console:before {
-  content:""; position:absolute; inset-inline:0; bottom:calc(100% - .25 * var(--valve-height));
-  height:calc(var(--drop) + .25 * var(--valve-height) + 10px);
-  background:url(pieces/outlets.svg) center top/100% 200% no-repeat;
-  filter:drop-shadow(0 2px 1px #24080399); pointer-events:none;
+  content:""; position:absolute; inset-inline:0; pointer-events:none;
+  top:calc(-1 * (var(--drop) + var(--sill-height)));
+  bottom:calc(100% - var(--valve-gap) - var(--valve-height));
+  background:url(pieces/valve-body.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 1px #240803bb);
 }
-[data-map=streams] .console:before { background-position:bottom }
+[data-map=streams] .console:before { background-image:url(pieces/valve-three.webp) }
 .actions {
   display:grid; grid-template-columns:26% 42% 26%; justify-content:space-evenly;
-  align-items:end; position:relative; padding-top:5px;
+  align-items:end; position:relative; padding-top:var(--valve-gap);
 }
 .actions button { font:700 clamp(14px,4cqw,18px) var(--display); color:var(--paper) }
 .actions button:not(#sign) {
@@ -160,11 +164,6 @@
   display:grid; justify-items:center; grid-template-rows:var(--valve-height) auto;
   border:0; padding:0; background:none; position:relative;
 }
-#sign:before {
-  content:""; position:absolute; top:0; left:50%; translate:-50% 0;
-  width:52cqw; height:var(--valve-height); background:url(pieces/valve-body.webp) center/100% 100% no-repeat;
-  filter:drop-shadow(0 3px 2px #011a16d9); pointer-events:none;
-}
 #signText {
   background:linear-gradient(#bc5023,#7b2513); color:#fff5d8; padding:5px 2px;
   border:2px solid #eeb772; border-radius:6px; width:100%; position:relative;
@@ -177,10 +176,12 @@
 }
 .wheel .mount {
   position:absolute; width:100%; aspect-ratio:1; top:50%; left:0; translate:0 -50%;
-  transform:scaleY(.62); pointer-events:none;
+  transform:scaleY(.54); pointer-events:none;
   filter:drop-shadow(0 2px 0 #83421e) drop-shadow(0 2px 0 #48210b) drop-shadow(0 2px 1px #251307aa);
 }
 .wheel span { display:block; width:100%; height:100%; background:url(pieces/handwheel.svg) center/contain no-repeat }
+[data-map=streams] .wheel { margin-top:0 }
+[data-map=streams] .wheel span { background-image:url(pieces/handwheel-three.svg) }
 .wheel:after {
   content:""; position:absolute; top:43%; left:50%; translate:-50% -50%;
   width:19%; aspect-ratio:1.3; border-radius:50%; border:1px solid #673711;
