@@ -14,11 +14,6 @@ const names=['E','F'];
 const pair=values=>values.join(' / ');
 let move,seed,board,history;
 
-function raceWidths(state,forecast,bank){
-  return [forecast.upper[bank].head,forecast.middle[bank].head,state.middle[bank].head]
-    .map(head=>Math.min(95,head*12)+'%');
-}
-
 // Like the valley, the furthest release is at the top and today's is at the bottom.
 const needRow=({day,towns},i)=>{
   const t=towns[i], short=bad=>bad?' class="short"':'';
@@ -41,7 +36,7 @@ const height=n=>Math.min(98,n*10)+'%';
 function valley(s,days){
   const {day,state:next,towns}=days[0];
   const banks=fn=>[0,1].map(fn).join('');
-  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="days"><span>${arrival}</span></span></b>`;
+  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
   const gate=`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
@@ -97,7 +92,7 @@ function valley(s,days){
     return `<section class="cistern ${t.served?'':'missed'}">
       <b>${i?'East':'West'} · <span class="served">${s.served[i]}</span>/22 <span class="lamps" aria-label="${s.miss[i]} consecutive misses">${lamps}</span></b>
       <div class="readout" role="img" aria-label="${t.head} head and ${t.goods} cloth delivered">
-        <div class="tank" aria-hidden="true"><div class="well">
+        <div class="tank" aria-hidden="true"><span class="inlet"></span><div class="well">
           <div class="level" style="height:${height(t.head)}"></div>
           <i class="need" style="bottom:${height(t.headNeeded)}"></i>
         </div><span class="n-head">${t.head}</span></div>
@@ -108,8 +103,6 @@ function valley(s,days){
   }
   el('valley').innerHTML=`
     <section class="dam"><b><span class="total">${total}</span> carriers today · drag to split</b>${gate}</section>
-    <div class="waterway" aria-hidden="true">${banks(i=>`<div class="race">
-      ${raceWidths(s,next,i).map(width=>`<i style="width:${width}"></i>`).join('')}</div>`)}</div>
     <div class="banks bins">${banks(hopper)}</div>
     <div class="stage">${caption('Sheds',day+2)}<div class="banks">${banks(mill)}</div></div>
     <div class="bridge" role="img" aria-label="${s.upper[0].bales} wool bales cross to the east loom, ${s.upper[1].bales} flax bales to the west loom">
@@ -362,15 +355,10 @@ el('sign').onclick=()=>{
     const fill=(node,from,to,time,length)=>node&&animate(node,[{height:from*10+'%'},{height:to*10+'%'}],length,time);
     if(ahead){
       // Advance each date with its delivery, from the towns back up to the dam.
-      const [sheds,looms,delivery]=all('.tag .days');
-      const slideDate=(frame,date,time)=>{
-        const incoming=`<span>${date}</span>`;
-        slideDays(frame,incoming,time);
-        at(time+700,()=>frame.innerHTML=incoming);
-      };
-      slideDate(delivery,ahead.day,1650);
-      slideDate(looms,ahead.day+1,2950);
-      slideDate(sheds,ahead.day+2,3650);
+      const [sheds,looms,delivery]=all('.tag .date');
+      at(2000,()=>delivery.textContent=ahead.day);
+      at(3300,()=>looms.textContent=ahead.day+1);
+      at(4000,()=>sheds.textContent=ahead.day+2);
 
       const total=board.supply[day], split=after.split;
       fade(document.querySelector('.dial .was'),3700,300);
@@ -413,6 +401,7 @@ el('sign').onclick=()=>{
       const cut=today.towns[bank], next=ahead?.towns[bank];
 
       // 1 · Today's delivery lands. 0–900
+      if(prev.middle[bank].head)glide(part(town,'inlet'),part(town,'tank'),'<i class="droplet"></i>',0,600);
       animate(town.querySelector('.level'),[{height:height(prev.stored[bank])},{height:height(cut.head)}],600,150);
       at(800,()=>{
         town.querySelectorAll('.lamps i').forEach((lamp,i)=>lamp.classList.toggle('on',i<after.miss[bank]));
@@ -483,15 +472,6 @@ el('sign').onclick=()=>{
         appear(part(mill,'n-count'),String(fresh.bales));
       }
     }
-    all('.race').forEach((race,bank)=>{
-      const widths=ahead && raceWidths(after,ahead.state,bank);
-      [...race.children].forEach((stream,i)=>{
-        // Travel six texture tiles downstream and land at the resting position.
-        animate(stream,[{backgroundPosition:'0 calc(-6 * var(--tile-height))'},{opacity:1},{backgroundPosition:'0 0'}],4600);
-        if(widths && widths[i]!==stream.style.width)
-          animate(stream,[{width:stream.style.width},{width:widths[i]}],700,3700);
-      });
-    });
   },()=>{
     history.push(result);
     render();

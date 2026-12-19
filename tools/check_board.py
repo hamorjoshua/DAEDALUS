@@ -61,6 +61,10 @@ def check(page):
             elif mode == "reduce":
                 page.emulate_media(reduced_motion="reduce")
             if mode == "normal":
+                expect(page.locator('.tag .date')).to_have_count(3)
+                assert page.locator('.tag').evaluate_all(
+                    "tags => tags.every(tag => !tag.getAnimations({subtree:true}).length)"
+                )
                 # Mid-slide the outgoing date straddles the frame's lower edge.
                 for selector in (".needs .days", "#calendar .days, #deliveries .days"):
                     if page.locator(selector).first.is_visible():

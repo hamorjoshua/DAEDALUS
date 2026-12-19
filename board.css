@@ -198,16 +198,6 @@ meter { width:30% }
   #deliveries thead,#deliveries .shaded { background:#ddc59655 }
 }
 #valley { position:relative; isolation:isolate }
-.waterway { position:absolute; inset:12% 0 21%; z-index:-1; pointer-events:none }
-.race { display:flex; flex-direction:column; align-items:center; position:absolute; width:13%; height:100%; left:25% }
-.race+.race { left:62% }
-.race i {
-  flex:1; opacity:.72; border-radius:42%;
-  background:repeating-linear-gradient(168deg,#7af5ff 0,#1cadd1 11px,#23a5c4 22px,#b5fbff 24px);
-  --tile-height:49px;
-  background-size:100% var(--tile-height);
-  box-shadow:inset 4px 0 5px #bffffe, inset -4px 0 6px #097d9e;
-}
 .rack i { display:inline-block; width:12px; height:14px; background:url(mill.webp) 0 50%/300% 300%; vertical-align:middle; margin-left:-2px }
 @media(max-width:390px) { .rack i { display:none } }
 #intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
@@ -219,6 +209,7 @@ meter { width:30% }
 .bridge .bundle,.flying .bundle { background:transparent url(pieces/bale.webp) center/100% 100%; width:24px; height:24px; margin:0 -2px }
 .bridge>span { display:flex; filter:drop-shadow(0 2px 2px #160e06); margin-top:-7px }
 .tank { background:transparent url(pieces/cistern.webp) center/100% 100% no-repeat; border:none; border-radius:0; overflow:visible }
+.tank .inlet { position:absolute; left:0; top:10px }
 .tank .well { position:absolute; inset:14% 16% 27%; overflow:hidden; border-radius:16px 16px 3px 3px }
 .lamps i { background:transparent url(pieces/lamp.webp) center/contain no-repeat; border:0; box-shadow:none; width:14px; height:21px; filter:grayscale(1) brightness(.55) }
 .lamps .on { box-shadow:none; filter:drop-shadow(0 0 4px #f14200) }
@@ -231,7 +222,7 @@ meter { width:30% }
 #valley { height:auto; min-height:clamp(612px,146vw,760px); gap:4px; padding:9px 3% 12px }
 .stage { position:relative; display:flex; flex-direction:column; justify-content:center }
 .stage .tag { align-self:center; font-size:14px; margin:0 0 -7px; z-index:1 }
-.tag .days { display:inline-flex; vertical-align:bottom; min-width:2ch; text-align:left; --rows:1; --row-height:1lh }
+.tag .date { display:inline-block; min-width:2ch; text-align:left }
 .plaque { width:36%; padding:0; background:none; border:none; box-shadow:none; text-align:center; display:flex; flex-direction:column; align-items:center }
 .plaque b,.plaque small,.arrival,.cistern>b,.readout>div+div { background:#fff2cde8; color:#321e12; border-radius:3px; box-shadow:0 1px 3px #240b0477; padding:2px 5px }
 .plaque b { z-index:1; margin:-7px 0 0; line-height:1.35 }
@@ -250,9 +241,6 @@ meter { width:30% }
 .tank .ghost { left:0; width:100%; opacity:.7; border-top:2px dotted white }
 .cistern button,.store { backdrop-filter:blur(3px); font:bold 15px var(--display) }
 .stage:last-child .tag { margin:0 0 3px }
-.waterway { inset:22% 0 23%; opacity:.54 }
-.race { left:15%; width:10% }
-.race+.race { left:75% }
 @media(min-width:880px){ #valley { min-height:clamp(680px,81vh,860px) } .cistern .tank { min-height:90px } }
 .tank .future { border-color:#fff081; transform:translateY(-1px) }
 .tank .ghost { border-top-color:#bbfcff; width:90%; left:5%; transform:translateY(1px) }
