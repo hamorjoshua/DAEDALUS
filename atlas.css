@@ -208,7 +208,9 @@
   flex:1; border:1px solid #593311; background:linear-gradient(#fff4d6,#f6d8a0);
   color:#54321d; font-weight:bold; padding:0; box-shadow:inset 0 1px #fffc,inset 0 -3px #81412244;
 }
-.bin button { font-size:1.28em }
+/* The feed and gate buttons are wide, so they can be shorter than the usual 44px target. */
+.bin button,.gates button { min-height:32px; line-height:1.1 }
+.bin button { font-size:1.15em }
 .bin button[aria-pressed=true],.gates button[aria-pressed=true] {
   border-color:#ffe4a4; color:white; background:linear-gradient(#c94621,#922a16);
   box-shadow:inset 0 0 0 2px #832812,inset 0 2px 5px #3007;
