@@ -67,12 +67,18 @@ export function aimRoutes(){
   }
 }
 
+const boltLabel=n=>`${n} bolt${n===1?'':'s'}`;
+function millStatus({works,waiting}){
+  if(works.running)return 'Running';
+  return waiting+' held'+(works.spoiled?'\n'+works.spoiled+' spoiled':'');
+}
+
 export function worksView(state){
-  const w=state.works;
-  return `<section class="works ${w.running?'':'stopped'}">
-    <b role="img" aria-label="${w.bolts} bolt${w.bolts===1?'':'s'}">${w.bolts}</b><span>Mill ${w.race}/${map.headAtLeast}</span>
-    <span>${w.running?'Running':state.waiting+' held'}</span>
-    ${w.spoiled?`<span>${w.spoiled} spoiled</span>`:''}</section>`;
+  const {bolts,race}=state.works;
+  return `<section class="works">
+    <b role="img" aria-label="${boltLabel(bolts)}"><span class="bolt-count">${bolts}</span></b>
+    <span>Mill <span class="mill-race">${race}</span>/${map.headAtLeast}</span>
+    <span class="mill-status">${millStatus(state)}</span></section>`;
 }
 
 function show(node,value){
@@ -154,13 +160,25 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   // Upper goods join at the shared works, cross banks, or enter the lock.
   // The previous lock contents leave for West before the new sacks arrive.
   for(const {from,to,delay} of map.routes){
-    const upper=after.upper[from],target=works??(delay?lockGoods:goods(looms[to]));
+    const upper=after.upper[from];
+    // At the confluence both banks unload at the yard above the mill.
+    const target=works?buffer:(delay?lockGoods:goods(looms[to]));
     const start=2100+from*120;
     carry(goods(mills[from]),target,map.product,load(upper),start,(works?2950:3450)-start);
     if(delay)carry(lockGoods,goods(looms[to]),'sack',after.lock.sacks,2100,1050);
   }
   if(works&&fresh){
-    change([works],3000,()=>works.outerHTML=worksView(fresh));
+    // Leave the frame, icon and fixed text fully opaque. Keep changed
+    // readings faintly visible at the midpoint so the mill never blanks.
+    const {bolts,race}=fresh.works;
+    const reading=(selector,value)=>{
+      const node=works.querySelector(selector);
+      if(node.textContent!==String(value))change([node],3000,()=>node.textContent=value,.35,320);
+    };
+    reading('.bolt-count',bolts);
+    reading('.mill-race',race);
+    reading('.mill-status',millStatus(fresh));
+    at(3000,()=>works.querySelector('b').setAttribute('aria-label',boltLabel(bolts)));
     carry(works,goods(looms[1]),'bolt',fresh.middle[1].cloth,3000,450);
   }
   if(buffer&&fresh){

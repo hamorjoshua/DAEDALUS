@@ -232,9 +232,16 @@
 .cargo,.buffer,.works { font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:2px 5px }
 .cargo,.buffer { display:inline-flex; align-items:center; gap:4px }
 .buffer { position:absolute; justify-self:center; align-self:end; background:#57351f }
-.works { position:absolute; left:45%; translate:-50% -50%; top:54.65%; display:grid; padding:3px; width:19% }
-.works.stopped { background:#862a19; line-height:1; padding-block:1px }
-.works.stopped b { padding-bottom:1px }
+/* Bales disappear into the yard and bolts emerge from behind the mill.
+   Keep both faces above the travelling cargo, including during a stall. */
+[data-map=confluence] .buffer,.works { z-index:121 }
+.works {
+  position:absolute; left:45%; translate:-50% -50%; top:54.65%; width:19%;
+  display:grid; grid-template-rows:1.55em 1.1em 2em; align-items:center;
+  padding:1px 2px; line-height:1;
+}
+.works b { padding:0 }
+.mill-status { white-space:pre-line }
 [data-map=streams] .routes { inset:34.5% 1% auto; height:9.8% }
 [data-map=streams] .loads { padding:0; justify-content:space-around }
 

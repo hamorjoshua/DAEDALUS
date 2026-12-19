@@ -26,6 +26,43 @@ def choose(page, move):
         page.locator(f'[data-order="{move}"]').click()
 
 
+def check_mill(page):
+    """Seed zero stalls twice at four West, then restarts at three."""
+    mill = page.locator('.works')
+    expect(mill).to_be_visible()
+    expect(mill).to_contain_text('Running')
+    baseline = page.evaluate("""() => {
+        window.millFrame = () => {
+            const panel = document.querySelector('.works');
+            if (!panel) return null;
+            const style = getComputedStyle(panel), box = panel.getBoundingClientRect();
+            const board = document.querySelector('#valley').getBoundingClientRect();
+            return {x: box.x - board.x, y: box.y - board.y, width: box.width, height: box.height,
+                background: [style.backgroundImage, style.backgroundColor],
+                opacity: style.opacity, visibility: style.visibility};
+        };
+        return millFrame();
+    }""")
+    assert baseline['opacity'] == '1'
+    assert baseline['background'] != ['none', 'rgba(0, 0, 0, 0)']
+
+    # Exercise the extra line of spoiled stock, then rewind for the full replay.
+    page.emulate_media(reduced_motion='reduce')
+    for move, status, spoiled in [('s4', '1 held', False), ('-', '1 held', True), ('s3', 'Running', False)]:
+        choose(page, move)
+        page.click('#sign')
+        expect(mill).to_contain_text(status)
+        if spoiled:
+            expect(mill).to_contain_text('1 spoiled')
+        else:
+            expect(mill).not_to_contain_text('spoiled')
+        frame = page.evaluate('millFrame()')
+        assert frame == baseline, (move, status, spoiled, baseline, frame)
+    for _ in range(3):
+        page.click('#undo')
+    page.emulate_media(reduced_motion='no-preference')
+
+
 def check(browser, url):
     errors = []
     games = {}
@@ -91,6 +128,8 @@ def check(browser, url):
         expect(page.locator('#requirements .needs')).to_have_count(len(columns[0]))
         page.click('#demand-calendar a')
         expect(page.locator('#cover')).to_be_in_viewport()
+        if name == 'confluence':
+            check_mill(page)
         plan = page.evaluate("""async name => {
             const {scenario} = await import('./tools/balance/game.mjs');
             const {verifiedPlan} = await import('./tools/balance/verify.mjs');
@@ -109,7 +148,10 @@ def check(browser, url):
                     window.motionErrors = [];
                     const bounds = node => node.getBoundingClientRect();
                     const glass = [...document.querySelectorAll('.pool,.well')].map(bounds);
+                    const mill = JSON.stringify(window.millFrame?.());
                     function checkFrame() {
+                        if (JSON.stringify(window.millFrame?.()) !== mill)
+                            motionErrors.push('Mill panel moved, faded or changed background');
                         for (const item of document.querySelectorAll('.flying .parcel, .flying .n-head')) {
                             if (getComputedStyle(item.parentElement).opacity === '0') continue;
                             if (getComputedStyle(item).backgroundColor !== 'rgba(0, 0, 0, 0)')

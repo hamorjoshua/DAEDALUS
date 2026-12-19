@@ -41,6 +41,8 @@ Keep the building, glass rim and dry bay aligned as the board scales. Render wat
 
 Use the same icon, type, scale and contrast at rest and in motion so players can follow a quantity from its source to its destination. The frames stay fixed. No temporary box appears behind a moving count.
 
+At the Confluence, keep the dye works panel the same color, size and opacity through every mill state. Reserve space for held and spoiled stock. Only readings that change should dim briefly. Bales enter the yard above the panel and finished bolts emerge from behind it, leaving the mill readings visible.
+
 | Phase | What the player sees |
 | --- | --- |
 | Sign | The wheel turns. Today's towns consume the previous delivery. |
