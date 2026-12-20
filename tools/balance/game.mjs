@@ -59,15 +59,19 @@ export function initial(z) {
   }
   return s;
 }
+// A gate change can share a release with a reversal (e.g. s1r).
+// A tank purchase stays a separate order.
+export const reverseOrder=move=>move[0]==='s'?move+'r':'r';
 export function orders(s) {
   const map=mapFor(s),xs=['-'];
   if(!s.gateWait)for(const a of map.split)if(a!==s.split)xs.push('s'+a);
-  if(map.reverse)xs.push('r');
+  if(map.reverse)xs.push(...xs.map(reverseOrder));
   if(map.inputs)for(const b of feeds)if(b!==s.feed)xs.push('f'+b);
   for(let i=0;i<map.towns.length;i++)if(!s.capacity[i]&&s.cash>=3)xs.push('EFG'[i]);
   return xs;
 }
 export function normalize(s,m) {
+  if(m==='s'+s.split+'r')return 'r';
   return m==='s'+s.split || m==='f'+s.feed ? '-' : m;
 }
 
@@ -139,7 +143,7 @@ export function period(prev,m,t,z,observe) {
   // The mills on the board have already received their loads. Reverse
   // only after processing them, spilling the packet still in the lock.
   // Its empty replacement reaches the new mill on the following turn.
-  if(m==='r'&&map.reverse){
+  if(map.reverse&&m.endsWith('r')){
     s.ccw=!prev.ccw;
     const {to}=routesFor(map,s).find(route=>route.delay);
     s.lock={carriers:0,head:0,sacks:0,to};

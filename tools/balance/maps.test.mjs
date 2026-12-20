@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scenario,initial,period,orders,step,verdict,horizon} from './game.mjs';
+import {scenario,initial,period,orders,normalize,step,verdict,horizon} from './game.mjs';
 import {allocation,maps} from './maps.mjs';
 import {production,forecast} from './forecast.mjs';
 import {verifiedPlan} from './verify.mjs';
@@ -71,6 +71,32 @@ test('the signed change counts as the first of three releases, independent of th
   assert(orders(free).includes('s2'));
 });
 
+test('a reversal alone leaves the gates free, even when the current gate is selected',()=>{
+  const s=initial(ring);
+  assert.equal(normalize(s,'s0r'),'r');
+  const reversed=production(s,'r',1,ring)[0].state;
+  assert.equal(reversed.gateWait,0);
+  for(const move of ['s1','s2','s1r','s2r'])assert(orders(reversed).includes(move));
+});
+
+test('a gate change and reversal share one release and refill the new lock from that split',()=>{
+  const z={...ring,supply:[7,5,6,6]};
+  const [turn,refill,miss,recovery]=production(initial(z),'s1r',1,z);
+  assert.equal(turn.state.split,1);
+  assert.deepEqual(turn.state.upper.map(p=>p.carriers),[2,2,3]);
+  assert.deepEqual(turn.state.lock,{carriers:0,head:0,sacks:0,to:2});
+  assert.deepEqual(refill.state.lock,{carriers:3,head:9,sacks:2,to:2});
+  assert.deepEqual([miss.towns[2].head,miss.towns[2].goods],[0,0]);
+  assert.deepEqual([recovery.towns[2].head,recovery.towns[2].goods],[5,2]);
+  assert.deepEqual([turn,refill,miss].map(d=>d.state.gateWait),[2,1,0]);
+  for(const {state} of [turn,refill]){
+    assert(orders(state).includes('r'));
+    assert(!orders(state).some(m=>m.startsWith('s')));
+  }
+  assert.throws(()=>production(turn.state,'s2r',2,z),/Invalid release/);
+  assert(orders(miss.state).includes('s2r'));
+});
+
 test('the lock initially delays only the West route',()=>{
   const z={...ring,supply:[5,6,6,6]};
   const days=production(initial(z),'s2',1,z);
@@ -112,6 +138,15 @@ test('back-to-back reversals preserve each missed load on its own bank and day',
 });
 
 const streamPlan='- - - E F G - - s1 - - - - - s2 - - - s0 - - s1 - -';
+test('a full replay can combine gate changes with reversals in both directions',()=>{
+  const plan=streamPlan.split(' ');
+  plan[8]='s1r';
+  plan[14]='s2r';
+  const result=replay(plan,ring);
+  assert(result.win);
+  assert.deepEqual(result.served,[23,24,22]);
+});
+
 test('the final delivery follows the lock to East without recording misses elsewhere',()=>{
   let state=initial(ring);
   const plan=streamPlan.split(' ');

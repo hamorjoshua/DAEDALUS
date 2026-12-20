@@ -1,15 +1,15 @@
 import {map} from './atlas.mjs';
 import {allocation,routesFor} from './tools/balance/maps.mjs';
 
-export function gateButtons(total,split,day,wait,reversing=false){
+export function gateButtons(total,split,day,wait){
   const counts=allocation(map,total,split);
-  const status=wait?`Unlocks day ${day+wait}`:reversing?'Lock reversal pending':'Choose a gate';
+  const status=wait?`Unlocks day ${day+wait}`:'Choose a gate';
   return `<div class="gates" role="group" aria-label="${total} carriers. ${status}">${map.banks.map((name,i)=>{
     const low=i===split,high=i===(split+1)%map.banks.length;
     const effect=low?'one fewer with five':high?'one extra with seven':'always two';
     const label=`${name} ${counts[i]}, ${effect}. ${status}`;
     return `<button data-key="gate${i}" data-order="s${i}" aria-pressed="${low}" class="${high?'raised':''}"
-      title="${label}" aria-label="${label}" ${wait||reversing?'disabled':''}>
+      title="${label}" aria-label="${label}" ${wait?'disabled':''}>
       <span class="gate-face">${name} <strong>${counts[i]}</strong></span></button>`;
   }).join('')}${wait?`<span class="gate-unlock">${status}</span>`:''}</div>`;
 }

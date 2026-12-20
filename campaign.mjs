@@ -1,5 +1,5 @@
 import {play,playbackPace} from './interaction.mjs';
-import {initial,orders,step,normalize,verdict,horizon} from './tools/balance/game.mjs';
+import {initial,orders,step,normalize,reverseOrder,verdict,horizon} from './tools/balance/game.mjs';
 import {production} from './tools/balance/forecast.mjs';
 import {createTips} from './tips.mjs';
 import {hintsFor} from './hints.mjs';
@@ -67,7 +67,7 @@ function valley(s,days){
   const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
-  const gate=streams?gateButtons(total,next.split,day,s.gateWait,s.ccw!==next.ccw):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
+  const gate=streams?gateButtons(total,next.split,day,s.gateWait):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
       aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
       aria-valuetext="${next.split} west, ${total-next.split} east">
     <span class="side">West<b>${next.split}</b></span>
@@ -174,8 +174,10 @@ function slideLock(from,waterHeight){
   document.querySelector('.flows')?.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],duration);
 }
 
+// Keep the reversal separate so Undo leaves the latest gate choice in place.
+const draftOrder=turn=>turn.reversing?reverseOrder(turn.move):turn.move;
 function preview(){
-  const day=history.length, {state,move}=history.at(-1);
+  const day=history.length, turn=history.at(-1), {state}=turn, move=draftOrder(turn);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
   guide.update({turn:day,state,towns:draft[0].towns});
   const lock=streams&&document.querySelector('.reverse');
@@ -188,7 +190,7 @@ function preview(){
 }
 function showOrder(state,move,draft,hold){
   const {day}=draft[0], legal=orders(state);
-  const reversing=move==='r';
+  const reversing=state.ccw!==draft[0].state.ccw;
   el('undo').disabled=day===1&&!reversing;
   el('undo').setAttribute('aria-label',reversing?'Undo lock reversal':'Undo last release');
   el('holdOrder').disabled=reversing;
@@ -229,7 +231,8 @@ function showOrder(state,move,draft,hold){
     `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
   if(reversing){
     const {head,sacks}=hold[0].state.lock;
-    el('orderText').textContent=`Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
+    const gate=split===state.split?'':map.banks[split]+' gate + ';
+    el('orderText').textContent=`${gate}Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
   }else if(state.gateWait&&day+state.gateWait>horizon){
     el('orderText').textContent=`${choice} · ${map.banks[split]} gate locked through the last release`;
   }
@@ -303,11 +306,11 @@ el('close').onclick=()=>el('setup').close();
 
 function choose(choice){
   const turn=history.at(-1);
-  if(turn.move==='r')return;
+  if(turn.reversing&&choice[0]!=='s')return;
   const move=normalize(turn.state,choice);
   if(!orders(turn.state).includes(move))return;
-  if(move==='r')turn.beforeReverse=turn.move;
-  turn.move=move;
+  if(move==='r')turn.reversing=true;
+  else turn.move=move;
   preview();
 }
 el('holdOrder').onclick=()=>choose('-');
@@ -353,9 +356,8 @@ el('valley').addEventListener('keydown',e=>{
 // Reversing is an undoable step within the day. It never advances the clock.
 el('undo').onclick=el('reopen').onclick=()=>{
   const turn=history.at(-1);
-  if(turn.move==='r'){
-    turn.move=turn.beforeReverse;
-    delete turn.beforeReverse;
+  if(turn.reversing){
+    turn.reversing=false;
     preview();
     document.querySelector('.reverse').focus({preventScroll:true});
   }else if(history.length>1){
@@ -370,7 +372,7 @@ el('sign').onclick=()=>{
   if(streams)for(const node of document.querySelectorAll('.reverse,.weaving .tag')){
     for(const animation of node.getAnimations())animation.finish();
   }
-  const turn=history.at(-1), {state:prev,move}=turn, day=history.length;
+  const turn=history.at(-1), prev=turn.state, move=draftOrder(turn), day=history.length;
   const [today,tomorrow]=production(prev,move,day,board);
   const after=today.state;
   const result=step(prev,move,day,board);
@@ -495,7 +497,7 @@ el('sign').onclick=()=>{
     }
   },()=>{
     // Undoing a release reopens its reversal, or Hold for ordinary orders.
-    if(move!=='r')turn.move='-';
+    if(!turn.reversing)turn.move='-';
     history.push({state:result,move:'-'});
     render();
   },4800);

@@ -18,6 +18,9 @@ def choose(page, move):
     if move.startswith('f'):
         for bank, n in enumerate(move[1:]):
             page.locator(f'[data-key="{bank}-{n}"]').click()
+    elif move.startswith('s') and move.endswith('r'):
+        choose(page, move[:-1])
+        choose(page, 'r')
     elif move.startswith('s') and page.locator('.dial').count():
         dial = page.locator('.dial')
         delta = int(move[1]) - int(dial.get_attribute('aria-valuenow'))
@@ -160,7 +163,7 @@ def check_gate(page, feed_colors):
             expect(page.locator('.reverse')).to_be_disabled()
             expect(page.locator('.reverse')).to_have_css('opacity', '1')
             expect(page.locator('#holdOrder')).to_be_disabled()
-            expect(page.locator('.gates button:enabled, #tanks button:enabled')).to_have_count(0)
+            expect(page.locator('#tanks button:enabled')).to_have_count(0)
             expect(page.locator('#undo')).to_be_enabled()
             expect(page.locator('#sign')).to_be_enabled()
         else:
@@ -192,11 +195,11 @@ def check_gate(page, feed_colors):
     def mill_loads():
         return page.locator('.loom .n-head,.loom .n-count,.loom .n-used').all_text_contents()
 
-    def check_buttons(low, locked):
+    def check_buttons(low, locked, unlock_day=4):
         expect(page.locator('.gates button:disabled')).to_have_count(3 if locked else 0)
         badge = page.locator('.gate-unlock')
         if locked:
-            expect(badge).to_have_text('Unlocks day 4')
+            expect(badge).to_have_text(f'Unlocks day {unlock_day}')
             assert badge.evaluate("""node => {
                 const pill = node.getBoundingClientRect(), row = node.parentElement.getBoundingClientRect();
                 const date = document.querySelector('.upper .tag').getBoundingClientRect();
@@ -233,10 +236,10 @@ def check_gate(page, feed_colors):
     check_lock('east', slide=True, pending=True)
     check_load(0, 0)
     assert mill_loads() == first_loads
-    # A second tap cannot undo a reversal. Undo restores the displaced gate draft.
+    # A reversal preserves the gate draft. Only Undo can cancel the reversal.
     page.click('.buffer .sack', force=True)
     expect(page.locator('#orderText')).to_contain_text('spill 6 head + 1 sack')
-    expect(page.locator('.gate-unlock')).to_have_count(0)
+    check_buttons(1, False)
     page.click('#undo')
     check_lock('west', slide=True)
     check_load(6, 1)
@@ -252,6 +255,7 @@ def check_gate(page, feed_colors):
     before = mill_loads()
     page.click('.reverse')
     check_lock('east', pending=True)
+    check_buttons(1, True)
     check_load(0, 0)
     assert mill_loads() == before
     expect(page.locator('#orderText')).to_contain_text('spill 6 head + 2 sacks')
@@ -276,12 +280,34 @@ def check_gate(page, feed_colors):
     page.locator('.reverse').press('Enter')
     assert page.locator('.reverse').evaluate('b => !b.getAnimations().length')
     check_lock('west', pending=True)
+    check_buttons(1, True)
     check_load(0, 0)
     page.click('#undo')
     check_lock('east')
     page.click('#sign')
     expect(page.locator('.cistern').last.locator('.n-count')).to_have_text('0')
     check_buttons(1, False)
+    # On day 4, gate edits move the extra carrier without cancelling the reversal.
+    page.click('.reverse')
+    check_buttons(1, False)
+    for gate, counts in [(0, ['2', '3', '2']), (1, ['2', '2', '3']), (2, ['3', '2', '2'])]:
+        choose(page, 's'+str(gate))
+        check_buttons(gate, False)
+        expect(page.locator('.gates strong')).to_have_text(counts)
+        check_lock('west', pending=True)
+        check_load(0, 0)
+    # Signing commits both choices. Undo reopens both, then removes only the reversal.
+    page.click('#sign')
+    check_lock('west')
+    check_load(9, 2)
+    check_buttons(2, True, unlock_day=7)
+    page.click('#undo')
+    check_lock('west', pending=True)
+    check_buttons(2, False)
+    page.click('#undo')
+    check_lock('east')
+    check_buttons(2, False)
+    page.click('#holdOrder')
     # Preserve a tank draft across signing and undoing another reversal.
     choose(page, 'E')
     page.click('.reverse')

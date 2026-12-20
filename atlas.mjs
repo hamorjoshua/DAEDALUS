@@ -23,7 +23,7 @@ const instructions={
   streams:[
     'Press a gate to give it one fewer carrier on five. The next gate clockwise rises and gets one extra on seven. Six split evenly. Sign a change to fix the gate for this release and the next two.',
     'Each carrier brings three head. Each granary sends one sack per carrier, up to two. Grain starts clockwise from West to Middle to East and back through the lock to West. The arrows on the lock show the current direction.',
-    'Tap the small tank or grain bin to preview a reversal, even when the gates are grey. The lock slides across empty and its arrows disappear. Choose Undo to restore your previous order or sign to spill the load and reverse the grain routes.',
+    'Tap the small tank or grain bin to preview a reversal. The lock slides across empty and its arrows disappear. You can still change an available gate. Undo cancels the reversal and keeps your gate choice. Signing spills the load and reverses the grain routes.',
     'The mills keep their loads. Two days later, the town you moved the lock to gets no fresh water or bread. To take back a signed reversal, tap Undo once to reopen the preview and again to cancel it.',
     'A mill grinds one sack per local carrier. Each flour costs one head to grind and one more to bake into bread. The mill beneath the lock delivers three days after release. The other mills take two days.',
     'H means head and B means bread. Watch the fourth forecast day for the town served by the lock. Only that town has a delivery on day 27.'
@@ -32,7 +32,8 @@ const instructions={
 export const mapHints=map.id==='falls'?[]:[
   opening('goal',copy[map.id][0],copy[map.id][1],'#valley'),
   opening('gate','Set the gate',instructions[map.id][0],'.dam'),
-  opening('turn','Sign a release',`Choose one change or hold, then tap the red handwheel. Serve each town ${goal} times and keep ${funds} funds. Four consecutive misses at one town end the campaign.`,'#sign')
+  opening('turn','Sign a release',(map.id==='streams'?'You can set the gate and reverse the lock together. Tap the red handwheel to sign.':'Choose one change or hold, then tap the red handwheel.')+
+    ` Serve each town ${goal} times and keep ${funds} funds. Four consecutive misses at one town end the campaign.`,'#sign')
 ];
 export function installAtlas(start){
   document.body.dataset.map=map.id;
@@ -109,7 +110,8 @@ export function installAtlas(start){
   intro.addEventListener('close',()=>select(map));
   if(instructions[map.id]){
     byId('rules').innerHTML='<summary>How releases travel</summary>'+[...instructions[map.id],
-      'Change one setting or buy a tank per day. Every spare item earns one fund. Three funds buy storage for two spare head. After 24 orders the remaining deliveries settle automatically.'
+      (map.id==='streams'?'You can reverse even when the gates are grey. Buying a tank takes a separate day.':'Change one setting or buy a tank per day.')+
+      ' Every spare item earns one fund. Three funds buy storage for two spare head. After 24 orders the remaining deliveries settle automatically.'
     ].map(p=>'<p>'+p+'</p>').join('');
   }
 }

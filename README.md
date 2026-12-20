@@ -16,7 +16,7 @@ Read each bank from top to bottom. The droplet shows incoming water. Subtract th
 
 Compare your order with holding the filed settings. The delivery ledger assumes you hold after today. Tap the red handwheel or **Sign release** to file the order. **Undo** returns to the previous decision. **Hold** restores the filed settings for this turn. The campaign lives in the tab.
 
-On The Three Streams, the arrows around the lock show which way grain travels. Tap the lock to preview a reversal. The arrows disappear until you sign or use **Undo** to cancel. After signing, **Undo** reopens the preview and a second **Undo** restores your earlier order.
+On The Three Streams, the arrows around the lock show which way grain travels. Tap the lock to preview a reversal. You can choose a gate before or after reversing and sign both together. The arrows disappear until you sign or use **Undo** to cancel. After signing, **Undo** reopens the preview and a second **Undo** cancels the reversal while keeping your gate choice.
 
 [Title screen](docs/title-screen.jpg) · [Phone cover](docs/title-portrait.jpg) · [The Confluence](docs/confluence.jpg) · [The Three Streams](docs/streams.jpg)
 

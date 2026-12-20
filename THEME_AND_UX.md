@@ -28,11 +28,11 @@ On seed zero, send four carriers west and leave both feeds at two. Turn on [Wate
 
 Select the bank that will get one fewer carrier on a five-carrier day. Its button sinks and turns red. The next one clockwise rises and turns blue to show who gets the extra carrier on seven. The cream button stays flush and that bank always gets two. You can change your mind until you sign. Signing a gate change greys out the buttons for the next two releases.
 
-On day 1, the arrows around the lock show grain travelling clockwise. Tap the small water tank or grain bin beside the Mills date. The arrows disappear and the lock slides empty from West to East. The order summary shows how much would spill. All three mills still have their loads. Only **Undo** can cancel the reversal. It restores your previous order without leaving day 1.
+On day 1, the arrows around the lock show grain travelling clockwise. Tap the small water tank or grain bin beside the Mills date. The arrows disappear and the lock slides empty from West to East. All three mills still have their loads. Try selecting Middle at the top. The order summary shows your gate choice alongside the water and sacks that would spill.
 
-Sign the reversal to spill the stored water and sacks. On day 2 the arrows return pointing counterclockwise. Deliveries go ahead as planned. While the lock refills, the East mill misses its next load. East gets no fresh water or bread on day 3. Reversing uses one order and remains available while the gates are grey.
+Sign to change the gate and spill the stored water and sacks. On day 2 the arrows return pointing counterclockwise. Deliveries go ahead as planned. While the lock refills, the East mill misses its next load. East gets no fresh water or bread on day 3. Only the gate change greys out the buttons. The lock remains available.
 
-Try **Undo** after signing. The first tap reopens the reversal preview. The second returns the lock and its contents to West and restores the order you had before reversing.
+Try **Undo** after signing. The first tap reopens the reversal preview. The second returns the lock and its contents to West and leaves Middle selected.
 
 ## Controls and access
 
