@@ -139,8 +139,8 @@ def watch_motion(page):
 
 
 def check_gate(page, feed_colors):
-    """Draft orders are editable. Only signing a gate change starts the commitment."""
-    def check_lock(side, slide=False):
+    """Reversals have their own Undo step, independent of signed gate commitments."""
+    def check_lock(side, slide=False, pending=False):
         if slide:
             # Sample a reversal halfway across, then check the exact landing point.
             assert page.locator('.reverse').evaluate("""button => {
@@ -154,6 +154,21 @@ def check_gate(page, feed_colors):
         # The slide and the draining glass run together. The ripples loop forever.
         page.locator('.reverse').evaluate("""b => Promise.all(b.getAnimations({subtree:true})
             .filter(a => Number.isFinite(a.effect.getComputedTiming().endTime)).map(a => a.finished))""")
+        arrows = page.locator('.reverse svg')
+        if pending:
+            expect(arrows).to_be_hidden()
+            expect(page.locator('.reverse')).to_be_disabled()
+            expect(page.locator('.reverse')).to_have_css('opacity', '1')
+            expect(page.locator('#holdOrder')).to_be_disabled()
+            expect(page.locator('.gates button:enabled, #tanks button:enabled')).to_have_count(0)
+            expect(page.locator('#undo')).to_be_enabled()
+            expect(page.locator('#sign')).to_be_enabled()
+        else:
+            expect(page.locator('.reverse')).to_be_enabled()
+            expect(page.locator('#holdOrder')).to_be_enabled()
+            expect(arrows).to_be_visible()
+            # The clockwise arrows are mirrored when East receives the lock.
+            assert arrows.evaluate('svg => svg.getScreenCTM().a < 0') == (side == 'east')
         expect(page.locator(f'.routes.{side} .buffer .pool')).to_be_visible()
         expect(page.locator('.buffer .goods')).to_be_visible()
         assert page.evaluate("""side => {
@@ -206,6 +221,7 @@ def check_gate(page, feed_colors):
 
     expect(page.locator('.dam > b, .gates small')).to_have_count(0)
     expect(page.locator('.stage .tag')).to_have_text(['Granaries · day 3', 'Mills · day 2', 'Delivery · day 1'])
+    expect(page.locator('#undo')).to_be_disabled()
     check_lock('west')
     check_buttons(0, False)
     for i in (2, 1):
@@ -214,16 +230,18 @@ def check_gate(page, feed_colors):
     first_loads = mill_loads()
     check_load(6, 1)
     page.click('.buffer .pool')
-    check_lock('east', slide=True)
+    check_lock('east', slide=True, pending=True)
     check_load(0, 0)
     assert mill_loads() == first_loads
+    # A second tap cannot undo a reversal. Undo restores the displaced gate draft.
+    page.click('.buffer .sack', force=True)
     expect(page.locator('#orderText')).to_contain_text('spill 6 head + 1 sack')
-    check_buttons(0, False)
-    page.click('.buffer .sack')
+    expect(page.locator('.gate-unlock')).to_have_count(0)
+    page.click('#undo')
     check_lock('west', slide=True)
     check_load(6, 1)
-    expect(page.locator('#orderText')).to_contain_text('Hold')
-    choose(page, 's1')
+    check_buttons(1, False)
+    expect(page.locator('#undo')).to_be_disabled()
     page.click('#sign')
     expect(page.locator('#skip')).to_be_visible()
     check_buttons(1, True)
@@ -233,14 +251,16 @@ def check_gate(page, feed_colors):
     check_load(6, 2)
     before = mill_loads()
     page.click('.reverse')
-    check_lock('east')
+    check_lock('east', pending=True)
     check_load(0, 0)
     assert mill_loads() == before
     expect(page.locator('#orderText')).to_contain_text('spill 6 head + 2 sacks')
-    page.click('#holdOrder')
+    page.click('#undo')
     check_lock('west')
+    expect(page.locator('#day')).to_contain_text('Day 2 /')
+    expect(page.locator('#orderText')).to_contain_text('Hold')
     page.click('.reverse')
-    check_lock('east')
+    check_lock('east', pending=True)
     watch_motion(page)
     page.click('#sign')
     expect(page.locator('#skip')).to_be_hidden(timeout=8000)
@@ -253,18 +273,40 @@ def check_gate(page, feed_colors):
     check_buttons(1, True)
     expect(page.locator('.stage .tag')).to_have_text(['Granaries · day 5', 'Mills · day 4', 'Delivery · day 3'])
     page.emulate_media(reduced_motion='reduce')
-    page.click('.reverse')
+    page.locator('.reverse').press('Enter')
     assert page.locator('.reverse').evaluate('b => !b.getAnimations().length')
-    check_lock('west')
+    check_lock('west', pending=True)
     check_load(0, 0)
-    page.click('#holdOrder')
+    page.click('#undo')
+    check_lock('east')
     page.click('#sign')
     expect(page.locator('.cistern').last.locator('.n-count')).to_have_text('0')
     check_buttons(1, False)
+    # Preserve a tank draft across signing and undoing another reversal.
+    choose(page, 'E')
+    page.click('.reverse')
+    check_lock('west', pending=True)
+    page.click('#sign')
+    check_lock('west')
+    page.click('#undo')
+    check_lock('west', pending=True)
+    page.click('#undo')
+    expect(page.locator('#tanks [data-order="E"]')).to_have_attribute('aria-pressed', 'true')
+    page.click('#holdOrder')
     page.click('#undo')
     check_buttons(1, True)
-    for _ in range(2):
-        page.click('#undo')
+    # Undo the signature, then the reversal, then the previous day's gate order.
+    page.click('#undo')
+    expect(page.locator('#day')).to_contain_text('Day 2 /')
+    check_lock('east', pending=True)
+    check_load(0, 0)
+    page.click('#undo')
+    expect(page.locator('#day')).to_contain_text('Day 2 /')
+    check_lock('west')
+    check_load(6, 2)
+    check_buttons(1, True)
+    page.click('#undo')
+    expect(page.locator('#undo')).to_be_disabled()
     check_lock('west')
     check_buttons(0, False)
     page.emulate_media(reduced_motion='no-preference')

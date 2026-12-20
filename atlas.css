@@ -316,7 +316,10 @@
   position:absolute; inset:0; width:100%; height:100%;
   filter:drop-shadow(0 1px 1px #351904) drop-shadow(0 0 1px #562603);
 }
-.routes[aria-pressed=true] { color:#fff7c9; filter:drop-shadow(0 0 3px #ffbf50) }
+/* Only the arrows follow the grain. Keep the tank, bin and counts upright. */
+.routes.east svg { transform:scaleX(-1) }
+.routes:disabled { opacity:1 }
+.routes:disabled svg { display:none }
 .buffer {
   position:absolute; width:78%; aspect-ratio:640/278; left:50%; top:50%; translate:-50% -50%;
   background:url(pieces/lock.webp) center / contain no-repeat;
@@ -361,6 +364,12 @@
 [data-map=confluence] #holdOrder:before { bottom:86% }
 #undo { left:3.5% }
 .actions button:disabled { opacity:.9; filter:saturate(.4); color:#d1cdbc }
+/* Mute the Hold button without dimming the companion perched on it. */
+.actions #holdOrder:disabled {
+  opacity:1; filter:none; border-color:#bcb8a7;
+  background:url(pieces/tide.svg),linear-gradient(110deg,#454d60,#252c40);
+}
+#holdOrder:disabled svg { color:inherit }
 .actions svg { width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; color:#ffd88c }
 .actions #holdOrder[aria-pressed=true] { color:#ffe3a3; box-shadow:var(--trim),inset 0 0 0 2px var(--lacquer),inset 0 0 0 3px #d9b16c }
 #sign {

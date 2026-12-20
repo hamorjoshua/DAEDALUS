@@ -16,7 +16,9 @@ After the sheds, both banks' remaining head meets at the dye works and divides. 
 
 Each carrier brings three head. Each granary sends one sack per carrier up to two. Each mill can grind one sack per local carrier. Each flour costs one head to grind and a second to bake. Initially West feeds Middle, Middle feeds East and East feeds West through the lock. Reversing sends West grain through the lock to East, East grain to Middle and Middle grain to West.
 
-The lock holds the receiving mill’s water and the opposite granary’s sacks for one extra day. Tap either container to preview a reversal. The lock moves across empty and the order summary lists the water and sacks at risk. Tap again to cancel. You can reverse on consecutive days, even during a gate commitment.
+The lock holds the receiving mill’s water and the opposite granary’s sacks for one extra day. Its arrows show the grain route, clockwise above West and counterclockwise above East. Tap either container to preview a reversal. The arrows disappear, the lock moves across empty and the order summary lists the water and sacks at risk.
+
+Sign the reversal or use **Undo** to restore the previous order on the same day. After signing, **Undo** first reopens the preview. Tap **Undo** again to cancel it. You can reverse on consecutive days, even during a gate commitment.
 
 Signing a reversal uses the day’s order and spills the load shown in the lock before the tap. Today’s delivery and tomorrow’s mill loads continue as planned. The new receiving mill misses its next load while the lock refills, so its town receives no fresh water or bread two days after signing.
 

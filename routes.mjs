@@ -1,15 +1,15 @@
 import {map} from './atlas.mjs';
 import {allocation,routesFor} from './tools/balance/maps.mjs';
 
-export function gateButtons(total,split,day,wait){
+export function gateButtons(total,split,day,wait,reversing=false){
   const counts=allocation(map,total,split);
-  const status=wait?`Unlocks day ${day+wait}`:'Choose a gate';
+  const status=wait?`Unlocks day ${day+wait}`:reversing?'Lock reversal pending':'Choose a gate';
   return `<div class="gates" role="group" aria-label="${total} carriers. ${status}">${map.banks.map((name,i)=>{
     const low=i===split,high=i===(split+1)%map.banks.length;
     const effect=low?'one fewer with five':high?'one extra with seven':'always two';
     const label=`${name} ${counts[i]}, ${effect}. ${status}`;
     return `<button data-key="gate${i}" data-order="s${i}" aria-pressed="${low}" class="${high?'raised':''}"
-      title="${label}" aria-label="${label}" ${wait?'disabled':''}>
+      title="${label}" aria-label="${label}" ${wait||reversing?'disabled':''}>
       <span class="gate-face">${name} <strong>${counts[i]}</strong></span></button>`;
   }).join('')}${wait?`<span class="gate-unlock">${status}</span>`:''}</div>`;
 }
@@ -34,10 +34,11 @@ export function parcel(unit,n,kind=''){
 export function lockView(state,next){
   const {to,head,sacks}=next.lock, reversing=state.ccw!==next.ccw;
   const bank=map.banks[to],side=bank.toLowerCase();
-  const label=`Lock feeding ${bank} mill, ${head} head and ${plural(sacks,'sack')}, one day delay`;
-  const action=reversing?'Cancel lock reversal':
+  const direction=next.ccw?'counterclockwise':'clockwise';
+  const label=`Grain runs ${direction}. Lock feeding ${bank} mill, ${head} head and ${plural(sacks,'sack')}, one day delay`;
+  const action=reversing?'Lock reversal pending. Use Undo to cancel':
     `Reverse lock to ${map.banks[to===0?2:0]}. Spill ${head} head and ${plural(sacks,'sack')}`;
-  return `<button class="routes reverse ${side}" data-order="${reversing?'-':'r'}" data-key="reverse"
+  return `<button class="routes reverse ${side}" data-order="r" data-key="reverse" ${reversing?'disabled':''}
     aria-pressed="${reversing}" aria-label="${action}. ${label}" title="${action}">
     <svg viewBox="0 0 128 56" fill="currentColor" aria-hidden="true">
       <path id="returnArc" d="M29 47C5 47 -6 23 10 10L6 7L18 4L15 16L12 12C-2 25 8 44 29 44Z"/>

@@ -21,7 +21,7 @@ const names=map.towns.map((_,i)=>'EFG'[i]);
 const townLabel=i=>falls?names[i]:map.towns[i].name.slice(0,3);
 const banks=fn=>map.banks.map((_,i)=>fn(i)).join('');
 const pair=values=>values.join(' / ');
-let move,seed,board,history;
+let seed,board,history;
 
 // Like the valley, the furthest release is at the top and today's is at the bottom.
 const needRow=({day,towns},i)=>{
@@ -67,7 +67,7 @@ function valley(s,days){
   const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
-  const gate=streams?gateButtons(total,next.split,day,s.gateWait):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
+  const gate=streams?gateButtons(total,next.split,day,s.gateWait,s.ccw!==next.ccw):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
       aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
       aria-valuetext="${next.split} west, ${total-next.split} east">
     <span class="side">West<b>${next.split}</b></span>
@@ -175,7 +175,7 @@ function slideLock(from,waterHeight){
 }
 
 function preview(){
-  const day=history.length, state=history.at(-1);
+  const day=history.length, {state,move}=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
   guide.update({turn:day,state,towns:draft[0].towns});
   const lock=streams&&document.querySelector('.reverse');
@@ -188,11 +188,15 @@ function preview(){
 }
 function showOrder(state,move,draft,hold){
   const {day}=draft[0], legal=orders(state);
+  const reversing=move==='r';
+  el('undo').disabled=day===1&&!reversing;
+  el('undo').setAttribute('aria-label',reversing?'Undo lock reversal':'Undo last release');
+  el('holdOrder').disabled=reversing;
   // Tanks are bought below the board, out of the default view.
   el('tanks').innerHTML=names.map((buy,i)=>{
     const side=map.towns[i].name;
     return state.capacity[i]?`<div class="store">${side} tank <meter min="0" max="2" value="${state.stored[i]}"></meter> ${state.stored[i]}/${state.capacity[i]}</div>`:
-      `<button data-order="${buy}" aria-pressed="${move===buy}" ${legal.includes(buy)?'':'disabled'}>${side} · ${move===buy?'Buy tank':'Add tank'} · 3</button>`;
+      `<button data-order="${buy}" aria-pressed="${move===buy}" ${!reversing&&legal.includes(buy)?'':'disabled'}>${side} · ${move===buy?'Buy tank':'Add tank'} · 3</button>`;
   }).join('');
   el('holdOrder').setAttribute('aria-pressed',move==='-');
   el('warning').textContent='';
@@ -223,7 +227,7 @@ function showOrder(state,move,draft,hold){
   const input=i=>`<i class="fibre${fibre(i)}" role="img" aria-label="${map.inputs[i]}"></i> ${feed[i]}`;
   el('orderText').innerHTML=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:
     `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
-  if(move==='r'){
+  if(reversing){
     const {head,sacks}=hold[0].state.lock;
     el('orderText').textContent=`Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
   }else if(state.gateWait&&day+state.gateWait>horizon){
@@ -249,7 +253,6 @@ function showDay(state,day){
       (t.goodsDay!=null?'After six services, double goods on day '+date(t.goodsDay)+' of each four-day cycle. ':'')+
       (t.headDay!=null?'After twelve, add one head on day '+date(t.headDay)+'. ':'');
   }).join('');
-  el('undo').disabled=day===1;
   el('draft').hidden=el('release').hidden=el('demand-calendar').hidden=done;
   el('clock').querySelector('a').hidden=done;
   el('finish').textContent=done?(state.lost?'Four consecutive misses.':tier[0].toUpperCase()+tier.slice(1)+(verdict(state,tier).win?' won.':' missed.')):'';
@@ -258,11 +261,9 @@ function showDay(state,day){
 }
 
 function render(){
-  const state=history.at(-1), day=history.length;
+  const {state}=history.at(-1), day=history.length;
   const done=showDay(state,day);
   if(done)return guide.update({turn:day,done});
-  move='-';
-
   preview();
 }
 
@@ -292,7 +293,7 @@ function start(){
     seed=choice;
     board=data.board;
     guide.restart();
-    history=[initial(board)];
+    history=[{state:initial(board),move:'-'}];
     el('desk').hidden=false;
     render();
   };
@@ -301,19 +302,23 @@ function start(){
 el('close').onclick=()=>el('setup').close();
 
 function choose(choice){
-  const s=history.at(-1);
-  move=normalize(s,choice);
-  if(!orders(s).includes(move))move='-';
+  const turn=history.at(-1);
+  if(turn.move==='r')return;
+  const move=normalize(turn.state,choice);
+  if(!orders(turn.state).includes(move))return;
+  if(move==='r')turn.beforeReverse=turn.move;
+  turn.move=move;
   preview();
 }
 el('holdOrder').onclick=()=>choose('-');
 el('tanks').onclick=e=>{const btn=e.target.closest('button');if(btn)choose(btn.dataset.order);};
 el('valley').onclick=e=>{
   const btn=e.target.closest('button');
-  if(!btn)return;
+  if(!btn||btn.disabled)return;
   const key=btn.dataset.key;
   choose(btn.dataset.order);
-  el('valley').querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
+  const focus=key==='reverse'?el('undo'):el('valley').querySelector('[data-key="'+key+'"]');
+  focus?.focus({preventScroll:true});
 };
 // Drag or tap along the dial; the nearest legal boundary wins. Arrow keys step it.
 function splitAt(x){
@@ -345,7 +350,19 @@ el('valley').addEventListener('keydown',e=>{
   if(k>=2&&k<=4)choose('s'+k);
   el('valley').querySelector('.dial').focus({preventScroll:true});
 });
-el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
+// Reversing is an undoable step within the day. It never advances the clock.
+el('undo').onclick=el('reopen').onclick=()=>{
+  const turn=history.at(-1);
+  if(turn.move==='r'){
+    turn.move=turn.beforeReverse;
+    delete turn.beforeReverse;
+    preview();
+    document.querySelector('.reverse').focus({preventScroll:true});
+  }else if(history.length>1){
+    history.pop();
+    render();
+  }
+};
 // Signing moves every number one row down the valley, in the order the water runs:
 // looms deliver to the towns, bales cross to the far looms, then the dam fills the sheds.
 el('sign').onclick=()=>{
@@ -353,7 +370,8 @@ el('sign').onclick=()=>{
   if(streams)for(const node of document.querySelectorAll('.reverse,.weaving .tag')){
     for(const animation of node.getAnimations())animation.finish();
   }
-  const prev=history.at(-1), day=history.length, [today,tomorrow]=production(prev,move,day,board);
+  const turn=history.at(-1), {state:prev,move}=turn, day=history.length;
+  const [today,tomorrow]=production(prev,move,day,board);
   const after=today.state;
   const result=step(prev,move,day,board);
   let coming=null,ahead=null;
@@ -370,10 +388,6 @@ el('sign').onclick=()=>{
     if(streams&&move[0]==='s'){
       // The committed wait starts tomorrow, but today's counts stay until the refill.
       document.querySelector('.gates').outerHTML=gateButtons(board.supply[day-1],after.split,day+1,after.gateWait);
-    }
-    if(move==='r'){
-      const reverse=document.querySelector('.reverse');
-      reverse.setAttribute('aria-pressed','false');
     }
     const all=selector=>[...document.querySelectorAll(selector)];
     // Swap labels at the dimmest point, keeping their painted backgrounds in place.
@@ -480,7 +494,9 @@ el('sign').onclick=()=>{
       }
     }
   },()=>{
-    history.push(result);
+    // Undoing a release reopens its reversal, or Hold for ordinary orders.
+    if(move!=='r')turn.move='-';
+    history.push({state:result,move:'-'});
     render();
   },4800);
 };

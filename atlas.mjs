@@ -22,8 +22,9 @@ const instructions={
   ],
   streams:[
     'Press a gate to give it one fewer carrier on five. The next gate clockwise rises and gets one extra on seven. Six split evenly. Sign a change to fix the gate for this release and the next two.',
-    'Each carrier brings three head. Each granary sends one sack per carrier, up to two. West feeds Middle, Middle feeds East and East feeds West through the lock.',
-    'Tap the small tank or grain bin to preview a reversal, even when the gates are grey. Tap again to cancel. Signing empties the lock. The mills keep their loads. Two days later, the town you moved the lock to gets no fresh water or bread.',
+    'Each carrier brings three head. Each granary sends one sack per carrier, up to two. Grain starts clockwise from West to Middle to East and back through the lock to West. The arrows on the lock show the current direction.',
+    'Tap the small tank or grain bin to preview a reversal, even when the gates are grey. The lock slides across empty and its arrows disappear. Choose Undo to restore your previous order or sign to spill the load and reverse the grain routes.',
+    'The mills keep their loads. Two days later, the town you moved the lock to gets no fresh water or bread. To take back a signed reversal, tap Undo once to reopen the preview and again to cancel it.',
     'A mill grinds one sack per local carrier. Each flour costs one head to grind and one more to bake into bread. The mill beneath the lock delivers three days after release. The other mills take two days.',
     'H means head and B means bread. Watch the fourth forecast day for the town served by the lock. Only that town has a delivery on day 27.'
   ]
