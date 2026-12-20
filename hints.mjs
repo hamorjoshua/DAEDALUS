@@ -5,7 +5,7 @@ const cistern=i=>'.cistern:nth-child('+(i+1)+')';
 const short=s=>s.towns.findIndex(t=>t.goods && t.head<t.headNeeded && t.head+t.goods>=t.headNeeded);
 const tank=s=>s.towns.findIndex((t,i)=>!s.state.capacity[i] && (s.state.cash>=3 || t.head>t.headNeeded));
 const missed=s=>s.state.miss.findIndex(n=>n>=2);
-const calendar='#demand-title';
+const calendar='#requirements';
 export function hintsFor(level){
   const [services,funds]=targets[level];
   // Teaching order: the goal first, then one idea per tip. Three opening tips

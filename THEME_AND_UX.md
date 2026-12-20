@@ -7,8 +7,8 @@ Choose a valley on the [illustrated cover](docs/title-screen.jpg). The river cou
 Read the board from top to bottom. The upper row previews the order you are preparing. The middle row shows processing and the lower cisterns show today’s delivery. The date ribbons track each release.
 
 - **Water** stays in the glass. The droplet shows arriving head. Subtract the red cost centered on the lower rim beneath the count to see how much water continues downstream.
-- **Goods** sit in the neighboring dry shed. The painted icon identifies the item and the number shows stock. A dim icon with zero marks an empty bay. Select **Goods flow** below the board to see routes and quantities. **Water flow** traces the water instead.
-- **Towns** have red ticks for water demand and lamps for consecutive misses. **Demand** opens every town’s calendar below the board and ledger. Today is at the bottom. **Back to board** returns to the controls.
+- **Goods** sit in the neighboring dry shed. The painted icon identifies the item and the number shows stock. A dim icon with zero marks an empty bay. Select **Goods flow** below the tank upgrades to see routes and quantities. **Water flow** traces the water instead.
+- **Towns** have red ticks for water demand and lamps for consecutive misses. **Demand** jumps to the schedule directly below the board on phones or atop the right column on desktop. Today is at the bottom. **Back to board** returns to the controls.
 
 Tap the red handwheel or **Sign release** to file one order. The wheel turns on a fixed round mount, leaving the river visible below the cisterns. Each cistern drains fully and begins refilling when water reaches it. **Undo** restores the previous decision. **Hold** restores the filed settings.
 
@@ -28,7 +28,7 @@ On seed zero, send four carriers west and leave both feeds at two. Turn on [Wate
 
 Select the bank that will get one fewer carrier on a five-carrier day. Its button sinks and turns red. The next one clockwise rises and turns blue to show who gets the extra carrier on seven. The cream button stays flush and that bank always gets two. You can change your mind until you sign. Signing a gate change greys out the buttons for the next two releases.
 
-On day 1, the arrows around the lock show grain travelling clockwise. Tap the small water tank or grain bin beside the Mills date. The arrows disappear and the lock slides empty from West to East. All three mills still have their loads. Try selecting Middle at the top. The order summary shows your gate choice alongside the water and sacks that would spill.
+On day 1, the arrows around the lock show grain travelling clockwise. Check the small tank and grain bin beside the Mills date. Signing a reversal would spill the six head and one sack shown there. Tap either container. The arrows disappear and the lock slides empty from West to East. All three mills still have their loads. Try selecting Middle at the top. Its button sinks and turns red.
 
 Sign to change the gate and spill the stored water and sacks. On day 2 the arrows return pointing counterclockwise. Deliveries go ahead as planned. While the lock refills, the East mill misses its next load. East gets no fresh water or bread on day 3. Only the gate change greys out the buttons. The lock remains available.
 

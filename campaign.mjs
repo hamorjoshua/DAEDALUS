@@ -224,18 +224,6 @@ function showOrder(state,move,draft,hold){
   el('deliveries').innerHTML=`<table><thead><tr><th>Day</th><th>${streams?'Bread':'Cloth'}</th><th>Head</th><th>Service</th><th>Exports</th></tr></thead>
     <tbody class="days">${dates.map(deliveryRows).join('')}</tbody></table>`;
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
-  const {split,feed}=draft[0].state;
-  const choice=move==='-'?'Hold':move==='r'?'Reverse':move[0]==='s'?'Split':move[0]==='f'?'Feed':map.towns[names.indexOf(move)].name+' tank · 3 funds';
-  const input=i=>`<i class="fibre${fibre(i)}" role="img" aria-label="${map.inputs[i]}"></i> ${feed[i]}`;
-  el('orderText').innerHTML=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:
-    `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
-  if(reversing){
-    const {head,sacks}=hold[0].state.lock;
-    const gate=split===state.split?'':map.banks[split]+' gate + ';
-    el('orderText').textContent=`${gate}Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
-  }else if(state.gateWait&&day+state.gateWait>horizon){
-    el('orderText').textContent=`${choice} · ${map.banks[split]} gate locked through the last release`;
-  }
   el('signText').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
 
@@ -449,7 +437,6 @@ el('sign').onclick=()=>{
       slideDays(document.querySelector('#deliveries .days'),coming[3] && deliveryRows(coming[3]),3600,names.length);
       const fields=all('#day, #signText, #warning, #forecast, #hold');
       if(after.cash!==prev.cash)fields.push(el('cash'));
-      if(move!=='-')fields.push(el('orderText'));
       if(names.includes(move)||after.stored.some((n,i)=>n!==prev.stored[i]))fields.push(el('tanks'));
       if(day===1)animate(el('undo'),[{opacity:getComputedStyle(el('undo')).opacity},{opacity:1}],500,4050);
       change(fields,4300,()=>{

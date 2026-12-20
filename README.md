@@ -22,7 +22,7 @@ On The Three Streams, the arrows around the lock show which way grain travels. T
 
 The Two Falls on day one with two west fibre and one east fibre · [Phone](docs/portrait-board.png) · [Desktop](docs/wide-board.jpg)
 
-Use **Goods flow** or **Water flow** beside the tank upgrades to trace the next release. Follow [bales to the opposite loom](docs/crossing.jpg), [water through the dye works](docs/mill-race.jpg) or [grain through the reversed lock](docs/lock.jpg). Select the same overlay again to clear it.
+Use **Goods flow** or **Water flow** below the tank upgrades to trace the next release. Follow [bales to the opposite loom](docs/crossing.jpg), [water through the dye works](docs/mill-race.jpg) or [grain through the reversed lock](docs/lock.jpg). Select the same overlay again to clear it.
 
 ## Rules and checks
 
@@ -36,7 +36,9 @@ The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including th
 
 ## Board playback
 
-Use **Demand** beside the day counter to jump to the town schedules below the board and ledger. **Back to board** returns to the controls. The town schedules and ledger show today at the bottom. When you sign, each day slides down one place. The new forecast date enters at the top, and the towns move together in the delivery table.
+The first demand figures sit against the bottom of the board on phones and at the top of the right column on desktop. Each town’s name sits below its figures. Use **Demand** beside the day counter to jump to the schedule. Below the figures, **Full calendar** shows all 24 releases and **Back to board** returns to play.
+
+The town schedules and ledger show today at the bottom. When you sign, each day slides down one place. The new forecast date enters at the top, and the towns move together in the delivery table.
 
 Open the title screen to choose Normal, Half speed or Instant. Tap anywhere during a turn or press Escape to skip. The system’s reduced motion setting takes precedence. Playback settings are shared on the same origin. [The animation runner](steps.mjs) moves goods between sheds and turns the wheel on a fixed round mount. All three maps leave the space between the cisterns and the wheel free of pipes.
 

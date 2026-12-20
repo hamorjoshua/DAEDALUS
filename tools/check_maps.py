@@ -232,13 +232,14 @@ def check_gate(page, feed_colors):
         check_buttons(i, False)
     first_loads = mill_loads()
     check_load(6, 1)
+    expect(page.locator('.reverse')).to_have_attribute('aria-label', re.compile(r'Spill 6 head and 1 sack\b'))
     page.click('.buffer .pool')
     check_lock('east', slide=True, pending=True)
     check_load(0, 0)
     assert mill_loads() == first_loads
     # A reversal preserves the gate draft. Only Undo can cancel the reversal.
     page.click('.buffer .sack', force=True)
-    expect(page.locator('#orderText')).to_contain_text('spill 6 head + 1 sack')
+    expect(page.locator('.reverse')).to_have_attribute('aria-pressed', 'true')
     check_buttons(1, False)
     page.click('#undo')
     check_lock('west', slide=True)
@@ -253,16 +254,16 @@ def check_gate(page, feed_colors):
     check_buttons(1, True)
     check_load(6, 2)
     before = mill_loads()
+    expect(page.locator('.reverse')).to_have_attribute('aria-label', re.compile(r'Spill 6 head and 2 sacks\b'))
     page.click('.reverse')
     check_lock('east', pending=True)
     check_buttons(1, True)
     check_load(0, 0)
     assert mill_loads() == before
-    expect(page.locator('#orderText')).to_contain_text('spill 6 head + 2 sacks')
     page.click('#undo')
     check_lock('west')
     expect(page.locator('#day')).to_contain_text('Day 2 /')
-    expect(page.locator('#orderText')).to_contain_text('Hold')
+    expect(page.locator('#holdOrder')).to_have_attribute('aria-pressed', 'true')
     page.click('.reverse')
     check_lock('east', pending=True)
     watch_motion(page)
@@ -363,6 +364,8 @@ def check(browser, url):
         expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.webp")')
         expect(page.locator('.lamps i')).to_have_count(4 * len(columns[-1]))
         expect(page.locator('.stage .goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
+        expect(page.locator('#filed, #orderText')).to_have_count(0)
+        expect(page.locator('.desk > #demand-calendar:first-child')).to_be_visible()
         for width, height in ((320, 667), (370, 666), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
@@ -378,6 +381,7 @@ def check(browser, url):
             assert page.evaluate(r"""([columns, rows]) => {
                 const rect = s => document.querySelector(s).getBoundingClientRect();
                 const art = rect('#valley'), wheel = rect('.wheel');
+                const schedule = rect('#demand-calendar'), board = rect('#draft');
                 const x = n => art.left + n * art.width / 887;
                 const y = n => art.top + n * art.height / 1774;
                 if (!rows) {
@@ -396,9 +400,15 @@ def check(browser, url):
                 return wheel.width >= 44 && wheel.height >= 44 &&
                     Math.abs(wheel.left + wheel.width / 2 - x(443.5)) < 1 &&
                     Math.abs(wheel.top + wheel.height / 2 - y(1506)) < 1 &&
-                    rect('#signText').bottom <= rect('#filed').top &&
-                    rect('#filed').bottom <= innerHeight &&
-                    rect('#demand-calendar').top >= rect('.play').bottom &&
+                    ['#undo','#sign','#signText','#holdOrder'].map(rect).every(b =>
+                        b.left >= 0 && b.right <= innerWidth && b.top >= 0 &&
+                        b.bottom <= Math.min(board.bottom, innerHeight)) &&
+                    (innerWidth >= 880 ? schedule.left >= board.right && schedule.top === rect('.desk').top
+                                       : Math.abs(schedule.top - board.bottom) < 1) &&
+                    [...document.querySelectorAll('.needs .days')].every(days =>
+                        Math.abs(days.firstElementChild.getBoundingClientRect().top - schedule.top) < 1) &&
+                    rect('#demand-calendar a').top >= rect('#requirements').bottom &&
+                    schedule.bottom <= rect('#tanks').top &&
                     !document.querySelector('.bridge, .load') &&
                     (!document.querySelector('.buffer') || (rect('.reverse').right < rect('.weaving .tag').left &&
                         rect('.reverse').top > rect('.mill').bottom && rect('.reverse').bottom < rect('.loom').top)) &&
@@ -467,8 +477,14 @@ def check(browser, url):
         print(f'Completed release {turn+1} on all maps', flush=True)
     for page in games:
         expect(page.locator('#finish')).to_have_text('Standard won.')
+        expect(page.locator('#demand-calendar')).to_be_hidden()
         page.click('#reopen')
         expect(page.locator('#day')).to_contain_text('Day 24 /')
+        expect(page.locator('#demand-calendar')).to_be_visible()
+        # Two-digit dates must fit the narrowest desktop journal.
+        page.set_viewport_size({'width': 880, 'height': 1120})
+        assert page.locator('#requirements .days > div').evaluate_all(
+            'rows => rows.length > 0 && rows.every(row => row.scrollWidth <= row.clientWidth + 1)')
         page.close()
 
 

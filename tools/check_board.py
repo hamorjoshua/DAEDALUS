@@ -91,7 +91,7 @@ def check(page):
                     window.ripples = () => document.querySelector('#valley').getAnimations({subtree:true})
                         .filter(a => a.animationName === 'current').map(a => a.currentTime);
                     window.boardFrame = () => Array.from(document.querySelectorAll(
-                        '#day, #cash, .dam, .lever, .tag, .need, .days, .goods, .stream, .level, .n-head, .n-used, .parcel, #filed, #sign'
+                        '#day, #cash, .dam, .lever, .tag, .need, .days, .goods, .stream, .level, .n-head, .n-used, .parcel, #sign'
                     ), node => {
                         const box = node.getBoundingClientRect();
                         return [node.textContent, node.childElementCount, getComputedStyle(node).opacity,

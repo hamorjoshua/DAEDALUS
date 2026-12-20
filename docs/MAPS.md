@@ -16,7 +16,7 @@ After the sheds, both banks' remaining head meets at the dye works and divides. 
 
 Each carrier brings three head. Each granary sends one sack per carrier up to two. Each mill can grind one sack per local carrier. Each flour costs one head to grind and a second to bake. Initially West feeds Middle, Middle feeds East and East feeds West through the lock. Reversing sends West grain through the lock to East, East grain to Middle and Middle grain to West.
 
-The lock holds the receiving mill’s water and the opposite granary’s sacks for one extra day. Its arrows show the grain route, clockwise above West and counterclockwise above East. Tap either container to preview a reversal. The arrows disappear, the lock moves across empty and the order summary lists the water and sacks at risk.
+The lock holds the receiving mill’s water and the opposite granary’s sacks for one extra day. Its arrows show the grain route, clockwise above West and counterclockwise above East. Check the water and sack counts before tapping either container to preview a reversal. The arrows disappear and the lock moves across empty.
 
 You can change the gate and reverse the lock in the same order. Choose them in either sequence. **Undo** cancels the reversal and keeps the latest gate choice. After signing, **Undo** first reopens the preview. Tap **Undo** again to cancel the reversal. You can reverse on consecutive days, even during a gate commitment.
 
@@ -44,9 +44,9 @@ The Confluence yard rule changed on December 19, 2026. A stalled mill now pairs 
 
 Each board combines an 887 × 1774 landscape with painted buildings. Water and its cost appear in the glass. Dry goods travel between sheds, with an icon and quantity in each bay. At the Confluence, the dye works row shows a narrow Hamlet share, the mill race, which reads full at the three head the mill needs, and the Market. The Hamlet glasses read full at its need of two. The yard on the mill roof holds up to three wool bales and three flax bales. The waterwheel stops when the race falls below three head. The Hamlet receives water only. See [The Two Falls](portrait-board.png), [The Confluence](confluence.jpg) and [The Three Streams](streams.jpg).
 
-To trace one order, select **Goods flow** for the [Two Falls crossing](crossing.jpg) or the [reversed grain lock](lock.jpg). Select **Water flow** to see [how the dye works divides the water](mill-race.jpg). Both buttons sit beside the tank upgrades. Quantities on the arrows update when you change the draft.
+To trace one order, select **Goods flow** for the [Two Falls crossing](crossing.jpg) or the [reversed grain lock](lock.jpg). Select **Water flow** to see [how the dye works divides the water](mill-race.jpg). Both buttons sit below the tank upgrades. Quantities on the arrows update when you change the draft.
 
-Choose **Demand** beside the day counter to see all town calendars below the board. The bottom row is today. Red figures indicate a forecast shortage. **Back to board** returns to the controls.
+Choose **Demand** beside the day counter to jump to the schedule. The figures start immediately below the board on phones and at the top of the right column on desktop. The bottom row above the town names is today. Red figures indicate a forecast shortage. **Full calendar** shows all 24 releases. **Back to board** returns to the controls.
 
 The wheel and **Sign release** label form one button. Tap either or press Enter or Space with the button focused. Only the wheel turns on its fixed round mount. The cisterns drain completely and stay empty until the next water arrives.
 

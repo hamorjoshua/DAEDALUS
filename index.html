@@ -59,11 +59,17 @@
               Hold
             </button>
           </div>
-          <div id="filed"><span id="orderText"></span></div>
         </div>
         <div id="towns"></div>
       </div>
       <div class="desk">
+        <section id="demand-calendar" aria-label="Town demand">
+          <div id="requirements"></div>
+          <details><summary aria-label="Full calendar of supply and demand">Full calendar</summary>
+            <div id="supply"></div><p id="demand"></p>
+          </details>
+          <a href="#cover">Back to board</a>
+        </section>
         <div id="release">
           <p id="warning" role="alert"></p>
           <div id="tanks"></div>
@@ -85,14 +91,6 @@
         </details>
       </div>
     </div>
-    <section id="demand-calendar" aria-labelledby="demand-title">
-      <div class="line"><h2 id="demand-title">Town demand</h2><a href="#cover">Back to board</a></div>
-      <p>Today is at the bottom. Red numbers show shortages.</p>
-      <div id="requirements"></div>
-      <details><summary>Supply and demand calendar</summary>
-        <div id="supply"></div><p id="demand"></p>
-      </details>
-    </section>
   </section>
 </main>
 <dialog id="intro" aria-labelledby="bookTitle">
