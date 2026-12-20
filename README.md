@@ -20,6 +20,8 @@ Compare your order with holding the filed settings. The delivery ledger assumes 
 
 The Two Falls on day one with two west fibre and one east fibre · [Phone](docs/portrait-board.png) · [Desktop](docs/wide-board.jpg)
 
+Use **Goods flow** or **Water flow** beside the tank upgrades to trace the next release. Follow [bales to the opposite loom](docs/crossing.jpg), [water through the dye works](docs/mill-race.jpg) or [grain through the reversed lock](docs/lock.jpg). Select the same overlay again to clear it.
+
 ## Rules and checks
 
 [Rules 4](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md) · [Map rules and design](docs/MAPS.md)

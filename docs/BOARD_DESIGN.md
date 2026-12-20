@@ -4,7 +4,9 @@
 
 ## Current design
 
-A river keeper in a vermilion cloak looks across the aqueduct on the cover. The winged water emblem repeats on the cover, the board and the app icon. Each valley has a distinct landscape, with illustrated timber buildings layered over the water. Water costs sit beneath the head counts. The signing wheel sits on a fixed round mount with no connecting pipes.
+A river courier in a straw hat and vermilion cape travels with a winged kitten. They first appear above an aqueduct on the [cover](title-portrait.jpg). The kitten perches on **Hold** and naps on a letter in the ledger. The sprouting winged droplet on the courier’s cloak ties the title, board header and app icon together.
+
+Read each valley from top to bottom. Water costs sit beneath the head counts, goods occupy the dry bays and town lamps record missed deliveries. The signing wheel sits on a fixed round mount with no connecting pipes. The landscape, buildings and inked controls have separate layers so a change of order leaves the painting in place.
 
 [Cover](title-screen.jpg) · [The Two Falls on phone](portrait-board.png) · [Desktop ledger](wide-board.jpg) · [The Confluence](confluence.jpg) · [The Three Streams](streams.jpg)
 
@@ -39,13 +41,15 @@ At the Confluence, both banks' water meets at the dye works and divides between 
 
 ## Art direction
 
-The valley paintings pair textured gouache skies and water with anime-style buildings. Use warm ink contours, curved eaves and simple cel shading to keep each silhouette clear at phone size. Repeat the cover's gold, deep blue and vermilion in the buildings, brass fittings and wave patterns on the controls. Let small details move with the air, from petals above the falls to fireflies over the wheat.
+The courier’s world runs on wind and water. Look for signs of ordinary life at the edges of the puzzle, from pennants above the falls to drying cloth at the dye works. Use a high horizon, luminous gouache skies and open stretches of water between rows. Painted shop fronts have warm ink contours, curved eaves and distinct silhouettes at phone size. Reserve the quietest part of each roof for live information. Let small details move with the air, from petals above the falls to fireflies over the wheat.
+
+Cream paper, dark teal ink, honey-coloured brass and vermilion seals carry from the title to the ledger. Match the droplet on the split handle to the glasses. Keep the handle distinct from the coin beside the funds count. The kitten has a fixed pose for each valley, independent of the selected order or its outcome.
 
 | Valley | Visual identity | Gameplay the art must explain |
 | --- | --- | --- |
-| The Two Falls | Alpine daylight, twin falls, jade roofs and a timber crossing | Bales cross to the opposite loom. Water stays on its bank. |
-| The Confluence | Maple leaves at sunset, copper domes and a shared dye works | Bales meet in the yard. Both banks' water divides between the water-only Hamlet and the Market. The mill race shows whether the mill runs, and the Market receives cloth. |
-| The Three Streams | Moonlit wheat terraces, indigo roofs and windmills | The lock adds a day to the route between the outer banks. Its position shows which mill waits. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
+| The Two Falls | A clifftop palace, a rainbow over crossed footbridges, spring blossoms and golden carp | Bales cross to the opposite loom. Water stays on its bank. |
+| The Confluence | Cable cars, maple leaves, copper domes and indigo cloth at sunset | Bales meet in the yard. Both banks' water divides between the water-only Hamlet and the Market. The mill race shows whether the mill runs, and the Market receives cloth. |
+| The Three Streams | Lantern boats, indigo roofs, wheat and windmills at twilight | The lock adds a day to the route between the outer banks. Its position shows which mill waits. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
 
 Keep the building, glass rim and dry bay aligned as the board scales. Render water, goods, live values and interaction targets independently. Keep numbers and labels out of the paintings.
 
@@ -75,7 +79,7 @@ Show the water in the order the rules use it, so every number that arrives adds 
 | Produce | The upper release moves through the correct crossing, yard or lock. Water and wares follow their own routes. Advance each date with its delivery. |
 | Reset | Replenish the upper stage. The final animated frame matches the next interactive board without a jump, flash or duplicate count. |
 
-**Next iteration: the hand-off between animation and static art must be imperceptible.** Today a moving token, a draining or filling glass, or a changing count can still pop, shift or flicker where the animation hands back to the static board, at the start of a release and at its end. Moving tokens must land exactly on the resting icon's position, size and style; glasses must finish at the static level; counts must already read their resting value when the animation layer is removed. A player should not be able to tell where the animation stops and the board begins.
+**The hand-off between animation and static art must be imperceptible.** Tie water ripples to the page clock so redrawing a glass preserves its phase. Bales entering the smaller roof slots ease down to the size of their destination icons over the last 300 ms of flight. Aim for the icon even when the adjacent quantity or loss grows wider. At the last frame, glass levels, counts, positions and opacity should already match the next board.
 
 At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms and reaches the towns at 2,000 ms in a 4,800 ms release. Preserve the arrival dependency at every speed. Keep half speed, instant play, reduced motion, tap or Escape to skip, and immediate Undo. A skipped release commits exactly once.
 
@@ -96,19 +100,20 @@ The **Water flow** and **Goods flow** buttons sit below the board, beside the ta
 - **Water overlay.** Arrows show where each glass's water goes on the next release, each labelled with its head count. On the Confluence they follow the West fork to the Hamlet, the weir into the Mill, the West bypass, and the Mill water on to the Market. On the Three Streams, West's mill water goes through the lock.
 - **Goods overlay.** Arrows show where each shed's bales or sacks go, and where the middle row's cloth or flour goes, each with its icon and quantity. That covers the Two Falls crossing, the Confluence waiting bales and the Three Streams lock.
 - Every arrow shows what the next Sign moves. So a middle glass can show today's contents leaving for the towns while its incoming arrows add up to the new contents. Arrows use the same quantities as the release animation, and zero flows are left out. A light wash dims the painting under the arrows. The overlay hides while a release plays and redraws for each new order.
-- *To refine:* the overlay styling and label placement are first versions.
+- Blue arrows trace water and gold arrows trace goods. A dot marks each departure. Routes begin beyond the visible cost and bend around the mill, lock and dates. Keep the date ribbons, waiting strip and lamps above the wash.
 
 ## Illustration files
 
 - The four WebP paintings are the [cover](../cover.webp), [Two Falls](../falls.webp), [Confluence](../confluence.webp) and [Three Streams](../streams.webp). The map selector uses the top of each valley painting.
-- The [alpine](../pieces/alpine.webp), [autumn](../pieces/autumn.webp) and [night](../pieces/night.webp) buildings use three painted 640 × 396 frames stacked vertically, from the upper stage through delivery. Use bold timber beams, bright roof tiles and a few leaves at the eaves. The [timber bridge](../pieces/bridge.webp) carries the waiting bales on the Two Falls.
+- The [alpine](../pieces/alpine.webp), [autumn](../pieces/autumn.webp) and [night](../pieces/night.webp) buildings use three painted 640 × 396 frames stacked vertically, from the upper stage through delivery. Use bold timber beams, bright roof tiles and a few leaves at the eaves.
+- In [The Two Falls](portrait-board.png), two footbridges cross in the background between the sheds and the Looms date. Keep that space clear of bars and stationary bale icons. The crossing adds no storage or delay. Animate the bales directly from each shed to the opposite loom. [Goods flow](crossing.jpg) shows the same routes on request.
 - The top of the glass sits 45% down each frame. On a standard building, the glass and goods are centred at 29.5% and 70.5% of its width before mirroring. The Hamlet and fulling mill share a [single-glass facade](../pieces/hamlet.webp). The [oak paddles](../pieces/mill-wheel.webp) rotate on a separate layer behind the mill.
 - [Goods](../pieces/goods.svg) uses two rows of five icons. The first row contains loose fibre, flax, the Two Falls bale, cloth and the wool bale. The second holds dyed fabric, a sack, flour, bread and the flax bale.
-- [The journal illustration](../pieces/journal-landscape.svg) echoes the aqueduct on the cover. The [icon source](icon.svg) uses the same [crest](../pieces/crest.svg) as the title.
+- The [companion](../pieces/companion.webp) has three 320 × 160 frames in map order. The [journal illustration](../pieces/journal-landscape.webp) is shared by the campaign postcard, tips and ledger. The [icon source](icon.svg) uses the same [crest](../pieces/crest.svg) as the title.
 
 ## Implementation and review
 
-[atlas.css](../atlas.css) positions the buildings, glass openings, dry bays and wheel in the 887 × 1774 landscape. [campaign.mjs](../campaign.mjs) draws the board and advances each release. [routes.mjs](../routes.mjs) handles cargo, the Confluence mill race and yard, and the Three Streams lock. The [cover](../cover.css) and [journal](../journal.css) have their own styles.
+[atlas.css](../atlas.css) positions the buildings, glass openings, dry bays and wheel in the 887 × 1774 landscape. [campaign.mjs](../campaign.mjs) draws the board and advances each release. [routes.mjs](../routes.mjs) handles cargo, the Confluence mill race and yard, and the Three Streams lock. [overlay.mjs](../overlay.mjs) calculates the routes for both [flow overlays](../flows.css). The [cover](../cover.css) and [journal](../journal.css) have their own styles.
 
 Review all three boards at 320 × 667, 390 × 844 and desktop width. Check empty and full sheds, long dates, water costs, a missed delivery and both lock directions. Watch a half-speed release at departure, mid-flight and arrival. Check for dry goods crossing glass, temporary boxes and shifting fixtures. Confirm keyboard play, skip, reduced motion, Undo and both calendar links.
 

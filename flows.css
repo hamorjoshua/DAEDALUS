@@ -1,0 +1,28 @@
+/* Optional flow overlays sit above a cool wash, below the date ribbons,
+   lamps and waiting strip. The whole layer steps aside during playback. */
+.flows { position:absolute; inset:0; z-index:150; pointer-events:none; --ink:#142d37; background:linear-gradient(transparent 8%,#071e3285 21% 70%,transparent 83%) }
+.playing .flows { display:none }
+#draft:not(.playing) #valley:has(.flows) :is(.tag,.lamps,.yard) {
+  z-index:151; filter:brightness(.8);
+}
+.flows-water { --flow:#8ef3ff; --wash:#184655 }
+.flows-goods { --flow:#ffdb76; --wash:#603d27 }
+.flows svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.flows svg>path {
+  fill:none; stroke-width:2.75; stroke-linecap:round; stroke-linejoin:round; stroke:var(--flow);
+  filter:drop-shadow(0 1px 0 #031922) drop-shadow(0 -1px 0 #031922);
+}
+.flows marker circle { fill:var(--flow); stroke:var(--ink); stroke-width:.7 }
+.flows marker path { fill:var(--flow); stroke:var(--ink); stroke-width:1.8; paint-order:stroke; stroke-linejoin:round }
+.flow-label {
+  position:absolute; translate:-50% -50%; display:inline-flex; align-items:center; gap:2px;
+  padding:1px 5px; border:1.5px solid var(--flow); border-radius:50px;
+  background:var(--wash); box-shadow:0 0 0 1px var(--ink),0 2px 2px #03192299;
+  color:#fffbeb; font:700 clamp(12px,min(3.6cqw,2.05cqh),16px)/1.2 var(--display);
+}
+#valley .flow-label .n-head { font-size:inherit }
+.flow-label i { width:1.3em; height:1.3em }
+/* On shorter boards the upper tank sits nearer to its granary. */
+@container (height<710px) {
+  [data-map=streams] .flows-water .flow-label { line-height:1; padding-block:0 }
+}

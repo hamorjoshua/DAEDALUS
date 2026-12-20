@@ -9,7 +9,7 @@ export const map=Object.hasOwn(maps,id)?maps[id]:maps.falls;
 export const level=Object.hasOwn(map.targets,params.get('level'))?params.get('level'):'standard';
 export const [goal,funds]=map.targets[level];
 const copy={
-  falls:['Cross the falls','Send bales across the bridge. Each loom needs the other bank’s bales and its own water.'],
+  falls:['Cross the falls','Each loom uses water from its own bank and bales from the opposite bank.'],
   confluence:['Pair the bales','Match wool with flax at the dye works. Keep the mill running and leave enough water for the hamlet.'],
   streams:['Time the lock','The small tank and grain bin hold a day’s supply for the mill below. The arrows reverse the grain routes and spill the stored load.']
 };
@@ -88,7 +88,7 @@ export function installAtlas(start){
   // Keep the title menu's tab order in step with the visible controls.
   open.after(intro.querySelector('.pace'),intro.querySelector('.tip-settings'));
   const summary={
-    falls:'Send bales across the bridge to weave cloth on the opposite bank.',
+    falls:'Send bales across the river to weave cloth on the opposite bank.',
     confluence:'Pair bales at the dye works while keeping water flowing to the hamlet.',
     streams:'Send grain around three mills and plan for a day’s delay at the lock.'
   };

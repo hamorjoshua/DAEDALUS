@@ -7,17 +7,19 @@
   color:#fff3d8; background:var(--night);
   --painting:url(falls.webp); --houses:url(pieces/alpine.webp);
   --rotor:url(pieces/wheel.webp); --hub:1506;
-  --lacquer:#092d36; --light:#176166; --rim:#ffda89;
-  --enamel:url(pieces/tide.svg),linear-gradient(var(--light),var(--lacquer) 85%);
-  --trim:0 0 0 1px #492e1a,0 2px 0 #452313,0 4px 6px #20160773;
+  --lacquer:#123e46; --light:#226967; --rim:#ffe1a4;
+  --enamel:url(pieces/tide.svg),linear-gradient(110deg,var(--light),var(--lacquer));
+  --trim:0 0 0 1.5px #40291d,0 3px 0 #40291d,0 5px 6px #14222b52;
+  --label:url(pieces/paper-grain.svg),linear-gradient(#fff9e6,#ffedc5);
+  --companion:0%;
 }
 [data-map=confluence] #draft {
   --painting:url(confluence.webp); --houses:url(pieces/autumn.webp);
-  --lacquer:#461c28; --light:#993b20;
+  --lacquer:#56303b; --light:#963e2b; --companion:50%;
 }
 [data-map=streams] #draft {
   --painting:url(streams.webp); --houses:url(pieces/night.webp);
-  --rotor:url(pieces/wheel-three.webp); --lacquer:#101c38; --light:#25457f;
+  --rotor:url(pieces/wheel-three.webp); --lacquer:#222d53; --light:#364b7b; --companion:100%;
 }
 #valley,.actions {
   --rail:clamp(53px,7.7cqh,70px);
@@ -26,10 +28,12 @@
 }
 [data-map=streams] :is(#valley,.actions) { --rail:0px }
 #valley { --caption:32; background:var(--painting) center/100% 100% no-repeat }
+/* Put the intersection of the painted paths in the open water above the Looms date. */
+[data-map=falls] #valley { background-size:100% 102%; background-position:center bottom }
 #valley:before {
   content:''; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(transparent 76%,#1930231a 81%,#132921a1 96%,#102d2e);
-  box-shadow:inset 0 0 20px #36260f35;
+  background:linear-gradient(transparent 8%,#1e3d5521 20% 70%,transparent 82%,#112f3c7a 96%,var(--lacquer));
+  box-shadow:inset 0 0 20px #184e6e29;
 }
 .upper { --top:307; --row:0 }
 .weaving { --top:675; --row:1 }
@@ -57,7 +61,8 @@
   content:''; position:absolute; inset:0;
   /* Each painting has three frames, one per stage from sheds to towns. */
   background:var(--houses) center calc(var(--row) * 50%) / 100% 300% no-repeat;
-  transform:scaleX(var(--facing,1)); filter:drop-shadow(0 2px 2px #261403ad);
+  transform:scaleX(var(--facing,1));
+  filter:drop-shadow(0 1px 0 #2d2223) drop-shadow(0 3px 3px #0e2638b3);
 }
 [data-map=streams] .stage .banks>* {
   --w:295; --cx:var(--west); --glass:29.5%; --bay:70.5%; --facing:1;
@@ -68,7 +73,7 @@
 /* The fullery shares the Hamlet facade. Leave just enough room
    for the outer paddles behind the right wall, next to the Market. */
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child,[data-map=confluence] .race {
-  --w:230; --cx:120; --glass:50%; --span:40%;
+  --w:230; --cx:120; --glass:50%; --span:36%; --depth:35%;
 }
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child:before,.stage .banks>.race:before {
   background:url(pieces/hamlet.webp) center / 100% 100% no-repeat;
@@ -96,22 +101,26 @@
   position:absolute; left:var(--glass); width:var(--span); top:var(--sill);
   height:var(--depth); translate:-50% 0;
 }
-.well,.pool { border-radius:16% / 21%; overflow:hidden }
+.well,.pool { border-radius:17% / 22%; overflow:hidden; background:linear-gradient(#112234,#21475a) }
 .well:after,.pool:after {
   content:''; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(117deg,#d8fff42e 10%,transparent 11% 15%,#fff2 16% 19%,transparent 20%);
-  box-shadow:inset 0 2px 5px #00101dbb,inset 0 -3px 3px #01344155; border-radius:inherit;
+  background:linear-gradient(117deg,#f2ffff42 12%,transparent 13% 16%,#e6fff52e 17% 21%,transparent 22%);
+  box-shadow:inset 0 2px 4px #001c35a6,inset 0 -2px #14325566; border-radius:inherit;
 }
 .level,.stream { position:absolute; left:0; width:100%; bottom:0; overflow:hidden }
 .level:before,.stream:before {
   content:''; position:absolute; inset:0 -16%;
-  background:url(pieces/ripples.svg) top center/100% auto no-repeat,linear-gradient(#64eee4,#159bc1 39%,#116190);
-  box-shadow:inset 0 1px 1px #dbfff3; animation:current 4.8s ease-in-out infinite alternate;
+  background:url(pieces/ripples.svg) top center/100% auto no-repeat,linear-gradient(#4ed8df,#138db3 48%,#0e659b);
+  animation:current 4.8s ease-in-out infinite alternate;
 }
 .stage .banks>:last-child :is(.level,.stream):before { animation-delay:-3.2s }
 .weaving .stream:before { animation-direction:alternate-reverse }
 @keyframes current { from { transform:translateX(-8%) } to { transform:translateX(8%) } }
-.need { position:absolute; bottom:0; inset-inline:0; height:3px; background:linear-gradient(90deg,#ff623c 21%,transparent 21% 79%,#ff623c 79%); filter:drop-shadow(0 1px 1px #401300) }
+.need {
+  position:absolute; bottom:0; inset-inline:0; height:3px;
+  background:linear-gradient(90deg,#ff5130 21%,transparent 21% 79%,#ff5130 79%);
+  filter:drop-shadow(0 -1px #ffe5b6) drop-shadow(0 1px #7a1c11);
+}
 .n-head,.n-used,.n-count {
   display:inline-flex; align-items:center; justify-content:center;
   font:700 clamp(16px,min(5cqw,2.7cqh),25px)/1 var(--display);
@@ -127,9 +136,9 @@
 /* Keep the head centered above the cost, which sits on the lower brass lip. */
 .vessel>.n-head,[data-map=streams] .tank>.n-head { top:42% }
 .vessel>.n-used,.tank>.n-used {
-  top:100%; padding:1px .35em; border:1px solid #ffce88; border-radius:1em;
-  background:linear-gradient(#c5391f,#8b1e0b); color:#fff7e3;
-  box-shadow:0 1px 2px #3d170c; text-shadow:0 1px 1px #481307;
+  top:100%; padding:1px .4em; border:1px solid #ffdf96; border-radius:1em;
+  background:#bc331c; color:#fffdf1;
+  box-shadow:0 1px 0 1px #652119; text-shadow:0 1px #781e13;
   font-size:clamp(11px,min(3.4cqw,1.8cqh),16px);
 }
 .n-used[data-none] { visibility:hidden }
@@ -160,27 +169,29 @@
 /* The date ribbons hang between the banks. */
 .stage>.tag,.cistern>b,.bin,.gates {
   background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim);
-  color:#fff5d6; border-radius:5px; text-shadow:0 1px 2px #140701cc;
+  color:#fff9e6; border-radius:9px; text-shadow:0 1px 1px #282229cc;
   font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
 .stage>.tag {
   position:absolute; left:50%; top:calc((var(--top) - var(--caption)) * var(--y)); translate:-50% -50%;
-  padding:.26em 1.45em; white-space:nowrap; z-index:2;
-  color:#392c1b; background:url(pieces/paper-grain.svg),linear-gradient(105deg,#ecbb64,#ffefc0 20%,#fff5d2 80%,#ebb365);
-  border-color:#784022; text-shadow:0 1px #fff7; border-radius:3px 12px;
-  box-shadow:inset 0 0 0 1px #ffe6a2,0 2px 0 #542f1c,0 3px 5px #28120870;
+  padding:.26em 1.2em; white-space:nowrap; z-index:2;
+  color:#143941; background:var(--label); border-color:#704122; text-shadow:none; border-radius:5px;
+  box-shadow:inset 0 0 0 2px #ffdc8f,0 1px #693319,0 2px 4px #17283c88;
 }
 .stage>.tag:before,.stage>.tag:after {
-  content:''; width:.37em; height:.37em; background:#ad4027; position:absolute;
-  top:50%; left:.7em; transform:translateY(-50%) rotate(45deg);
+  content:''; width:.62em; height:.72em; background:#c94824; position:absolute;
+  top:50%; left:.34em; translate:0 -50%;
+  clip-path:polygon(0 50%,36% 36%,50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%);
 }
-.stage>.tag:after { left:auto; right:.7em }
+.stage>.tag:after { left:auto; right:.34em }
 /* The town tally hangs below its building. */
 .cistern>b {
   position:absolute; display:flex; justify-content:center; align-items:center; gap:6px; top:calc(100% + 3px);
-  left:50%; translate:-50% 0; width:max-content; padding:3px 8px; white-space:nowrap;
+  left:50%; translate:-50% 0; width:max-content; padding:3px 9px; white-space:nowrap;
+  background:var(--lacquer); border-radius:4px 4px 12px 12px;
 }
-.cistern.missed>b { background:#902514 }
+.cistern>b>span+span { color:#ffe19e }
+.cistern.missed>b { background:#a8321e }
 /* Four oil lamps hang from each town roof, with one painting per state. */
 .lamps {
   position:absolute; z-index:3; left:50%; top:10%; translate:-50% 0;
@@ -198,57 +209,59 @@
 }
 .dam {
   left:0; width:100%; bottom:100%; padding:2px 10px 5px; height:var(--rail);
-  background:var(--enamel); border-bottom:2px solid #e9c07b;
+  background:var(--enamel); border-bottom:2px solid #ffd785;
+  box-shadow:inset 0 2px #122e3c42,0 1px 0 #30352c;
 }
-.dam>b { position:relative; pointer-events:none; font-family:var(--text); letter-spacing:.02em }
+.dam>b { position:relative; pointer-events:none; font:650 1em var(--text); letter-spacing:.02em }
 .dial { display:flex; gap:6px; align-items:end; position:absolute; inset:0 2% 5px; touch-action:none; cursor:ew-resize }
 .dial .side { width:16%; font:700 .78em/1.25 var(--text); text-transform:uppercase; letter-spacing:.12em }
 .dial .side b { display:block; font:700 1.8em/1.1 var(--display) }
-.dial .side:first-child { color:#ffd496 }
-.dial .side:last-child { color:#abede8 }
+.dial .side:first-child { color:#ffdf99 }
+.dial .side:last-child { color:#aff5f1 }
 .dial .track {
-  height:clamp(21px,3.15cqh,31px); flex:1; position:relative; background:#142124; border:1px solid #c49351;
-  border-radius:18px; box-shadow:inset 0 3px 5px #000d,0 1px #fff3;
+  height:clamp(21px,3.15cqh,31px); flex:1; position:relative; background:#122933; border:1px solid #0d2731;
+  border-radius:18px; box-shadow:0 1px #fff6;
 }
-.pips { position:absolute; inset:3px; display:flex; gap:3px }
-.pips i { flex:1; border-radius:2px; background:url(pieces/tide.svg) center/34px,linear-gradient(#69d7c8,#08758a); box-shadow:inset 0 1px #fffb,inset 0 -3px #001f3244 }
-.pips i:first-child { border-radius:12px 2px 2px 12px }
-.pips i:last-child { border-radius:2px 12px 12px 2px }
-.pips i.west { background:url(pieces/tide.svg) center/34px,linear-gradient(#ffd782,#cd6324) }
+.pips { position:absolute; inset:3px; display:flex; gap:2px }
+.pips i { flex:1; border-radius:4px; background:#3fc6c0; box-shadow:inset 0 2px #fffd, inset 0 -3px #00547880 }
+.pips i:first-child { border-radius:12px 4px 4px 12px }
+.pips i:last-child { border-radius:4px 12px 12px 4px }
+.pips i.west { background:#ffb452; box-shadow:inset 0 2px #fff8d6, inset 0 -3px #c14b25a6 }
 .lever,.was { position:absolute; top:-3px; bottom:-3px; width:8px; margin-left:-4px; border-radius:3px; background:linear-gradient(90deg,#75471e,#ffe1a2,#985621); border:1px solid #4e2e13; box-shadow:0 2px 4px #000c }
 .lever:after {
-  content:''; position:absolute; left:50%; top:50%; translate:-50% -50%; width:17px; height:17px;
-  border:2px solid #6d3b19; border-radius:50%; background:url(pieces/coin.svg) center/cover;
-  box-shadow:inset 0 0 0 2px #ffe89a,0 2px 3px #0008;
+  content:''; position:absolute; left:50%; top:50%; translate:-50% -50%;
+  width:23px; height:23px; border:2px solid #402815; border-radius:50%;
+  background:url(pieces/drop.svg) center/54% auto no-repeat,#f4ad49;
+  box-shadow:inset 0 0 0 2px #fff0b5,0 2px #2b1c1a;
 }
 .was { background:#fff8 }
 .bins { position:absolute; inset:auto 0 89.3%; display:flex; justify-content:space-between; padding:0 2.5% }
 .bin {
   position:relative; width:max(144px,40%); padding:3px;
-  border-radius:12px 12px 6px 6px;
+  border-radius:15px 15px 10px 10px;
 }
-.bin b { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1; padding-bottom:3px }
-.bin>div { display:flex; gap:2px }
+.bin b { display:flex; align-items:center; justify-content:center; gap:6px; line-height:1; padding-bottom:3px }
+.bin>div { display:flex; gap:3px }
 .bin button,.gate-face {
-  flex:1; border:1px solid #593311; background:linear-gradient(#fff4d6,#f6d8a0);
-  color:#54321d; font-weight:bold; padding:0; box-shadow:inset 0 1px #fffc,inset 0 -3px #81412244;
-  border-radius:4px; min-height:32px; line-height:1.1; font-size:1.15em;
+  flex:1; border:1px solid #442d20; background:var(--label);
+  color:#193940; font-weight:bold; padding:0; box-shadow:inset 0 1px #fffff2,inset 0 -3px #dca96c;
+  border-radius:7px; min-height:32px; line-height:1.1; font-size:1.15em;
 }
 .bin button[aria-pressed=true],.gates [aria-pressed=true] .gate-face,.gates .raised .gate-face {
   border-color:#ffe4a4; color:white;
 }
 .bin button[aria-pressed=true],.gates [aria-pressed=true] .gate-face {
-  background:linear-gradient(#c94621,#922a16);
-  box-shadow:inset 0 0 0 2px #832812,inset 0 2px 5px #3007;
+  background:linear-gradient(#e44b23,#c2371b);
+  box-shadow:inset 0 3px #962b16;
 }
 .bin:last-child button[aria-pressed=true],.gates .raised .gate-face {
-  background:linear-gradient(#248a8c,#065960);
-  box-shadow:inset 0 0 0 2px #0a4343;
+  background:linear-gradient(#18888e,#046071);
+  box-shadow:inset 0 2px #83e3d8a8,inset 0 -2px #083d46;
 }
 
 /* The faces change depth while the three tap targets stay level. */
 [data-map=streams] .dam {
-  top:4px; bottom:auto; padding:0 1%; height:auto; background:none; border:0;
+  top:4px; bottom:auto; padding:0 1%; height:auto; background:none; border:0; box-shadow:none;
 }
 .gates { position:relative; display:flex; padding:0 3px; gap:3px; border-radius:8px }
 .gates button {
@@ -261,7 +274,7 @@
 .gate-face strong { font-size:1.15em }
 .gates [aria-pressed=true] .gate-face {
   translate:0 3px;
-  box-shadow:inset 0 0 0 2px #832812,inset 0 5px 5px #400f0099;
+  box-shadow:inset 0 3px #962b16,0 -2px #101833;
 }
 .gates .raised .gate-face {
   translate:0 -3px;
@@ -280,6 +293,8 @@
 }
 @container (height<650px) {
   .gate-unlock { top:calc(100% - 10px) }
+  /* Give the feed keys room beneath the split rail on a short phone. */
+  .bins { bottom:88% }
 }
 @container (height<710px) {
   .bin b { font-size:12px }
@@ -287,16 +302,6 @@
   .cistern>b { padding-block:2px; font-size:12px }
   [data-map=confluence] .cistern>b { padding-inline:5px; gap:4px }
 }
-
-/* The bridge holds the bales in transit. */
-.bridge { position:absolute; inset:31.4% 0 auto; height:2.45% }
-.bridge:before {
-  content:''; position:absolute; inset:0 19% 0;
-  background:url(pieces/bridge.webp) center / 100% 100% no-repeat;
-  filter:drop-shadow(0 2px 2px #091b27aa);
-}
-.bridge .load { position:absolute; top:50%; display:flex; translate:-50% -50%; font-size:clamp(10px,1.9cqh,15px); filter:drop-shadow(0 2px 1px #211309) }
-.bridge .load .bundle+.bundle { margin-left:-6px }
 
 /* The paired containers sit on the same line as the mills' day ribbon. */
 .routes {
@@ -341,13 +346,21 @@
 .actions { pointer-events:none; --size:clamp(50px,min(22cqw,10.6cqh),108px) }
 .actions button { pointer-events:auto; position:absolute; padding:0; color:#fff5da; font:700 clamp(14px,4cqw,18px)/1.1 var(--display); text-shadow:0 1px 2px #331607 }
 .actions button:not(#sign),#signText {
-  display:flex; align-items:center; justify-content:center; gap:5px; border:1px solid var(--rim);
-  border-radius:30px; box-shadow:var(--trim), inset 0 0 0 2px var(--lacquer); background:var(--enamel);
+  display:flex; align-items:center; justify-content:center; gap:5px; border:2px solid var(--rim);
+  border-radius:30px; box-shadow:var(--trim), inset 0 -3px #0002; background:var(--enamel);
 }
 .actions button:not(#sign) { width:25%; bottom:5.5%; height:6.3% }
 #holdOrder { right:3.5% }
+/* The cover companion perches on Hold. The three poses follow the valley's season. */
+#holdOrder:before {
+  content:''; position:absolute; bottom:90%; left:50%; translate:-50% 0; pointer-events:none;
+  width:min(100%,12cqh); aspect-ratio:2;
+  background:url(pieces/companion.webp) center var(--companion) / 100% 300% no-repeat;
+  filter:drop-shadow(0 2px 1px #32241e6e);
+}
+[data-map=confluence] #holdOrder:before { bottom:86% }
 #undo { left:3.5% }
-.actions button:disabled { opacity:.86; filter:saturate(.4); color:#d1cdbc }
+.actions button:disabled { opacity:.9; filter:saturate(.4); color:#d1cdbc }
 .actions svg { width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; color:#ffd88c }
 .actions #holdOrder[aria-pressed=true] { color:#ffe3a3; box-shadow:var(--trim),inset 0 0 0 2px var(--lacquer),inset 0 0 0 3px #d9b16c }
 #sign {
@@ -366,8 +379,8 @@
 .mount { pointer-events:none; filter:drop-shadow(0 2px 0 #653918) drop-shadow(0 3px 2px #140902d9) }
 .mount span { background:var(--rotor) center/contain no-repeat }
 #signText {
-  width:100%; background:url(pieces/tide.svg),linear-gradient(#d74e26,#972418);
-  box-shadow:var(--trim), inset 0 0 0 2px #9e2e11,inset 0 0 0 3px #ffbf72;
+  width:100%; background:linear-gradient(#eb5328,#bd361a); border-color:#ffdf8d;
+  box-shadow:var(--trim),inset 0 1px #fff2b7,inset 0 -2px #8f2a1b;
   height:4.1cqh; font-size:clamp(12px,min(3.65cqw,1.97cqh),18px); white-space:nowrap;
 }
 #sign:active .wheel { translate:0 1px }
@@ -375,7 +388,7 @@
 #filed {
   position:absolute; bottom:0; height:3.6%; left:0; right:0; text-align:center;
   display:grid; place-items:center; background:var(--lacquer);
-  color:#ffebba; font:600 clamp(12px,3.45cqw,16px)/1 var(--text); text-shadow:0 1px 1px black;
+  color:#fff1c6; font:650 clamp(12px,3.45cqw,16px)/1 var(--text);
 }
 [data-map=confluence] .cistern:first-child>b { left:4px; translate:0 }
 
@@ -413,26 +426,3 @@
   74% { opacity:.87 }
   100% { transform:translate(7vw,-8vh) rotate(390deg); opacity:0 }
 }
-
-/* Optional flow overlays. A light wash keeps the arrows readable over the
-   painting. The overlay hides while a release plays. */
-.flows { position:absolute; inset:0; z-index:150; pointer-events:none; background:#06162a80 }
-/* Let routes pass behind the date ribbons. */
-[data-map=streams] #draft:not(.playing) #valley:has(.flows) :is(.weaving,.delivery)>.tag {
-  z-index:151; filter:brightness(.85);
-}
-.flows svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
-.flows svg>path { fill:none; stroke-width:2.5; stroke-linecap:round; filter:drop-shadow(0 1px 1px #041620) }
-.flows-water { --flow:#86ecff }
-.flows-goods { --flow:#ffd27a }
-.flows svg>path,.flows marker path { stroke:var(--flow) }
-.flows marker path { fill:var(--flow); stroke:none }
-.flow-label {
-  position:absolute; translate:-50% -50%; display:inline-flex; align-items:center; gap:2px;
-  padding:1px 4px; border:1px solid var(--flow); border-radius:4px 9px; background:#0a2632; box-shadow:0 1px 3px #0009;
-  color:#fffbe7; font:700 clamp(12px,min(3.4cqw,1.9cqh),16px)/1.2 var(--display);
-}
-#valley .flow-label .n-head { font-size:inherit }
-.flow-label i { width:1.4em; height:1.4em }
-
-.playing .flows { display:none }

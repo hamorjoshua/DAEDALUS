@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90">
-  <path fill="#e0fff7" d="M0 0H180V8Q147 14 121 7T58 8Q30 16 0 6Z"/>
-  <path fill="#7bf6df" d="M0 0H180V4Q152 11 119 4T54 6Q16 13 0 3Z"/>
-  <path stroke="#c3fff6" stroke-width="2" opacity=".6" fill="none" d="M20 18h35m-27 6h11m94-9h33m-25 5h10M56 42h20m-7 6h18m24 14h40m-23 5h10M22 71h24"/>
+  <path fill="#76eddc" d="M0 0H180V16Q154 21 128 16T71 16Q40 21 0 14Z"/>
+  <path fill="#edfff0" d="M0 0H180V6Q159 12 125 6T70 6Q32 13 0 6Z"/>
+  <path fill="#c9fff2" opacity=".74" d="M8 21q20 4 53 0-22 10-53 0m88 13q18 3 42 0-18 8-42 0m-46 14q17 4 35 0-21 10-35 0m72 17q10 3 24 0-11 6-24 0"/>
+  <g fill="none" stroke="#bdfff7" stroke-width="2" opacity=".7">
+    <circle cx="138" cy="23" r="3"/><circle cx="147" cy="40" r="2"/>
+    <circle cx="40" cy="44" r="3"/><circle cx="34" cy="59" r="2"/>
+  </g>
 </svg>

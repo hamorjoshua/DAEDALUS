@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
-  <circle r="30" fill="#a0471f" stroke="#ffeb99" stroke-width="3"/>
-  <path fill="#ffcb5c" fill-rule="evenodd" d="M0-24A24 24 0 1 1 0 24A24 24 0 1 1 0-24ZM0-14L12 0L0 14L-12 0Z"/>
-  <path fill="#fff6bd" d="M-22 0Q-13-21 5-22Q-17-24-22 0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="33" r="30" fill="#ad461c" stroke="#5c3023" stroke-width="3"/>
+  <circle cx="32" cy="30" r="28" fill="#ffce49" stroke="#fff6b2" stroke-width="3"/>
+  <path fill="#fa9623" d="M6 40Q29 36 56 16A28 28 0 0 1 6 40Z"/>
+  <circle cx="32" cy="30" r="22" fill="none" stroke="#cc611d" stroke-width="3.5"/>
+  <path fill="#fff5ac" d="m32 15 16 17-16 17-16-17Z"/>
+  <path fill="#783721" d="m32 12 16 17-16 17-16-17Z"/>
+  <path fill="#b74a1e" d="M16 29l16 6 16-6-16 17Z"/>
+  <path fill="#fffce0" d="M7 24Q13 6 29 6Q15 13 7 24Zm30 31q15-6 20-19-2 14-20 19Z"/>
 </svg>

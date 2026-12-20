@@ -1,185 +1,193 @@
-/* Full-screen title painting. Keep the keeper and the falls in frame as
-   the valley menu moves from the left bank to the foot of the picture. */
+/* The courier and her flying companion share the sky above the mobile
+   menu. Wider displays leave the whole right bank open for the painting. */
 html:has(#intro[open]) { overflow:hidden }
 #intro {
-  --cream:#fff5d9;
-  --honey:#ffdf9c;
-  --teal:#0c292c;
-  --gap:clamp(10px,2.5svh,29px);
+  --cream:#fff4d7;
+  --petrol:#123c42;
+  --gold:#ffdb84;
+  --gap:clamp(13px,2svh,24px);
   --art:url(cover.webp);
   width:100%; height:100dvh; max-width:none; max-height:none;
   margin:0; padding:0; border:0; border-radius:0; overflow:auto;
-  background:var(--teal);
-  color:var(--cream); text-align:center; text-shadow:0 2px 5px #001614;
+  background:var(--petrol);
+  color:var(--petrol); text-align:center;
 }
-#intro::backdrop { background:var(--teal); backdrop-filter:none }
+#intro::backdrop { background:var(--petrol); backdrop-filter:none }
 #intro::before {
   content:''; position:fixed; inset:0;
-  background:
-    linear-gradient(90deg,#081e21e6 0%,#0b282cd1 21%,#0b282cae 35%,#0b282c00 57%),
-    var(--art) 76% center / cover no-repeat;
+  background:var(--art) calc(50% + 5.5vw) min(0px,42% + 2vw) / max(111vw,177.8dvh) auto no-repeat;
   pointer-events:none;
 }
 .valley-cover {
-  --size:max(290px,min(39vw,calc(240px + 27svh),560px));
-  width:var(--size); margin-left:max(5vw,calc(21vw - var(--size)/2),env(safe-area-inset-left));
+  --size:clamp(325px,min(37vw,60svh),552px);
+  width:var(--size); margin-left:max(2.7vw,calc(20vw - var(--size)/2),env(safe-area-inset-left));
   min-height:100%; position:relative; container-type:inline-size;
-  padding:calc(20px + var(--inset)) 0 calc(10px + env(safe-area-inset-bottom));
+  padding:calc(7svh + var(--inset)) 0 calc(18px + env(safe-area-inset-bottom));
   display:flex; flex-direction:column; justify-content:center;
-  gap:clamp(28px,6svh,72px);
+  gap:clamp(30px,5.2svh,60px);
 }
-#bookTitle { margin:0; filter:drop-shadow(0 4px 7px #001a1bcc) }
-#bookTitle img { width:100%; display:block; margin:auto }
-#bookTitle .insignia { width:34%; margin-bottom:1% }
+#bookTitle { margin:0; filter:drop-shadow(0 3px 2px #00233055) }
+#bookTitle img { display:block; width:100%; margin:auto }
+#bookTitle .insignia { width:33%; margin-bottom:-1% }
+
+/* A brass-edged field map and a folded silk bookmark. */
+.valley-cover>section {
+  position:relative; border:2px solid #453024; border-radius:23px;
+  padding:clamp(31px,7.6cqw,44px) 5% 5px;
+  background:url(pieces/paper-grain.svg),linear-gradient(#fff7df 40%,#ffeabf);
+  box-shadow:0 4px 0 #995328,0 6px 0 #412d23,0 10px 20px #122d475c,
+    inset 0 0 0 3px #ffda8d,inset 0 0 0 4px #c18a45,inset 0 0 0 6px #fff5cc;
+}
 #valley-label {
-  display:flex; align-items:center; justify-content:center; gap:4%;
-  color:var(--honey); text-transform:uppercase;
-  font:700 clamp(12px,3.4cqw,18px)/1.3 var(--text);
-  margin:0; letter-spacing:.23em;
+  position:absolute; left:50%; top:0; transform:translate(-50%,-50%);
+  width:79%; padding:.47em 8%; white-space:nowrap;
+  font:800 clamp(13px,3.6cqw,20px)/1.25 var(--text);
+  color:var(--cream); text-transform:uppercase; letter-spacing:.13em;
+  margin:0; background:#145560; border-block:2px solid var(--petrol);
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+  box-shadow:inset 0 1px #59b5ad,inset 0 -1px #0f3736;
 }
-#valley-label:before,#valley-label:after {
-  content:''; flex:1; height:9px; background:linear-gradient(90deg,#ffdf9c20,var(--honey));
-  clip-path:polygon(0 45%,calc(100% - 8px) 40%,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,calc(100% - 8px) 60%,0 55%);
+#valley-label::before,#valley-label::after,#intro .primary::before,#intro .primary::after {
+  content:''; position:absolute; top:50%; left:10%; translate:-50% -50%;
+  height:.78em; width:.78em; background:var(--gold);
+  clip-path:polygon(0 50%,35% 36%,50% 0,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%);
 }
-#valley-label:after { transform:rotate(180deg) }
-#atlas { display:flex; margin:var(--gap) 0; gap:3.5%; width:100% }
+#valley-label::after,#intro .primary::after { left:90% }
+#atlas { display:flex; margin:0 0 var(--gap); gap:3%; width:100% }
 #atlas button {
-  --rim:#f1cf92a8;
-  position:relative;
-  flex:1; min-width:0; margin:0; padding:0; isolation:isolate;
-  border:1px solid var(--rim); border-radius:8px;
-  background:#0b2d2f; color:var(--cream);
-  font:700 clamp(12px,3.15cqw,18px)/1.16 var(--display);
-  text-shadow:0 1px 4px #001618;
-  box-shadow:0 4px 6px #00181670;
+  position:relative; flex:1; min-width:0; margin:0; padding:0;
+  border:2px solid #174248; border-radius:13px;
+  background:#17464a; color:var(--cream);
+  font:700 clamp(12px,2.96cqw,17px)/1.15 var(--display);
+  box-shadow:0 2px 0 #13323e;
   transition:transform .18s ease-out;
 }
 #atlas img {
-  display:block; width:100%; height:clamp(58px,min(20cqw,13svh),122px);
-  border-radius:7px 7px 0 0; object-fit:cover;
+  display:block; width:100%; height:clamp(58px,min(19cqw,12svh),114px);
+  border-radius:11px 11px 0 0; object-fit:cover;
   object-position:center top;
 }
 #atlas span {
   display:grid; place-items:center; text-wrap:balance;
-  min-height:2.8em; padding:3px 1px; border-radius:0 0 7px 7px;
-  background:url(pieces/tide.svg),linear-gradient(#154f4c,#0b2d2f); border-top:1px solid var(--rim);
+  min-height:2.8em; padding:3px; letter-spacing:-.022em; border-top:1px solid #ffdfa9;
 }
 #atlas [aria-pressed=true] {
-  --rim:#ffe4a0;
   transform:translateY(-3px);
-  box-shadow:0 0 0 2px #ffc76c,0 5px 9px #042020a6;
-}
-#atlas [aria-pressed=true] span {
-  background:linear-gradient(#fff4c8,#efbb69); color:#342316; text-shadow:none;
+  border-color:#9c341b; background:#bd391f;
+  box-shadow:0 2px 0 #962f18,0 1px 0 3px #ffc359,0 3px 0 3px #c57938;
 }
 #atlas [aria-pressed=true]::after {
-  content:''; position:absolute; width:15px; height:15px; left:50%; top:-1px;
-  translate:-50% -50%; rotate:45deg; border:2px solid #ffdd8d;
-  box-shadow:0 1px 3px #432d0b; background:#d24b26;
+  content:''; position:absolute; width:19px; height:19px; left:50%; top:0;
+  translate:-50% -50%; border:2px solid #9c341b; border-radius:100%;
+  box-shadow:0 1px 2px #432d0b77; background:#e95626;
 }
 #atlas [aria-pressed=true]::before {
-  content:''; position:absolute; width:12px; height:12px; left:50%; top:-1px;
-  translate:-50% -50%; z-index:1; background:var(--cream);
-  clip-path:polygon(50% 0%,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);
+  content:''; position:absolute; width:12px; height:12px; left:50%; top:0;
+  translate:-50% -50%; z-index:1; background:#fffbed;
+  clip-path:polygon(0 51%,17% 32%,39% 55%,82% 9%,100% 26%,40% 91%);
 }
 #intro p {
   text-wrap:balance; margin:0 auto; padding:0;
-  font:500 clamp(15px,4.2cqw,21px)/1.35 var(--text);
-  text-shadow:0 1px 4px #001614,0 2px 8px #001614;
+  font:600 clamp(15px,4.16cqw,21px)/1.3 var(--text);
 }
-#intro #overview { min-height:2.7em }
-#intro .tip { margin-top:5px; color:var(--honey); font-size:clamp(14px,3.75cqw,19px) }
+#intro #overview { min-height:2.6em }
+#intro .tip { margin-top:4px; color:#934327; font-size:clamp(14px,3.6cqw,18px) }
 .embark {
   margin-top:var(--gap); display:flex; flex-wrap:wrap;
-  align-items:center; justify-content:center; gap:calc(var(--gap)*.55) 5%;
+  align-items:center; justify-content:center; gap:9px 5%;
 }
 #intro .primary {
-  position:relative; width:min(86%,390px); min-height:clamp(48px,12.5cqw,70px);
-  margin:0 7%; border:2px solid #ffe19e; padding:5px 2em; border-radius:8px;
-  background:url(pieces/tide.svg),linear-gradient(#dd552d,#a22c19 90%); color:#fff6dd;
-  box-shadow:0 4px 0 #733516,0 6px 11px #001e1fc9,inset 0 0 0 3px #99371d,inset 0 0 0 4px #ffd881a6;
-  font:700 clamp(16px,4.6cqw,24px) var(--display);
-  text-shadow:0 2px 2px #6f1e0f;
+  position:relative; width:96%; min-height:clamp(48px,12cqw,66px);
+  margin:0 2%; border:2px solid #70311e; padding:3px 1.7em; border-radius:99px;
+  background:linear-gradient(#ec5a31,#c4361b 88%); color:#fffbe9;
+  box-shadow:0 3px 0 #81311a,inset 0 0 0 2px #ffbf69,inset 0 4px #ff9b63;
+  font:700 clamp(16px,4.45cqw,24px) var(--display);
+  text-shadow:0 2px 1px #9a2a12;
 }
-#intro .primary::before,#intro .primary::after {
-  content:''; position:absolute; top:50%; left:7%; translate:-50% -50%;
-  height:.7em; width:.7em; background:#ffdf96;
-  clip-path:polygon(0% 50%,35% 36%,50% 0%,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%);
-}
-#intro .primary::after { left:93% }
 #intro .primary:focus-visible { outline:2px solid var(--cream)!important; outline-offset:-6px }
-#intro button:enabled:hover { filter:brightness(1.12); outline:none }
+#intro button:enabled:hover { filter:brightness(1.1); outline:none }
 #intro .pace,#intro .tip-settings {
   display:flex; align-items:center;
-  margin:0; gap:8px; font:600 clamp(14px,3.6cqw,18px) var(--text);
-  color:var(--cream); white-space:nowrap;
+  margin:0; gap:6px; font:600 clamp(14px,3.6cqw,18px) var(--text);
+  white-space:nowrap;
 }
-#intro .tip-settings label { display:flex; align-items:center; gap:8px }
+#intro .tip-settings label { display:flex; align-items:center; gap:6px }
 #intro .tip-settings select,#intro .pace select {
   margin:0; padding:0; min-height:44px;
-  background:transparent; color:var(--honey); border:0;
-  cursor:pointer; font-weight:700; text-shadow:0 1px 4px #001614;
-  field-sizing:content;
+  background:transparent; color:#8f3e27; border:0;
+  cursor:pointer; font-weight:700; field-sizing:content;
 }
-#intro option { color:var(--cream); background:var(--teal) }
+#intro option { color:var(--petrol); background:var(--cream) }
 #intro .tip-settings button {
   font-size:0; width:44px; height:44px; margin:0; color:transparent;
-  border:none; background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffdf9c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M3 4V10H9M4 10A8.3 8.3 0 1 1 6 18'/%3E%3C/svg%3E") center/22px no-repeat;
-}
-@media (max-aspect-ratio:1/1) {
-  #intro::before {
-    background:
-      linear-gradient(#082727aa,transparent 20%,transparent 43%,#0c292caf 56%,#0c292c 66%),
-      var(--art) 83% 0 / auto max(66dvh,56.3vw) no-repeat;
-  }
-  .valley-cover {
-    --size:min(90vw,500px);
-    justify-content:space-between; margin:auto;
-    gap:18px; padding-top:calc(10px + var(--inset));
-  }
-  #bookTitle { width:min(82%,47svh); margin-inline:auto }
-  #intro .primary { width:92%; margin:0 4% }
-}
-@media (max-aspect-ratio:1/1) and (max-height:680px) {
-  #intro { --gap:12px }
-  #intro::before {
-    background:
-      linear-gradient(#082727a6,transparent 20%,transparent 40%,#0c292caf 53%,#0c292c 61%),
-      var(--art) 83% 0 / auto max(61dvh,56.3vw) no-repeat;
-  }
-}
-@media (orientation:landscape) and (max-width:850px) {
-  #intro::before { background:linear-gradient(90deg,#081e21e6 0%,#0b282caf 45%,transparent 65%),var(--art) 72% center/cover no-repeat }
-}
-@container (max-width:375px) {
-  #intro .primary { padding-inline:1.8em }
-  #atlas span { min-height:2.9em }
-  #intro .pace,#intro .tip-settings,#intro .tip-settings label { gap:4px }
-  .embark { column-gap:3% }
-}
-@media (max-height:610px) {
-  .valley-cover { gap:16px }
-  #intro { --gap:13px }
-  #bookTitle { width:75%; margin-inline:auto }
-  #bookTitle .insignia { width:26% }
-  #atlas img { height:52px }
+  border:none; background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23924327' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M3 4V10H9M4 10A8.3 8.3 0 1 1 6 18'/%3E%3C/svg%3E") center/22px no-repeat;
 }
 
-/* Compact landscape phones keep the controls grouped at the left. */
-@media (orientation:landscape) and (max-height:500px) {
-  #intro { --gap:9px }
-  .valley-cover { --size:clamp(290px,45vw,390px); gap:8px; padding-block:6px }
-  #bookTitle { width:min(69%,60svh); margin-inline:auto }
-  #bookTitle .insignia { width:23% }
-  #atlas img { height:clamp(34px,12svh,55px) }
-  #atlas button { font-size:12px }
-  #intro p { font-size:14px; line-height:1.15 }
-  #intro #overview { min-height:2.3em }
-  #intro .tip { margin-top:2px; font-size:13px }
-  #intro .primary { min-height:44px }
-  #intro .pace,#intro .tip-settings,#intro .tip-settings label { gap:3px }
+@media (max-aspect-ratio:1/1) {
+  #intro::before {
+    --height:max(66dvh,72vw);
+    background:
+      linear-gradient(transparent 67%,var(--petrol) 99%) 0 0 / 100% var(--height) no-repeat,
+      var(--art) calc(50% - .18 * var(--height)) 0 / auto var(--height) no-repeat;
+  }
+  .valley-cover {
+    --size:min(94vw,520px);
+    justify-content:space-between; margin:auto;
+    gap:26px; padding-top:calc(8px + var(--inset));
+  }
+  #bookTitle { width:min(88%,40svh); margin-inline:auto }
 }
-@media (orientation:landscape) and (max-height:360px) {
+@container (max-width:380px) {
+  #intro .pace,#intro .tip-settings,#intro .tip-settings label { gap:3px }
+  .embark { column-gap:2% }
+  #atlas span { min-height:2.9em }
+}
+@media (max-height:690px) {
+  #intro { --gap:12px }
+  .valley-cover { gap:26px; padding-block:calc(7px + var(--inset)) calc(14px + env(safe-area-inset-bottom)) }
+  #bookTitle { width:min(89%,42svh); margin-inline:auto }
+  #bookTitle .insignia { width:31% }
+  #atlas img { height:54px }
+  #intro p { line-height:1.18 }
+  #intro #overview { min-height:2.36em }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #intro { --gap:9px }
+  .valley-cover { --size:clamp(300px,44vw,368px); gap:21px; padding-block:6px 12px }
+  #bookTitle { width:min(65%,60svh); margin-inline:auto }
+  #bookTitle .insignia { width:23% }
+  #atlas img { height:clamp(32px,11svh,55px) }
+  #atlas button { font-size:12px }
+  #intro p { font-size:14px }
+  #intro .tip { margin-top:2px; font-size:13px }
+  .valley-cover>section { padding-block:25px 1px }
+  #intro .primary { min-height:44px }
+  .embark { row-gap:3px }
+}
+@media (orientation:landscape) and (max-height:374px) {
   #bookTitle .insignia { display:none }
-  #intro { --gap:7px }
+  #atlas img { height:26px }
+  .valley-cover { padding-block:4px 9px; gap:17px }
+  #bookTitle { width:55svh }
+  #intro { --gap:6px }
+  #atlas span { min-height:2.65em; padding-block:1px }
+}
+@container (max-width:325px) {
+  #intro .pace,#intro .tip-settings { font-size:13px }
+  .embark { margin-inline:-2% }
+}
+/* On the shortest screens, tuck the kitten just past the edge of the map. */
+@media (orientation:landscape) and (max-width:830px) {
+  .valley-cover { margin-left:max(2vw,env(safe-area-inset-left)) }
+  #intro::before {
+    background-size:max(115vw,177.8dvh) auto;
+    background-position:calc(50% + 7.5vw) 40%;
+  }
+}
+@media (orientation:landscape) and (max-width:660px) {
+  #intro::before {
+    background:
+      linear-gradient(90deg,#5ab4d6 0 14%,transparent 26%),
+      var(--art) calc(50% + clamp(6vw,310px - 40vw,14vw)) 42% / cover no-repeat;
+  }
 }

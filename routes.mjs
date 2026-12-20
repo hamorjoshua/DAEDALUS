@@ -133,7 +133,17 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     if(to===lockGoods||buffer&&from===goods(mills[after.lock.to]))via.push([b.left+b.width/2,top+pad]);
     else if(from===yard)via.push([lane,a.top+a.height/2]);
     else if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
-    fly(from,to,token,start,duration,via);
+    // On the mill roof a bale occupies a smaller slot. Land the icon itself
+    // on that slot, independent of the width of the quantity or loss.
+    if(yard&&to.parentElement===yard){
+      const bale=to.querySelector('i');
+      fly(from,bale,token,start,duration,via);
+      const size=getComputedStyle(bale).width,style=getComputedStyle(to);
+      const settle=(node,values)=>animate(node,[{},values],300,start+duration-300);
+      settle(icon,{width:size,height:size});
+      settle(token,{gap:style.gap,translate:`calc(50% - ${size} / 2)`});
+      settle(token.querySelector('.n-count'),{fontSize:style.fontSize,color:style.color});
+    }else fly(from,to,token,start,duration,via);
   }
   // A head count that flies without emptying its source: water passing a checkpoint.
   function pour(from,to,n,start,duration){
@@ -267,17 +277,6 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
       show(goods(loom),packet.cloth);
       show(loom.querySelector('.n-used'),'−'+cost);
     });
-    const crossing=all('.bridge .load')[i];
-    if(crossing){
-      const empty=!upper.bales;
-      fade(crossing,1950,250);
-      at(3500,()=>{
-        crossing.innerHTML='<i class="bundle"></i>'.repeat(upper.bales);
-        crossing.classList.toggle('empty',empty);
-        crossing.style.opacity='';
-      });
-      animate(crossing,[{opacity:0},{opacity:1}],500,3500,'none');
-    }
     const refill=fresh.upper[i],gross=map.water*refill.carriers;
     fill(pool(mill),0,gross,3900,600);
     const values=[[head(mill),gross],[mill.querySelector('.n-used'),'−'+(refill.bales??0)],[goods(mill),load(refill)]];

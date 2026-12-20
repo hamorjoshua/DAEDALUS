@@ -65,15 +65,17 @@ def check(page):
                 assert page.locator('.tag').evaluate_all(
                     "tags => tags.every(tag => !tag.getAnimations({subtree:true}).length)"
                 )
-                # Both tanks must still be dry as the incoming head approaches the towns.
-                page.wait_for_function("""() => {
+                # Read the flight and both tanks in the same frame. A second trip
+                # through Playwright can land after the refill on a busy device.
+                approaching = page.wait_for_function("""() => {
                     const flight = document.querySelector('.flying .n-head').parentElement.getAnimations()[0];
-                    return flight.effect.getComputedTiming().progress >= 0.8;
+                    if (flight.effect.getComputedTiming().progress < 0.8) return;
+                    return {dry: [...document.querySelectorAll('.tank')].every(tank =>
+                        tank.querySelector('.level').getBoundingClientRect().height === 0 &&
+                        getComputedStyle(tank.querySelector('.n-head')).opacity === '0'
+                    )};
                 }""", timeout=3000)
-                assert page.locator('.tank').evaluate_all("""tanks => tanks.every(tank =>
-                    tank.querySelector('.level').getBoundingClientRect().height === 0 &&
-                    getComputedStyle(tank.querySelector('.n-head')).opacity === '0'
-                )""")
+                assert approaching.json_value()['dry']
                 # Mid-slide the outgoing date straddles the frame's lower edge.
                 for selector in (".needs .days", "#calendar .days, #deliveries .days"):
                     if page.locator(selector).first.is_visible():
@@ -86,8 +88,10 @@ def check(page):
                         })""", arg=selector, timeout=4000)
                 # Compare the last visible playback frame with the newly rendered board.
                 page.evaluate("""() => {
+                    window.ripples = () => document.querySelector('#valley').getAnimations({subtree:true})
+                        .filter(a => a.animationName === 'current').map(a => a.currentTime);
                     window.boardFrame = () => Array.from(document.querySelectorAll(
-                        '#day, #cash, .dam, .lever, .tag, .load, .need, .days, .goods, .stream, .level, #filed, #sign'
+                        '#day, #cash, .dam, .lever, .tag, .need, .days, .goods, .stream, .level, .n-head, .n-used, .parcel, #filed, #sign'
                     ), node => {
                         const box = node.getBoundingClientRect();
                         return [node.textContent, node.childElementCount, getComputedStyle(node).opacity,
@@ -96,6 +100,7 @@ def check(page):
                     function sample() {
                         if (!document.querySelector('.playing')) return;
                         window.lastFrame = boardFrame();
+                        window.lastRipples = ripples();
                         requestAnimationFrame(sample);
                     }
                     sample();
@@ -103,15 +108,24 @@ def check(page):
             expect(skip).to_be_hidden(timeout=6500 if mode == "normal" else 600)
             if mode == "normal":
                 assert page.evaluate("lastFrame") == page.evaluate("boardFrame()")
+                assert page.evaluate("""() => {
+                    const now = ripples();
+                    return now.length > 0 && now.length === lastRipples.length &&
+                        now.every((time, i) => time >= lastRipples[i]);
+                }""")
         expect(page.locator("main[inert], .playing, .flying")).to_have_count(0)
 
     click = page.click
     click('[data-key="1-1"]')
-    expect(page.locator('.bridge .bundle')).to_have_count(2)
+    # Only the sheds display bales. The next loom row reflects the crossing.
+    expect(page.locator('#valley .bundle')).to_have_count(2)
+    expect(page.locator('.mill .n-count')).to_have_text(['2', '1'])
+    expect(page.locator('.loom .n-count')).to_have_text(['1', '1'])
     expect(page.locator('.tank .need')).to_have_count(2)
     expect(page.locator('.needs').first).to_contain_text('Day 3')
     sign(cue='.flying .bundle')
-    expect(page.locator('.bridge .bundle')).to_have_count(3)
+    expect(page.locator('.loom .n-count')).to_have_text(['1', '2'])
+    expect(page.locator('#valley .bundle')).to_have_count(2)
     expect(page.locator('.needs').first.locator('.days > div')).to_have_text([
         f'Day {day} · 3 head · 1 cloth' for day in (4, 3, 2)
     ])
@@ -133,7 +147,8 @@ def check(page):
     click('[data-key="1-0"]')
     sign()
     expect(page.locator('.dial .pips i')).to_have_count(7)
-    expect(page.locator('.bridge .load.east')).to_have_class("load east empty")
+    expect(page.locator('.loom.west .n-count')).to_have_text('0')
+    expect(page.locator('.loom.west [data-empty]')).to_have_count(1)
 
 
 READY, SIGN = ".pool", "#sign"

@@ -9,7 +9,7 @@ export const glossary=[
   {id:'sheds',words:['Sheds'],title:'Sheds',
     text:'Where today’s release starts. Each bale made here uses 1 head. A shed makes up to 2 bales, no more than its carriers.'},
   {id:'bales',words:['bales','bale'],title:'Bales',
-    text:'Made in the sheds, 1 head each. Bales cross the bridge: west bales feed the east loom, east bales feed the west loom.'},
+    text:'Made in the sheds, 1 head each. The next day, west bales feed the east loom and east bales feed the west loom.'},
   {id:'looms',words:['Looms'],title:'Looms',
     text:'Tomorrow the release passes the looms. Each cloth woven uses 1 bale from the other bank and 1 head.'},
   {id:'cloth',words:['cloth'],title:'Cloth',

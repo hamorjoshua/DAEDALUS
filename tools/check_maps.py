@@ -306,7 +306,7 @@ def check(browser, url):
                     rect('#signText').bottom <= rect('#filed').top &&
                     rect('#filed').bottom <= innerHeight &&
                     rect('#demand-calendar').top >= rect('.play').bottom &&
-                    (!document.querySelector('.bridge') || rect('.bridge').bottom <= rect('.weaving .tag').top) &&
+                    !document.querySelector('.bridge, .load') &&
                     (!document.querySelector('.buffer') || (rect('.reverse').right < rect('.weaving .tag').left &&
                         rect('.reverse').top > rect('.mill').bottom && rect('.reverse').bottom < rect('.loom').top)) &&
                     rect('.bins,.gates').bottom <= rect('.upper .tag').top &&

@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 146">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 180">
   <defs>
-    <linearGradient id="foil" x2="0" y2="1">
-      <stop stop-color="#fff5cf"/><stop offset=".56" stop-color="#ffe3a1"/>
-      <stop offset=".6" stop-color="#ffcf76"/><stop offset="1" stop-color="#efaa58"/>
+    <linearGradient id="sunlight" x2="0" y2="1">
+      <stop stop-color="#fffef0"/>
+      <stop offset=".56" stop-color="#fff6ca"/>
+      <stop offset="1" stop-color="#ffc36a"/>
     </linearGradient>
-    <path id="D" fill-rule="evenodd" d="M3 11H46C121 11 119 111 46 111H3L15 103V19ZM33 18V104H45C94 104 94 18 45 18Z"/>
-    <path id="A" fill-rule="evenodd" d="M-2 111L11 102 53 5 95 102 107 111H65L75 103 65 79H31L21 103 33 111ZM34 72H62L48 37Z"/>
+    <path id="arch" d="M0 116L11 107 48 1Q52 -4 58 0L99 106 111 116H59L71 107 64 86H31L24 107 36 116ZM34 74H61L47 33Z"/>
+    <path id="door" d="M0 0H46C130 -6 129 120 45 116H0L12 107V9ZM38 10V106H43C86 105 83 10 43 10Z"/>
+    <g id="type" style="paint-order:stroke" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#door" transform="translate(14 25) rotate(-4) scale(1.12 1.16)"/>
+      <use href="#arch" transform="translate(139 33) rotate(-3)"/>
+      <path transform="translate(254 26) rotate(-2)" d="M0 0H85L88 32 66 11H38V51H57L71 35V78L57 62H38V105H67L92 79 88 116H0L12 107V9Z"/>
+      <use href="#door" transform="translate(359 23) rotate(-1)"/>
+      <use href="#arch" transform="translate(466 21) rotate(1)"/>
+      <path transform="translate(581 22) rotate(2)" d="M0 0H55L38 10V105H62L88 75 83 116H0L12 107V9Z"/>
+      <path transform="translate(668 25) rotate(3)" d="M0 0H55L40 10V74C40 99 49 105 61 105Q86 105 86 74V10L71 0H113L101 10V74Q101 118 57 118Q13 118 13 75V9Z"/>
+      <path transform="translate(790 15) rotate(4) scale(1 1.17)" d="M81 32Q71 10 47 10C23 10 21 32 42 42L67 55C108 76 83 120 42 118Q15 117 2 109L0 78Q19 111 45 106C62 104 68 85 47 76L21 62C-15 43 1 -1 46 -1Q59 -1 68 3L81 -2Z"/>
+    </g>
   </defs>
-  <g fill="url(#foil)" stroke="#132634" stroke-width="5" stroke-linejoin="round" style="paint-order:stroke">
-    <use href="#D"/>
-    <use href="#A" x="101"/>
-    <path d="M213 11H294L296 36 278 18H243V56H270L282 44V76L270 63H243V104H279L302 84 296 111H213L225 103V19Z"/>
-    <use href="#D" x="310"/><use href="#A" x="411"/>
-    <path d="M522 11H565L552 19V104H583L607 83 601 111H522L534 103V19Z"/>
-    <path d="M608 11H650L638 19V75Q638 104 665 104Q693 104 693 74V19L680 11H715L703 19V74Q703 114 662 114Q620 114 620 75V19Z"/>
-    <path d="M819 37L802 19Q772 7 762 25C750 50 827 48 827 83Q826 123 753 110L743 81 767 102C806 117 828 86 786 72Q731 54 746 26Q757 0 815 12Z"/>
-  </g>
-  <g fill="#ffda8c">
-    <path d="M80 135L379 133 401 135 379 137ZM760 135L461 133 439 135 461 137Z"/>
-    <path d="M405 135 420 128 435 135 420 142Z"/>
-  </g>
+  <use href="#type" fill="#163a43" stroke="#163a43" stroke-width="19" y="4"/>
+  <use href="#type" fill="url(#sunlight)" stroke="#183d45" stroke-width="15"/>
 </svg>

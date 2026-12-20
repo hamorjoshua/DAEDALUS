@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 100">
-  <g id="arrow" fill="#ffedab" stroke="#512212" stroke-width="1.4" stroke-linejoin="round">
-    <path d="M18 81Q5 59 17 28L9 29L25 12L27 36L21 31Q9 53 18 81Z"/>
+  <g id="arrow" stroke-linejoin="round">
+    <path d="M16 87Q-8 55 9 24L2 23Q9 16 24 9Q15 24 13 37L11 31Q4 56 16 87Z" fill="#ffc154" stroke="#41232a" stroke-width="2.5"/>
+    <path d="M7 68Q-1 43 12 22H6Q12 16 22 11L10 29Q4 44 7 68Z" fill="#fff8ce"/>
   </g>
   <use href="#arrow" transform="rotate(180 75 50)"/>
 </svg>

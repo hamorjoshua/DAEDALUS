@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 39">
-  <linearGradient id="glass" x1="0" x2=".6" y2="1">
-    <stop stop-color="#b3ffff"/><stop offset=".6" stop-color="#2faccd"/><stop offset="1" stop-color="#11538a"/>
-  </linearGradient>
-  <path fill="url(#glass)" stroke="#d6ffff" stroke-width="2.6" d="M15 3C13 10 2 16 2 24a13 13 0 0 0 26 0C28 16 18 8 15 3Z"/>
-  <path fill="#deffff" d="M14 13Q6 28 16 32Q-1 29 14 13Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52">
+  <path fill="#174a71" d="M20 0C15 11 0 19 0 32a20 20 0 1 0 40 0C40 19 25 11 20 0Z"/>
+  <path fill="#6ce3ec" stroke="#fffde2" stroke-width="4.5" stroke-linejoin="round" d="M20 4C16 13 4 21 4 32a16 16 0 1 0 32 0C36 21 24 13 20 4Z"/>
+  <path fill="#279dce" d="M21 10C25 16 34 23 34 32a14 14 0 0 1-28 0C13 39 31 32 21 10Z"/>
+  <path fill="#17619e" d="M9 37Q24 47 33 27C37 43 18 53 9 37Z"/>
+  <path fill="#fff" d="M18 17Q13 31 10 30C6 29 10 23 18 17Z"/>
+  <path fill="#98faff" d="M19 43Q29 38 30 32Q30 43 19 43Z"/>
 </svg>

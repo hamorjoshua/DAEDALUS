@@ -1,74 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="1000" height="400">
-  <defs>
-    <linearGradient id="straw" x2=".2" y2="1">
-      <stop stop-color="#fff39e"/><stop offset=".48" stop-color="#ffa938"/><stop offset="1" stop-color="#bd5119"/>
-    </linearGradient>
-    <linearGradient id="linen" x2=".1" y2="1">
-      <stop stop-color="#fffce6"/><stop offset=".56" stop-color="#ffecb9"/><stop offset="1" stop-color="#b57a48"/>
-    </linearGradient>
-    <linearGradient id="ivory" x2=".2" y2="1">
-      <stop stop-color="#fff"/><stop offset=".65" stop-color="#fff5e1"/><stop offset="1" stop-color="#b5ac9f"/>
-    </linearGradient>
-    <linearGradient id="silk" x2="0" y2="1">
-      <stop stop-color="#b6ffe6"/><stop offset=".5" stop-color="#47d1c4"/><stop offset="1" stop-color="#247597"/>
-    </linearGradient>
-    <path id="knot" stroke="#652e1b" stroke-width="8" fill="none" d="M33 22Q25 55 34 83M64 18Q58 49 65 81"/>
-    <g id="wisp">
-      <path d="M18 68C0 65 1 41 18 35Q17 14 37 19Q49 3 66 21Q86 17 85 38C100 39 98 67 85 68Q85 87 64 83Q48 99 32 82Q10 85 18 68Z" fill="url(#ivory)"/>
-      <path fill="none" stroke="#b69c86" stroke-width="5" d="M18 67Q35 75 37 58Q33 43 27 53M65 22Q51 25 55 37M85 42Q70 39 67 54Q67 65 75 61M18 36Q28 34 28 40M51 79Q64 78 60 66"/>
-    </g>
-    <g id="roll">
-      <path fill="url(#silk)" d="M20 38L76 17C93 14 100 36 93 53L42 80Q20 96 10 77Q0 50 20 38Z"/>
-      <path fill="#195b73" d="M11 72C3 39 25 32 38 43Q49 56 43 77Q18 96 11 72Z"/>
-      <path fill="none" stroke="#d9ffef" stroke-width="5" d="M21 78C7 67 15 40 27 50C40 58 33 76 24 68L24 60M39 42L80 25"/>
-      <path fill="#e64c31" stroke="#ffebb2" stroke-width="3" d="M52 27Q70 37 65 67L79 60Q83 39 66 22Z"/>
-    </g>
-  </defs>
-  <g stroke="#492519" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Loose fibre, cut flax, a neutral bale, cloth, wool bale -->
-    <use href="#wisp"/>
-    <g transform="translate(100)">
-      <path fill="url(#straw)" d="M12 78L35 53L10 15L31 21L38 7L51 16L62 5L70 16L91 14L67 54L89 84L73 82L66 94L51 88L35 95L27 81Z"/>
-      <path fill="none" stroke="#b06722" stroke-width="5" d="M26 24L46 51L34 78M42 18L49 48L50 85M63 18L58 50L66 79M75 24L61 51"/>
-      <path fill="#f77139" d="M28 43Q50 49 72 43L71 60Q50 68 29 60Z"/>
-    </g>
-    <g transform="translate(200) rotate(-10 50 50)">
-      <rect x="7" y="19" width="86" height="64" rx="14" fill="url(#linen)"/>
-      <path fill="none" stroke="#976033" d="M10 60H90M9 46H91M8 70H90M17 33H80"/>
-      <use href="#knot"/><path stroke="#8e3920" stroke-width="8" d="M7 53H93"/>
-      <path stroke="#fff9cd" d="M16 26H25M41 26H54M71 26H82"/>
-    </g>
-    <use href="#roll" x="300"/>
-    <g transform="translate(400)">
-      <path fill="url(#ivory)" d="M8 45Q0 24 18 23Q22 8 36 17Q49 5 62 15Q81 8 82 21Q97 19 92 43Q100 61 91 67Q98 87 77 84Q68 95 52 86Q36 93 24 84Q1 89 8 68Q0 61 8 45Z"/>
-      <path stroke="#c2b3ac" fill="none" d="M8 45Q16 53 23 43M92 43Q84 48 80 43M38 38Q46 46 52 38M40 71Q47 78 55 70"/>
-      <path fill="none" stroke="#137581" stroke-width="9" d="M29 16Q23 59 29 85M69 15Q64 50 69 86M7 55Q50 63 93 55"/>
-    </g>
-    <!-- Dyed fabric, tied sack, flour bowl, scored loaf, flax sheaf -->
-    <g transform="translate(0 100)">
-      <path fill="#bf4173" d="M14 26L82 15L88 71L24 88Z"/>
-      <path stroke="#ffe5a5" stroke-width="7" d="M18 35L82 24M25 77L86 62"/>
-    </g>
-    <g transform="translate(100 100)">
-      <path fill="url(#linen)" d="M35 31L22 11L39 13L50 5L57 15L76 9L65 32Q92 57 88 79C80 96 19 96 12 79Q6 55 35 31Z"/>
-      <path fill="#af5b22" stroke-width="3" d="M49 81V52L40 42L41 56L25 50L32 63L41 66L30 65ZM53 78L69 62L62 62L74 48L59 51L64 37L54 47Z"/>
-      <path stroke="#ae4223" stroke-width="10" d="M30 30H70"/>
-    </g>
-    <g transform="translate(200 100)">
-      <path fill="url(#ivory)" d="M9 49Q11 41 20 39C29 26 32 32 39 18Q48 7 61 20Q72 22 78 37Q94 38 91 51Z"/>
-      <path fill="#3d94a1" d="M5 48H95Q83 89 59 88H39Q11 79 5 48Z"/>
-      <path fill="none" stroke="#ffe19b" stroke-width="6" d="M11 55Q53 61 89 55M23 72Q56 79 77 72"/>
-    </g>
-    <g transform="translate(300 100) rotate(-27 50 50)">
-      <path fill="url(#straw)" d="M3 56C4 12 94 6 97 53Q100 84 48 84Q0 80 3 56Z"/>
-      <path fill="#8a391f" stroke="#ffe396" stroke-width="3" d="M25 32Q42 35 41 59Q25 49 25 32M45 24Q64 29 61 55Q47 43 45 24M66 26Q85 33 81 53Q68 45 66 26"/>
-      <path stroke="#a7441b" fill="none" d="M14 66Q48 83 87 64"/>
-    </g>
-    <g transform="translate(400 100) rotate(-17 50 50)">
-      <path fill="url(#straw)" d="M4 19L22 24L29 18L44 23L52 18L70 24L95 17L91 32L98 38L93 52L98 68L92 78L96 85L76 79L59 83L43 78L29 84L6 80L9 68L2 59L8 45L2 33Z"/>
-      <path stroke="#bd591c" fill="none" d="M7 34L88 37M10 48H90M11 60L90 58M10 69L89 72"/>
-      <path stroke="#ffed8a" d="M9 27L40 31M56 42L92 39M14 53L58 55M46 66L90 65"/>
-      <use href="#knot"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="1000" height="400"
+     fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+  <!-- Ten 100-unit cells shared by the sheds, flow chart and deliveries. -->
+
+  <!-- Raw fibre -->
+  <g>
+    <path fill="#e1c4ad" stroke="#502b28" d="M11 66C0 57 4 40 15 37Q16 19 34 20C42 4 68 6 72 25Q91 24 89 43C100 50 96 70 82 71Q76 89 58 84Q41 98 29 82Q13 81 11 66Z"/>
+    <path fill="#fff8dc" d="M8 57Q4 45 18 39Q18 19 38 23C45 5 69 11 70 29Q89 25 86 46Q96 52 87 63L77 61Q73 76 60 70Q48 86 31 70Q14 74 17 57Z"/>
+    <path fill="#fffef4" d="M17 49Q18 39 30 42Q19 26 41 28Q52 7 66 26Q54 23 53 37Q30 31 36 51Z"/>
+    <path stroke="#bc8563" d="M29 78Q12 80 13 63M15 38Q24 36 29 42M69 21Q73 32 62 36M84 44Q89 54 80 58M61 82Q50 78 54 70"/>
+    <path stroke="#ca9673" stroke-width="5" d="M31 54C34 65 51 68 56 57C61 46 43 42 44 53M79 67Q67 67 68 54"/>
+  </g>
+
+  <!-- Flax -->
+  <g transform="translate(100 1)">
+    <path fill="#da7928" stroke="#502a1d" d="M40 58Q25 54 10 35L22 39Q11 30 12 19L24 28V9Q39 15 42 37Q38 16 50 4Q60 14 57 33Q65 15 80 12L75 31L90 21Q87 37 78 44L91 40Q79 55 61 60L77 84L62 82L65 93L47 87L35 94L36 84L21 87Z"/>
+    <path fill="#ffca3d" d="M29 81L44 59L19 41L34 48Q22 36 17 28L36 41L25 14Q38 20 42 42L47 50Q44 14 50 9Q58 21 53 45L60 36Q63 23 76 16L65 43L86 28L69 48L81 45L57 59L70 80L59 77L61 89L47 83L38 89L41 80Z"/>
+    <path stroke="#fff59c" d="M29 21L38 39M50 15L49 34M70 24L62 43M45 63L39 75M53 65L58 77"/>
+    <path fill="#f05b32" stroke="#74331e" d="M35 49Q48 54 66 50L63 66Q49 70 36 64Z"/>
+    <path stroke="#ffb05e" d="M39 54L52 56"/>
+  </g>
+
+  <!-- Two Falls bale -->
+  <g transform="translate(200) rotate(-12 50 50)">
+    <path fill="#ce8752" stroke="#472526" d="M8 31Q10 24 24 20Q46 15 76 19Q88 22 93 34L91 71Q90 79 75 81L16 79Q6 77 6 66Z"/>
+    <path fill="#ffdf9b" d="M10 31Q23 16 77 22L84 30L81 60L71 70L10 67Z"/>
+    <path fill="#fff6d3" d="M12 30Q27 17 75 21L86 31L80 36L10 38Z"/>
+    <path stroke="#a06240" d="M10 44H41M57 41L88 40M10 60L35 60M54 64L85 61M76 41L76 74"/>
+    <path fill="#a53622" stroke="#5b2921" stroke-width="3" d="M21 22L35 19Q29 52 33 80H21Q17 51 21 22ZM62 18L74 19Q69 47 73 81H60Q56 52 62 18Z"/>
+    <path fill="#df5930" d="M24 24L32 22L29 48H21ZM64 21H71L68 47H60Z"/>
+    <path fill="#d8512d" stroke="#5b2921" stroke-width="3" d="M7 46Q44 49 92 45L92 56Q47 61 7 57Z"/>
+    <path stroke="#ffc16f" stroke-width="3.5" d="M11 50L59 51M24 30L29 29M63 28H68"/>
+    <path fill="#ffcc49" stroke="#6c301b" stroke-width="3" d="M26 43L35 52L26 61L17 52Z"/>
+  </g>
+
+  <!-- Woven cloth -->
+  <g transform="translate(300)">
+    <path fill="#227079" stroke="#352034" d="M15 39L72 12C89 6 102 40 91 54L38 86Q25 95 12 81C2 69 3 48 15 39Z"/>
+    <path fill="#35c6bf" d="M19 40L73 14Q88 11 93 36L46 63Q37 42 19 40Z"/>
+    <path fill="#98f4d6" d="M20 40L73 14Q81 13 85 20L34 46Z"/>
+    <path fill="#defde3" d="M38 43Q55 29 82 20L79 24L42 45Z"/>
+    <path fill="#e7522d" stroke="#ffe9a5" d="M45 28Q66 32 63 68L77 60Q79 30 59 21Z"/>
+    <path fill="#ff9550" d="M51 28L59 24L68 33L60 38Z"/>
+    <path fill="#144d65" stroke="#392137" d="M45 68C46 94 12 98 7 68C1 31 40 27 45 68Z"/>
+    <path stroke="#cbfff0" stroke-width="6" d="M37 79C23 92 8 65 17 52C23 43 40 55 33 70Q27 78 24 62"/>
+  </g>
+
+  <!-- Wool bale -->
+  <g transform="translate(399) rotate(-7 50 50)">
+    <path fill="#e0b99c" stroke="#402230" d="M8 45Q3 26 19 26Q21 11 37 15Q50 7 62 15Q77 8 83 22Q96 25 92 42Q100 54 92 64Q96 81 78 81Q72 89 59 85Q45 92 34 85Q20 89 17 78Q4 77 9 62Q2 54 8 45Z"/>
+    <path fill="#fffae0" d="M11 43Q7 27 22 28Q23 14 37 18Q49 10 62 18Q77 11 81 25Q94 27 88 43Q96 54 86 61Q85 76 72 70Q64 83 52 75Q38 83 30 72Q13 80 14 61Q7 51 11 43Z"/>
+    <path fill="#fff" d="M16 40Q15 27 28 32Q29 15 45 23Q57 13 61 24Q77 14 75 36Q62 27 59 40Q50 30 36 42Q31 33 16 40Z"/>
+    <path stroke="#c48e65" stroke-width="4" d="M9 41Q16 50 23 39M36 66Q44 76 52 66M89 66Q82 72 78 65M78 37Q84 45 91 38M44 25Q51 35 58 26"/>
+    <path fill="#10787c" stroke="#153747" stroke-width="3" d="M25 17L36 15Q30 48 35 85L24 84Q20 48 25 17ZM64 15L75 16Q72 48 75 84L64 86Q60 49 64 15Z"/>
+    <path fill="#139590" stroke="#153747" stroke-width="3" d="M7 46Q53 52 94 46L95 57Q52 64 7 57Z"/>
+    <path stroke="#6ce5cb" stroke-width="3.5" d="M27 21L25 40M67 20L65 42M11 50Q37 54 65 52"/>
+  </g>
+
+  <!-- Folded dyed fabric -->
+  <g transform="translate(3 103) scale(.94) rotate(-12 50 50)">
+    <path fill="#763766" stroke="#392032" d="M7 43Q4 25 14 24L70 16L91 27L93 77L19 82Q4 81 8 64Z"/>
+    <path fill="#dd6da0" d="M10 39Q8 27 18 26L70 18L89 29L86 68L24 73Z"/>
+    <path fill="#ffadac" d="M11 34L19 26L70 19L84 26Z"/>
+    <path fill="#8c3562" stroke="#51233f" stroke-width="3.5" d="M91 51L17 55Q10 54 9 45L10 69Q10 78 21 79L91 74Z"/>
+    <path stroke="#f59eb7" stroke-width="5" d="M88 58L23 61Q14 65 21 70L54 68"/>
+    <path fill="#ffce55" stroke="#75371f" stroke-width="3" d="M22 22L37 20L51 30L52 80H39L38 32Z"/>
+    <path fill="#fff2b3" d="M65 37Q71 23 75 37Q88 38 79 44Q77 55 70 47Q61 53 62 44Q53 37 65 37Z"/>
+  </g>
+
+  <!-- Grain sack -->
+  <g transform="translate(100 100)">
+    <path fill="#cb8452" stroke="#482124" d="M39 31L22 12L38 13L51 5L58 15L78 8L64 32C77 41 96 63 86 82Q82 96 50 94Q28 95 11 85L17 75Q11 54 39 31Z"/>
+    <path fill="#ffdfa0" d="M42 31L27 15L39 17L51 9L54 20L71 13L59 34C83 53 82 76 56 84Q38 89 18 82L22 72Q18 53 42 31Z"/>
+    <path fill="#fff4c4" d="M40 36L50 33L37 57L28 58Q25 71 21 69Q19 53 40 36ZM33 16L41 20L51 10L46 30Z"/>
+    <path fill="#8f4925" d="M46 81L44 72Q32 70 29 57L42 62Q35 56 36 47L46 55Q42 46 48 39Q54 44 53 54L63 46Q64 55 55 62L69 56Q65 70 51 72L52 81Z"/>
+    <path fill="#ef532e" stroke="#772a22" stroke-width="3.5" d="M31 26Q46 30 68 25L67 36Q51 39 32 37Z"/>
+    <path stroke="#ffb74e" stroke-width="3" d="M36 30L53 31"/>
+    <path stroke="#995032" d="M63 85Q77 82 78 76"/>
+  </g>
+
+  <!-- Flour bowl -->
+  <g transform="translate(200 100)">
+    <path fill="#744830" stroke="#41202c" d="M6 48C2 32 94 32 94 48L93 54H8Z"/>
+    <path fill="#e0beaa" stroke="#48273a" d="M11 51Q11 42 22 36Q28 27 33 27L41 16Q47 10 53 14Q62 16 66 24Q76 27 80 36Q92 39 90 52Z"/>
+    <path fill="#fffae0" d="M14 49Q14 43 25 38Q27 32 35 30Q44 9 55 18Q60 19 65 26L56 26Q62 28 65 38L52 36L46 46Z"/>
+    <path stroke="#d8ae89" stroke-width="3.5" d="M35 40L41 37M27 38L33 32"/>
+    <path fill="#173f64" stroke="#472635" d="M5 46Q51 52 95 46Q88 72 70 82L68 89H32L29 82Q11 71 5 46Z"/>
+    <path fill="#2d98a8" d="M11 50Q40 53 85 51Q73 79 39 81Q18 75 11 50Z"/>
+    <path fill="#83cfbd" d="M15 51L36 53Q34 62 47 78Q25 77 15 51Z"/>
+    <path stroke="#ffe5a4" stroke-width="5" d="M11 53Q51 59 89 53M28 75Q48 83 73 75"/>
+    <path fill="#fff6c3" d="M49 59L58 67L49 75L40 67Z"/>
+  </g>
+
+  <!-- Scored loaf -->
+  <g transform="translate(298 100) rotate(-28 50 50)">
+    <path fill="#b35123" stroke="#52231f" d="M3 58C4 41 14 29 27 24Q38 18 50 20Q65 17 76 24Q96 32 97 53C101 90 0 92 3 58Z"/>
+    <path fill="#f5912b" d="M5 57Q11 32 31 25Q40 19 52 23Q66 18 78 29Q92 35 94 54C87 71 16 83 5 57Z"/>
+    <path fill="#ffbf46" d="M9 51Q16 28 38 24L63 22Q83 27 86 43Q63 59 47 52Q24 64 9 51Z"/>
+    <path fill="#fff0a4" d="M12 48Q21 25 38 27Q27 33 28 42Q19 38 12 48ZM42 26Q66 21 78 33Q63 33 52 41Z"/>
+    <path fill="#ffdd7d" stroke="#fff0b0" stroke-width="5" d="M27 27Q43 34 39 53Q25 41 27 27ZM46 23Q64 30 60 49Q46 41 46 23ZM66 24Q82 29 80 47Q67 39 66 24Z"/>
+    <path fill="#a23d1d" d="M27 25Q43 30 39 50Q25 38 27 25ZM46 21Q64 27 60 46Q46 38 46 21ZM66 22Q82 26 80 44Q67 36 66 22Z"/>
+    <path stroke="#ffe98d" stroke-width="3" d="M24 57L26 58M48 60L51 58M72 54L74 55M17 51L18 50"/>
+  </g>
+
+  <!-- Flax bale -->
+  <g transform="translate(403 104) scale(.92) rotate(-13 50 50)">
+    <path fill="#d17521" stroke="#4c2724" d="M9 21L24 22L41 19L50 23L73 20L91 18L89 30L96 33L92 48L96 56L91 68L94 80L76 78L54 81L39 77L27 82L7 80L10 68L5 61L10 51L5 44L10 35L5 29L13 29Z"/>
+    <path fill="#ffb728" d="M12 24L41 21L51 25L88 21L86 32L94 35L89 46L94 55L85 56L88 69L14 65L8 60L14 52L8 43L17 37Z"/>
+    <path fill="#ffdf60" d="M13 25L43 22L55 26L85 22L80 34L14 36Z"/>
+    <path stroke="#a8501e" stroke-width="3" d="M13 36L53 37L85 33M10 46L38 50L90 45M14 64L40 66L89 62M28 74L53 71L82 74"/>
+    <path stroke="#fff09b" d="M17 28L37 27M47 29L81 27M14 42L63 44M54 56L88 52M11 58L34 60"/>
+    <path fill="#592d2b" stroke="#39202b" stroke-width="3" d="M25 22L37 20Q32 49 38 78L25 81Q19 48 25 22ZM65 21L77 19Q72 49 77 78L64 80Q58 47 65 21Z"/>
+    <path fill="#905347" d="M27 24L35 22L32 40L24 42ZM66 23L75 21L72 39L64 41Z"/>
+    <path stroke="#e4924c" stroke-width="3" d="M27 28L33 27M67 27L73 26"/>
   </g>
 </svg>

@@ -63,6 +63,82 @@ function flows(s,draft){
   return list;
 }
 
+// Align quantities with the open spaces around the date ribbons. All
+// coordinates are CSS pixels measured from the top left of the valley.
+function route(a,b,from,to,unit,box,width){
+  const x=a.x,y=a.bottom+2,X=b.x,Y=b.top-2;
+  const start=`M${x} ${y}`,end=`L${X} ${Y}`;
+  const toTown=to[0]==='.cistern';
+  const date=box(toTown?'.delivery .tag':'.weaving .tag');
+  const gap=Math.min(16,Math.max(12,width*.035));
+  const straight=at=>[`${start} ${end}`,(x+X)/2,at];
+
+  // Keep the mill return out of the Market's cloth bay.
+  if(from==='.race .pool'){
+    const cloth=box(['.weaving .loom',1,'.goods']);
+    const base=cloth.bottom+gap;
+    return [`M${a.right} ${a.y} Q${a.right} ${base} ${cloth.x} ${base}
+      Q${b.left} ${base} ${b.left} ${b.y}`,cloth.x,base];
+  }
+  if(toTown){
+    const beside=map.id!=='streams'&&!unit;
+    const at=beside?date.y:map.id==='streams'?date.bottom+gap:date.top-gap;
+    return straight(at);
+  }
+  if(map.id==='streams'){
+    if(to==='.buffer .goods'){
+      // Only the long route goes through the lock. Follow the granaries
+      // all the way across before turning into its receiving bin.
+      const lane=Math.min(y+gap*1.3,Y-8);
+      const mid=date.x;
+      return [`${start} Q${x} ${lane} ${mid} ${lane} Q${X} ${lane} ${X} ${Y}`,mid,lane];
+    }
+    const lock=box('.routes');
+    if(to==='.buffer .pool')return straight((a.bottom+lock.top)/2);
+    if(from==='.buffer .goods'||from==='.buffer .pool')
+      return straight(lock.bottom+gap);
+    const lane=date.bottom+gap;
+    if(unit==='sack'){
+      // The sack leaving the bank above the lock arcs past its inside
+      // edge. The short route out of Middle follows the other edge.
+      const side=to[1]===1?(x<X?lock.right:lock.left):(x<X?date.right:date.left);
+      return [`${start} Q${side} ${y} ${side} ${date.y} C${side} ${lane} ${X} ${date.bottom} ${X} ${lane} ${end}`,X,lane];
+    }
+    return straight(lane);
+  }
+  if(map.id==='falls'){
+    if(!unit)return straight(date.y);
+    // The bales cross just above the ribbon, then follow separate lanes.
+    const lane=date.bottom+gap;
+    return [`${start} C${x} ${date.top} ${X} ${y} ${X} ${lane} ${end}`,X,lane];
+  }
+  if(from==='.yard'){
+    // Overflow counts widen the waiting strip. Keep the outbound
+    // cloth clear of its right edge even with both losses visible.
+    const middle=Y-gap, label=Math.max(X-gap*1.9,a.right+gap*1.8);
+    const slot=Math.max(X,label+gap*1.9);
+    return [`M${a.x} ${a.bottom} Q${slot} ${middle} ${slot} ${Y}`,label,middle];
+  }
+  if(unit){
+    const left=from[1]===0;
+    const yard=box('.yard');
+    const side=left?Math.min(date.left-gap*2,yard.left-gap*2):date.right+gap*2;
+    const slot=left?yard.left-1:yard.right+1;
+    return [`${start} Q${side} ${y} ${side} ${date.y} Q${side} ${b.y} ${slot} ${b.y}`,side,date.y];
+  }
+  if(to==='.race .pool'){
+    // Offset the two intakes so their arrowheads do not meet.
+    const west=from[1]===0;
+    const slot=X+(west?-1:1)*(b.right-b.left)*.29;
+    const side=west?date.left-gap*1.5:date.right+gap*1.5;
+    return [`${start} Q${side} ${y} ${side} ${date.y} Q${side} ${Y-8} ${slot} ${Y}`,side,date.y];
+  }
+  if(to[1]===0)return straight(date.y);
+  // Extra West water bypasses the race.
+  const mid=(x+X)/2,lane=date.top-gap;
+  return [`${start} Q${x} ${lane} ${mid} ${lane} Q${X} ${lane} ${X} ${lane+gap} ${end}`,mid,lane];
+}
+
 function draw(){
   document.querySelector('#valley .flows')?.remove();
   for(const button of document.querySelectorAll('.flow-toggle button'))
@@ -74,7 +150,8 @@ function draw(){
   layer.setAttribute('aria-hidden','true');
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox',`0 0 ${frame.width} ${frame.height}`);
-  svg.innerHTML=`<defs><marker id="flowTip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+  svg.innerHTML=`<defs><marker id="flowStart" refX="3" refY="3" viewBox="0 0 6 6" markerWidth="3" markerHeight="3">
+    <circle cx="3" cy="3" r="2"/></marker><marker id="flowTip" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="6" markerHeight="6"
     orient="auto"><path d="M0 0Q6 2 10 5Q6 8 0 10L2 5Z"/></marker></defs>`;
   layer.append(svg);
   const box=anchor=>{
@@ -83,43 +160,26 @@ function draw(){
     if(node&&part)node=node.querySelector(part);
     if(!node)return null;
     const r=node.getBoundingClientRect();
+    const cost=node.parentElement.querySelector(':scope > .n-used:not([data-none])');
     return {x:r.left-frame.left+r.width/2,y:r.top-frame.top+r.height/2,top:r.top-frame.top,
-      bottom:r.bottom-frame.top,left:r.left-frame.left,right:r.right-frame.left};
+      bottom:(cost?.getBoundingClientRect().bottom??r.bottom)-frame.top,left:r.left-frame.left,right:r.right-frame.left};
   };
   for(const [kind,from,to,n,unit] of flows(...last)){
     if(kind!==shown)continue;
     const a=box(from),b=box(to);
     if(!a||!b)continue;
-    // Leave from the facing edge and arrive at the facing edge.
-    const down=b.top>a.bottom-4;
-    const start=down?[a.x,a.bottom]:[b.x<a.x?a.left:a.right,a.y];
-    const end=down?[b.x,b.top]:[b.x<a.x?b.right:b.left,b.y];
-    // Curve sack routes around the lock.
-    const toMiddle=unit==='sack'&&from[0]==='.upper .mill'&&to[1]===1;
-    const bend=[(start[0]+end[0])/2,(start[1]+end[1])/2-(down?0:18)];
-    if(to==='.buffer .goods')bend[0]=end[0];
-    if(toMiddle){
-      bend[0]=end[0]+(end[0]-start[0])*.45;
-      bend[1]=start[1];
-    }
+    const [d,x,y]=route(a,b,from,to,unit,box,frame.width);
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',`M${start} Q${bend} ${end}`);
+    path.setAttribute('d',d);
+    path.setAttribute('marker-start','url(#flowStart)');
     path.setAttribute('marker-end','url(#flowTip)');
     svg.append(path);
     const label=document.createElement('span');
     label.className='flow-label';
     const [icon,variant='']=(unit??'').split(' ');
     label.innerHTML=kind==='water'?`<span class="n-head">${n}</span>`:`<i class="${icons[icon]}${variant?' '+variant:''}"></i>${n}`;
-    // Keep Streams quantities clear of the lock and the centred date ribbons.
-    let u=.3;
-    if(map.id==='streams'){
-      if(to[0]==='.weaving .loom')u=toMiddle ? .91 : .82;
-      else if(to[0]==='.cistern')u=.7;
-      else u=.37;
-    }
-    const at=k=>(1-u)**2*start[k]+2*(1-u)*u*bend[k]+u*u*end[k];
-    label.style.left=at(0)+'px';
-    label.style.top=at(1)+'px';
+    label.style.left=x+'px';
+    label.style.top=y+'px';
     layer.append(label);
   }
   valley.append(layer);

@@ -41,7 +41,7 @@ dialog::backdrop { background:color-mix(in srgb,var(--night) 78%,transparent); b
 dialog button { margin:3px 0 }
 dialog>button,dialog section>button { width:100% }
 #skip { position:fixed; z-index:200; bottom:8%; left:50%; transform:translateX(-50%); color:white; background:var(--night); border-color:var(--gold) }
-.flying { position:fixed; pointer-events:none; z-index:120; margin:0; filter:drop-shadow(0 3px 3px #0006) }
+.flying { position:fixed; pointer-events:none; z-index:120; margin:0 }
 .dragging { pointer-events:none; position:fixed; z-index:150; transform:translate(-50%,-75%); background:var(--night); color:var(--gold); padding:6px 12px; border-radius:4px }
 .drop { outline:3px solid #ffd05d!important; outline-offset:-3px }
 @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important } }

@@ -39,7 +39,6 @@ const serviceRow=({day,towns},due)=>`<tr><th scope="row" class="${day===due?'due
 const deliveryRows=({day,towns})=>towns.map((t,i)=>`<tr class="${day%2?'shaded':''}"><th scope="row">${day} · ${townLabel(i)}</th>
   <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
   <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`).join('');
-const bundles=n=>'<i class="bundle"></i>'.repeat(n);
 const carriers=(total,split)=>Array.from({length:total},(_,k)=>`<i class="${k<split?'west':'east'}"></i>`).join('');
 const boundary=(k,total)=>100*k/total+'%';
 const height=n=>Math.min(98,n*10)+'%';
@@ -111,11 +110,6 @@ function valley(s,days){
     const water=falls?s.upper[i].head:l.head+(l.flour??0);
     return pool('loom',i,l.cloth,l.head,water,streams?'flour':'cloth');
   }
-  function crossing(i){
-    // Bales made yesterday cross today: west bales feed the east loom, east bales the west loom.
-    const n=s.upper[i].bales;
-    return `<span class="load ${map.banks[i].toLowerCase()} ${n?'':'empty'}">${bundles(n)}</span>`;
-  }
   function cistern(i){
     // The glass shows the head arriving. On the Three Streams baking costs one head
     // per loaf, so the level and the need mark use what is left after baking.
@@ -143,26 +137,19 @@ function valley(s,days){
     <section class="dam">${streams?'':`<b><span class="total">${total}</span> carriers · drag to split</b>`}${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
     <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
-    ${streams?lockView(s,next):map.yard?'':`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">${banks(crossing)}</div>`}
+    ${streams?lockView(s,next):''}
     <div class="stage weaving">${caption(map.middle,day+1)}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
     <div class="stage delivery">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
+  // Tie the ripples to the page clock. Rebuilding the glasses after a draft
+  // or a release must not jump the surface of every pool back to its start.
+  for(const animation of el('valley').getAnimations?.({subtree:true})??[]){
+    if(animation.animationName==='current')animation.startTime=0;
+  }
   if(angleTime){
     const rotor=millTurn();
     if(rotor)rotor.currentTime=angleTime;
   }
 }
-// Bales on the bridge sit beneath the shed they left. The flow overlay shows where they go.
-function aimCross(){
-  const bridge=document.querySelector('.bridge');
-  if(!bridge)return;
-  const box=bridge.getBoundingClientRect();
-  document.querySelectorAll('.mill .goods').forEach((bay,i)=>{
-    const p=bay.getBoundingClientRect();
-    document.querySelectorAll('.bridge .load')[i].style.left=p.left+p.width/2-box.left+'px';
-  });
-}
-addEventListener('resize',aimCross);
-document.fonts?.ready.then(aimCross);
 
 // The preview rebuilds the board. Carry the lock from its last visible position
 // to the new receiving mill, leaving the date clear while it crosses.
@@ -186,7 +173,6 @@ function preview(){
   guide.update({turn:day,state,towns:draft[0].towns});
   const from=streams&&document.querySelector('.reverse')?.getBoundingClientRect();
   valley(state,draft);
-  aimCross();
   showFlows(state,draft);
   if(from)slideLock(from);
   showOrder(state,move,draft,hold);
@@ -410,7 +396,7 @@ el('sign').onclick=()=>{
       at(4000,()=>sheds.textContent=ahead.day+2);
 
       all('.bin b').forEach((label,i)=>{
-        if(prev.raw[i]!==after.raw[i])change([label],4000,()=>label.outerHTML=stock(i,after.raw[i]));
+        if(prev.raw[i]!==after.raw[i])change([label],4000,()=>label.textContent=after.raw[i]+'/4');
       });
       const total=board.supply[day], split=after.split;
       fade(document.querySelector('.dial .was'),3700,300);
@@ -418,6 +404,9 @@ el('sign').onclick=()=>{
         const gate=document.querySelector('.gates');
         change(gate.querySelectorAll('strong'),4000,()=>{
           gate.outerHTML=gateButtons(total,split,ahead.day,after.gateWait);
+          // Replacing the keys also replaces the numbers carrying the fade.
+          for(const count of all('.gates strong'))
+            animate(count,[{opacity:0},{opacity:1}],200,50,'backwards');
         });
       }else if(total!==board.supply[day-1]){
         const count=document.querySelector('.dam .total'), east=document.querySelector('.dial .side:last-child b');

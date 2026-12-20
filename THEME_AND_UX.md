@@ -1,6 +1,6 @@
 # Daedalus · Reading the valley
 
-Choose a valley on the [illustrated cover](docs/title-screen.jpg). The winged water emblem beside the valley name returns to the cover, where you can change playback speed and tips. **Campaign** opens the map, target and seed settings.
+Choose a valley on the [illustrated cover](docs/title-screen.jpg). The river courier’s winged droplet beside the valley name returns to the cover, where you can change playback speed and tips. **Campaign** opens the map, target and seed settings. The kitten on **Hold** changes its pose with the valley. It sleeps during the evening shift on The Three Streams.
 
 ## Follow a release
 
@@ -14,7 +14,15 @@ Tap the red handwheel or **Sign release** to file one order. The wheel turns on 
 
 ## Try The Two Falls
 
+The two footbridges in the landscape hint at the [crossing](docs/crossing.jpg). The left shed feeds the right loom and the right shed feeds the left loom. Crossing and weaving happen on the same day.
+
+The dates on the rows tell you when the goods will reach town. If you make a bale on day 1, it crosses and becomes cloth on day 2. The town gets that cloth on day 3. The gold arrows in **Goods flow** trace what the next release will move.
+
 On seed zero, leave the split at three west. Choose two raw fibre on the left and one on the right. The counts above the selectors show raw stock out of four. Today’s delivery stays unchanged and the ledger forecasts service for both towns on day three. Sign, undo and compare with moving the split instead. Buying storage for three funds uses the day’s order.
+
+## Try The Confluence
+
+On seed zero, send four carriers west and leave both feeds at two. Turn on [Water flow](docs/mill-race.jpg). Three head go to the Hamlet. One from West joins three from East at the Mill. Two pass around the wheel for washing, leaving just two to turn it. Sign the release to see the mill stall and the bales wait on the roof. Move the split back to three west and sign again to restart the wheel.
 
 ## Try The Three Streams
 
