@@ -80,22 +80,35 @@ test('the lock initially delays only the West route',()=>{
   assert.deepEqual(days[3].towns.map(t=>[t.head,t.goods]),[[4,1],[2,2],[2,2]]);
 });
 
-test('reversal spills the whole load and starts a fresh one-day delay on either bank',()=>{
-  const s=initial(ring);
-  s.upper[0]={carriers:1,head:3,sacks:1};
-  s.upper[2]={carriers:3,head:9,sacks:2};
-  const days=production(s,'r',1,ring);
-  const east=days[0].state;
-  assert.deepEqual(east.lock,{carriers:3,head:9,sacks:1,to:2});
-  assert.deepEqual(east.middle.map(p=>[p.head,p.flour]),[[2,1],[4,2],[0,0]]);
-  assert.equal(days[1].towns[2].served,false);
-  assert.equal(days[1].state.miss[2],1);
-  assert.deepEqual([days[2].towns[2].head,days[2].towns[2].goods],[7,1]);
-  const back=production(east,'r',2,ring);
-  assert.deepEqual(back[0].state.lock,{carriers:2,head:6,sacks:2,to:0});
-  assert.deepEqual(back[0].state.middle.map(p=>p.flour),[0,2,2]);
-  assert.equal(back[1].towns[0].served,false);
-  assert.deepEqual([back[2].towns[0].head,back[2].towns[0].goods],[2,2]);
+test('reversal empties only the lock and preserves the loads already at the mills',()=>{
+  // A five-carrier release gives West less water than East and fewer sacks.
+  const z={...ring,supply:[5,7,6,6,6]};
+  const s=period(initial(z),'-',1,z),before=structuredClone(s);
+  const hold=production(s,'-',2,z);
+  const [reverse,refill,miss,recovery]=production(s,'r',2,z);
+  assert.deepEqual(hold[0].state.lock,{carriers:1,head:3,sacks:2,to:0});
+  assert.deepEqual(reverse.state.lock,{carriers:0,head:0,sacks:0,to:2});
+  assert.deepEqual(reverse.state.middle,hold[0].state.middle);
+  assert.deepEqual(reverse.towns,hold[0].towns);
+  assert.deepEqual(refill.towns,hold[1].towns);
+  assert.deepEqual(refill.state.middle[2],{head:0,flour:0,cloth:0});
+  assert.deepEqual(refill.state.lock,{carriers:2,head:6,sacks:2,to:2});
+  assert.deepEqual(miss.towns.map(t=>[t.head,t.goods]),[[2,2],[5,2],[0,0]]);
+  assert.deepEqual(miss.state.miss,[0,0,1]);
+  assert.deepEqual([recovery.towns[2].head,recovery.towns[2].goods],[2,2]);
+  assert.deepEqual(step(s,'r',2,z),reverse.state);
+  assert.deepEqual(s,before);
+});
+
+test('back-to-back reversals preserve each missed load on its own bank and day',()=>{
+  const east=period(initial(ring),'r',1,ring);
+  const [west,eastMiss,westMiss,recovery]=production(east,'r',2,ring);
+  assert.deepEqual(west.state.lock,{carriers:0,head:0,sacks:0,to:0});
+  assert.deepEqual(west.state.middle,period(east,'-',2,ring).middle);
+  assert.deepEqual(west.state.miss,[0,0,0]);
+  assert.deepEqual(eastMiss.state.miss,[0,0,1]);
+  assert.deepEqual(westMiss.state.miss,[1,0,0]);
+  assert.deepEqual(recovery.state.miss,[0,0,0]);
 });
 
 const streamPlan='- - - E F G - - s1 - - - - - s2 - - - s0 - - s1 - -';
@@ -104,9 +117,13 @@ test('the final delivery follows the lock to East without recording misses elsew
   const plan=streamPlan.split(' ');
   for(let d=1;d<horizon;d++)state=period(state,plan[d-1],d,ring);
   const days=production(state,'r',horizon,ring);
+  assert.deepEqual(days[1].towns,production(state,'-',horizon,ring)[1].towns);
+  assert.equal(days[2].towns[2].goods,0);
+  assert.equal(days[2].towns[2].served,false);
   const last=days.at(-1);
   assert.equal(last.day,27);
   assert.deepEqual(Object.keys(last.towns),['2']);
+  assert.equal(last.towns[2].goods,2);
   assert.equal(last.state.lock,undefined);
   assert.deepEqual(last.state.miss.slice(0,2),days.at(-2).state.miss.slice(0,2));
   assert.deepEqual(last.state,step(state,'r',horizon,ring));

@@ -36,7 +36,7 @@ export function lockView(state,next){
   const bank=map.banks[to],side=bank.toLowerCase();
   const label=`Lock feeding ${bank} mill, ${head} head and ${plural(sacks,'sack')}, one day delay`;
   const action=reversing?'Cancel lock reversal':
-    `Reverse lock to ${map.banks[to===0?2:0]}. Spill ${state.lock.head} head and ${plural(state.lock.sacks,'sack')}`;
+    `Reverse lock to ${map.banks[to===0?2:0]}. Spill ${head} head and ${plural(sacks,'sack')}`;
   return `<button class="routes reverse ${side}" data-order="${reversing?'-':'r'}" data-key="reverse"
     aria-pressed="${reversing}" aria-label="${action}. ${label}" title="${action}">
     <svg viewBox="0 0 128 56" fill="currentColor" aria-hidden="true">

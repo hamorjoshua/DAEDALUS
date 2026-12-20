@@ -151,7 +151,9 @@ def check_gate(page, feed_colors):
                 const middle = document.querySelector('.loom.middle').getBoundingClientRect();
                 return Math.abs(lock.left+lock.right-middle.left-middle.right) < 2;
             }""")
-        page.locator('.reverse').evaluate('b => Promise.all(b.getAnimations().map(a => a.finished))')
+        # The slide and the draining glass run together. The ripples loop forever.
+        page.locator('.reverse').evaluate("""b => Promise.all(b.getAnimations({subtree:true})
+            .filter(a => Number.isFinite(a.effect.getComputedTiming().endTime)).map(a => a.finished))""")
         expect(page.locator(f'.routes.{side} .buffer .pool')).to_be_visible()
         expect(page.locator('.buffer .goods')).to_be_visible()
         assert page.evaluate("""side => {
@@ -166,6 +168,14 @@ def check_gate(page, feed_colors):
                 box('.buffer .n-head').height === box('.upper .n-head').height &&
                 (side === 'west' ? reverse.right < date.left : date.right < reverse.left);
         }""", side)
+
+    def check_load(head, sacks):
+        expect(page.locator('.buffer .n-head')).to_have_text(str(head))
+        expect(page.locator('.buffer .n-count')).to_have_text(str(sacks))
+        assert page.locator('.buffer .stream').evaluate('e => e.getBoundingClientRect().height > 0') == bool(head)
+
+    def mill_loads():
+        return page.locator('.loom .n-head,.loom .n-count,.loom .n-used').all_text_contents()
 
     def check_buttons(low, locked):
         expect(page.locator('.gates button:disabled')).to_have_count(3 if locked else 0)
@@ -201,11 +211,17 @@ def check_gate(page, feed_colors):
     for i in (2, 1):
         choose(page, 's'+str(i))
         check_buttons(i, False)
+    first_loads = mill_loads()
+    check_load(6, 1)
     page.click('.buffer .pool')
     check_lock('east', slide=True)
+    check_load(0, 0)
+    assert mill_loads() == first_loads
+    expect(page.locator('#orderText')).to_contain_text('spill 6 head + 1 sack')
     check_buttons(0, False)
     page.click('.buffer .sack')
     check_lock('west', slide=True)
+    check_load(6, 1)
     expect(page.locator('#orderText')).to_contain_text('Hold')
     choose(page, 's1')
     page.click('#sign')
@@ -214,10 +230,13 @@ def check_gate(page, feed_colors):
     page.keyboard.press('Escape')
     expect(page.locator('#skip')).to_be_hidden()
     check_buttons(1, True)
+    check_load(6, 2)
+    before = mill_loads()
     page.click('.reverse')
     check_lock('east')
-    expect(page.locator('.loom.east .n-head')).to_have_text('0')
-    expect(page.locator('#orderText')).to_contain_text('spill 6 head + 1 sack')
+    check_load(0, 0)
+    assert mill_loads() == before
+    expect(page.locator('#orderText')).to_contain_text('spill 6 head + 2 sacks')
     page.click('#holdOrder')
     check_lock('west')
     page.click('.reverse')
@@ -227,14 +246,20 @@ def check_gate(page, feed_colors):
     expect(page.locator('#skip')).to_be_hidden(timeout=8000)
     assert not page.evaluate('motionErrors'), page.evaluate('motionErrors')
     check_lock('east')
+    check_load(6, 2)
+    expect(page.locator('.loom.east .n-head')).to_have_text('0')
+    expect(page.locator('.loom.east .n-count')).to_have_text('0')
+    expect(page.locator('.cistern').last.locator('.n-count')).to_have_text('2')
     check_buttons(1, True)
     expect(page.locator('.stage .tag')).to_have_text(['Granaries · day 5', 'Mills · day 4', 'Delivery · day 3'])
     page.emulate_media(reduced_motion='reduce')
     page.click('.reverse')
     assert page.locator('.reverse').evaluate('b => !b.getAnimations().length')
     check_lock('west')
+    check_load(0, 0)
     page.click('#holdOrder')
     page.click('#sign')
+    expect(page.locator('.cistern').last.locator('.n-count')).to_have_text('0')
     check_buttons(1, False)
     page.click('#undo')
     check_buttons(1, True)

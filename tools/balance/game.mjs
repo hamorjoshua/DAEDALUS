@@ -109,14 +109,8 @@ function processGoods(map,prev,s){
       const cloth=Math.min(water.carriers,2,goods.bales);
       packets[to]={head:water.head-cloth,cloth};
     }else{
-      // Reversing spills the old load. The new destination misses a delivery
-      // while its water and the opposite bank's sacks wait in the lock.
       const packet=water&&{carriers:water.carriers,head:water.head,sacks:goods.sacks,to};
       if(delay)s.lock=packet;
-      if(delay&&s.ccw!==prev.ccw){
-        packets[to]={flour:0,head:0,cloth:0};
-        continue;
-      }
       const due=delay?prev.lock:packet;
       if(!due)continue;
       const flour=Math.min(due.carriers,due.sacks);
@@ -134,7 +128,6 @@ export function period(prev,m,t,z,observe) {
     s.split=+m[1];
     if(map.gateCommit)s.gateWait=map.gateCommit-1;
   }
-  if(m==='r'&&map.reverse)s.ccw=!prev.ccw;
   if(m[0]==='f')s.feed=m.slice(1);
   const tank='EFG'.indexOf(m);
   if(tank>=0){
@@ -143,6 +136,14 @@ export function period(prev,m,t,z,observe) {
   }
   if(t<=horizon)s.upper=release(map,s,z.supply[t-1]);
   if(t<horizon+map.tail)s.middle=processGoods(map,prev,s);
+  // The mills on the board have already received their loads. Reverse
+  // only after processing them, spilling the packet still in the lock.
+  // Its empty replacement reaches the new mill on the following turn.
+  if(m==='r'&&map.reverse){
+    s.ccw=!prev.ccw;
+    const {to}=routesFor(map,s).find(route=>route.delay);
+    s.lock={carriers:0,head:0,sacks:0,to};
+  }
   for(let i=0;i<prev.middle.length;i++){
     // On day 27 only the mill fed by the lock has a delivery.
     if(!prev.middle[i])continue;

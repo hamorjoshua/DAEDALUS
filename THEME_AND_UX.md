@@ -28,7 +28,9 @@ On seed zero, send four carriers west and leave both feeds at two. Turn on [Wate
 
 Select the bank that will get one fewer carrier on a five-carrier day. Its button sinks and turns red. The next one clockwise rises and turns blue to show who gets the extra carrier on seven. The cream button stays flush and that bank always gets two. You can change your mind until you sign. Signing a gate change greys out the buttons for the next two releases.
 
-The lock is the small water tank and grain bin beside the Mills date. The mill directly below it takes an extra day. Tap either container to preview a reversal. The lock slides above the new receiving mill and the order summary shows how much would spill. Tap again to cancel. Reversing uses one order and remains available while the gates are grey.
+On day 1, tap the small water tank or grain bin beside the Mills date. The lock slides empty from West to East. The order summary shows how much would spill. All three mills still have their loads. You can tap the lock again to cancel.
+
+Sign the reversal to spill the stored water and sacks. Day 2 deliveries go ahead as planned. While the lock refills, the East mill misses its next load. East gets no fresh water or bread on day 3. Reversing uses one order and remains available while the gates are grey.
 
 ## Controls and access
 

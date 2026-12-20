@@ -153,7 +153,7 @@ function valley(s,days){
 
 // The preview rebuilds the board. Carry the lock from its last visible position
 // to the new receiving mill, leaving the date clear while it crosses.
-function slideLock(from){
+function slideLock(from,waterHeight){
   const duration=360*playbackPace();
   if(!from?.width||!duration)return;
   const lock=document.querySelector('.reverse');
@@ -161,6 +161,13 @@ function slideLock(from){
   if(Math.abs(dx)<1)return;
   lock.animate([{transform:`translateX(${dx}px)`},{transform:'translateX(0)'}],
     {duration,easing:'ease-in-out'});
+  // Drain during the crossing. Cancelling the draft restores the water
+  // from its current height, even if the first slide is still playing.
+  lock.querySelector('.stream').animate([{height:waterHeight+'px'},{}],
+    {duration,easing:'ease-in-out'});
+  for(const count of lock.querySelectorAll('.n-head,.parcel')){
+    count.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],duration);
+  }
   document.querySelector('.weaving .tag').animate([
     {opacity:1},{opacity:0,offset:.18},{opacity:0,offset:.82},{opacity:1}
   ],duration);
@@ -171,10 +178,12 @@ function preview(){
   const day=history.length, state=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
   guide.update({turn:day,state,towns:draft[0].towns});
-  const from=streams&&document.querySelector('.reverse')?.getBoundingClientRect();
+  const lock=streams&&document.querySelector('.reverse');
+  const from=lock&&lock.getBoundingClientRect();
+  const waterHeight=lock&&lock.querySelector('.stream').getBoundingClientRect().height;
   valley(state,draft);
   showFlows(state,draft);
-  if(from)slideLock(from);
+  if(from)slideLock(from,waterHeight);
   showOrder(state,move,draft,hold);
 }
 function showOrder(state,move,draft,hold){
@@ -215,7 +224,7 @@ function showOrder(state,move,draft,hold){
   el('orderText').innerHTML=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:
     `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
   if(move==='r'){
-    const {head,sacks}=state.lock;
+    const {head,sacks}=hold[0].state.lock;
     el('orderText').textContent=`Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
   }else if(state.gateWait&&day+state.gateWait>horizon){
     el('orderText').textContent=`${choice} · ${map.banks[split]} gate locked through the last release`;

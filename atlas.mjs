@@ -11,7 +11,7 @@ export const [goal,funds]=map.targets[level];
 const copy={
   falls:['Cross the falls','Each loom uses water from its own bank and bales from the opposite bank.'],
   confluence:['Pair the bales','Match wool with flax at the dye works. Keep the mill running and leave enough water for the hamlet.'],
-  streams:['Time the lock','The small tank and grain bin hold a day’s supply for the mill below. The arrows reverse the grain routes and spill the stored load.']
+  streams:['Time the lock','The lock holds a day’s supply for the mill below. Move it to the other bank and that town misses a delivery two days later.']
 };
 const instructions={
   confluence:[
@@ -23,7 +23,7 @@ const instructions={
   streams:[
     'Press a gate to give it one fewer carrier on five. The next gate clockwise rises and gets one extra on seven. Six split evenly. Sign a change to fix the gate for this release and the next two.',
     'Each carrier brings three head. Each granary sends one sack per carrier, up to two. West feeds Middle, Middle feeds East and East feeds West through the lock.',
-    'Tap the small tank or grain bin to reverse the grain routes. Tap again to cancel. Signing spills the water and sacks in the lock. The new mill misses one load while the lock refills. You can reverse even when the gates are grey.',
+    'Tap the small tank or grain bin to preview a reversal, even when the gates are grey. Tap again to cancel. Signing empties the lock. The mills keep their loads. Two days later, the town you moved the lock to gets no fresh water or bread.',
     'A mill grinds one sack per local carrier. Each flour costs one head to grind and one more to bake into bread. The mill beneath the lock delivers three days after release. The other mills take two days.',
     'H means head and B means bread. Watch the fourth forecast day for the town served by the lock. Only that town has a delivery on day 27.'
   ]

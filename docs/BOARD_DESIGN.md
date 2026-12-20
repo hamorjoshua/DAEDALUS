@@ -36,7 +36,8 @@ At the Confluence, both banks' water meets at the dye works and divides between 
 
 - Use the same colours and borders as the feed controls on the other maps. The chosen gate is recessed and red. It loses one carrier on five. The next gate clockwise is raised and blue. It gains one carrier on seven. The third gate sits flush and stays cream. Grey the buttons out when a change is signed and retain the three depths for the next two releases. Centre the “Unlocks day N” pill across the bottom edge of the grey row, clear of the counts and Granaries date.
 - Show the lock as a [brass tank and open grain bin](../pieces/lock.webp) on the same line as the Mills date, centred above the mill it feeds. Use full-size water and sack icons. The two curved arrows disappear behind the containers. Tap either container to slide the lock across to the other mill, and tap again to slide it back. Instant playback and reduced motion skip the slide.
-- The lock starts above West and moves above East when reversed. Its water comes from the granary directly above it and its sacks come from the far bank. Show the spill in the order summary before signing. Keep the lock usable when the gates are grey.
+- The lock starts above West. Preview a reversal by moving the empty tank and bin to the other bank. Show zero head and zero sacks in the lock, leave all mill readings unchanged and show the original quantities in the order summary as the spill. Cancelling restores both containers. Keep the lock usable when the gates are grey.
+- On signing, the lock loses its contents. The mills deliver their existing loads as usual. Refill the lock with water from the granary above it and sacks from the far bank. The mill below misses its next load, so the town receives no fresh water or bread two days after signing.
 - Each mill passes on its whole remaining head to its town. The town glass shows that amount with a red bake cost of one head per loaf. The level and the need mark use what is left after baking. No number changes in flight.
 
 ## Art direction
@@ -97,8 +98,9 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 
 The **Water flow** and **Goods flow** buttons sit below the board, beside the tank upgrades, so they stay off the play screen. Each turns on an overlay. Tap the active one again to hide it. Only one shows at a time, and the choice is saved on the device. The board carries no fixed route arrows. The overlays replace them.
 
-- **Water overlay.** Arrows show where each glass's water goes on the next release, each labelled with its head count. On the Confluence they follow the West fork to the Hamlet, the weir into the Mill, the West bypass, and the Mill water on to the Market. On the Three Streams, West's mill water goes through the lock.
+- **Water overlay.** Arrows show where each glass's water goes on the next release, each labelled with its head count. On the Confluence they follow the West fork to the Hamlet, the weir into the Mill, the West bypass, and the Mill water on to the Market. On the Three Streams, the lock delays water for the mill beneath it.
 - **Goods overlay.** Arrows show where each shed's bales or sacks go, and where the middle row's cloth or flour goes, each with its icon and quantity. That covers the Two Falls crossing, the Confluence waiting bales and the Three Streams lock.
+- During a reversal preview, both overlays show the incoming refill. The empty lock has no outgoing arrows. Keep the existing routes from the mills to the towns.
 - Every arrow shows what the next Sign moves. So a middle glass can show today's contents leaving for the towns while its incoming arrows add up to the new contents. Arrows use the same quantities as the release animation, and zero flows are left out. A light wash dims the painting under the arrows. The overlay hides while a release plays and redraws for each new order.
 - Blue arrows trace water and gold arrows trace goods. A dot marks each departure. Routes begin beyond the visible cost and bend around the mill, lock and dates. Keep the date ribbons, waiting strip and lamps above the wash.
 
