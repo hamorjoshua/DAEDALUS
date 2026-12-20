@@ -1,4 +1,4 @@
-import {maps,mapFor,allocation} from './maps.mjs';
+import {maps,mapFor,allocation,routesFor} from './maps.mjs';
 export const rulesVersion=4, catalogSize=1281280;
 export const targets=Object.freeze(maps.falls.targets);
 export const game='DAEDALUS', horizon=24, checkpoint=6;
@@ -53,13 +53,16 @@ export function initial(z) {
   if(map.yard)s.yard=zeros();
   if(map.id==='streams'){
     s.upper=map.banks.map(()=>({carriers:2,head:6,sacks:1}));
-    s.lock={carriers:2,head:6,sacks:1};
+    s.lock={carriers:2,head:6,sacks:1,to:0};
+    s.ccw=false;
+    s.gateWait=0;
   }
   return s;
 }
 export function orders(s) {
   const map=mapFor(s),xs=['-'];
-  for(const a of map.split)if(a!==s.split)xs.push('s'+a);
+  if(!s.gateWait)for(const a of map.split)if(a!==s.split)xs.push('s'+a);
+  if(map.reverse)xs.push('r');
   if(map.inputs)for(const b of feeds)if(b!==s.feed)xs.push('f'+b);
   for(let i=0;i<map.towns.length;i++)if(!s.capacity[i]&&s.cash>=3)xs.push('EFG'[i]);
   return xs;
@@ -100,15 +103,20 @@ function dye(map,prev,s){
 function processGoods(map,prev,s){
   if(map.yard)return dye(map,prev,s);
   const packets=[];
-  for(const {from,to,delay} of map.routes){
+  for(const {from,to,delay} of routesFor(map,s)){
     const water=prev.upper[to], goods=prev.upper[from];
     if(map.output==='cloth'){
       const cloth=Math.min(water.carriers,2,goods.bales);
       packets[to]={head:water.head-cloth,cloth};
     }else{
-      // Hold the associated mill water with the East sacks in the lock.
-      const packet=water&&{...water,sacks:goods.sacks};
+      // Reversing spills the old load. The new destination misses a delivery
+      // while its water and the opposite bank's sacks wait in the lock.
+      const packet=water&&{carriers:water.carriers,head:water.head,sacks:goods.sacks,to};
       if(delay)s.lock=packet;
+      if(delay&&s.ccw!==prev.ccw){
+        packets[to]={flour:0,head:0,cloth:0};
+        continue;
+      }
       const due=delay?prev.lock:packet;
       if(!due)continue;
       const flour=Math.min(due.carriers,due.sacks);
@@ -121,7 +129,12 @@ function processGoods(map,prev,s){
 export function period(prev,m,t,z,observe) {
   const map=mapFor(prev),s={...prev,upper:[],middle:[]};
   for(const a of ['capacity','stored','served','miss','raw'])s[a]=prev[a].slice();
-  if(m[0]==='s')s.split=+m[1];
+  if(prev.gateWait)s.gateWait--;
+  if(m[0]==='s'&&!prev.gateWait&&+m[1]!==prev.split){
+    s.split=+m[1];
+    if(map.gateCommit)s.gateWait=map.gateCommit-1;
+  }
+  if(m==='r'&&map.reverse)s.ccw=!prev.ccw;
   if(m[0]==='f')s.feed=m.slice(1);
   const tank='EFG'.indexOf(m);
   if(tank>=0){
@@ -131,6 +144,8 @@ export function period(prev,m,t,z,observe) {
   if(t<=horizon)s.upper=release(map,s,z.supply[t-1]);
   if(t<horizon+map.tail)s.middle=processGoods(map,prev,s);
   for(let i=0;i<prev.middle.length;i++){
+    // On day 27 only the mill fed by the lock has a delivery.
+    if(!prev.middle[i])continue;
     const town=map.towns[i],{head,cloth:items,flour=0}=prev.middle[i];
     // Bread spends its second head in the bakery on delivery day.
     const usable=head-flour+s.stored[i];
@@ -146,7 +161,7 @@ export function period(prev,m,t,z,observe) {
     s.cash+=earned;
     s.gross+=earned;
     if(observe)observe({head:usable,headNeeded:water,goods:items,goodsNeeded:need,
-      served:s.served[i]>prev.served[i],exports:earned});
+      served:s.served[i]>prev.served[i],exports:earned},i);
   }
   s.lost=Math.max(...s.miss)>=4;
   return s;

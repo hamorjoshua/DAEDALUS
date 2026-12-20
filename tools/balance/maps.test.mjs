@@ -45,12 +45,33 @@ test('a stalled mill pairs nothing, the bales wait and bypasses return downstrea
   assert.deepEqual(d.yard,[3,2]);
 });
 
-test('the gate conserves supply and the lock delays only the West route',()=>{
+test('the low gate loses one on five and the next clockwise gains one on seven',()=>{
   for(const n of [5,6,7])for(const split of maps.streams.split){
     const a=allocation(maps.streams,n,split);
-    assert.equal(a.reduce((x,y)=>x+y),n);
-    assert(a.every(x=>x>=1&&x<=3));
+    assert.equal(a[split],n===5?1:2);
+    assert.equal(a[(split+1)%3],n===7?3:2);
+    assert.equal(a[(split+2)%3],2);
   }
+});
+
+test('the signed change counts as the first of three releases, independent of the lock',()=>{
+  const s=initial(ring);
+  assert.equal(period(s,'-',1,ring).gateWait,0);
+  const changed=production(s,'s1',1,ring)[0].state;
+  assert(orders(s).includes('s2'));
+  assert.equal(changed.gateWait,2);
+  assert(!orders(changed).some(m=>m.startsWith('s')));
+  assert.throws(()=>production(changed,'s2',2,ring),/Invalid release/);
+  const reversed=production(changed,'r',2,ring)[0].state;
+  assert.equal(reversed.gateWait,1);
+  assert(!orders(reversed).some(m=>m.startsWith('s')));
+  const free=period(reversed,'-',3,ring);
+  assert.equal(free.split,1);
+  assert.equal(free.gateWait,0);
+  assert(orders(free).includes('s2'));
+});
+
+test('the lock initially delays only the West route',()=>{
   const z={...ring,supply:[5,6,6,6]};
   const days=production(initial(z),'s2',1,z);
   assert.deepEqual(days[0].state.upper.map(p=>p.sacks),[2,2,1]);
@@ -59,9 +80,41 @@ test('the gate conserves supply and the lock delays only the West route',()=>{
   assert.deepEqual(days[3].towns.map(t=>[t.head,t.goods]),[[4,1],[2,2],[2,2]]);
 });
 
+test('reversal spills the whole load and starts a fresh one-day delay on either bank',()=>{
+  const s=initial(ring);
+  s.upper[0]={carriers:1,head:3,sacks:1};
+  s.upper[2]={carriers:3,head:9,sacks:2};
+  const days=production(s,'r',1,ring);
+  const east=days[0].state;
+  assert.deepEqual(east.lock,{carriers:3,head:9,sacks:1,to:2});
+  assert.deepEqual(east.middle.map(p=>[p.head,p.flour]),[[2,1],[4,2],[0,0]]);
+  assert.equal(days[1].towns[2].served,false);
+  assert.equal(days[1].state.miss[2],1);
+  assert.deepEqual([days[2].towns[2].head,days[2].towns[2].goods],[7,1]);
+  const back=production(east,'r',2,ring);
+  assert.deepEqual(back[0].state.lock,{carriers:2,head:6,sacks:2,to:0});
+  assert.deepEqual(back[0].state.middle.map(p=>p.flour),[0,2,2]);
+  assert.equal(back[1].towns[0].served,false);
+  assert.deepEqual([back[2].towns[0].head,back[2].towns[0].goods],[2,2]);
+});
+
+const streamPlan='- - - E F G - - s1 - - - - - s2 - - - s0 - - s1 - -';
+test('the final delivery follows the lock to East without recording misses elsewhere',()=>{
+  let state=initial(ring);
+  const plan=streamPlan.split(' ');
+  for(let d=1;d<horizon;d++)state=period(state,plan[d-1],d,ring);
+  const days=production(state,'r',horizon,ring);
+  const last=days.at(-1);
+  assert.equal(last.day,27);
+  assert.deepEqual(Object.keys(last.towns),['2']);
+  assert.equal(last.state.lock,undefined);
+  assert.deepEqual(last.state.miss.slice(0,2),days.at(-2).state.miss.slice(0,2));
+  assert.deepEqual(last.state,step(state,'r',horizon,ring));
+});
+
 for(const [board,script,served,cash] of [
   [works,'- - - - - - - - - - - - - - s2 s3 - - s2 s3 - - s2 -',[22,24],19],
-  [ring,'- - - E F G - s2 s0 - - - - - s1 - - - s2 s0 - - s1 s2',[24,26,22],42]
+  [ring,streamPlan,[22,24,24],42]
 ]){
   test(board.map+' seed zero settles every outstanding delivery exactly once',()=>{
     let state=initial(board);

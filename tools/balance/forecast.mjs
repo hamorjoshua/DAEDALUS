@@ -7,7 +7,7 @@ export function production(state,move,day,board) {
   let next=state;
   for(let d=day;d<=Math.min(day+3,g.horizon+mapFor(state).tail);d++){
     const towns=[];
-    next=g.period(next,d===day?move:'-',d,board,town=>towns.push(town));
+    next=g.period(next,d===day?move:'-',d,board,(town,i)=>{towns[i]=town});
     deliveries.push({day:d,towns,lost:next.lost,state:next});
     if(next.lost)break;
   }

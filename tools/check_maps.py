@@ -112,6 +112,104 @@ def check_mill(page):
         page.click('#undo')
 
 
+def watch_motion(page):
+    # Watch a whole release, including the turns into and out of the lock.
+    page.evaluate("""() => {
+        window.motionErrors = [];
+        const bounds = node => node.getBoundingClientRect();
+        const glass = [...document.querySelectorAll('.pool,.well')].map(bounds);
+        const mill = JSON.stringify(window.millFrame?.());
+        function checkFrame() {
+            if (JSON.stringify(window.millFrame?.()) !== mill)
+                motionErrors.push('Mill panel moved, faded or changed background');
+            for (const item of document.querySelectorAll('.flying .parcel, .flying .n-head')) {
+                if (getComputedStyle(item.parentElement).opacity === '0') continue;
+                if (getComputedStyle(item).backgroundColor !== 'rgba(0, 0, 0, 0)')
+                    motionErrors.push('Box behind moving count');
+                if (!item.matches('.parcel')) continue;
+                const b = bounds(item);
+                if (glass.some(g => b.left < g.right && b.right > g.left &&
+                                   b.top < g.bottom && b.bottom > g.top))
+                    motionErrors.push('Dry goods crossed glass');
+            }
+            if (document.querySelector('.playing')) requestAnimationFrame(checkFrame);
+        }
+        document.querySelector('#sign').addEventListener('click', checkFrame, {once:true});
+    }""")
+
+
+def check_gate(page):
+    """Draft orders are editable. Only signing a gate change starts the commitment."""
+    def check_lock(side):
+        expect(page.locator(f'.routes.{side} .buffer .pool')).to_be_visible()
+        expect(page.locator('.buffer .goods')).to_be_visible()
+        assert page.evaluate("""side => {
+            const box = selector => document.querySelector(selector).getBoundingClientRect();
+            const mill = box('.loom.'+side), lock = box('.buffer'), reverse = box('.reverse');
+            const date = box('.weaving .tag');
+            return Math.abs((lock.left+lock.right)-(mill.left+mill.right)) < 2 &&
+                Math.abs((lock.top+lock.bottom)-(date.top+date.bottom)) < 2 &&
+                lock.bottom < mill.top && lock.width < mill.width && lock.height < mill.height &&
+                reverse.width >= 44 && reverse.height >= 44 && reverse.left < lock.left &&
+                reverse.right > lock.right && box('.buffer .sack').width === box('.upper .sack').width &&
+                box('.buffer .n-head').height === box('.upper .n-head').height &&
+                (side === 'west' ? reverse.right < date.left : date.right < reverse.left);
+        }""", side)
+
+    def check_buttons(low, locked):
+        expect(page.locator('.gates button:disabled')).to_have_count(3 if locked else 0)
+        assert page.locator('.gates button').evaluate_all("""(buttons, low) => {
+            const [pressed, raised, flat] = [0,1,2].map(i => buttons[(low+i)%3]);
+            const y = b => b.getBoundingClientRect().top;
+            return pressed.getAttribute('aria-pressed') === 'true' &&
+                y(pressed) > y(flat) && y(flat) > y(raised) &&
+                buttons.every(b => b.getBoundingClientRect().height >= 44 &&
+                    parseFloat(getComputedStyle(b, '::after').height) < b.getBoundingClientRect().height) &&
+                buttons.every(b => getComputedStyle(b).filter.includes('grayscale') === b.disabled);
+        }""", low)
+
+    expect(page.locator('.dam > b, .gates small')).to_have_count(0)
+    check_lock('west')
+    check_buttons(0, False)
+    for i in (2, 1):
+        choose(page, 's'+str(i))
+        check_buttons(i, False)
+    page.click('.buffer .pool')
+    check_lock('east')
+    check_buttons(0, False)
+    page.click('.buffer .sack')
+    check_lock('west')
+    expect(page.locator('#orderText')).to_contain_text('Hold')
+    choose(page, 's1')
+    page.click('#sign')
+    expect(page.locator('#skip')).to_be_visible()
+    check_buttons(1, True)
+    page.keyboard.press('Escape')
+    expect(page.locator('#skip')).to_be_hidden()
+    check_buttons(1, True)
+    page.click('.reverse')
+    check_lock('east')
+    expect(page.locator('.loom.east .n-head')).to_have_text('0')
+    expect(page.locator('#orderText')).to_contain_text('spill 6 head + 1 sack')
+    page.click('#holdOrder')
+    check_lock('west')
+    page.click('.reverse')
+    watch_motion(page)
+    page.click('#sign')
+    expect(page.locator('#skip')).to_be_hidden(timeout=8000)
+    assert not page.evaluate('motionErrors'), page.evaluate('motionErrors')
+    check_lock('east')
+    check_buttons(1, True)
+    page.emulate_media(reduced_motion='reduce')
+    page.click('#sign')
+    check_buttons(1, False)
+    for _ in range(3):
+        page.click('#undo')
+    check_lock('west')
+    check_buttons(0, False)
+    page.emulate_media(reduced_motion='no-preference')
+
+
 def check(browser, url):
     errors = []
     games = {}
@@ -130,12 +228,12 @@ def check(browser, url):
             'streams': [[87, 383, 679]] * 3
         }[name]
         # The glass starts 45% down the new painted buildings.
-        rows = [444, 808, 1172] if name == 'streams' else [419.5, 787.5, 1155.5]
+        rows = [329, 797, 1172] if name == 'streams' else [419.5, 787.5, 1155.5]
         wheel = 'wheel-three' if name == 'streams' else 'wheel'
         expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
         expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.webp")')
         expect(page.locator('.lamps i')).to_have_count(4 * len(columns[-1]))
-        expect(page.locator('.goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
+        expect(page.locator('.stage .goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
         for width, height in ((320, 667), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
@@ -153,14 +251,16 @@ def check(browser, url):
                 const art = rect('#valley'), wheel = rect('.wheel');
                 const x = n => art.left + n * art.width / 887;
                 const y = n => art.top + n * art.height / 1774;
-                const openings = [...document.querySelectorAll('.pool,.well')];
+                const openings = [...document.querySelectorAll('.stage .pool,.stage .well')];
                 return wheel.width >= 44 && wheel.height >= 44 &&
                     Math.abs(wheel.left + wheel.width / 2 - x(443.5)) < 1 &&
                     Math.abs(wheel.top + wheel.height / 2 - y(1506)) < 1 &&
                     rect('#signText').bottom <= rect('#filed').top &&
                     rect('#filed').bottom <= innerHeight &&
                     rect('#demand-calendar').top >= rect('.play').bottom &&
-                    (!document.querySelector('.buffer,.bridge') || rect('.buffer,.bridge').bottom <= rect('.weaving .tag').top) &&
+                    (!document.querySelector('.bridge') || rect('.bridge').bottom <= rect('.weaving .tag').top) &&
+                    (!document.querySelector('.buffer') || (rect('.reverse').right < rect('.weaving .tag').left &&
+                        rect('.reverse').top > rect('.mill').bottom && rect('.reverse').bottom < rect('.loom').top)) &&
                     rect('.bins,.gates').bottom <= rect('.upper .tag').top &&
                     [...document.querySelectorAll('.n-used:not([data-none])')].every(node => {
                         const cost = node.getBoundingClientRect();
@@ -191,6 +291,8 @@ def check(browser, url):
         expect(page.locator('#cover')).to_be_in_viewport()
         if name == 'confluence':
             check_mill(page)
+        if name == 'streams':
+            check_gate(page)
         plan = page.evaluate("""async name => {
             const {scenario} = await import('./tools/balance/game.mjs');
             const {verifiedPlan} = await import('./tools/balance/verify.mjs');
@@ -204,29 +306,7 @@ def check(browser, url):
             expect(page.locator('#day')).to_contain_text(f'Day {turn+1} /')
             choose(page, plan[turn])
             if turn == 0:
-                # Watch a whole release, including the turns into and out of the lock.
-                page.evaluate("""() => {
-                    window.motionErrors = [];
-                    const bounds = node => node.getBoundingClientRect();
-                    const glass = [...document.querySelectorAll('.pool,.well')].map(bounds);
-                    const mill = JSON.stringify(window.millFrame?.());
-                    function checkFrame() {
-                        if (JSON.stringify(window.millFrame?.()) !== mill)
-                            motionErrors.push('Mill panel moved, faded or changed background');
-                        for (const item of document.querySelectorAll('.flying .parcel, .flying .n-head')) {
-                            if (getComputedStyle(item.parentElement).opacity === '0') continue;
-                            if (getComputedStyle(item).backgroundColor !== 'rgba(0, 0, 0, 0)')
-                                motionErrors.push('Box behind moving count');
-                            if (!item.matches('.parcel')) continue;
-                            const b = bounds(item);
-                            if (glass.some(g => b.left < g.right && b.right > g.left &&
-                                               b.top < g.bottom && b.bottom > g.top))
-                                motionErrors.push('Dry goods crossed glass');
-                        }
-                        if (document.querySelector('.playing')) requestAnimationFrame(checkFrame);
-                    }
-                    document.querySelector('#sign').addEventListener('click', checkFrame, {once:true});
-                }""")
+                watch_motion(page)
             page.click('#signText' if turn % 2 else '.wheel')
             expect(page.locator('#skip')).to_be_visible()
             assert page.locator('.mount span').evaluate('n => n.getAnimations().length === 1')

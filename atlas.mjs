@@ -11,7 +11,7 @@ export const [goal,funds]=map.targets[level];
 const copy={
   falls:['Cross the falls','Send bales across the bridge. Each loom needs the other bank’s bales and its own water.'],
   confluence:['Pair the bales','Match wool with flax at the dye works. Keep the mill running and leave enough water for the hamlet.'],
-  streams:['Time the lock','Grain travels clockwise. East sacks spend an extra day in the lock on the way to the West mill.']
+  streams:['Time the lock','The small tank and grain bin hold a day’s supply for the mill below. The arrows reverse the grain routes and spill the stored load.']
 };
 const instructions={
   confluence:[
@@ -21,10 +21,11 @@ const instructions={
     'On a five-carrier day, try two West to run the mill or three West to supply the hamlet. Save surplus water in a tank on peak days.'
   ],
   streams:[
-    'Choose one of three gates. Six carriers split evenly. On five, the selected bank gets one fewer. On seven, the next bank clockwise gets one extra. The gate stays set until you change it.',
-    'Each carrier brings three head. Each granary sends up to two sacks clockwise, one per carrier. West feeds Middle, Middle feeds East and East feeds West through the lock.',
-    'A mill grinds one sack per local carrier. Each flour costs one head to grind and one more to bake into bread. The West lock holds its sacks and mill water for an extra day. A release arrives two days later at Middle and East, three days later at West.',
-    'H means head and B means bread. Rotate the short releases so one town does not go dry. Watch the fourth forecast day for West. Only West receives a final delivery on day 27.'
+    'Press a gate to give it one fewer carrier on five. The next gate clockwise rises and gets one extra on seven. Six split evenly. Sign a change to fix the gate for this release and the next two.',
+    'Each carrier brings three head. Each granary sends one sack per carrier, up to two. West feeds Middle, Middle feeds East and East feeds West through the lock.',
+    'Tap the small tank or grain bin to reverse the grain routes. Tap again to cancel. Signing spills the water and sacks in the lock. The new mill misses one load while the lock refills. You can reverse even when the gates are grey.',
+    'A mill grinds one sack per local carrier. Each flour costs one head to grind and one more to bake into bread. The mill beneath the lock delivers three days after release. The other mills take two days.',
+    'H means head and B means bread. Watch the fourth forecast day for the town served by the lock. Only that town has a delivery on day 27.'
   ]
 };
 export const mapHints=map.id==='falls'?[]:[

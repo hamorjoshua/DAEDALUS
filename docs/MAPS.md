@@ -12,9 +12,13 @@ All three maps are playable from the title screen and the Campaign menu. Each us
 
 After the sheds, both banks' remaining head meets at the dye works and divides. The hamlet receives one head for each West carrier after the first and needs two. The rest of the pool reaches the market, which needs five head and one cloth. For example, a 3/3 split with two bales per bank passes on 4 + 4 = 8 head: two go to the hamlet and six to the market. Its cloth need rises to two on its demand day after six services. The mill race is not all of that water. It counts East head plus at most one spare West head (West head after the hamlet's share), less two head that bypass the wheel for washing. The race only decides whether the mill runs and takes no water away from the towns. The mill needs three head in the race to run. A stalled mill pairs nothing, so its bales stay in the yard. A five-carrier release puts the player to a choice between two West to run the mill and three West to serve the hamlet.
 
-**The Three Streams** uses a three-position gate. Six carriers give two to each bank. With five, the selected bank loses one. With seven, the next bank clockwise gains one. Each carrier brings three head to cover grinding and baking. Each granary sends one sack per carrier up to two. West feeds Middle, Middle feeds East and East feeds West. Each mill can grind one sack per local carrier. Each flour costs one head to grind and a second to bake.
+**The Three Streams** uses a three-position gate. Six carriers give two to each bank. With five, the selected bank loses one. With seven, the next bank clockwise gains one, whichever way the grain travels. A signed gate change holds for three releases including the one you sign. Selecting the current gate counts as Hold and leaves the gate available.
 
-Middle and East take delivery two days after release. The East sacks and corresponding West mill water wait one day in the lock, so West takes delivery three days after release. Only West has a delivery on day 27. Town schedules show head (H) and bread (B). Demand starts at two head and one bread and rises on each town’s four-day clock.
+Each carrier brings three head. Each granary sends one sack per carrier up to two. Each mill can grind one sack per local carrier. Each flour costs one head to grind and a second to bake. Initially West feeds Middle, Middle feeds East and East feeds West through the lock. Reversing sends West grain through the lock to East, East grain to Middle and Middle grain to West.
+
+The lock stores the receiving mill’s water and the opposite granary’s sacks for one extra day. Tap either container to preview a reversal. Signing it uses the day’s order, spills everything stored and leaves the new receiving mill without a load while the lock refills. You can reverse on consecutive days, even during a gate commitment.
+
+The lock route delivers three days after release. The other two take two days. Only the town served by the lock receives a final delivery on day 27. Town schedules show head (H) and bread (B). Demand starts at two head and one bread and rises on each town’s four-day clock.
 
 ## Targets and verification
 
@@ -28,7 +32,7 @@ Each entry gives minimum services per town and final funds. The larger bread sur
 
 The [map definitions](../tools/balance/maps.mjs) describe the banks, stages, crossings, lock, water and town demand. The shared [engine](../tools/balance/game.mjs) handles production and delivery. The [verifier](../tools/balance/verify.mjs) tries gate rotations, then beam search, and replays each winning candidate through the ordinary rules.
 
-Both new maps passed all 1,281,280 Standard seeds each under their original rules. In the 480-seed sample from `npm run balance:maps`, a width-eight beam found 101 Distinction wins on The Three Streams, and holding its gate fixed found no Standard wins.
+Both new maps passed all 1,281,280 Standard seeds each under their original rules. With the three-release gate and reversible lock, the verifier won all 480 sampled Standard seeds on The Three Streams in `npm run balance:maps`. A width-eight beam found 140 Distinction wins and no Standard wins with the gate held fixed. The full catalog has yet to be checked under these rules.
 
 The Confluence yard rule changed on December 19, 2026. A stalled mill now pairs nothing and the bales wait, up to three of each. Before, bolts were held for a day and then spoiled. The 480-seed sample still wins every Standard seed. Distinction wins rose from 13 to 16, and wins with the split held fixed rose from 136 to 192 of 480. With a two-bale yard the fixed count stays at 192 and Distinction falls to 8, so the increase comes from removing spoilage, not from the yard size. The full all-seed Standard check (`npm run balance:maps -- --all`) has not been rerun under the new rule. These are search results. A search miss does not prove that no route exists.
 

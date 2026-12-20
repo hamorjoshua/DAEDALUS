@@ -26,8 +26,6 @@
 }
 [data-map=streams] :is(#valley,.actions) { --rail:0px }
 #valley { background:var(--painting) center/100% 100% no-repeat }
-/* Leave the windmills visible between the gate and the first caption. */
-[data-map=streams] #valley { background-color:#112548; background-position:center bottom; background-size:100% 94% }
 #valley:before {
   content:''; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(transparent 76%,#1930231a 81%,#132921a1 96%,#102d2e);
@@ -35,13 +33,12 @@
 }
 .stage { --caption:32 }
 .upper { --top:307; --row:0 }
-/* The gates, the three rows and the wheel are spaced with equal gaps. Each row
-   block runs from its caption to the foot of its buildings,
-   or on the towns to the foot of the tally below them. */
 .weaving { --top:675; --row:1 }
 .delivery { --top:1043; --row:2 }
-[data-map=streams] .upper { --top:337 }
-[data-map=streams] .weaving { --top:701 }
+/* Leave an extra gap between the granaries and mills for the lock. */
+[data-map=streams] .upper { --top:222 }
+[data-map=streams] #valley { --lock-row:575 }
+[data-map=streams] .weaving { --top:690; --caption:calc(var(--top) - var(--lock-row)) }
 [data-map=streams] .delivery { --top:1065 }
 .stage .banks>* {
   --w:404; --cx:202; --h:250;
@@ -130,7 +127,6 @@
   font-size:clamp(11px,min(3.4cqw,1.8cqh),16px);
 }
 .n-used[data-none] { visibility:hidden }
-.lock-head { font-size:inherit }
 .goods { display:flex; align-items:center; justify-content:center; left:var(--bay) }
 .parcel { display:inline-flex; align-items:center; justify-content:center; gap:3px; position:relative; white-space:nowrap }
 .parcel[data-empty] b { opacity:.36; filter:saturate(.45) }
@@ -156,13 +152,13 @@
 .fibre { width:1.3em; height:1.3em; vertical-align:-.3em }
 
 /* The date ribbons hang between the banks. */
-.stage>.tag,.landing,.buffer,.cistern>b,.bin,[data-map=streams] .dam {
+.stage>.tag,.landing,.cistern>b,.bin {
   background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim);
   color:#fff5d6; border-radius:5px; text-shadow:0 1px 2px #140701cc;
   font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
 .stage>.tag,.landing {
-  /* Every day caption sits the same distance above its row's roofs. */
+  /* The Mills caption sits higher to share the lock row. */
   position:absolute; left:50%; top:calc((var(--top) - var(--caption)) * var(--y)); translate:-50% -50%;
   padding:.26em 1.45em; white-space:nowrap; z-index:2;
   color:#392c1b; background:url(pieces/paper-grain.svg),linear-gradient(105deg,#ecbb64,#ffefc0 20%,#fff5d2 80%,#ebb365);
@@ -229,35 +225,57 @@
   border-radius:12px 12px 6px 6px;
 }
 .bin b { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1; padding-bottom:3px }
-.bin>div,.gates { display:flex; gap:2px }
-.bin button,.gates button {
+.bin>div { display:flex; gap:2px }
+.bin button {
   flex:1; border:1px solid #593311; background:linear-gradient(#fff4d6,#f6d8a0);
   color:#54321d; font-weight:bold; padding:0; box-shadow:inset 0 1px #fffc,inset 0 -3px #81412244;
+  min-height:32px; line-height:1.1; font-size:1.15em;
 }
-/* The feed and gate buttons are wide, so they can be shorter than the usual 44px target. */
-.bin button,.gates button { min-height:32px; line-height:1.1 }
-.bin button { font-size:1.15em }
-.bin button[aria-pressed=true],.gates button[aria-pressed=true] {
+.bin button[aria-pressed=true] {
   border-color:#ffe4a4; color:white; background:linear-gradient(#c94621,#922a16);
   box-shadow:inset 0 0 0 2px #832812,inset 0 2px 5px #3007;
 }
 .bin:last-child button[aria-pressed=true] { background:linear-gradient(#248a8c,#065960); box-shadow:inset 0 0 0 2px #0a4343 }
-[data-map=streams] .dam { width:88%; left:6%; bottom:88.1%; height:auto; padding:4px 6px; border-radius:9px }
-.gates { flex-wrap:wrap; margin-top:3px; gap:3px }
-.gates strong { padding-left:.3em; font-size:1.25em }
-.gates small { width:100%; font:600 clamp(12px,3.4cqw,15px) var(--text) }
+
+/* The painted keys sit inside larger touch targets. The depressed gate
+   loses a carrier on five and the raised one gains a carrier on seven. */
+[data-map=streams] .dam {
+  top:3px; bottom:auto; width:100%; height:auto; padding:0; background:none; border:0;
+}
+.gates { display:flex }
+.gates button {
+  flex:1; position:relative; isolation:isolate; padding:0; border:0; background:none;
+  display:flex; justify-content:center; align-items:center; gap:.32em;
+  height:clamp(44px,5.8cqh,54px); color:#fff5dd; text-shadow:0 1px 2px #200c09;
+  font:700 clamp(13px,3.6cqw,18px)/1 var(--display);
+}
+.gates button:after {
+  content:''; position:absolute; z-index:-1; width:96%; aspect-ratio:80/19;
+  background:url(pieces/gates.webp) center var(--face,50%) / 100% 300% no-repeat;
+  filter:drop-shadow(0 2px 1px #080b20);
+}
+.gates strong { font-size:1.16em }
+.gates button[aria-pressed=true] { --face:0%; translate:0 3px }
+.gates button.raised {
+  --face:100%; translate:0 -3px; color:#492406; text-shadow:0 1px 1px #fff3c4;
+}
+.gates button.raised:after { filter:drop-shadow(0 3px 0 #79421c) drop-shadow(0 2px 1px #080b20) }
+.gates button:is(.raised,[aria-pressed=true]):before {
+  content:''; width:.36em; height:.36em; rotate:45deg; margin:-.16em .08em 0 0;
+  border:solid #ffdf98; border-width:0 2px 2px 0;
+}
+.gates button.raised:before { rotate:225deg; margin-top:.18em; border-color:currentColor }
+.gates button:enabled:hover { outline:none }
+.gates button:disabled { cursor:default; filter:grayscale(1) brightness(.89); opacity:1 }
 @container (height<710px) {
   .bin b { font-size:12px }
   .dam { font-size:13px }
-  [data-map=streams] .dam { padding:2px 4px }
-  .gates { gap:1px; margin-top:1px }
-  .gates small { line-height:1.1 }
   .cistern>b { padding-block:2px; font-size:12px }
   [data-map=confluence] .cistern>b { padding-inline:5px; gap:4px }
 }
 
-/* The crossing and lock are physical stops. Only the overlays draw arrows. */
-.bridge,.routes { position:absolute; inset:31.4% 0 auto; height:2.45% }
+/* The bridge holds the bales in transit. */
+.bridge { position:absolute; inset:31.4% 0 auto; height:2.45% }
 .bridge:before {
   content:''; position:absolute; inset:0 19% 0;
   background:url(pieces/bridge.webp) center / 100% 100% no-repeat;
@@ -265,17 +283,29 @@
 }
 .bridge .load { position:absolute; top:50%; display:flex; translate:-50% -50%; font-size:clamp(10px,1.9cqh,15px); filter:drop-shadow(0 2px 1px #211309) }
 .bridge .load .bundle+.bundle { margin-left:-6px }
-.routes { display:grid }
-.buffer {
-  position:absolute; justify-self:center; align-self:center;
-  display:inline-flex; align-items:center; gap:4px;
-  font-size:clamp(11px,min(3.2cqw,1.9cqh),15px); padding:1px 5px;
-  border-radius:3px; box-shadow:var(--trim),-5px 0 #9d582e,5px 0 #9d582e;
+
+/* The paired containers sit on the same line as the mills' day ribbon. */
+.routes {
+  position:absolute; left:calc(148 * var(--x)); top:calc(var(--lock-row) * var(--y)); translate:-50% -50%;
+  width:32%; aspect-ratio:128/56; border:0; border-radius:42%; padding:0; background:transparent;
+  color:#ffe295; filter:drop-shadow(0 2px 2px #261403ad);
 }
-.buffer .sack { width:1.24em; height:1.24em }
+.routes.east { left:calc(739 * var(--x)) }
+.routes:enabled:hover { outline:none; filter:brightness(1.12) drop-shadow(0 0 3px #ffdf8c) }
+.routes svg {
+  position:absolute; inset:0; width:100%; height:100%;
+  filter:drop-shadow(0 1px 1px #351904) drop-shadow(0 0 1px #562603);
+}
+.routes[aria-pressed=true] { color:#fff7c9; filter:drop-shadow(0 0 3px #ffbf50) }
+.buffer {
+  position:absolute; width:78%; aspect-ratio:640/278; left:50%; top:50%; translate:-50% -50%;
+  background:url(pieces/lock.webp) center / contain no-repeat;
+  --glass:25%; --bay:74.8%; --span:44%; --sill:21%; --depth:64%;
+}
+.buffer .vessel>.n-head { top:50% }
+.buffer .goods { top:25% }
 @container (height<710px) {
   .stage>.tag,.landing { padding-block:.15em }
-  .buffer { font-size:11px; box-shadow:0 1px 1px #29100e }
 }
 /* The mill race reads full at the head the wheel needs. The bales waiting
    for the mill sit on its roof, one count per fibre. */
@@ -291,7 +321,6 @@
 .yard i { width:1.3em; height:1.3em }
 .yard .none i { opacity:.35 }
 .yard .lost { color:#ffad94; padding-left:2px }
-[data-map=streams] .routes { inset:32.4% 1% auto; height:3.1% }
 
 /* A separate fixed casting and spinning handwheel. */
 .actions { pointer-events:none; --size:clamp(50px,min(22cqw,10.6cqh),108px) }
@@ -373,6 +402,8 @@
 /* Optional flow overlays. A light wash keeps the arrows readable over the
    painting. The overlay hides while a release plays. */
 .flows { position:absolute; inset:0; z-index:150; pointer-events:none; background:#06162a80 }
+/* Keep the shared date legible as the grain routes cross behind it. */
+[data-map=streams] #draft:not(.playing) #valley:has(.flows) .weaving>.tag { z-index:151; filter:brightness(.85) }
 .flows svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
 .flows svg>path { fill:none; stroke-width:2.5; stroke-linecap:round; filter:drop-shadow(0 1px 1px #041620) }
 .flows-water { --flow:#86ecff }

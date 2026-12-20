@@ -4,7 +4,7 @@ Choose a valley on the [illustrated cover](docs/title-screen.jpg). The winged wa
 
 ## Follow a release
 
-Read the board from top to bottom. The upper row previews the order you are preparing. The middle row shows processing and the lower cisterns show today’s delivery. The date ribbons track each release. On The Three Streams the West route takes an extra day through the lock.
+Read the board from top to bottom. The upper row previews the order you are preparing. The middle row shows processing and the lower cisterns show today’s delivery. The date ribbons track each release.
 
 - **Water** stays in the glass. The droplet shows arriving head. Subtract the red cost centered on the lower rim beneath the count to see how much water continues downstream.
 - **Goods** sit in the neighboring dry shed. The painted icon identifies the item and the number shows stock. A dim icon with zero marks an empty bay. Select **Goods flow** below the board to see routes and quantities. **Water flow** traces the water instead.
@@ -16,8 +16,14 @@ Tap the red handwheel or **Sign release** to file one order. The wheel turns on 
 
 On seed zero, leave the split at three west. Choose two raw fibre on the left and one on the right. The counts above the selectors show raw stock out of four. Today’s delivery stays unchanged and the ledger forecasts service for both towns on day three. Sign, undo and compare with moving the split instead. Buying storage for three funds uses the day’s order.
 
+## Try The Three Streams
+
+Select the bank that will get one fewer carrier on a five-carrier day. Its button sinks and the next one clockwise rises to show who gets the extra carrier on seven. You can change your mind until you sign. Signing a gate change greys out the buttons for the next two releases.
+
+The lock is the small water tank and grain bin beside the Mills date. The mill directly below it takes an extra day. Tap either container to preview a reversal and see how much would spill. Tap again to cancel. Reversing uses one order and remains available while the gates are grey.
+
 ## Controls and access
 
-Tap or drag the split handle, or focus it and use the arrow keys. Buttons accept Enter or Space. Most have a minimum 44 × 44 CSS pixel target. The wide feed and gate buttons have a 32 px minimum height. Resource names remain available in accessible labels. On The Two Falls, select an underlined word to open its glossary note.
+Tap or drag the split handle, or focus it and use the arrow keys. Buttons accept Enter or Space. Most have a minimum 44 × 44 CSS pixel target. The gate buttons keep a 44 px tap area around the slimmer painted keys. Wide feed buttons have a 32 px minimum height. Resource names remain available in accessible labels. On The Two Falls, select an underlined word to open its glossary note.
 
 Choose Normal, Half speed or Instant on the cover. Tap anywhere or press Escape to skip a release. Reduced motion bypasses playback. The [board spec](docs/BOARD_DESIGN.md) covers artwork and motion. [Map rules](docs/MAPS.md) explain production and timing.

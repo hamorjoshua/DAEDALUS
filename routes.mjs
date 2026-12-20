@@ -1,12 +1,16 @@
 import {map} from './atlas.mjs';
-import {allocation} from './tools/balance/maps.mjs';
+import {allocation,routesFor} from './tools/balance/maps.mjs';
 
-export function gateButtons(total,split){
+export function gateButtons(total,split,wait){
   const counts=allocation(map,total,split);
-  return `<div class="gates" role="group" aria-label="Three-way gate">${map.banks.map((name,i)=>
-    `<button data-key="gate${i}" data-order="s${i}" aria-pressed="${split===i}">
-      ${name} <strong>${counts[i]}</strong></button>`).join('')}
-    <small>5 · one less here &nbsp; 7 · one more clockwise</small></div>`;
+  const status=wait?`Locked for ${wait} more release${wait===1?'':'s'}`:'Choose a gate';
+  return `<div class="gates" role="group" aria-label="${total} carriers. ${status}">${map.banks.map((name,i)=>{
+    const low=i===split,high=i===(split+1)%map.banks.length;
+    const effect=low?'one fewer with five':high?'one extra with seven':'always two';
+    const label=`${name} ${counts[i]}, ${effect}. ${status}`;
+    return `<button data-key="gate${i}" data-order="s${i}" aria-pressed="${low}" class="${high?'raised':''}"
+      title="${label}" aria-label="${label}" ${wait?'disabled':''}>${name} <strong>${counts[i]}</strong></button>`;
+  }).join('')}</div>`;
 }
 
 const icons={bale:'bundle',bolt:'dyed',sack:'sack',cloth:'cloth',flour:'flour',bread:'bread'};
@@ -17,7 +21,6 @@ export const hamletNeed=map.yard?map.towns[0].head:0;
 // On the Three Streams each loaf costs one more head as it is baked in town.
 export const bakeOf=town=>map.id==='streams'?town.goods:0;
 export const tenths=(n,need)=>need?Math.min(10,n*10/need):n;
-const reserve=state=>state.lock.sacks;
 
 // Bales take their bank's fibre: cream wool from the West, golden flax from the East.
 export const fibre=i=>map.fibres?' '+map.fibres[i].toLowerCase():'';
@@ -26,15 +29,27 @@ export function parcel(unit,n,kind=''){
     <b class="${icons[unit]}${kind}"></b><span class="n-count">${n}</span></span>`;
 }
 
-export function routeView(state,next){
-  // At the confluence the bales go straight into the dye works yard in the row below.
-  if(map.yard)return '';
-  // The lock holds West's mill water with the East sacks for one extra day.
-  // The flow overlay shows the routes, so the row keeps only the lock.
-  const note=`<span class="lock">Lock +1 day ·</span><span class="n-head lock-head">${next.lock.head}</span>`+
-    `<i class="sack"></i><span class="reserve">${reserve(next)}</span> → West`;
-  const label=`Lock to West, one extra day, ${next.lock.sacks} sacks and ${next.lock.head} head`;
-  return `<div class="routes"><span class="buffer" role="img" aria-label="${label}" title="${label}">${note}</span></div>`;
+// The entire storage pair is the reverse control. The arrows pass behind it.
+export function lockView(state,next){
+  const {to,head,sacks}=next.lock, reversing=state.ccw!==next.ccw;
+  const bank=map.banks[to],side=bank.toLowerCase();
+  const label=`Lock feeding ${bank} mill, ${head} head and ${plural(sacks,'sack')}, one day delay`;
+  const action=reversing?'Cancel lock reversal':
+    `Reverse lock to ${map.banks[to===0?2:0]}. Spill ${state.lock.head} head and ${plural(state.lock.sacks,'sack')}`;
+  return `<button class="routes reverse ${side}" data-order="${reversing?'-':'r'}" data-key="reverse"
+    aria-pressed="${reversing}" aria-label="${action}. ${label}" title="${action}">
+    <svg viewBox="0 0 128 56" fill="currentColor" aria-hidden="true">
+      <path id="returnArc" d="M29 47C5 47 -6 23 10 10L6 7L18 4L15 16L12 12C-2 25 8 44 29 44Z"/>
+      <use href="#returnArc" transform="rotate(180 64 28)"/>
+    </svg>
+    <span class="buffer">
+      <span class="vessel">
+        <span class="n-head">${head}</span>
+        <span class="pool"><span class="stream" style="height:${head*10}%"></span></span>
+      </span>
+      <span class="goods" aria-label="${plural(sacks,'sack')}">${parcel('sack',sacks)}</span>
+    </span>
+  </button>`;
 }
 
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
@@ -84,10 +99,12 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   const all=selector=>[...document.querySelectorAll('#valley '+selector)];
   const mills=all('.mill'),looms=all('.loom'),towns=all('.cistern');
   const race=all('.race')[0],yard=all('.yard')[0],buffer=all('.buffer')[0],fresh=ahead?.state;
-  const lockWater=all('.buffer .lock-head')[0],lockGoods=all('.buffer .sack')[0];
+  const routes=routesFor(map,after);
   const head=node=>node.querySelector('.n-head');
   const goods=node=>node.querySelector('.parcel');
   const pool=node=>node.querySelector('.stream');
+
+  const lockWater=buffer&&head(buffer),lockGoods=buffer&&goods(buffer);
 
   // Travel in the open space between rows. Leave each bay vertically before
   // crossing the river, and finish crossing before descending into the next bay.
@@ -111,7 +128,9 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
     const via=[],pad=sample.getBoundingClientRect().height/2+2;
     if(from.closest('.mill'))via.push([a.left+a.width/2,top+pad]);
-    if(from===yard)via.push([lane,a.top+a.height/2]);
+    // Pass above the lock when crossing into it or leaving the granary over it.
+    if(to===lockGoods||buffer&&from===goods(mills[after.lock.to]))via.push([b.left+b.width/2,top+pad]);
+    else if(from===yard)via.push([lane,a.top+a.height/2]);
     else if(to.closest('.loom'))via.push([b.left+b.width/2,bottom-pad]);
     fly(from,to,token,start,duration,via);
   }
@@ -166,8 +185,8 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
   }
 
   // Upper goods join at the shared works, cross banks, or enter the lock.
-  // The previous lock contents leave for West before the new sacks arrive.
-  for(const {from,to,delay} of map.routes){
+  // The stored load leaves for the receiving mill before the next sacks arrive.
+  for(const {from,to,delay} of routes){
     const upper=after.upper[from];
     // At the confluence each bank's bales fly into their own fibre's slot on the mill roof.
     const target=yard?yard.children[from]:delay?lockGoods:goods(looms[to]);
@@ -218,19 +237,12 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
     },.35,320);
     carry(yard,goods(market),'cloth',fresh.middle[1].cloth,3000,450);
   }
-  if(buffer&&fresh){
-    // Keep the route signs and their arrows mounted. Only the quantities change.
-    const update=(node,value)=>{
-      if(node.textContent!==String(value))change([node],3500,()=>node.textContent=value);
-    };
-    const count=buffer.querySelector('.reserve');
-    if(lockWater){
-      // The two halves of the lock sign are separate landing points. Clear
-      // its lettering during transit so it never doubles the moving count.
-      for(const node of buffer.children)animate(node,[{opacity:1},{opacity:0,offset:.1},
-        {opacity:0,offset:.9},{opacity:1}],1750,1900,'none');
-      at(3450,()=>count.textContent=reserve(fresh));
-    }else update(count,reserve(fresh));
+  if(buffer){
+    fill(pool(buffer),after.lock.head,0,2100,650);
+    if(fresh){
+      fill(pool(buffer),0,fresh.lock.head,3450,450);
+      at(3450,()=>show(lockGoods,fresh.lock.sacks));
+    }
   }
 
   for(const [i,mill] of mills.entries()){
@@ -241,7 +253,7 @@ export function advanceRoutes({after,ahead,tomorrow,fly,animate,at,change,fade,f
       fade(head(mill),2100);
       continue;
     }
-    const packet=fresh.middle[i],delayed=map.routes.some(r=>r.to===i&&r.delay);
+    const packet=fresh.middle[i],delayed=routes.some(r=>r.to===i&&r.delay);
     const cost=packet.flour??(map.yard?0:packet.cloth);
     const incoming=packet.head+cost;
     if(delayed)water(head(mill),lockWater,upper.head,2340,1110);

@@ -1,3 +1,4 @@
+import {routesFor} from './tools/balance/maps.mjs';
 import {map} from './atlas.mjs';
 import {fibre} from './routes.mjs';
 
@@ -39,14 +40,13 @@ function flows(s,draft){
       goods(bay('upper',i),bay('weaving',1-i),p.bales,'bale');
     });
   }else if(fresh){
-    // The Three Streams: water stays on its bank, except West mill water waits
-    // in the lock with the East sacks. Sacks pass one step clockwise.
-    for(const {from,to,delay} of map.routes){
+    // The lock holds the receiving bank's water with the opposite bank's sacks.
+    for(const {from,to,delay} of routesFor(map,next)){
       if(delay){
-        water(glass('upper',to),'.buffer .lock-head',upper[to].head);
-        water('.buffer .lock-head',glass('weaving',to),next.lock.head);
-        goods(bay('upper',from),'.buffer .sack',upper[from].sacks,'sack');
-        goods('.buffer .sack',bay('weaving',to),next.lock.sacks,'sack');
+        water(glass('upper',to),'.buffer .pool',upper[to].head);
+        water('.buffer .pool',glass('weaving',to),next.lock.head);
+        goods(bay('upper',from),'.buffer .goods',upper[from].sacks,'sack');
+        goods('.buffer .goods',bay('weaving',to),next.lock.sacks,'sack');
       }else{
         water(glass('upper',to),glass('weaving',to),upper[to].head);
         goods(bay('upper',from),bay('weaving',to),upper[from].sacks,'sack');
@@ -94,7 +94,14 @@ function draw(){
     const down=b.top>a.bottom-4;
     const start=down?[a.x,a.bottom]:[b.x<a.x?a.left:a.right,a.y];
     const end=down?[b.x,b.top]:[b.x<a.x?b.right:b.left,b.y];
+    // Curve sack routes around the lock.
+    const toMiddle=unit==='sack'&&from[0]==='.upper .mill'&&to[1]===1;
     const bend=[(start[0]+end[0])/2,(start[1]+end[1])/2-(down?0:18)];
+    if(to==='.buffer .goods')bend[0]=end[0];
+    if(toMiddle){
+      bend[0]=end[0]+(end[0]-start[0])*.45;
+      bend[1]=start[1];
+    }
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',`M${start} Q${bend} ${end}`);
     path.setAttribute('marker-end','url(#flowTip)');
@@ -105,7 +112,11 @@ function draw(){
     label.innerHTML=kind==='water'?`<span class="n-head">${n}</span>`:`<i class="${icons[icon]}${variant?' '+variant:''}"></i>${n}`;
     // Label most routes near departure. The lock occupies that space on
     // the way to the three mills, so label those arrows nearer the mills.
-    const u=map.id==='streams' && to[0]==='.weaving .loom' ? .74 : .3;
+    let u=.3;
+    if(map.id==='streams'){
+      u=toMiddle ? .91 : to[0]==='.weaving .loom' ? .82 : .22;
+      if(to==='.buffer .goods')u=.45;
+    }
     const at=k=>(1-u)**2*start[k]+2*(1-u)*u*bend[k]+u*u*end[k];
     label.style.left=at(0)+'px';
     label.style.top=at(1)+'px';

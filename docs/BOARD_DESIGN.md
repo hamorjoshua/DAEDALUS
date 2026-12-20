@@ -30,10 +30,11 @@ At the Confluence, both banks' water meets at the dye works and divides between 
 - **Waiting bales.** A small strip on the Mill's roof, in place of a label, counts the bales waiting to be paired: a cream wool bale for West and a golden flax bale for East, each with its count. It has no "Yard" label. When the yard overflows, the lost bales show as a red loss, like the costs on the upper glass. Bales fly into the strip from the sheds above. Cloth leaves it for the Market bay down the open lane beside the Mill glass.
 - No route row runs between the sheds and the dye works, and there is no separate mill panel. Avoid slash readings such as "0 / 0" or "5/3". Where a glass has a fixed need, show it full at that need. Show stock as icons in slots.
 
-### The Three Streams lock and bakeries
+### The Three Streams gates, lock and bakeries
 
-- No cargo signs run between the granaries and the mills. They showed sacks the mill row had already ground, and the flow overlay now shows the routes. Only the lock sign remains, because it holds stock for a day.
-- The lock sign shows the West mill water and the East sacks it holds. West's granary water flies into that count, and the lock's previous water and sacks fly out of it to the West mill.
+- Use three slim [painted keys](../pieces/gates.webp) aligned with the banks. The chosen key sits low and loses one carrier on five. The next key clockwise sits high and gains one on seven. Keep the keys in colour while the player previews a change. Grey them out on signing and retain the height difference for the next two releases.
+- Show the lock as a [brass tank and open grain bin](../pieces/lock.webp) on the same line as the Mills date, centred above the mill it feeds. Use full-size water and sack icons. The two curved arrows disappear behind the containers. Both containers form one button that previews or cancels a reversal.
+- The lock starts above West and moves above East when reversed. Its water comes from the granary directly above it and its sacks come from the far bank. Show the spill in the order summary before signing. Keep the lock usable when the gates are grey.
 - Each mill passes on its whole remaining head to its town. The town glass shows that amount with a red bake cost of one head per loaf. The level and the need mark use what is left after baking. No number changes in flight.
 
 ## Art direction
@@ -44,7 +45,7 @@ The valley paintings pair textured gouache skies and water with anime-style buil
 | --- | --- | --- |
 | The Two Falls | Alpine daylight, twin falls, jade roofs and a timber crossing | Bales cross to the opposite loom. Water stays on its bank. |
 | The Confluence | Maple leaves at sunset, copper domes and a shared dye works | Bales meet in the yard. Both banks' water divides between the water-only Hamlet and the Market. The mill race shows whether the mill runs, and the Market receives cloth. |
-| The Three Streams | Moonlit wheat terraces, indigo roofs and windmills | Three routes run clockwise. The East-to-West lock adds a day and shows both what it holds: West's mill water and the East sacks. Keep grinding and baking distinct. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
+| The Three Streams | Moonlit wheat terraces, indigo roofs and windmills | The lock adds a day to the route between the outer banks. Its position shows which mill waits. Grinding is the red cost on each mill glass, and baking is the red cost on each town glass. |
 
 Keep the building, glass rim and dry bay aligned as the board scales. Render water, goods, live values and interaction targets independently. Keep numbers and labels out of the paintings.
 
@@ -80,13 +81,13 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 
 ## Board and demand
 
-- Space the board as five blocks with equal gaps: the gates, the three rows and the wheel. A row block runs from its day caption to the foot of its buildings; the town row runs to the foot of the tallies below them. On a 390 × 844 phone the gaps are about 55 painting units (66 on the Three Streams, whose buildings and gate panel differ). The middle row sits halfway between the sheds and the towns, so the gap above it matches the gap above Delivery.
-- Hang every day caption the same distance above its row: centred 32 painting units above the roofs (`--caption` in atlas.css). Keep the bale gates, the Streams gate panel, the Falls bridge and the Streams lock sign clear of the caption rather than moving a caption for them.
-- Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Mark West's additional day on Three Streams.
+- Space the board as five blocks with the gates above the three rows and the wheel below. On a 390 × 844 phone the gaps are about 55 painting units on the Two Falls and Confluence. On Three Streams leave a wider gap between granaries and mills for the storage pair.
+- Centre day captions 32 painting units above the roofs (`--caption` in atlas.css). The Mills caption shares the lock’s centre line at 575 painting units. Keep both lock positions clear of the date even on two-digit days.
+- Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Mark the extra day for the bank currently served by the lock on Three Streams.
 - Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps.
 - Hang each town's four miss lanterns from its roof, one lit per consecutive miss, and put the town tally (name and served count) on a plaque below the building. The [bronze oil lamps](../pieces/lanterns.webp) have dark blue glass when unlit and a bright amber glow when lit. Keep the split, gate, feed and storage actions discoverable.
 - Keep all town demand calendars together below the entire board, signing controls and ledger, off the initial play screen. **Demand** beside the day counter jumps there. **Back to board** returns to play. Keep today's row at the bottom, highlight shortages and slide the rows together inside stationary frames.
-- Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. The wide feed and gate buttons currently have a 32 px minimum height. Keep the landscape visible around the controls.
+- Maintain phone and desktop layouts, readable icons and counts, keyboard access and 44 × 44 CSS pixel button targets. The wide feed buttons have a 32 px minimum height. The Three Streams gate keys occupy only part of their 44 px tap targets. Keep the landscape visible around the controls.
 
 ## Flow overlays
 
@@ -109,6 +110,6 @@ The **Water flow** and **Goods flow** buttons sit below the board, beside the ta
 
 [atlas.css](../atlas.css) positions the buildings, glass openings, dry bays and wheel in the 887 × 1774 landscape. [campaign.mjs](../campaign.mjs) draws the board and advances each release. [routes.mjs](../routes.mjs) handles cargo, the Confluence mill race and yard, and the Three Streams lock. The [cover](../cover.css) and [journal](../journal.css) have their own styles.
 
-Review all three boards at 320 × 667, 390 × 844 and desktop width. Check empty and full sheds, long dates, water costs, a missed delivery and the delayed West route. Watch a half-speed release at departure, mid-flight and arrival. Check for dry goods crossing glass, temporary boxes and shifting fixtures. Confirm keyboard play, skip, reduced motion, Undo and both calendar links.
+Review all three boards at 320 × 667, 390 × 844 and desktop width. Check empty and full sheds, long dates, water costs, a missed delivery and both lock directions. Watch a half-speed release at departure, mid-flight and arrival. Check for dry goods crossing glass, temporary boxes and shifting fixtures. Confirm keyboard play, skip, reduced motion, Undo and both calendar links.
 
 Run `npm test`, `npm run build`, `python -B tools/check_board.py` and `python -B tools/check_maps.py`. Update the [map checks](../tools/check_maps.py) and board screenshots when the geometry changes.

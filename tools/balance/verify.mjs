@@ -18,7 +18,7 @@ function rotation(board,start){
     }else if(total===7){
       move='s'+((low+2)%3);
     }
-    move=normalize(s,move);
+    move=s.gateWait&&move[0]==='s'?'-':normalize(s,move);
     plan.push(move);
     s=step(s,move,day,board);
     if(s.lost)return;

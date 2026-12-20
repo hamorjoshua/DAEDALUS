@@ -8,7 +8,7 @@ import {glossary} from './glossary.mjs';
 
 import {installAtlas,map,level as tier,mapHints,goal,funds} from './atlas.mjs';
 import {showFlows,flowToggle} from './overlay.mjs';
-import {gateButtons,routeView,raceView,advanceRoutes,parcel,fibre,tenths,hamletNeed,bakeOf} from './routes.mjs';
+import {gateButtons,lockView,raceView,advanceRoutes,parcel,fibre,tenths,hamletNeed,bakeOf} from './routes.mjs';
 
 const falls=map.id==='falls', streams=map.id==='streams';
 if(falls)createTerms(glossary);
@@ -31,9 +31,11 @@ const needRow=({day,towns},i)=>{
   return `<div>Day ${day} · <span${short(t.head<t.headNeeded)}>${t.headNeeded} head</span> · <span${short(t.goods<t.goodsNeeded)}>${t.goodsNeeded} cloth</span></div>`;
 };
 const schedule=(days,i)=>days.filter(d=>d.towns[i]).slice(0,map.tail+1).reverse().map(d=>needRow(d,i)).join('');
-const serviceRow=({day,towns},due)=>`<tr><th scope="row" class="${day===due?'due':''}">Day ${day}</th>${towns.map(t=>
-  `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`
-).join('')}${'<td>—</td>'.repeat(names.length-towns.length)}</tr>`;
+const serviceRow=({day,towns},due)=>`<tr><th scope="row" class="${day===due?'due':''}">Day ${day}</th>${names.map((_,i)=>{
+  const t=towns[i];
+  if(!t)return '<td>—</td>';
+  return `<td><span role="img" aria-label="${t.served?'Served':'Miss'}" class="peg ${t.served?'':'red'}"></span>${t.exports?' +'+t.exports:''}</td>`;
+}).join('')}</tr>`;
 const deliveryRows=({day,towns})=>towns.map((t,i)=>`<tr class="${day%2?'shaded':''}"><th scope="row">${day} · ${townLabel(i)}</th>
   <td>${t.goods}/${t.goodsNeeded}</td><td>${t.head}/${t.headNeeded}</td>
   <td>${t.served?'Served':'Miss'}</td><td>+${t.exports}</td></tr>`).join('');
@@ -64,10 +66,10 @@ function valley(s,days){
   const {day,state:next,towns}=days[0];
 
   const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span>${
-    streams&&text===map.upper?` · West <span class="delayed">${arrival+1}</span>`:''}</b>`;
+    streams&&text===map.upper?` · ${map.banks[next.lock.to]} <span class="delayed">${arrival+1}</span>`:''}</b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
-  const gate=streams?gateButtons(total,next.split):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
+  const gate=streams?gateButtons(total,next.split,s.gateWait):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
       aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
       aria-valuetext="${next.split} west, ${total-next.split} east">
     <span class="side">West<b>${next.split}</b></span>
@@ -139,10 +141,10 @@ function valley(s,days){
   // through order changes, stalls and the last frame of a release.
   const angleTime=map.yard && millTurn()?.currentTime;
   el('valley').innerHTML=`
-    <section class="dam"><b><span class="total">${total}</span> carriers · ${streams?'choose gate':'drag to split'}</b>${gate}</section>
+    <section class="dam">${streams?'':`<b><span class="total">${total}</span> carriers · drag to split</b>`}${gate}</section>
     ${map.inputs?`<div class="banks bins">${banks(hopper)}</div>`:''}
     <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
-    ${!falls?routeView(s,next):`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">${banks(crossing)}</div>`}
+    ${streams?lockView(s,next):map.yard?'':`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">${banks(crossing)}</div>`}
     <div class="stage weaving">${caption(map.middle,day+1)}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
     <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
       ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
@@ -206,10 +208,18 @@ function showOrder(state,move,draft,hold){
     <tbody class="days">${dates.map(deliveryRows).join('')}</tbody></table>`;
   if(draft.at(-1).lost)el('warning').textContent='If held, this ends the campaign on day '+draft.at(-1).day+'.';
   const {split,feed}=draft[0].state;
-  const choice=move==='-'?'Hold':move[0]==='s'?'Split':move[0]==='f'?'Feed':map.towns[names.indexOf(move)].name+' tank · 3 funds';
+  const choice=move==='-'?'Hold':move==='r'?'Reverse':move[0]==='s'?'Split':move[0]==='f'?'Feed':map.towns[names.indexOf(move)].name+' tank · 3 funds';
   const input=i=>`<i class="fibre${fibre(i)}" role="img" aria-label="${map.inputs[i]}"></i> ${feed[i]}`;
   el('orderText').innerHTML=streams?`${choice} · ${map.banks[split]} gate · ${pair(draft[0].state.upper.map(p=>p.carriers))}`:
     `${choice} · ${split} west · ${input(0)} · ${input(1)}`;
+  if(move==='r'){
+    const {head,sacks}=state.lock;
+    el('orderText').textContent=`Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
+  }else if(state.gateWait){
+    const unlock=day+state.gateWait;
+    const until=unlock>horizon?'through the last release':'until day '+unlock;
+    el('orderText').textContent=`${choice} · ${map.banks[split]} gate locked ${until}`;
+  }
   el('signText').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
 
@@ -344,6 +354,13 @@ el('sign').onclick=()=>{
     animate(el('sign').querySelector('.mount span'),[
       {transform:'rotate(0turn)'},{transform:'rotate(1turn)'}
     ],950,0,'none');
+    if(streams&&move[0]==='s'){
+      for(const button of document.querySelectorAll('.gates button'))button.disabled=true;
+    }
+    if(move==='r'){
+      const reverse=document.querySelector('.reverse');
+      reverse.setAttribute('aria-pressed','false');
+    }
     const all=selector=>[...document.querySelectorAll(selector)];
     // Swap labels at the dimmest point, keeping their painted backgrounds in place.
     const change=(nodes,time,update,low=0,length=500)=>{
@@ -382,11 +399,8 @@ el('sign').onclick=()=>{
       const total=board.supply[day], split=after.split;
       fade(document.querySelector('.dial .was'),3700,300);
       if(streams){
-        const gate=document.querySelector('.gates'), count=document.querySelector('.dam .total');
-        change([gate,count],4000,()=>{
-          gate.outerHTML=gateButtons(total,split);
-          count.textContent=total;
-        });
+        const gate=document.querySelector('.gates');
+        change([gate],4000,()=>{gate.outerHTML=gateButtons(total,split,after.gateWait)});
       }else if(total!==board.supply[day-1]){
         const count=document.querySelector('.dam .total'), east=document.querySelector('.dial .side:last-child b');
         const pips=document.querySelector('.dial .pips'), lever=document.querySelector('.dial .lever');
