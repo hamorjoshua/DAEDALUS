@@ -382,6 +382,8 @@ def check(browser, url):
                 const rect = s => document.querySelector(s).getBoundingClientRect();
                 const art = rect('#valley'), wheel = rect('.wheel');
                 const schedule = rect('#demand-calendar'), board = rect('#draft');
+                const figures = rect('#requirements');
+                const stripe = getComputedStyle(document.querySelector('#demand-calendar'));
                 const x = n => art.left + n * art.width / 887;
                 const y = n => art.top + n * art.height / 1774;
                 if (!rows) {
@@ -405,10 +407,15 @@ def check(browser, url):
                         b.bottom <= Math.min(board.bottom, innerHeight)) &&
                     (innerWidth >= 880 ? schedule.left >= board.right && schedule.top === rect('.desk').top
                                        : Math.abs(schedule.top - board.bottom) < 1) &&
+                    stripe.backgroundImage.includes('repeating-linear-gradient') &&
+                    stripe.backgroundSize === '100% 4px' && figures.top === schedule.top + 4 &&
                     [...document.querySelectorAll('.needs .days')].every(days =>
-                        Math.abs(days.firstElementChild.getBoundingClientRect().top - schedule.top) < 1) &&
-                    rect('#demand-calendar a').top >= rect('#requirements').bottom &&
-                    schedule.bottom <= rect('#tanks').top &&
+                        Math.abs(days.firstElementChild.getBoundingClientRect().top - figures.top) < 1 &&
+                        days.parentElement.querySelector('b').getBoundingClientRect().bottom === figures.bottom) &&
+                    rect('#demand-calendar a').top === figures.bottom &&
+                    rect('#demand-calendar summary').top === figures.bottom &&
+                    schedule.bottom <= rect('#tanks').top && rect('#tanks').bottom <= rect('.flow-toggle').top &&
+                    rect('.flow-toggle').bottom <= rect('#release summary').top &&
                     !document.querySelector('.bridge, .load') &&
                     (!document.querySelector('.buffer') || (rect('.reverse').right < rect('.weaving .tag').left &&
                         rect('.reverse').top > rect('.mill').bottom && rect('.reverse').bottom < rect('.loom').top)) &&

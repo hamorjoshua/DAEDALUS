@@ -36,7 +36,7 @@ The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including th
 
 ## Board playback
 
-The first demand figures sit against the bottom of the board on phones and at the top of the right column on desktop. Each town’s name sits below its figures. Use **Demand** beside the day counter to jump to the schedule. Below the figures, **Full calendar** shows all 24 releases and **Back to board** returns to play.
+On phones, the [town schedules for all three maps](docs/demand.jpg) begin at the striped border below the signing controls. On desktop they sit at the top of the right column. Each town’s name sits below its figures. Use **Demand** beside the day counter to jump to the schedule. Below the figures, **Full calendar** shows all 24 releases and **Back to board** returns to play.
 
 The town schedules and ledger show today at the bottom. When you sign, each day slides down one place. The new forecast date enters at the top, and the towns move together in the delivery table.
 
