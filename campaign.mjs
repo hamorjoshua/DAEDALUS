@@ -68,7 +68,7 @@ function valley(s,days){
   const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
-  const gate=streams?gateButtons(total,next.split,s.gateWait):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
+  const gate=streams?gateButtons(total,next.split,day,s.gateWait):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
       aria-valuemin="2" aria-valuemax="4" aria-valuenow="${next.split}"
       aria-valuetext="${next.split} west, ${total-next.split} east">
     <span class="side">West<b>${next.split}</b></span>
@@ -231,10 +231,8 @@ function showOrder(state,move,draft,hold){
   if(move==='r'){
     const {head,sacks}=state.lock;
     el('orderText').textContent=`Reverse · spill ${head} head + ${sacks} sack${sacks===1?'':'s'}`;
-  }else if(state.gateWait){
-    const unlock=day+state.gateWait;
-    const until=unlock>horizon?'through the last release':'until day '+unlock;
-    el('orderText').textContent=`${choice} · ${map.banks[split]} gate locked ${until}`;
+  }else if(state.gateWait&&day+state.gateWait>horizon){
+    el('orderText').textContent=`${choice} · ${map.banks[split]} gate locked through the last release`;
   }
   el('signText').textContent=(day===horizon?draft.at(-1):draft[0]).lost?'Sign · end campaign':'Sign release · '+day;
 }
@@ -375,7 +373,8 @@ el('sign').onclick=()=>{
       {transform:'rotate(0turn)'},{transform:'rotate(1turn)'}
     ],950,0,'none');
     if(streams&&move[0]==='s'){
-      for(const button of document.querySelectorAll('.gates button'))button.disabled=true;
+      // The committed wait starts tomorrow, but today's counts stay until the refill.
+      document.querySelector('.gates').outerHTML=gateButtons(board.supply[day-1],after.split,day+1,after.gateWait);
     }
     if(move==='r'){
       const reverse=document.querySelector('.reverse');
@@ -417,7 +416,9 @@ el('sign').onclick=()=>{
       fade(document.querySelector('.dial .was'),3700,300);
       if(streams){
         const gate=document.querySelector('.gates');
-        change([gate],4000,()=>{gate.outerHTML=gateButtons(total,split,after.gateWait)});
+        change(gate.querySelectorAll('strong'),4000,()=>{
+          gate.outerHTML=gateButtons(total,split,ahead.day,after.gateWait);
+        });
       }else if(total!==board.supply[day-1]){
         const count=document.querySelector('.dam .total'), east=document.querySelector('.dial .side:last-child b');
         const pips=document.querySelector('.dial .pips'), lever=document.querySelector('.dial .lever');

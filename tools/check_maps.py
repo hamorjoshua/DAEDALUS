@@ -169,6 +169,19 @@ def check_gate(page, feed_colors):
 
     def check_buttons(low, locked):
         expect(page.locator('.gates button:disabled')).to_have_count(3 if locked else 0)
+        badge = page.locator('.gate-unlock')
+        if locked:
+            expect(badge).to_have_text('Unlocks day 4')
+            assert badge.evaluate("""node => {
+                const pill = node.getBoundingClientRect(), row = node.parentElement.getBoundingClientRect();
+                const date = document.querySelector('.upper .tag').getBoundingClientRect();
+                const count = document.querySelector('.gates button:nth-child(2) strong').getBoundingClientRect();
+                return Math.abs(pill.left+pill.right-row.left-row.right) < 2 &&
+                    pill.top < row.bottom && pill.bottom > row.bottom &&
+                    pill.top >= count.bottom && pill.bottom < date.top;
+            }""")
+        else:
+            expect(badge).to_have_count(0)
         assert page.locator('.gates button').evaluate_all("""(buttons, [low, colors]) => {
             const [pressed, raised, flat] = [0,1,2].map(i => buttons[(low+i)%3]);
             const face = b => b.querySelector('.gate-face');
@@ -223,7 +236,9 @@ def check_gate(page, feed_colors):
     page.click('#holdOrder')
     page.click('#sign')
     check_buttons(1, False)
-    for _ in range(3):
+    page.click('#undo')
+    check_buttons(1, True)
+    for _ in range(2):
         page.click('#undo')
     check_lock('west')
     check_buttons(0, False)
