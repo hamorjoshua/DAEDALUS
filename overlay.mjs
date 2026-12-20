@@ -110,12 +110,12 @@ function draw(){
     label.className='flow-label';
     const [icon,variant='']=(unit??'').split(' ');
     label.innerHTML=kind==='water'?`<span class="n-head">${n}</span>`:`<i class="${icons[icon]}${variant?' '+variant:''}"></i>${n}`;
-    // Label most routes near departure. The lock occupies that space on
-    // the way to the three mills, so label those arrows nearer the mills.
+    // Keep Streams quantities clear of the lock and the centred date ribbons.
     let u=.3;
     if(map.id==='streams'){
-      u=toMiddle ? .91 : to[0]==='.weaving .loom' ? .82 : .22;
-      if(to==='.buffer .goods')u=.45;
+      if(to[0]==='.weaving .loom')u=toMiddle ? .91 : .82;
+      else if(to[0]==='.cistern')u=.7;
+      else u=.37;
     }
     const at=k=>(1-u)**2*start[k]+2*(1-u)*u*bend[k]+u*u*end[k];
     label.style.left=at(0)+'px';

@@ -25,21 +25,26 @@
   position:absolute; inset:var(--rail) 0 0; text-align:center;
 }
 [data-map=streams] :is(#valley,.actions) { --rail:0px }
-#valley { background:var(--painting) center/100% 100% no-repeat }
+#valley { --caption:32; background:var(--painting) center/100% 100% no-repeat }
 #valley:before {
   content:''; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(transparent 76%,#1930231a 81%,#132921a1 96%,#102d2e);
   box-shadow:inset 0 0 20px #36260f35;
 }
-.stage { --caption:32 }
 .upper { --top:307; --row:0 }
 .weaving { --top:675; --row:1 }
 .delivery { --top:1043; --row:2 }
-/* Leave an extra gap between the granaries and mills for the lock. */
-[data-map=streams] .upper { --top:222 }
-[data-map=streams] #valley { --west:148; --east:739; --lock-row:575 }
-[data-map=streams] .weaving { --top:690; --caption:calc(var(--top) - var(--lock-row)) }
-[data-map=streams] .delivery { --top:1065 }
+/* Each Streams row starts with a date centred between the buildings.
+   Short boards need a little more room for the gates and storage. */
+[data-map=streams] #valley {
+  --west:148; --east:739; --first-date:186; --row-step:404; --caption:80;
+}
+@container (height<710px) {
+  [data-map=streams] #valley { --first-date:200; --row-step:400; --caption:84 }
+}
+[data-map=streams] .stage {
+  --top:calc(var(--first-date) + var(--row) * var(--row-step) + var(--caption));
+}
 .stage .banks>* {
   --w:404; --cx:202; --h:250;
   /* Coordinates of the brass reveal and timber bay within each facade. */
@@ -55,7 +60,8 @@
   transform:scaleX(var(--facing,1)); filter:drop-shadow(0 2px 2px #261403ad);
 }
 [data-map=streams] .stage .banks>* {
-  --w:295; --cx:var(--west); --glass:29.5%; --bay:70.5%; --facing:1; --h:238;
+  --w:295; --cx:var(--west); --glass:29.5%; --bay:70.5%; --facing:1;
+  --h:calc(var(--row-step) - 2 * var(--caption));
 }
 [data-map=streams] .stage .banks>:nth-child(2) { --cx:443.5 }
 [data-map=streams] .stage .banks>:last-child { --cx:var(--east) }
@@ -158,7 +164,6 @@
   font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
 .stage>.tag {
-  /* The Mills caption sits higher to share the lock row. */
   position:absolute; left:50%; top:calc((var(--top) - var(--caption)) * var(--y)); translate:-50% -50%;
   padding:.26em 1.45em; white-space:nowrap; z-index:2;
   color:#392c1b; background:url(pieces/paper-grain.svg),linear-gradient(105deg,#ecbb64,#ffefc0 20%,#fff5d2 80%,#ebb365);
@@ -283,7 +288,8 @@
 
 /* The paired containers sit on the same line as the mills' day ribbon. */
 .routes {
-  position:absolute; left:calc(var(--west) * var(--x)); top:calc(var(--lock-row) * var(--y)); translate:-50% -50%;
+  position:absolute; left:calc(var(--west) * var(--x)); translate:-50% -50%;
+  top:calc((var(--first-date) + var(--row-step)) * var(--y));
   width:32%; aspect-ratio:128/56; border:0; border-radius:42%; padding:0; background:transparent;
   color:#ffe295; filter:drop-shadow(0 2px 2px #261403ad);
 }
@@ -399,8 +405,10 @@
 /* Optional flow overlays. A light wash keeps the arrows readable over the
    painting. The overlay hides while a release plays. */
 .flows { position:absolute; inset:0; z-index:150; pointer-events:none; background:#06162a80 }
-/* Keep the shared date legible as the grain routes cross behind it. */
-[data-map=streams] #draft:not(.playing) #valley:has(.flows) .weaving>.tag { z-index:151; filter:brightness(.85) }
+/* Let routes pass behind the date ribbons. */
+[data-map=streams] #draft:not(.playing) #valley:has(.flows) :is(.weaving,.delivery)>.tag {
+  z-index:151; filter:brightness(.85);
+}
 .flows svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
 .flows svg>path { fill:none; stroke-width:2.5; stroke-linecap:round; filter:drop-shadow(0 1px 1px #041620) }
 .flows-water { --flow:#86ecff }

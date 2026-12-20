@@ -248,14 +248,14 @@ def check(browser, url):
             'confluence': [[119, 768], [120, 360, 768], [120, 768]],
             'streams': [[87, 383, 679]] * 3
         }[name]
-        # The glass starts 45% down the new painted buildings.
-        rows = [329, 797, 1172] if name == 'streams' else [419.5, 787.5, 1155.5]
+        # The glass starts 45% down each building. Streams has two row sizes.
+        rows = None if name == 'streams' else [419.5, 787.5, 1155.5]
         wheel = 'wheel-three' if name == 'streams' else 'wheel'
         expect(page.locator('#valley')).to_have_css('background-image', f'url("{url}{name}.webp")')
         expect(page.locator('.mount span')).to_have_css('background-image', f'url("{url}pieces/{wheel}.webp")')
         expect(page.locator('.lamps i')).to_have_count(4 * len(columns[-1]))
         expect(page.locator('.stage .goods')).to_have_count(4 if name == 'confluence' else 3 * len(columns[0]))
-        for width, height in ((320, 667), (375, 812), (1280, 900), (390, 844)):
+        for width, height in ((320, 667), (370, 666), (375, 812), (1280, 900), (390, 844)):
             page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
             if name == 'confluence':
@@ -272,6 +272,18 @@ def check(browser, url):
                 const art = rect('#valley'), wheel = rect('.wheel');
                 const x = n => art.left + n * art.width / 887;
                 const y = n => art.top + n * art.height / 1774;
+                if (!rows) {
+                    const buildings = ['.mill','.loom','.cistern'].map(rect);
+                    const dates = ['.upper','.weaving','.delivery'].map(s => rect(s+' .tag'));
+                    const even = list => Math.abs(list[0].top + list[2].top - 2*list[1].top) < 1;
+                    if (!even(buildings) || !even(dates) || rect('.cistern>b').bottom >= wheel.top) return false;
+                    for (const i of [1,2]) {
+                        const gapAbove = dates[i].top - buildings[i-1].bottom;
+                        const gapBelow = buildings[i].top - dates[i].bottom;
+                        if (gapAbove < 0 || Math.abs(gapAbove-gapBelow) > 1) return false;
+                    }
+                    rows = art.height < 710 ? [388.4,788.4,1188.4] : [375.8,779.8,1183.8];
+                }
                 const openings = [...document.querySelectorAll('.stage .pool,.stage .well')];
                 return wheel.width >= 44 && wheel.height >= 44 &&
                     Math.abs(wheel.left + wheel.width / 2 - x(443.5)) < 1 &&

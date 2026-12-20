@@ -81,8 +81,8 @@ At normal speed the cisterns drain from 150 to 750 ms. Water departs at 900 ms a
 
 ## Board and demand
 
-- Space the board as five blocks with the gates above the three rows and the wheel below. On a 390 × 844 phone the gaps are about 55 painting units on the Two Falls and Confluence. On Three Streams leave a wider gap between granaries and mills for the storage pair.
-- Centre day captions 32 painting units above the roofs (`--caption` in atlas.css). The Mills caption shares the lock’s centre line at 575 painting units. Keep both lock positions clear of the date even on two-digit days.
+- Space the board as five blocks with the gates above the three rows and the wheel below. On the Two Falls and Confluence the day captions sit 32 painting units above the roofs.
+- On Three Streams space the roofs and day captions at equal intervals of 404 painting units, or 400 on short boards. Centre the Mills and Delivery captions in the gaps between buildings. Align the storage pair with the Mills date and keep both lock positions clear of the date even on two-digit days.
 - Keep the board readable from top to bottom. The upper stage previews the new order, the middle stage shows tomorrow’s processing, and the lowest stage shows today's delivery. Each ribbon shows only its stage and day. The position of the lock identifies the delayed route, and the town glasses show the baking cost.
 - Preserve the one-order rule, unchanged game math, route timing, targets, forecasts and settlement. Show current water need with red marks and consecutive misses with lamps.
 - Hang each town's four miss lanterns from its roof, one lit per consecutive miss, and put the town tally (name and served count) on a plaque below the building. The [bronze oil lamps](../pieces/lanterns.webp) have dark blue glass when unlit and a bright amber glow when lit. Keep the split, gate, feed and storage actions discoverable.
