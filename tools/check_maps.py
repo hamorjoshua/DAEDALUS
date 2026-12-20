@@ -138,9 +138,20 @@ def watch_motion(page):
     }""")
 
 
-def check_gate(page):
+def check_gate(page, feed_colors):
     """Draft orders are editable. Only signing a gate change starts the commitment."""
-    def check_lock(side):
+    def check_lock(side, slide=False):
+        if slide:
+            # Sample a reversal halfway across, then check the exact landing point.
+            assert page.locator('.reverse').evaluate("""button => {
+                const motion = button.getAnimations()[0];
+                if (!motion) return false;
+                motion.currentTime = motion.effect.getTiming().duration / 2;
+                const lock = button.getBoundingClientRect();
+                const middle = document.querySelector('.loom.middle').getBoundingClientRect();
+                return Math.abs(lock.left+lock.right-middle.left-middle.right) < 2;
+            }""")
+        page.locator('.reverse').evaluate('b => Promise.all(b.getAnimations().map(a => a.finished))')
         expect(page.locator(f'.routes.{side} .buffer .pool')).to_be_visible()
         expect(page.locator('.buffer .goods')).to_be_visible()
         assert page.evaluate("""side => {
@@ -158,27 +169,30 @@ def check_gate(page):
 
     def check_buttons(low, locked):
         expect(page.locator('.gates button:disabled')).to_have_count(3 if locked else 0)
-        assert page.locator('.gates button').evaluate_all("""(buttons, low) => {
+        assert page.locator('.gates button').evaluate_all("""(buttons, [low, colors]) => {
             const [pressed, raised, flat] = [0,1,2].map(i => buttons[(low+i)%3]);
-            const y = b => b.getBoundingClientRect().top;
+            const face = b => b.querySelector('.gate-face');
+            const y = b => face(b).getBoundingClientRect().top;
             return pressed.getAttribute('aria-pressed') === 'true' &&
                 y(pressed) > y(flat) && y(flat) > y(raised) &&
+                [pressed, raised, flat].every((b, i) => getComputedStyle(face(b)).backgroundImage === colors[i]) &&
                 buttons.every(b => b.getBoundingClientRect().height >= 44 &&
-                    parseFloat(getComputedStyle(b, '::after').height) < b.getBoundingClientRect().height) &&
+                    face(b).getBoundingClientRect().height < b.getBoundingClientRect().height) &&
                 buttons.every(b => getComputedStyle(b).filter.includes('grayscale') === b.disabled);
-        }""", low)
+        }""", [low, feed_colors])
 
     expect(page.locator('.dam > b, .gates small')).to_have_count(0)
+    expect(page.locator('.stage .tag')).to_have_text(['Granaries · day 3', 'Mills · day 2', 'Delivery · day 1'])
     check_lock('west')
     check_buttons(0, False)
     for i in (2, 1):
         choose(page, 's'+str(i))
         check_buttons(i, False)
     page.click('.buffer .pool')
-    check_lock('east')
+    check_lock('east', slide=True)
     check_buttons(0, False)
     page.click('.buffer .sack')
-    check_lock('west')
+    check_lock('west', slide=True)
     expect(page.locator('#orderText')).to_contain_text('Hold')
     choose(page, 's1')
     page.click('#sign')
@@ -194,13 +208,19 @@ def check_gate(page):
     page.click('#holdOrder')
     check_lock('west')
     page.click('.reverse')
+    check_lock('east')
     watch_motion(page)
     page.click('#sign')
     expect(page.locator('#skip')).to_be_hidden(timeout=8000)
     assert not page.evaluate('motionErrors'), page.evaluate('motionErrors')
     check_lock('east')
     check_buttons(1, True)
+    expect(page.locator('.stage .tag')).to_have_text(['Granaries · day 5', 'Mills · day 4', 'Delivery · day 3'])
     page.emulate_media(reduced_motion='reduce')
+    page.click('.reverse')
+    assert page.locator('.reverse').evaluate('b => !b.getAnimations().length')
+    check_lock('west')
+    page.click('#holdOrder')
     page.click('#sign')
     check_buttons(1, False)
     for _ in range(3):
@@ -213,6 +233,7 @@ def check_gate(page):
 def check(browser, url):
     errors = []
     games = {}
+    feed_colors = None
     for name in ('falls', 'confluence', 'streams'):
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -289,10 +310,17 @@ def check(browser, url):
         expect(page.locator('#requirements .needs')).to_have_count(len(columns[-1]))
         page.click('#demand-calendar a')
         expect(page.locator('#cover')).to_be_in_viewport()
+        if name == 'falls':
+            feed_colors = page.evaluate("""() => [
+                '.bin:first-child button[aria-pressed=true]',
+                '.bin:last-child button[aria-pressed=true]',
+                '.bin button[aria-pressed=false]'
+            ].map(selector => getComputedStyle(document.querySelector(selector)).backgroundImage)""")
+            assert len(set(feed_colors)) == 3
         if name == 'confluence':
             check_mill(page)
         if name == 'streams':
-            check_gate(page)
+            check_gate(page, feed_colors)
         plan = page.evaluate("""async name => {
             const {scenario} = await import('./tools/balance/game.mjs');
             const {verifiedPlan} = await import('./tools/balance/verify.mjs');

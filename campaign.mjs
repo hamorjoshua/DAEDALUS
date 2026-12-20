@@ -1,4 +1,4 @@
-import {play} from './interaction.mjs';
+import {play,playbackPace} from './interaction.mjs';
 import {initial,orders,step,normalize,verdict,horizon} from './tools/balance/game.mjs';
 import {production} from './tools/balance/forecast.mjs';
 import {createTips} from './tips.mjs';
@@ -65,8 +65,7 @@ const millTurn=()=>document.querySelector('.waterwheel')?.getAnimations?.({subtr
 function valley(s,days){
   const {day,state:next,towns}=days[0];
 
-  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span>${
-    streams&&text===map.upper?` · ${map.banks[next.lock.to]} <span class="delayed">${arrival+1}</span>`:''}</b>`;
+  const caption=(text,arrival)=>`<b class="tag">${text} · day <span class="date">${arrival}</span></b>`;
   // The split is one lever across a row of carriers. Only boundaries 2 to 4 can be chosen.
   const total=board.supply[day-1];
   const gate=streams?gateButtons(total,next.split,s.gateWait):`<div class="dial" data-key="dial" role="slider" tabindex="0" aria-label="Carriers sent west"
@@ -146,9 +145,7 @@ function valley(s,days){
     <div class="stage upper">${caption(map.upper,day+2)}<div class="banks">${banks(mill)}</div></div>
     ${streams?lockView(s,next):map.yard?'':`<div class="bridge" role="img" aria-label="${s.upper[0].bales} west bales cross to the east loom, ${s.upper[1].bales} east bales to the west loom">${banks(crossing)}</div>`}
     <div class="stage weaving">${caption(map.middle,day+1)}<div class="banks">${map.yard?loom(0)+raceView(next)+loom(1):banks(loom)}</div></div>
-    <div class="stage delivery"><div class="landing">${caption('Delivery',day)}
-      ${streams?'<b class="baking">Bake −1 per loaf</b>':''}</div>
-      <div class="banks">${banks(cistern)}</div></div>`;
+    <div class="stage delivery">${caption('Delivery',day)}<div class="banks">${banks(cistern)}</div></div>`;
   if(angleTime){
     const rotor=millTurn();
     if(rotor)rotor.currentTime=angleTime;
@@ -166,13 +163,32 @@ function aimCross(){
 }
 addEventListener('resize',aimCross);
 document.fonts?.ready.then(aimCross);
+
+// The preview rebuilds the board. Carry the lock from its last visible position
+// to the new receiving mill, leaving the date clear while it crosses.
+function slideLock(from){
+  const duration=360*playbackPace();
+  if(!from?.width||!duration)return;
+  const lock=document.querySelector('.reverse');
+  const dx=from.left-lock.getBoundingClientRect().left;
+  if(Math.abs(dx)<1)return;
+  lock.animate([{transform:`translateX(${dx}px)`},{transform:'translateX(0)'}],
+    {duration,easing:'ease-in-out'});
+  document.querySelector('.weaving .tag').animate([
+    {opacity:1},{opacity:0,offset:.18},{opacity:0,offset:.82},{opacity:1}
+  ],duration);
+  document.querySelector('.flows')?.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],duration);
+}
+
 function preview(){
   const day=history.length, state=history.at(-1);
   const draft=production(state,move,day,board), hold=production(state,'-',day,board);
   guide.update({turn:day,state,towns:draft[0].towns});
+  const from=streams&&document.querySelector('.reverse')?.getBoundingClientRect();
   valley(state,draft);
   aimCross();
   showFlows(state,draft);
+  if(from)slideLock(from);
   showOrder(state,move,draft,hold);
 }
 function showOrder(state,move,draft,hold){
@@ -340,6 +356,10 @@ el('undo').onclick=el('reopen').onclick=()=>{history.pop();render();};
 // Signing moves every number one row down the valley, in the order the water runs:
 // looms deliver to the towns, bales cross to the far looms, then the dam fills the sheds.
 el('sign').onclick=()=>{
+  // A quick sign must measure the arrivals at the destination, even mid-slide.
+  if(streams)for(const node of document.querySelectorAll('.reverse,.weaving .tag')){
+    for(const animation of node.getAnimations())animation.finish();
+  }
   const prev=history.at(-1), day=history.length, [today,tomorrow]=production(prev,move,day,board);
   const after=today.state;
   const result=step(prev,move,day,board);
@@ -388,10 +408,7 @@ el('sign').onclick=()=>{
       const [sheds,looms,delivery]=all('.tag .date');
       at(arrival,()=>delivery.textContent=ahead.day);
       at(3300,()=>looms.textContent=ahead.day+1);
-      at(4000,()=>{
-        sheds.textContent=ahead.day+2;
-        if(streams)document.querySelector('.delayed').textContent=ahead.day+3;
-      });
+      at(4000,()=>sheds.textContent=ahead.day+2);
 
       all('.bin b').forEach((label,i)=>{
         if(prev.raw[i]!==after.raw[i])change([label],4000,()=>label.outerHTML=stock(i,after.raw[i]));

@@ -18,12 +18,12 @@ On seed zero, leave the split at three west. Choose two raw fibre on the left an
 
 ## Try The Three Streams
 
-Select the bank that will get one fewer carrier on a five-carrier day. Its button sinks and the next one clockwise rises to show who gets the extra carrier on seven. You can change your mind until you sign. Signing a gate change greys out the buttons for the next two releases.
+Select the bank that will get one fewer carrier on a five-carrier day. Its button sinks and turns red. The next one clockwise rises and turns blue to show who gets the extra carrier on seven. The cream button stays flush and that bank always gets two. You can change your mind until you sign. Signing a gate change greys out the buttons for the next two releases.
 
-The lock is the small water tank and grain bin beside the Mills date. The mill directly below it takes an extra day. Tap either container to preview a reversal and see how much would spill. Tap again to cancel. Reversing uses one order and remains available while the gates are grey.
+The lock is the small water tank and grain bin beside the Mills date. The mill directly below it takes an extra day. Tap either container to preview a reversal. The lock slides above the new receiving mill and the order summary shows how much would spill. Tap again to cancel. Reversing uses one order and remains available while the gates are grey.
 
 ## Controls and access
 
-Tap or drag the split handle, or focus it and use the arrow keys. Buttons accept Enter or Space. Most have a minimum 44 × 44 CSS pixel target. The gate buttons keep a 44 px tap area around the slimmer painted keys. Wide feed buttons have a 32 px minimum height. Resource names remain available in accessible labels. On The Two Falls, select an underlined word to open its glossary note.
+Tap or drag the split handle, or focus it and use the arrow keys. Buttons accept Enter or Space. Most have a minimum 44 × 44 CSS pixel target. The gate buttons keep a 44 px tap area at all three depths. Wide feed buttons have a 32 px minimum height. Resource names remain available in accessible labels. On The Two Falls, select an underlined word to open its glossary note.
 
 Choose Normal, Half speed or Instant on the cover. Tap anywhere or press Escape to skip a release. Reduced motion bypasses playback. The [board spec](docs/BOARD_DESIGN.md) covers artwork and motion. [Map rules](docs/MAPS.md) explain production and timing.

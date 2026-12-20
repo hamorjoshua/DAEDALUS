@@ -12,15 +12,16 @@ function readPace(){
 readPace();
 window.addEventListener('storage',readPace);
 picker.onchange=()=>{try{localStorage.setItem(speedKey,picker.value)}catch{/* Session only. */}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+export const playbackPace=()=>reduced.matches||!Element.prototype.animate?0:Number(picker.value);
 
 // Each callback may schedule further cues relative to its own start.
 // Resolve even on interruption. The authoritative game state is committed only here.
 export function play(board,stage,resolve,duration=1000){
   const main=document.querySelector('main'),skip=document.querySelector('#skip');
   if(main.inert)return;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const pace=Number(picker.value);
-  if(!pace||reduced.matches||!Element.prototype.animate)return resolve();
+  const pace=playbackPace();
+  if(!pace)return resolve();
 
   const actors=[],animations=[],timers=[];
   const events=new AbortController(),options={capture:true,signal:events.signal};

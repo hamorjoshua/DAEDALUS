@@ -9,7 +9,8 @@ export function gateButtons(total,split,wait){
     const effect=low?'one fewer with five':high?'one extra with seven':'always two';
     const label=`${name} ${counts[i]}, ${effect}. ${status}`;
     return `<button data-key="gate${i}" data-order="s${i}" aria-pressed="${low}" class="${high?'raised':''}"
-      title="${label}" aria-label="${label}" ${wait?'disabled':''}>${name} <strong>${counts[i]}</strong></button>`;
+      title="${label}" aria-label="${label}" ${wait?'disabled':''}>
+      <span class="gate-face">${name} <strong>${counts[i]}</strong></span></button>`;
   }).join('')}</div>`;
 }
 

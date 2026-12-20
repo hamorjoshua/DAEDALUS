@@ -53,4 +53,4 @@ const expand=()=>document.querySelector('[data-wide]').open=wide.matches;
 wide.addEventListener('change',expand);
 expand();
 
-export {play} from './steps.mjs';
+export {play,playbackPace} from './steps.mjs';

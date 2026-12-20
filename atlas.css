@@ -37,7 +37,7 @@
 .delivery { --top:1043; --row:2 }
 /* Leave an extra gap between the granaries and mills for the lock. */
 [data-map=streams] .upper { --top:222 }
-[data-map=streams] #valley { --lock-row:575 }
+[data-map=streams] #valley { --west:148; --east:739; --lock-row:575 }
 [data-map=streams] .weaving { --top:690; --caption:calc(var(--top) - var(--lock-row)) }
 [data-map=streams] .delivery { --top:1065 }
 .stage .banks>* {
@@ -55,10 +55,10 @@
   transform:scaleX(var(--facing,1)); filter:drop-shadow(0 2px 2px #261403ad);
 }
 [data-map=streams] .stage .banks>* {
-  --w:295; --cx:148; --glass:29.5%; --bay:70.5%; --facing:1; --h:238;
+  --w:295; --cx:var(--west); --glass:29.5%; --bay:70.5%; --facing:1; --h:238;
 }
 [data-map=streams] .stage .banks>:nth-child(2) { --cx:443.5 }
-[data-map=streams] .stage .banks>:last-child { --cx:739 }
+[data-map=streams] .stage .banks>:last-child { --cx:var(--east) }
 /* The fullery shares the Hamlet facade. Leave just enough room
    for the outer paddles behind the right wall, next to the Market. */
 [data-map=confluence] :is(.weaving,.delivery) .banks>:first-child,[data-map=confluence] .race {
@@ -152,12 +152,12 @@
 .fibre { width:1.3em; height:1.3em; vertical-align:-.3em }
 
 /* The date ribbons hang between the banks. */
-.stage>.tag,.landing,.cistern>b,.bin {
+.stage>.tag,.cistern>b,.bin,.gates {
   background:var(--enamel); border:1px solid var(--rim); box-shadow:var(--trim);
   color:#fff5d6; border-radius:5px; text-shadow:0 1px 2px #140701cc;
   font:700 clamp(12px,min(3.45cqw,2cqh),16px)/1.15 var(--display);
 }
-.stage>.tag,.landing {
+.stage>.tag {
   /* The Mills caption sits higher to share the lock row. */
   position:absolute; left:50%; top:calc((var(--top) - var(--caption)) * var(--y)); translate:-50% -50%;
   padding:.26em 1.45em; white-space:nowrap; z-index:2;
@@ -165,13 +165,11 @@
   border-color:#784022; text-shadow:0 1px #fff7; border-radius:3px 12px;
   box-shadow:inset 0 0 0 1px #ffe6a2,0 2px 0 #542f1c,0 3px 5px #28120870;
 }
-.stage>.tag:before,.stage>.tag:after,.landing:before,.landing:after {
+.stage>.tag:before,.stage>.tag:after {
   content:''; width:.37em; height:.37em; background:#ad4027; position:absolute;
   top:50%; left:.7em; transform:translateY(-50%) rotate(45deg);
 }
-.stage>.tag:after,.landing:after { left:auto; right:.7em }
-.landing { display:flex; gap:12px }
-.baking { font-family:var(--text); border-left:1px solid #795b37; padding-left:8px }
+.stage>.tag:after { left:auto; right:.7em }
 /* The town tally hangs below its building. */
 .cistern>b {
   position:absolute; display:flex; justify-content:center; align-items:center; gap:6px; top:calc(100% + 3px);
@@ -226,45 +224,44 @@
 }
 .bin b { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1; padding-bottom:3px }
 .bin>div { display:flex; gap:2px }
-.bin button {
+.bin button,.gate-face {
   flex:1; border:1px solid #593311; background:linear-gradient(#fff4d6,#f6d8a0);
   color:#54321d; font-weight:bold; padding:0; box-shadow:inset 0 1px #fffc,inset 0 -3px #81412244;
-  min-height:32px; line-height:1.1; font-size:1.15em;
+  border-radius:4px; min-height:32px; line-height:1.1; font-size:1.15em;
 }
-.bin button[aria-pressed=true] {
-  border-color:#ffe4a4; color:white; background:linear-gradient(#c94621,#922a16);
+.bin button[aria-pressed=true],.gates [aria-pressed=true] .gate-face,.gates .raised .gate-face {
+  border-color:#ffe4a4; color:white;
+}
+.bin button[aria-pressed=true],.gates [aria-pressed=true] .gate-face {
+  background:linear-gradient(#c94621,#922a16);
   box-shadow:inset 0 0 0 2px #832812,inset 0 2px 5px #3007;
 }
-.bin:last-child button[aria-pressed=true] { background:linear-gradient(#248a8c,#065960); box-shadow:inset 0 0 0 2px #0a4343 }
+.bin:last-child button[aria-pressed=true],.gates .raised .gate-face {
+  background:linear-gradient(#248a8c,#065960);
+  box-shadow:inset 0 0 0 2px #0a4343;
+}
 
-/* The painted keys sit inside larger touch targets. The depressed gate
-   loses a carrier on five and the raised one gains a carrier on seven. */
+/* The faces change depth while the three tap targets stay level. */
 [data-map=streams] .dam {
-  top:3px; bottom:auto; width:100%; height:auto; padding:0; background:none; border:0;
+  top:4px; bottom:auto; padding:0 1%; height:auto; background:none; border:0;
 }
-.gates { display:flex }
+.gates { display:flex; padding:0 3px; gap:3px; border-radius:8px }
 .gates button {
-  flex:1; position:relative; isolation:isolate; padding:0; border:0; background:none;
-  display:flex; justify-content:center; align-items:center; gap:.32em;
-  height:clamp(44px,5.8cqh,54px); color:#fff5dd; text-shadow:0 1px 2px #200c09;
-  font:700 clamp(13px,3.6cqw,18px)/1 var(--display);
+  flex:1; display:flex; align-items:center; padding:0; border:0; background:none;
 }
-.gates button:after {
-  content:''; position:absolute; z-index:-1; width:96%; aspect-ratio:80/19;
-  background:url(pieces/gates.webp) center var(--face,50%) / 100% 300% no-repeat;
-  filter:drop-shadow(0 2px 1px #080b20);
+.gate-face {
+  display:flex; align-items:center; justify-content:center; gap:.45em;
+  height:clamp(32px,4cqh,38px); font-size:1.05em; box-shadow:inset 0 1px #fffc;
 }
-.gates strong { font-size:1.16em }
-.gates button[aria-pressed=true] { --face:0%; translate:0 3px }
-.gates button.raised {
-  --face:100%; translate:0 -3px; color:#492406; text-shadow:0 1px 1px #fff3c4;
+.gate-face strong { font-size:1.15em }
+.gates [aria-pressed=true] .gate-face {
+  translate:0 3px;
+  box-shadow:inset 0 0 0 2px #832812,inset 0 5px 5px #400f0099;
 }
-.gates button.raised:after { filter:drop-shadow(0 3px 0 #79421c) drop-shadow(0 2px 1px #080b20) }
-.gates button:is(.raised,[aria-pressed=true]):before {
-  content:''; width:.36em; height:.36em; rotate:45deg; margin:-.16em .08em 0 0;
-  border:solid #ffdf98; border-width:0 2px 2px 0;
+.gates .raised .gate-face {
+  translate:0 -3px;
+  box-shadow:inset 0 2px #96e9dc99,0 4px #073e42,0 5px #cba56a,0 7px 3px #090e20aa;
 }
-.gates button.raised:before { rotate:225deg; margin-top:.18em; border-color:currentColor }
 .gates button:enabled:hover { outline:none }
 .gates button:disabled { cursor:default; filter:grayscale(1) brightness(.89); opacity:1 }
 @container (height<710px) {
@@ -286,11 +283,11 @@
 
 /* The paired containers sit on the same line as the mills' day ribbon. */
 .routes {
-  position:absolute; left:calc(148 * var(--x)); top:calc(var(--lock-row) * var(--y)); translate:-50% -50%;
+  position:absolute; left:calc(var(--west) * var(--x)); top:calc(var(--lock-row) * var(--y)); translate:-50% -50%;
   width:32%; aspect-ratio:128/56; border:0; border-radius:42%; padding:0; background:transparent;
   color:#ffe295; filter:drop-shadow(0 2px 2px #261403ad);
 }
-.routes.east { left:calc(739 * var(--x)) }
+.routes.east { left:calc(var(--east) * var(--x)) }
 .routes:enabled:hover { outline:none; filter:brightness(1.12) drop-shadow(0 0 3px #ffdf8c) }
 .routes svg {
   position:absolute; inset:0; width:100%; height:100%;
@@ -305,7 +302,7 @@
 .buffer .vessel>.n-head { top:50% }
 .buffer .goods { top:25% }
 @container (height<710px) {
-  .stage>.tag,.landing { padding-block:.15em }
+  .stage>.tag { padding-block:.15em }
 }
 /* The mill race reads full at the head the wheel needs. The bales waiting
    for the mill sit on its roof, one count per fibre. */
